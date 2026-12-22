@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={Connected graphical partitions},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Connected graphical partitions}
+\author{Franco Ceballos Rastello}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Let $a(n)$ be the number of partitions of $2n$ whose parts are the vertex degrees of a connected simple
+graph. Two classical theorems reduce the condition to a test on the partition alone. We use it to compute $a(n)$
+for $n\le 36$.
+\end{abstract}
+
+\section{The condition}
+A partition $d=(d_1\ge\dots\ge d_L\ge 1)$ of $2n$ is \emph{graphical} if its parts are the vertex degrees of a simple
+graph, and \emph{connected graphical} if that graph can be chosen connected. We set $a(0)=1$.
+
+\begin{theorem}[Erd\H{o}s and Gallai \cite{eg}]\label{eg}
+A partition $d$ of an even number is graphical if and only if, for $1\le k\le L$,
+\[ \sum_{i=1}^{k} d_i\;\le\; k(k-1)+\sum_{i=k+1}^{L}\min(d_i,k). \]
+\end{theorem}
+
+\begin{theorem}[Hakimi \cite{hakimi}]\label{hak}
+A graphical partition of $2n$ with $L$ parts is connected graphical if and only if $L\le n+1$.
+\end{theorem}
+\begin{proof}
+A connected graph on $L$ vertices has at least $L-1$ edges, so the condition is necessary. Conversely, let $L\le n+1$
+and choose a graph with degrees $d$ and as few components as possible. Suppose it is disconnected. It has
+$n\ge L-1$ edges, more than a forest with at least two components can have, so some component contains a cycle. Let
+$uv$ be an edge of that cycle and $xy$ an edge of another component, which exists because every degree is positive.
+Replace $uv$ and $xy$ by $ux$ and $vy$. No degree changes and no edge is repeated. The first component stays connected
+without $uv$, and every vertex of the second is still joined to $x$ or to $y$, so the two components become one. This
+contradicts the choice of the graph.
+\end{proof}
+
+\begin{corollary}
+For $n\ge1$, $a(n)$ is the number of partitions of $2n$ into at most $n+1$ parts that satisfy the inequalities of
+Theorem~\ref{eg}.
+\end{corollary}
+
+\section{Values}
+Table~\ref{t} lists $a(n)$ for $n\le 36$. The values for $n\le 8$ were given by Wiseman \cite{oeis}. Those for
+$9\le n\le 36$ were computed with the corollary. All values with $n\ge1$ were recomputed with the Havel--Hakimi
+algorithm \cite{havel,hakimi} in place of Theorem~\ref{eg}, and those with $1\le n\le5$ also by listing every connected
+graph on at most six vertices.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+$n$ & $a(n)$ & $n$ & $a(n)$ & $n$ & $a(n)$ \\
+\midrule
+0 & 1 & 13 & 738 & 26 & 97\,464 \\
+1 & 1 & 14 & 1\,148 & 27 & 134\,185 \\
+2 & 1 & 15 & 1\,763 & 28 & 183\,753 \\
+3 & 3 & 16 & 2\,665 & 29 & 250\,199 \\
+4 & 5 & 17 & 3\,973 & 30 & 339\,175 \\
+5 & 10 & 18 & 5\,884 & 31 & 457\,383 \\
+6 & 19 & 19 & 8\,591 & 32 & 614\,094 \\
+7 & 35 & 20 & 12\,451 & 33 & 820\,927 \\
+8 & 60 & 21 & 17\,869 & 34 & 1\,092\,895 \\
+9 & 106 & 22 & 25\,465 & 35 & 1\,449\,209 \\
+10 & 177 & 23 & 35\,961 & 36 & 1\,914\,512 \\
+11 & 290 & 24 & 50\,488 & &  \\
+12 & 468 & 25 & 70\,341 & &  \\
+\bottomrule
+\end{tabular}
+\caption{Number of connected graphical partitions of $2n$.}\label{t}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{eg} P. Erd\H{o}s and T. Gallai, Graphs with prescribed degrees of vertices (in Hungarian),
+\emph{Mat. Lapok} \textbf{11} (1960), 264--274.
+\bibitem{hakimi} S. L. Hakimi, On realizability of a set of integers as degrees of the vertices of a linear graph. I,
+\emph{J. Soc. Indust. Appl. Math.} \textbf{10} (1962), 496--506.
+\href{https://doi.org/10.1137/0110037}{doi:10.1137/0110037}.
+\bibitem{havel} V. Havel, A remark on the existence of finite graphs (in Czech), \emph{\v{C}asopis P\v{e}st. Mat.}
+\textbf{80} (1955), 477--480.
+\bibitem{oeis} G. Wiseman, Sequence A320921, \emph{The On-Line Encyclopedia of Integer Sequences}, 2018.
+\url{https://oeis.org/A320921}.
+\end{thebibliography}
+\end{document}
