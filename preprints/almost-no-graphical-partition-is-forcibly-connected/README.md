@@ -23,7 +23,7 @@ lake exe cache get
 lake build ForciblyConnected
 ```
 
-The Lean proof covers the whole theorem. Four published results enter it as hypotheses and are not proved there: the Nash-Williams criterion, the Hardy–Ramanujan formula, the estimate for $p(N)-p(N-1)$ and the inequality $A(n)\ge p(2n)-p(2n-1)$. The first inequality of the theorem uses none of them.
+The Lean proof covers the whole theorem. No published result is assumed in it: the Nash-Williams criterion and the inequality $A(n)\ge p(2n)-p(2n-1)$ are proved there, and a weaker bound for $p(N)$, also proved there, takes the place of the Hardy–Ramanujan formula and of the estimate for $p(N)-p(N-1)$.
 
 The source of the paper is [`almost-no-graphical-partition-is-forcibly-connected.tex`](source/almost-no-graphical-partition-is-forcibly-connected.tex).
 

@@ -13,6 +13,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 **Lean**
 
 - Each manuscript has its own Lean proof. The library that two manuscripts shared is now [`ConnectedGraphicalPartitions`](lean/ConnectedGraphicalPartitions/) and [`GraphicalPartitionsFormula`](lean/GraphicalPartitionsFormula/).
+- The Lean proof of [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) no longer takes published results as hypotheses. The PDF describes the earlier Lean proof, which took four.
 
 ## December 22, 2026
 

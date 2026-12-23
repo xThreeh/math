@@ -45,9 +45,7 @@ values are not part of this proof.
 
 ## `ForciblyConnected`
 
-Used in:
-
-- [Almost no graphical partition is forcibly connected](../preprints/almost-no-graphical-partition-is-forcibly-connected/README.md)
+Proof for [Almost no graphical partition is forcibly connected](../preprints/almost-no-graphical-partition-is-forcibly-connected/README.md).
 
 The build prints the statements of the final theorems and the axioms they rest on, which are the
 three standard ones of Lean (`propext`, `Classical.choice`, `Quot.sound`).
@@ -57,16 +55,19 @@ three standard ones of Lean (`propext`, `Classical.choice`, `Quot.sound`).
 | `Combinatorics.lean` | Definitions, first inequality, critical partitions, the injections, the weight bound |
 | `Boltzmann.lean` | Counting partitions with small gaps and with a small Durfee square |
 | `Estimates.lean` | Bounds for the products that appear in the count |
+| `SuccessiveRanks.lean` | Partitions of `N` with a nonnegative successive rank inject into the partitions of `N - 1` |
+| `ErdosGallai.lean` | The Nash-Williams form of the Erdős–Gallai theorem, and `A(n) ≥ p(2n) - p(2n-1)` |
+| `PartitionCounting.lean` | The recurrence for `p(N)`, and `p(2n) ≤ (2n+2) A(n)` |
+| `PartitionGrowth.lean` | A lower bound for `p(N)`, by the elementary method of Erdős |
 | `Main.lean` | The theorem, `F(n)/A(n) → 0` and `A(n-1)/A(n) → 1` |
 | `Axioms.lean` | Prints the final statements and their axioms |
 
-Four published results are hypotheses of the final theorems, not proved here:
+No published theorem is taken as a hypothesis. The Nash-Williams form of the Erdős–Gallai theorem
+(Rousseau and Ali 1995) and the inequality `A(n) ≥ p(2n) - p(2n-1)` (Erdős and Richmond 1993) are proved here.
+The note also quotes the Hardy–Ramanujan formula and the estimate for `p(N) - p(N-1)`. The Lean proof
+does not need them: it uses a weaker lower bound, `p(N) ≥ c · exp(π√(2N/3)) / N³⁰`, which it proves and
+which is enough because a power of `N` only changes the constant of the theorem.
 
-- `NashWilliams`: the Nash-Williams form of the Erdős–Gallai theorem (Rousseau and Ali 1995).
-- `HardyRamanujan`: `p(N) ~ exp(π√(2N/3)) / (4√3 N)`.
-- `PartitionDifference`: `p(N) - p(N-1) ~ π/√(6N) · p(N)` (Erdős and Richmond 1993, p. 59).
-- `ErdosRichmond`: `A(n) ≥ p(2n) - p(2n-1)` (Erdős and Richmond 1993).
-
-The first inequality, `F(n) + A(n-1) ≤ A(n)` for `n ≥ 2` (`F_add_le`), uses none of them.
+The first inequality, `F(n) + A(n-1) ≤ A(n)` for `n ≥ 2` (`F_add_le`), needs no estimate.
 Section 4 of the note uses the asymptotic value of `∏ 1/(1 - x^k)`. The Lean proof uses instead
 the bound `∏ 1/(1 - x^k) ≤ exp(π²/(6α))`, which is enough.

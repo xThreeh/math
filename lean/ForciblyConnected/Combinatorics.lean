@@ -5,8 +5,8 @@ import Mathlib
 
 Partitions are Young diagrams, `rowLen i` is the part with index `i` (from 0) and `colLen k`
 the conjugate part. Graphical and forcibly connected are defined with simple graphs.
-The only external input is the Nash-Williams form of the Erdos-Gallai theorem, which is an
-explicit hypothesis (`NashWilliams`).
+The Nash-Williams form of the Erdos-Gallai theorem (`NashWilliams`) appears here as a hypothesis.
+It is proved in `ErdosGallai`, so the final theorems do not assume it.
 -/
 
 open Finset
@@ -27,7 +27,8 @@ def ForciblyConnected (μ : YoungDiagram) : Prop := ∀ G, Realizes μ G → G.C
 def slack (μ : YoungDiagram) (i : ℕ) : ℤ :=
   ∑ k ∈ range (i + 1), ((μ.colLen k : ℤ) - μ.rowLen k - 1)
 
-/-- The Nash-Williams form of the Erdos-Gallai theorem (cited; Rousseau and Ali 1995).
+/-- The Nash-Williams form of the Erdos-Gallai theorem (Rousseau and Ali 1995).
+Proved in `ErdosGallai`.
 `(i, i) ∈ μ` says that `i + 1` is at most the side of the Durfee square. -/
 def NashWilliams : Prop :=
   ∀ μ : YoungDiagram, Even μ.card → (Graphical μ ↔ ∀ i, (i, i) ∈ μ → 0 ≤ slack μ i)

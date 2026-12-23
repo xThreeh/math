@@ -1,56 +1,42 @@
 import ForciblyConnected.Boltzmann
-import ForciblyConnected.Estimates
+import ForciblyConnected.PartitionCounting
+import ForciblyConnected.PartitionGrowth
 
 /-!
 # Almost no graphical partition is forcibly connected
 
-The theorem of the note. The four results taken from the literature are the hypotheses
-`NashWilliams`, `HardyRamanujan`, `PartitionDifference` and `ErdosRichmond`.
+The theorem of the note, with no hypothesis taken from the literature. The criterion of Erdos and
+Gallai in the form of Nash-Williams and the inequality `A(n) ≥ p(2n) - p(2n-1)` of Erdos and
+Richmond are proved in `ErdosGallai`. Instead of the asymptotic formula of Hardy and Ramanujan the
+proof uses the weaker bound `A(n) ≥ c exp(π √(4n/3)) / (2n)^31`, proved in `PartitionCounting` and
+`PartitionGrowth`.
 -/
 
 open Finset Real Filter Topology
 
 namespace Forcibly
 
-/-- The number of partitions of `N`. -/
-noncomputable def p (N : ℕ) : ℕ := (Parts N).card
-
-/-- `exp (π √(2N/3))`. -/
-noncomputable def E (N : ℕ) : ℝ := exp (π * √(2 * N / 3))
-
-/-- Hardy and Ramanujan: `p(N) ~ exp(π √(2N/3)) / (4 √3 N)`. -/
-def HardyRamanujan : Prop :=
-  Tendsto (fun N : ℕ => (p N : ℝ) / (E N / (4 * √3 * N))) atTop (𝓝 1)
-
-/-- `p(N) - p(N-1) ~ π / √(6N) * p(N)` (Erdos and Richmond 1993, p. 59). -/
-def PartitionDifference : Prop :=
-  Tendsto (fun N : ℕ => ((p N : ℝ) - p (N - 1)) / (π / √(6 * N) * p N)) atTop (𝓝 1)
-
-/-- Erdos and Richmond 1993: `A(n) ≥ p(2n) - p(2n-1)`. -/
-def ErdosRichmond : Prop := ∀ n : ℕ, 1 ≤ n → p (2 * n) ≤ A n + p (2 * n - 1)
-
-theorem A_lower (HR : HardyRamanujan) (PD : PartitionDifference) (ER : ErdosRichmond) :
-    ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
-      c * (E (2 * n) / ((2 * n : ℕ) * √(2 * n : ℕ))) ≤ A n := by
-  refine ⟨1 / (8 * √3) * (π / (2 * √6)), by positivity, ?_⟩
-  have ht : Tendsto (fun n : ℕ => 2 * n) atTop atTop :=
-    tendsto_id.const_mul_atTop' (by norm_num)
-  have h1 := ht.eventually (HR.eventually (lt_mem_nhds (show (1 / 2 : ℝ) < 1 by norm_num)))
-  have h2 := ht.eventually (PD.eventually (lt_mem_nhds (show (1 / 2 : ℝ) < 1 by norm_num)))
-  filter_upwards [h1, h2, eventually_ge_atTop 1] with n h1 h2 hn
-  have h3 : (p (2 * n) : ℝ) ≤ A n + p (2 * n - 1) := by exact_mod_cast ER n hn
-  set N := 2 * n with hN
-  have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
-  have hE : 0 < E N := exp_pos _
-  have h1' := (lt_div_iff₀ (by positivity)).1 h1
-  have hp : (0 : ℝ) < p N := lt_trans (by positivity) h1'
-  have h2' := (lt_div_iff₀ (by positivity)).1 h2
-  have hs : √(6 * (N : ℝ)) = √6 * √N := sqrt_mul (by norm_num) _
-  rw [hs] at h2'
-  have hsN : 0 < √(N : ℝ) := sqrt_pos.2 hN0
-  calc _ = 1 / 2 * (π / (√6 * √N)) * (1 / 2 * (E N / (4 * √3 * N))) := by field_simp; ring
-    _ ≤ 1 / 2 * (π / (√6 * √N)) * p N := mul_le_mul_of_nonneg_left h1'.le (by positivity)
-    _ ≤ A n := by linarith
+/-- A lower bound for `A(n)`, weaker than the true order by a power of `n`. -/
+theorem A_lower : ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+    c * (E (2 * n) / ((2 * n : ℕ) : ℝ) ^ 31) ≤ A n := by
+  obtain ⟨c, hc, h⟩ := growth (fun N => (p N : ℝ)) (fun N => by exact_mod_cast one_le_p N)
+    (fun N Q => by exact_mod_cast recurrence N Q)
+  refine ⟨c / 2, by positivity, ?_⟩
+  filter_upwards [eventually_ge_atTop 1] with n hn
+  have h1 := h (2 * n) (by omega)
+  have h2 : (p (2 * n) : ℝ) ≤ (2 * n + 2) * A n := by exact_mod_cast p_le_A n hn
+  have h3 : ((2 * n : ℝ) + 2) * A n ≤ 2 * ((2 * n : ℕ) : ℝ) * A n := by
+    have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
+    push_cast; linarith
+  have hN0 : (0 : ℝ) < (2 * n : ℕ) := by exact_mod_cast (show 0 < 2 * n by omega)
+  have h4 := h1.trans (h2.trans h3)
+  unfold f at h4
+  set M : ℝ := ((2 * n : ℕ) : ℝ)
+  have h5 : c / 2 * (E (2 * n) / M ^ 31) = c * (E (2 * n) / M ^ 30) / (2 * M) := by
+    field_simp
+  rw [h5, div_le_iff₀ (by positivity)]
+  linarith
 
 theorem prod_split (x : ℝ) (h0 : 0 < x) (h1 : x < 1) (N J : ℕ) (hJ : J ≤ N) :
     ∏ i ∈ range N, 1 / (1 - x ^ ex J i) = (∏ i ∈ range N, 1 / (1 - x ^ (i + 1)))
@@ -73,10 +59,10 @@ theorem prod_split (x : ℝ) (h0 : 0 < x) (h1 : x < 1) (N J : ℕ) (hJ : J ≤ N
 
 /-- Lemma 5, first part, with explicit constants. -/
 theorem small_gaps (N J g : ℕ) (hN : 1 ≤ N) (hJ1 : 1 ≤ J) (hJN : J ≤ N)
-    (hlog : 3 * log N ≤ J) (hsm : π / √(6 * N) * (J : ℝ) ^ 2 ≤ 1 / 2)
+    (hlog : 37 * log N ≤ J) (hsm : π / √(6 * N) * (J : ℝ) ^ 2 ≤ 1 / 2)
     (hg : (g : ℝ) ≤ 1 / (2 * (π / √(6 * N)))) :
     (((Parts N).filter fun l => l.rowLen 0 - l.rowLen J ≤ g).card : ℝ)
-      ≤ 4 * J * (E N / (N : ℝ) ^ 2) := by
+      ≤ 4 * J * (E N / (N : ℝ) ^ 32) := by
   have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
   have hr : 0 < √(6 * (N : ℝ)) := sqrt_pos.2 (by positivity)
   set α : ℝ := π / √(6 * N) with hα
@@ -120,18 +106,19 @@ theorem small_gaps (N J g : ℕ) (hN : 1 ≤ N) (hJ1 : 1 ≤ J) (hJN : J ≤ N)
     rw [e3]
     field_simp
     ring
-  have hfour : exp ((J : ℝ) / 2) / 4 ^ J ≤ 1 / (N : ℝ) ^ 2 := by
+  have hfour : exp ((J : ℝ) / 2) / 4 ^ J ≤ 1 / (N : ℝ) ^ 32 := by
     have e4 : (4 : ℝ) ^ J = exp (J * (2 * log 2)) := by
       rw [show J * (2 * log 2) = (J : ℝ) * log (2 ^ 2) by rw [log_pow]; push_cast; ring,
         exp_nat_mul, exp_log (by norm_num)]
       norm_num
-    have e5 : 1 / (N : ℝ) ^ 2 = exp (-(2 * log N)) := by
-      rw [exp_neg, show 2 * log (N : ℝ) = log ((N : ℝ) ^ 2) by rw [log_pow]; push_cast; ring,
+    have e5 : 1 / (N : ℝ) ^ 32 = exp (-(32 * log N)) := by
+      rw [exp_neg, show 32 * log (N : ℝ) = log ((N : ℝ) ^ 32) by rw [log_pow]; push_cast; ring,
         exp_log (by positivity), one_div]
     rw [e4, e5, ← exp_sub]
     refine exp_le_exp.2 ?_
     have hl2 := log_two_gt_d9
     have hJ0 : (0 : ℝ) ≤ J := Nat.cast_nonneg J
+    have hLN : 0 ≤ log (N : ℝ) := log_natCast_nonneg N
     nlinarith
   have hG1 : G = G * (exp (-(α * N)) * exp (-((J : ℝ) / 2))) * (exp (α * N) * exp ((J : ℝ) / 2)) := by
     have a : exp (-(α * N)) * exp (α * N) = 1 := by rw [← exp_add, neg_add_cancel, exp_zero]
@@ -143,7 +130,7 @@ theorem small_gaps (N J g : ℕ) (hN : 1 ≤ N) (hJ1 : 1 ≤ J) (hJN : J ≤ N)
         mul_le_mul_of_nonneg_right key3 (by positivity)
     _ = 4 * J * (E N * (exp ((J : ℝ) / 2) / 4 ^ J)) := by
         rw [E, ← hexp, exp_add]; ring
-    _ ≤ 4 * J * (E N * (1 / (N : ℝ) ^ 2)) := by
+    _ ≤ 4 * J * (E N * (1 / (N : ℝ) ^ 32)) := by
         refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hfour (exp_pos _).le)
           (by positivity)
     _ = _ := by ring
@@ -157,11 +144,11 @@ theorem W_lower (l : YoungDiagram) (J : ℕ) : l.rowLen 0 - l.rowLen J ≤ 2 * W
   unfold W
   omega
 
-theorem eventually_log : ∀ᶠ N : ℕ in atTop, 64 * log N ^ 2 ≤ √(N : ℝ) ∧ 1 ≤ log N := by
+theorem eventually_log : ∀ᶠ N : ℕ in atTop, 6000 * log N ^ 2 ≤ √(N : ℝ) ∧ 1 ≤ log N := by
   have ht : Tendsto (fun N : ℕ => √(N : ℝ)) atTop atTop :=
     tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
   have h1 := ht.eventually
-    ((isLittleO_pow_log_id_atTop (n := 2)).bound (show (0 : ℝ) < 1 / 256 by norm_num))
+    ((isLittleO_pow_log_id_atTop (n := 2)).bound (show (0 : ℝ) < 1 / 24000 by norm_num))
   have h2 := (tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop (1 : ℝ)
   filter_upwards [h1, h2] with N h1 h2
   refine ⟨?_, h2⟩
@@ -171,9 +158,9 @@ theorem eventually_log : ∀ᶠ N : ℕ in atTop, 64 * log N ^ 2 ≤ √(N : ℝ
   linarith
 
 /-- Lemma 5, second part, with explicit constants. -/
-theorem small_durfee (N J : ℕ) (hN4 : 4 ≤ N) (hL1 : 1 ≤ log N) (hL2 : 64 * log N ^ 2 ≤ √(N : ℝ))
-    (hJ4 : (J : ℝ) ≤ 4 * log N) :
-    (((Parts N).filter fun l => (J, J) ∉ l).card : ℝ) ≤ E N / (N : ℝ) ^ 2 := by
+theorem small_durfee (N J : ℕ) (hN4 : 4 ≤ N) (hL1 : 1 ≤ log N) (hL2 : 6000 * log N ^ 2 ≤ √(N : ℝ))
+    (hJ4 : (J : ℝ) ≤ 38 * log N) :
+    (((Parts N).filter fun l => (J, J) ∉ l).card : ℝ) ≤ E N / (N : ℝ) ^ 32 := by
   have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
   set L := log (N : ℝ) with hLdef
   set r := √(N : ℝ) with hrdef
@@ -184,8 +171,8 @@ theorem small_durfee (N J : ℕ) (hN4 : 4 ≤ N) (hL1 : 1 ≤ log N) (hL2 : 64 *
   have e1 : ((N : ℝ) + 1) ^ (2 * J) = exp (2 * J * log ((N : ℝ) + 1)) := by
     rw [show 2 * (J : ℝ) * log ((N : ℝ) + 1) = ((2 * J : ℕ) : ℝ) * log ((N : ℝ) + 1) by
       push_cast; ring, exp_nat_mul, exp_log (by positivity)]
-  have e2 : (N : ℝ) ^ 2 = exp (2 * L) := by
-    rw [show 2 * L = ((2 : ℕ) : ℝ) * log (N : ℝ) by push_cast; ring, exp_nat_mul, exp_log hN0]
+  have e2 : (N : ℝ) ^ 32 = exp (32 * L) := by
+    rw [show 32 * L = ((32 : ℕ) : ℝ) * log (N : ℝ) by push_cast; ring, exp_nat_mul, exp_log hN0]
   rw [e1, e2, ← exp_add, E]
   refine exp_le_exp.2 ?_
   have h4 : (4 : ℝ) ≤ N := by exact_mod_cast hN4
@@ -197,19 +184,18 @@ theorem small_durfee (N J : ℕ) (hN4 : 4 ≤ N) (hL1 : 1 ≤ log N) (hL2 : 64 *
       rw [show (3 : ℝ) = √(3 ^ 2) by rw [sqrt_sq (by norm_num)], ← sqrt_mul (by positivity)]
       exact sqrt_le_sqrt (by rw [sqrt_sq (by norm_num)]; linarith)
     exact this.trans (mul_le_mul_of_nonneg_right pi_gt_three.le (sqrt_nonneg _))
-  have e5 : 2 * (J : ℝ) * log ((N : ℝ) + 1) ≤ 2 * (4 * L) * (2 * L) := by
+  have e5 : 2 * (J : ℝ) * log ((N : ℝ) + 1) ≤ 2 * (38 * L) * (2 * L) := by
     have : 0 ≤ log ((N : ℝ) + 1) := log_nonneg (by linarith)
     gcongr
   nlinarith
 
 set_option maxHeartbeats 1000000 in
-theorem second_eventually (NW : NashWilliams) (HR : HardyRamanujan) (PD : PartitionDifference)
-    (ER : ErdosRichmond) :
+theorem second_eventually :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
       (A n : ℝ) - A (n - 1) ≤ C * (log n / √n) * A n := by
   classical
-  obtain ⟨c, hc, hA⟩ := A_lower HR PD ER
-  refine ⟨8 * (32 + 5 / c), by positivity, ?_⟩
+  obtain ⟨c, hc, hA⟩ := A_lower
+  refine ⟨76 * (32 + 5 / c), by positivity, ?_⟩
   have ht : Tendsto (fun n : ℕ => 2 * n) atTop atTop :=
     tendsto_id.const_mul_atTop' (by norm_num)
   filter_upwards [hA, ht.eventually eventually_log, eventually_ge_atTop 2] with n hA hL hn
@@ -232,14 +218,14 @@ theorem second_eventually (NW : NashWilliams) (HR : HardyRamanujan) (PD : Partit
   set r := √(N : ℝ) with hrdef
   have hr0 : 0 < r := sqrt_pos.2 hN0
   have hrr : r * r = N := mul_self_sqrt hN0.le
-  set J := ⌈3 * L⌉₊ with hJdef
-  have hJ3 : 3 * L ≤ J := Nat.le_ceil _
-  have hJ4 : (J : ℝ) ≤ 4 * L := by
-    have := Nat.ceil_lt_add_one (show 0 ≤ 3 * L by linarith)
+  set J := ⌈37 * L⌉₊ with hJdef
+  have hJ3 : 37 * L ≤ J := Nat.le_ceil _
+  have hJ4 : (J : ℝ) ≤ 38 * L := by
+    have := Nat.ceil_lt_add_one (show 0 ≤ 37 * L by linarith)
     linarith
   have hJ1' : (1 : ℝ) ≤ J := by linarith
   have hJ1 : 1 ≤ J := by exact_mod_cast hJ1'
-  have hr64 : 64 * L ≤ r := by nlinarith
+  have hr64 : 6000 * L ≤ r := by nlinarith
   have hJr : 16 * (J : ℝ) ≤ r := by linarith
   have hJN : J ≤ N := by
     have : (J : ℝ) ≤ N := by rw [← hrr]; nlinarith
@@ -255,8 +241,8 @@ theorem second_eventually (NW : NashWilliams) (HR : HardyRamanujan) (PD : Partit
   have hα0 : 0 < π / √(6 * (N : ℝ)) := by rw [hs6]; positivity
   set α := π / √(6 * (N : ℝ)) with hα
   have hsm : α * (J : ℝ) ^ 2 ≤ 1 / 2 := by
-    calc α * (J : ℝ) ^ 2 ≤ 2 / r * (4 * L) ^ 2 := by gcongr
-      _ = 32 * L ^ 2 / r := by ring
+    calc α * (J : ℝ) ^ 2 ≤ 2 / r * (38 * L) ^ 2 := by gcongr
+      _ = 2888 * L ^ 2 / r := by ring
       _ ≤ 1 / 2 := by rw [div_le_div_iff₀ hr0 (by norm_num)]; linarith
   set s := 1 / (2 * α) with hs
   have hs4 : r / 4 ≤ s := by
@@ -267,13 +253,13 @@ theorem second_eventually (NW : NashWilliams) (HR : HardyRamanujan) (PD : Partit
   have hgs : (g : ℝ) ≤ s := Nat.floor_le (by linarith)
   have hG := small_gaps N J g (by omega) hJ1 hJN hJ3 hsm hgs
   -- small Durfee square
-  have hD : (((Parts N).filter fun l => (J, J) ∉ l).card : ℝ) ≤ E N / (N : ℝ) ^ 2 :=
+  have hD : (((Parts N).filter fun l => (J, J) ∉ l).card : ℝ) ≤ E N / (N : ℝ) ^ 32 :=
     small_durfee N J hN4 hL1 hL2 hJ4
   -- large gaps
   set B := (Crit n).filter fun l => (J, J) ∈ l ∧ ¬ l.rowLen 0 - l.rowLen J ≤ g with hB
   have hBc : (B.card : ℝ) * (r / 32) ≤ J * A n := by
     have h1 : ∑ l ∈ B, W J l ≤ 2 * J * A n := by
-      refine le_trans (sum_le_sum_of_subset ?_) (weight_le NW n J hn)
+      refine le_trans (sum_le_sum_of_subset ?_) (weight_le nashWilliams n J hn)
       intro l hl
       obtain ⟨a, b, _⟩ := mem_filter.1 hl
       exact mem_filter.2 ⟨a, b⟩
@@ -299,38 +285,41 @@ theorem second_eventually (NW : NashWilliams) (HR : HardyRamanujan) (PD : Partit
       · exact mem_union_left _ (mem_union_right _ (mem_filter.2 ⟨hp, h2⟩))
       · exact mem_union_right _ (mem_filter.2 ⟨hl, h1, h2⟩)
     · exact mem_union_left _ (mem_union_left _ (mem_filter.2 ⟨hp, h1⟩))
-  have htot : ((Crit n).card : ℝ) ≤ E N / (N : ℝ) ^ 2 + 4 * J * (E N / (N : ℝ) ^ 2) + B.card := by
+  have htot : ((Crit n).card : ℝ) ≤ E N / (N : ℝ) ^ 32 + 4 * J * (E N / (N : ℝ) ^ 32) + B.card := by
     have h1 := (card_le_card hsub).trans ((card_union_le _ _).trans
       (Nat.add_le_add_right (card_union_le _ _) _))
     have h2 : ((Crit n).card : ℝ) ≤ (((Parts N).filter fun l => (J, J) ∉ l).card : ℝ)
         + (((Parts N).filter fun l => l.rowLen 0 - l.rowLen J ≤ g).card : ℝ) + B.card := by
       exact_mod_cast h1
     linarith
-  have hE : E N / (N : ℝ) ^ 2 ≤ A n / (c * r) := by
+  have hE : E N / (N : ℝ) ^ 32 ≤ A n / (c * r) := by
     rw [le_div_iff₀ (by positivity)]
-    calc E N / (N : ℝ) ^ 2 * (c * r) = c * (E N / (N * r)) := by
-          rw [← hrr]; field_simp
-      _ ≤ A n := hA
+    calc E N / (N : ℝ) ^ 32 * (c * r) = c * (E N / (N : ℝ) ^ 31) * (r / N) := by
+          field_simp
+      _ ≤ (A n : ℝ) * 1 := by
+          refine mul_le_mul hA ?_ (by positivity) (Nat.cast_nonneg _)
+          rw [div_le_one hN0, ← hrr]
+          exact le_mul_of_one_le_right hr0.le (by linarith)
+      _ = (A n : ℝ) := mul_one _
   have hBc' : (B.card : ℝ) ≤ 32 * J * A n / r := by
     rw [le_div_iff₀ hr0]; linarith
-  have hEnn : 0 ≤ E N / (N : ℝ) ^ 2 := div_nonneg (exp_pos _).le (by positivity)
+  have hEnn : 0 ≤ E N / (N : ℝ) ^ 32 := div_nonneg (exp_pos _).le (by positivity)
   have hAn : (0 : ℝ) ≤ A n := Nat.cast_nonneg _
   have hlogn : 0 ≤ log (n : ℝ) := by linarith
-  calc ((Crit n).card : ℝ) ≤ 5 * J * (E N / (N : ℝ) ^ 2) + B.card := by nlinarith
+  calc ((Crit n).card : ℝ) ≤ 5 * J * (E N / (N : ℝ) ^ 32) + B.card := by nlinarith
     _ ≤ 5 * J * (A n / (c * r)) + 32 * J * A n / r := by gcongr
     _ = (32 + 5 / c) * (J / r) * A n := by field_simp; ring
-    _ ≤ (32 + 5 / c) * (8 * log n / √n) * A n := by
-        have : (J : ℝ) ≤ 8 * log n := by linarith
+    _ ≤ (32 + 5 / c) * (76 * log n / √n) * A n := by
+        have : (J : ℝ) ≤ 76 * log n := by linarith
         gcongr
     _ = _ := by ring
 
 /-- The theorem of the note. -/
-theorem main (NW : NashWilliams) (HR : HardyRamanujan) (PD : PartitionDifference)
-    (ER : ErdosRichmond) :
+theorem main :
     ∃ C : ℝ, ∀ n : ℕ, 2 ≤ n →
       (F n : ℝ) ≤ (A n : ℝ) - A (n - 1) ∧
       (A n : ℝ) - A (n - 1) ≤ C * (log n / √n) * A n := by
-  obtain ⟨C, hC, hev⟩ := second_eventually NW HR PD ER
+  obtain ⟨C, hC, hev⟩ := second_eventually
   obtain ⟨m, hm⟩ := eventually_atTop.1 hev
   refine ⟨max C (√m / log 2), fun n hn => ⟨?_, ?_⟩⟩
   · have : (F n : ℝ) + A (n - 1) ≤ A n := by exact_mod_cast F_add_le n hn
@@ -366,10 +355,9 @@ theorem log_div_sqrt : Tendsto (fun n : ℕ => log n / √(n : ℝ)) atTop (𝓝
   ring
 
 /-- `A(n-1) / A(n) → 1`. -/
-theorem ratio_tendsto (NW : NashWilliams) (HR : HardyRamanujan) (PD : PartitionDifference)
-    (ER : ErdosRichmond) : Tendsto (fun n : ℕ => (A (n - 1) : ℝ) / A n) atTop (𝓝 1) := by
-  obtain ⟨C, h⟩ := main NW HR PD ER
-  obtain ⟨c, hc, hA⟩ := A_lower HR PD ER
+theorem ratio_tendsto : Tendsto (fun n : ℕ => (A (n - 1) : ℝ) / A n) atTop (𝓝 1) := by
+  obtain ⟨C, h⟩ := main
+  obtain ⟨c, hc, hA⟩ := A_lower
   have hl := (log_div_sqrt.const_mul C).const_sub 1
   rw [mul_zero, sub_zero] at hl
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hl tendsto_const_nhds ?_ ?_
@@ -386,9 +374,8 @@ theorem ratio_tendsto (NW : NashWilliams) (HR : HardyRamanujan) (PD : PartitionD
     linarith
 
 /-- Wang's conjecture: `F(n) / A(n) → 0`. -/
-theorem wang_conjecture (NW : NashWilliams) (HR : HardyRamanujan) (PD : PartitionDifference)
-    (ER : ErdosRichmond) : Tendsto (fun n : ℕ => (F n : ℝ) / A n) atTop (𝓝 0) := by
-  have h := (ratio_tendsto NW HR PD ER).const_sub 1
+theorem wang_conjecture : Tendsto (fun n : ℕ => (F n : ℝ) / A n) atTop (𝓝 0) := by
+  have h := (ratio_tendsto).const_sub 1
   rw [sub_self] at h
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h ?_ ?_
   · exact Eventually.of_forall fun n => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
