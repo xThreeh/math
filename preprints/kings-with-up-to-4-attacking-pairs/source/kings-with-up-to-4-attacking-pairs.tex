@@ -1,0 +1,192 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Kings with up to 4 attacking pairs on boards up to 16×16},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Kings with up to 4 attacking pairs\\ on boards up to $16\times 16$}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Two kings on a chessboard attack each other when their squares share a side or a corner. Let $a_K(n)$ be the number of ways of
+placing any number of kings on an $n\times n$ board with at most $K$ attacking pairs. The values of $a_2(n)$, $a_3(n)$ and
+$a_4(n)$ were known for $n\le 9$. We compute them for $n\le 16$ with two independent transfer-matrix programs.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Place any number of kings on an $n\times n$ chessboard. Two of them form an \emph{attacking pair} if their squares share a side or a
+corner. Let $e_j(n)$ be the number of placements that have exactly $j$ attacking pairs, and let
+\[ a_K(n)=\sum_{j=0}^{K}e_j(n). \]
+For example, on the $2\times 2$ board every two kings attack each other. There are $1$, $4$, $6$, $4$ and $1$ placements of
+$0,\dots,4$ kings, with $0$, $0$, $1$, $3$ and $6$ attacking pairs, so $a_2(2)=11$ and $a_3(2)=a_4(2)=15$.
+
+In the language of graphs, $a_K(n)$ counts the sets of vertices of the $n\times n$ king graph that induce at most $K$ edges, and
+$a_0(n)$ counts its independent sets, sequence A063443 of the OEIS~\citep{k0}. Hardin~\cite{har}
+contributed $a_K(n)$ for $K=1,2,3,4$, as sequences A143870, A143875, A143881 and A143886. The first is tabulated for $n\le 26$ and the other three for
+$n\le 9$. We extend these three to $n\le 16$ (Table~\ref{new}).
+
+\section{Two transfer matrices}
+
+Both programs compute $e_0(n),\dots,e_4(n)$, from which the numbers $a_K(n)$ follow.
+
+The first program adds the squares one at a time in reading order. A new square can attack only the previous square of its row
+and three squares of the row above, so it is enough to remember the occupation of the last $n+1$ squares and the number of
+attacking pairs so far. States with more than four pairs are dropped.
+
+The second program adds a whole row at a time. For sets $A,B\subseteq\{1,\dots,n\}$ of occupied columns, let $i(B)$ be the
+number of pairs of consecutive columns in $B$, and let $t(A,B)$ be the number of pairs $(x,y)\in A\times B$ with $|x-y|\le 1$.
+Let $f_r(B,j)$ be the number of placements on the first $r$ rows that have $j$ attacking pairs and occupy exactly the columns $B$
+of row $r$.
+\begin{proposition}\label{row}
+We have $f_1(B,j)=1$ if $j=i(B)$, and $0$ otherwise. For $1\le r<n$,
+\[ f_{r+1}(B,j)=\sum_{A}f_r\bigl(A,\,j-i(B)-t(A,B)\bigr), \]
+where $f_r$ vanishes for negative $j$, and $e_j(n)=\sum_B f_n(B,j)$.
+\end{proposition}
+\begin{proof}
+Two kings that attack each other are in the same row or in consecutive rows. If row $r$ is occupied in $A$ and row $r+1$ in $B$,
+the new row adds the $i(B)$ pairs inside it and the $t(A,B)$ pairs between the two rows. Summing over $A$ gives the
+recurrence, and summing over the last row gives $e_j(n)$.
+\end{proof}
+
+Both programs work modulo several primes below $2^{62}$, different in each, and the counts are recovered by the Chinese remainder
+theorem, with one additional prime as a check.
+
+\section{Values and checks}
+
+Table~\ref{new} gives the new values.
+
+\begin{table}[H]
+\centering\fontsize{7.6}{9.4}\selectfont\setlength{\tabcolsep}{3pt}
+\caption{Placements with at most $K$ attacking pairs}\label{new}
+\begin{tabular}{@{}rrr@{}}
+\head{K} & \head{n} & \head{a_K(n)} \\
+$2$ & $10$ & $22\,374\,937\,712\,141\,310$ \\
+ & $11$ & $20\,515\,429\,806\,763\,509\,133$ \\
+ & $12$ & $32\,886\,900\,567\,986\,776\,287\,465$ \\
+ & $13$ & $92\,829\,266\,347\,237\,902\,570\,835\,110$ \\
+ & $14$ & $461\,999\,028\,885\,756\,095\,816\,495\,396\,549$ \\
+ & $15$ & $4\,070\,144\,599\,245\,348\,423\,515\,975\,629\,128\,501$ \\
+ & $16$ & $63\,566\,011\,905\,750\,866\,536\,182\,980\,755\,129\,585\,500$ \\[4pt]
+$3$ & $10$ & $165\,241\,425\,575\,605\,554$ \\
+ & $11$ & $180\,685\,279\,544\,049\,425\,733$ \\
+ & $12$ & $341\,150\,956\,286\,237\,822\,530\,369$ \\
+ & $13$ & $1\,120\,594\,052\,670\,623\,960\,768\,667\,334$ \\
+ & $14$ & $6\,426\,242\,333\,297\,668\,298\,539\,071\,716\,345$ \\
+ & $15$ & $64\,640\,222\,808\,881\,978\,812\,471\,820\,352\,318\,929$ \\
+ & $16$ & $1\,143\,623\,711\,654\,773\,088\,329\,588\,051\,597\,506\,117\,690$ \\[4pt]
+$4$ & $10$ & $934\,093\,756\,682\,681\,338$ \\
+ & $11$ & $1\,212\,649\,779\,795\,360\,288\,807$ \\
+ & $12$ & $2\,687\,404\,700\,178\,041\,355\,939\,917$ \\
+ & $13$ & $10\,248\,429\,889\,077\,222\,986\,774\,065\,643$ \\
+ & $14$ & $67\,595\,112\,756\,480\,446\,487\,009\,607\,422\,798$ \\
+ & $15$ & $775\,272\,086\,024\,978\,485\,507\,324\,834\,831\,391\,309$ \\
+ & $16$ & $15\,521\,457\,105\,384\,553\,152\,123\,104\,445\,634\,534\,154\,393$ \\
+\end{tabular}
+\end{table}
+
+For $10\le n\le 16$ both programs give the same values of $e_0(n),\dots,e_4(n)$. They reproduce the values of $a_2(n)$, $a_3(n)$
+and $a_4(n)$ known before, and for $n\le 4$ they agree with the enumeration of all the subsets of the board. In the same runs,
+$e_0(n)$ gives the term $n+1$ of A063443, and $e_0(n)+e_1(n)$ the term $n$ of A143870, for all $n\le 16$. This last check covers all
+the new sizes.
+
+This deposit includes the programs and the data.
+
+\begin{thebibliography}{9}
+\bibitem[Hardin(2008)]{har} \by{Hardin, R. H.}{2008} Sequences \href{https://oeis.org/A143870}{A143870},
+\href{https://oeis.org/A143875}{A143875}, \href{https://oeis.org/A143881}{A143881} and \href{https://oeis.org/A143886}{A143886}.
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem[Martin(2001)]{k0} \by{Martin, R.}{2001} Sequence A063443. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A063443}{oeis.org/A063443}.
+\end{thebibliography}
+\end{document}

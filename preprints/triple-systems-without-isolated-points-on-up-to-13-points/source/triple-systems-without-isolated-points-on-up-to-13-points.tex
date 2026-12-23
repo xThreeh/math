@@ -1,0 +1,188 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Partial triple systems without isolated points on up to 13 points},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Partial triple systems without isolated points\\ on up to 13 points}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+A partial triple system is a set of triples of points, no two of which share two points. Let $a(n)$ be the number of such
+systems on $n$ labeled points in which every point is covered. The values were known for $n\le 9$. We compute them for
+$n\le 13$ with two programs that remove the points in different orders. For $n=13$ the total number of systems differs from
+the value published in 2026.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+A \emph{partial triple system} on a set of $n$ labeled points is a set of three-element subsets, called triples, such that no
+two triples have two points in common. In the language of hypergraphs it is a linear $3$-uniform hypergraph. Let $b(n)$ be
+the number of partial triple systems on $n$ points, and $a(n)$ the number of those in which every point belongs to at least
+one triple.
+
+For example, two triples on four points always share two points, so a system on four points has at most one triple and leaves
+a point uncovered. Hence $a(4)=0$. On five points the systems that cover every point consist of two triples with one common
+point. There are five choices for that point and three ways to split the other four into pairs, so $a(5)=15$.
+
+These are sequences A323293 and A323292 of the OEIS~\citep{all,span}. The values of $a(n)$ were known for $n\le 9$. Those of
+$b(n)$ are published for $n\le 13$, where the last four were contributed by Arndt in 2023 and Jovovic in 2026~\citep{all}.
+We compute $b(n)$ again for all $n\le 13$. Our values agree with the published ones for $n\le 12$ and differ for $n=13$
+(Section~\ref{chk}).
+
+\section{Removing a point}
+
+For a graph $G$ let $s(G)$ be the number of sets of triangles of $G$ in which no two triangles share an edge. The partial
+triple systems on $n$ points are these sets for the complete graph $K_n$, so $b(n)=s(K_n)$.
+
+\begin{proposition}\label{rem}
+Let $v$ be a vertex of $G$. Then
+\[ s(G)=\sum_{M}s\bigl((G-v)-M\bigr), \]
+where $M$ runs over the matchings of the graph induced on the neighbors of $v$, including the empty one, and $(G-v)-M$ is
+$G-v$ without the edges of $M$.
+\end{proposition}
+\begin{proof}
+The triangles through $v$ in such a set share no edge at $v$, so their sides opposite to $v$ form a matching $M$ of the graph
+induced on the neighbors of $v$, and every matching arises in this way. The other triangles are triangles of $G-v$ that do
+not use the edges of $M$ and share no edge with one another.
+\end{proof}
+
+For example, in $K_4$ the empty matching gives $s(K_3)=2$ and each of the three matchings with one edge gives $1$, so $b(4)=5$.
+
+We apply the proposition repeatedly, starting with $K_n$. Isomorphic graphs have the same number $s(G)$, so after each step the graphs
+are grouped into classes of isomorphic graphs, and each class is kept once with its multiplicity.
+
+The points covered by a system on $n$ points form a set of $k$ points, for some $k\le n$. Counting by this set gives
+\begin{gather*}
+b(n)=\sum_{k=0}^{n}\binom nk a(k),\\
+a(n)=\sum_{k=0}^{n}(-1)^{n-k}\binom nk b(k).
+\end{gather*}
+The second formula, which follows by binomial inversion, was stated by Howroyd in 2019~\citep{span}. It gives the values of
+$a(n)$ in Table~\ref{t}.
+
+\begin{table}[H]
+\centering
+\caption{The partial triple systems on $n$ points that cover every point}\label{t}
+\begin{tabular}{@{}rr@{\gap}rr@{}}
+\head{n} & \head{a(n)} & \head{n} & \head{a(n)} \\
+$1$ & $0$ & $8$ & $193\,200$ \\
+$2$ & $0$ & $9$ & $19\,384\,225$ \\
+$3$ & $1$ & $10$ & $4\,189\,681\,890$ \\
+$4$ & $0$ & $11$ & $2\,053\,214\,579\,745$ \\
+$5$ & $15$ & $12$ & $2\,349\,137\,415\,025\,060$ \\
+$6$ & $160$ & $13$ & $6\,475\,902\,185\,816\,425\,395$ \\
+$7$ & $4\,125$ &  &  \\
+\end{tabular}
+\end{table}
+
+\section{Checks}\label{chk}
+
+The two programs share no code. The first removes a point of smallest degree at each step and works with integers of $128$
+bits. The second starts with the formula of Jovovic~\citep{all}, which removes the last point of $K_n$ and has
+one term for each number of pairs in the matching. It then removes a point of largest degree at each step, and its totals are integers without a size limit. They
+give the same values of $b(n)$ for all $n\le 13$. For $n\le 7$ we also listed all the systems.
+
+For $n=13$ we obtain
+\[ b(13)=6\,506\,602\,335\,313\,733\,752. \]
+The published value is $6\,470\,080\,970\,289\,189\,352$. The formula of Jovovic has seven terms for $n=13$, and ours differ from those in the entry only in the one with four pairs.
+That term contains the number of systems on $12$ points in which no triple contains any of four given disjoint pairs. This number is
+$52\,136\,986\,637\,269$, and the entry has $51\,434\,314\,871\,525$.
+
+This deposit includes the programs and the data.
+
+\begin{thebibliography}{9}
+\bibitem[Wiseman(2019a)]{span} \by{Wiseman, G.}{2019a} Sequence A323292. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A323292}{oeis.org/A323292}.
+\bibitem[Wiseman(2019b)]{all} \by{Wiseman, G.}{2019b} Sequence A323293. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A323293}{oeis.org/A323293}.
+\end{thebibliography}
+\end{document}

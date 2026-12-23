@@ -6,14 +6,28 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **New manuscripts**
 
+- [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/perfect-powers-among-the-first-hundred-thousand-derangement-numbers.pdf)
+- [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](preprints/three-congruences-of-detlefs/three-congruences-of-detlefs.pdf)
+- [Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)](preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf)
+- [Kings with up to 4 attacking pairs on boards up to 16×16](preprints/kings-with-up-to-4-attacking-pairs/kings-with-up-to-4-attacking-pairs.pdf)
+- [Recurrence for right triangles in lattice grids of fixed width](preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf)
+- [The number of 7×7 binary matrices whose square has no zero entry](preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf)
+- [Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices](preprints/graphs-with-loops-on-up-to-11-vertices/graphs-with-loops-on-up-to-11-vertices.pdf)
+- [Partial triple systems without isolated points on up to 13 points](preprints/triple-systems-without-isolated-points-on-up-to-13-points/triple-systems-without-isolated-points-on-up-to-13-points.pdf)
+- [Labeled digraphs without a Hamiltonian path on up to 7 vertices](preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices.pdf)
+- [Labeled graphs with exactly one triangle on up to 14 vertices](preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/graphs-with-exactly-one-triangle-on-up-to-14-vertices.pdf)
+- [Partitions of 2*n* that are not degree sequences of graphs with loops, *n* ≤ 36](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/degree-sequences-of-graphs-with-loops-n-up-to-36.pdf)
 - [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf)
 - [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf)
+- [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf)
+- [Forcibly connected partitions of 2*n* for *n* ≤ 40](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf)
 - [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf)
 
 **Lean**
 
 - Each manuscript has its own Lean proof. The library that two manuscripts shared is now [`ConnectedGraphicalPartitions`](lean/ConnectedGraphicalPartitions/) and [`GraphicalPartitionsFormula`](lean/GraphicalPartitionsFormula/).
 - The Lean proof of [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) no longer takes published results as hypotheses. The PDF describes the earlier Lean proof, which took four.
+- Nine manuscripts have a Lean proof of their method that was written after their publication at Zenodo: [`DerangementPowers`](lean/DerangementPowers/), [`DetlefsCongruences`](lean/DetlefsCongruences/), [`AttackingKings`](lean/AttackingKings/), [`SquareWithoutZeros`](lean/SquareWithoutZeros/), [`HamiltonianLoops`](lean/HamiltonianLoops/), [`PartialTripleSystems`](lean/PartialTripleSystems/), [`HamiltonianPaths`](lean/HamiltonianPaths/), [`OneTriangle`](lean/OneTriangle/), [`DegreesWithLoops`](lean/DegreesWithLoops/). Each README says what the proof covers.
 
 ## December 22, 2026
 

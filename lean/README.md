@@ -11,6 +11,203 @@ lake build
 Each manuscript with a Lean proof has its own library, and no library imports another.
 `lake build` followed by the name of a library checks only that one.
 
+## `DerangementPowers`
+
+Proof for [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](../preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`numDerangements n` is the number of derangements of `n` objects.
+
+| Theorem | Statement |
+|---|---|
+| `recurrence` | `D(n+1) = (n+1) D(n) + (-1)^(n+1)` |
+| `prime_exponent` | A perfect power `N` is `y^q` with `q` prime, `y ≥ 2` and `2^q ≤ N` |
+| `residue` | If `l` is prime, `q` divides `l - 1` and `l` does not divide `y^q`, then `(y^q)^((l-1)/q) ≡ 1` modulo `l` |
+| `not_power` | If every prime `q` with `2^q ≤ N` has a prime `l` for which that congruence fails, `N` is not a perfect power |
+| `four` | `D(4) = 3^2` |
+
+The search up to `n = 100000` is a computation of the programs and is not part of this proof. Sun's conjecture for every `n` is open.
+
+## `DetlefsCongruences`
+
+Proof for [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](../preprints/three-congruences-of-detlefs/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`franel n` is the sum of the cubes of the binomial coefficients `C(n, k)`.
+
+| Theorem | Statement |
+|---|---|
+| `franel_reduce` | `franel (p m) ≡ franel m` modulo `p`, for every prime `p` |
+| `choose_reduce` | `C(c p m, p m) ≡ C(c m, m)` modulo `p`, for every prime `p` and every `c` |
+| `franel_sieve` | If `franel n ≡ 2` modulo `n^3` and the prime `p` divides `n`, then `franel (n/p) ≡ 2` modulo `p` |
+| `three_sieve` | The same for `C(3n, n) ≡ 3` |
+| `four_sieve` | The same for `C(4n, n) ≡ 4` |
+| `franel_prime` | Every prime `p` satisfies `franel p ≡ 2` modulo `p^3` |
+
+The search below `10^7` is a computation of the programs and is not part of this proof. The three conjectures are open.
+
+## `ZetaTails`
+
+Proof for [Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)](../preprints/integer-part-of-the-reciprocal-tails/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`a n` is the integer part of the reciprocal of `tail n`, the sum of `1/h^4` over all `h > n`.
+
+| Theorem | Statement |
+|---|---|
+| `tail_eq` | `tail n` is the sum of the whole series minus its first `n` terms |
+| `closed_form` | `a n = 3n³ + (9n² + 7n)/2 + 1 + ⌊n/4⌋` for all `n ≥ 1` |
+| `recurrence` | `a n = 3a(n-1) - 3a(n-2) + a(n-3) + a(n-4) - 3a(n-5) + 3a(n-6) - a(n-7)` for all `n ≥ 8` |
+| `printed_fails` | With `-a(n-2)` in place of `-3a(n-2)`, the right-hand side is greater than `a n` for all `n ≥ 8` |
+
+`Basic.lean` has the definitions and the formula, and `Main.lean` the recurrences.
+
+## `AttackingKings`
+
+Proof for [Kings with up to 4 attacking pairs on boards up to 16×16](../preprints/kings-with-up-to-4-attacking-pairs/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`e n r j` is the number of placements on a board with `r + 1` rows and `n` columns with `j` attacking pairs of kings, and
+`f n r B j` counts those whose last row is `B`.
+
+| Theorem | Statement |
+|---|---|
+| `first_row` | `f n 0 B j` is 1 if `B` has `j` pairs of consecutive columns, and 0 otherwise |
+| `next_row` | `f n (r+1) B j` is the sum, over the rows `A`, of `f n r A` at `j` minus the pairs inside `B` and between `A` and `B` |
+| `last_row` | `e n r j` is the sum of `f n r B j` over the rows `B` |
+
+The table of values is a computation of the programs and is not part of this proof.
+
+## `RightTriangles`
+
+Proof for [Recurrence for right triangles in lattice grids of fixed width](../preprints/right-triangles-in-lattice-grids/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`T k n` is the number of right triangles with vertices in the grid `{0..n} × {0..k}`.
+
+| Theorem | Statement, for every `k ≥ 2` |
+|---|---|
+| `quadratic` | There are integers `b`, `c` with `T k n = k(k+1)n² + bn + c` for all `n ≥ k²`, and `T k n` is greater by 4 at `n = k² - 1` |
+| `recurrence` | `T k n = 3 T k (n-1) - 3 T k (n-2) + T k (n-3)` for all `n > k² + 2` |
+| `recurrence_fails` | At `n = k² + 2` the right-hand side is greater than the left-hand side by 4 |
+
+`Basic.lean` and `Step.lean` have the definitions and the second difference of `T k`, `Oblique.lean`, `Axis.lean` and `Full.lean` the triangles that
+touch both vertical sides of the grid, and `Main.lean` the final theorems. The values of `b` and `c` for each `k` are not
+part of this proof.
+
+## `SquareWithoutZeros`
+
+Proof for [The number of 7×7 binary matrices whose square has no zero entry](../preprints/binary-matrices-whose-square-has-no-zero-entry/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`Good M` says that every ordered pair is joined by a walk of length two of `M`.
+
+| Theorem | Statement |
+|---|---|
+| `square_ne_zero` | The square of a binary matrix has no zero entry if and only if its relation is `Good` |
+| `good_extend` | The four conditions for a matrix with one more row and column |
+| `card_extensions` | The number of extensions of a given matrix |
+| `card_good` | The number for one more vertex, as a sum over all the matrices of the previous order |
+| `symmetry` | The numbers of matrices fixed by the even permutations add up to a multiple of `n!/2` |
+
+The value for `n = 7` is a computation of the programs and is not part of this proof.
+
+## `HamiltonianLoops`
+
+Proof for [Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices](../preprints/graphs-with-loops-on-up-to-11-vertices/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`h(n)` is the number of Hamiltonian simple graphs on `n ≥ 2` labeled vertices.
+
+| Theorem | Statement |
+|---|---|
+| `card_hamiltonian` | The Hamiltonian graphs with loops allowed are `2^n h(n)` |
+| `card_simple` | There are `2^C(n,2)` simple graphs |
+| `card_not_hamiltonian` | The graphs with loops allowed that are not Hamiltonian are `2^n (2^C(n,2) - h(n))` |
+
+The values of `h(n)` are not part of this proof.
+
+## `PartialTripleSystems`
+
+Proof for [Partial triple systems without isolated points on up to 13 points](../preprints/triple-systems-without-isolated-points-on-up-to-13-points/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`s G` is the number of sets of triangles of `G` with no two sharing two points, `b` counts the partial triple systems on
+a set of points, and `a` those that cover every point.
+
+| Theorem | Statement |
+|---|---|
+| `system_top` | For the complete graph, the sets counted by `s` are the partial triple systems |
+| `removal` | `s G` is the sum, over the matchings `M` among the neighbours of a vertex `v`, of `s` for `G` without `v` and without `M` |
+| `binomial` | `b(n)` is the sum of `C(n, k) a(k)` |
+
+The inverse formula, the grouping of isomorphic graphs and the table of values are not part of this proof.
+
+## `HamiltonianPaths`
+
+Proof for [Labeled digraphs without a Hamiltonian path on up to 7 vertices](../preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`E D X` and `S D X` are the last and the first vertices of the Hamiltonian paths of the digraph `D` on the set `X`.
+
+| Theorem | Statement |
+|---|---|
+| `no_path_iff` | The condition for a digraph with one more vertex to have no Hamiltonian path |
+| `card_avoid` | The number of sets that avoid a given set of vertices is a power of 2 |
+| `card_no_path` | The digraphs without a Hamiltonian path are `2^(n(n-1))` minus those that have one |
+
+The table of values and the computation of `E` and `S` by subsets are not part of this proof.
+
+## `OneTriangle`
+
+Proof for [Labeled graphs with exactly one triangle on up to 14 vertices](../preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`a m` counts the labeled graphs with `m` triangles, and `c m` those of them without isolated vertices.
+
+| Theorem | Statement |
+|---|---|
+| `binomial` | `a m` for `n` vertices is the sum of `C(n, k)` times `c m` for `k` vertices, for every `m` |
+
+The paper is the case `m = 1`. The values of `c` and the second formula, over the graphs without triangles on `n - 3` vertices, are not part of this proof.
+
+## `DegreesWithLoops`
+
+Proof for [Partitions of 2*n* that are not degree sequences of graphs with loops, *n* ≤ 36](../preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+The graphs have at most one loop at each vertex, and a loop adds 2 to the degree.
+
+| Theorem | Statement |
+|---|---|
+| `move_loop` | A loop can be moved to a vertex of the same or larger degree without changing any degree |
+| `loops_first` | If the degrees do not increase, the loops can be placed on the first `j` vertices, for some `j` |
+| `cairns_mendan` | The theorem of Cairns and Mendan: a partition of an even number into `m` parts is the degree sequence of such a graph if and only if, for `1 ≤ j ≤ m`, the first `j` parts add up to at most `j(j+1)` plus the sum of `min(λ_i, j)` over the other parts |
+
+The table of values is a computation of the programs and is not part of this proof.
+
 ## `ConnectedGraphicalPartitions`
 
 Proof for [Connected graphical partitions of 2*n* for *n* ≤ 36](../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md).
@@ -42,6 +239,37 @@ The build prints the axioms of the final theorems, which are the three standard 
 `Basic.lean` has the count of partitions and `Connected.lean` the definitions and the part about graphs.
 The asymptotic bound for the proportion of exceptions, the Erdős–Gallai criterion and the tables of
 values are not part of this proof.
+
+## `LoopGraphs`
+
+Proof for [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](../preprints/connected-graphs-with-loops-for-n-up-to-36/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+| Theorem | Statement |
+|---|---|
+| `connLoopGraphical_iff` | For `n ≥ 1`, a loop-graphical partition of `2n` is connected loop-graphical if and only if it has at most `n + 1` parts and is not `2 + 2` |
+| `card_loopGraphical` | For `n ≥ 3`, the loop-graphical partitions of `2n` are the connected loop-graphical ones and `p(0) + ... + p(n-2)` more |
+
+`Loops.lean` has the definitions and the proofs for graphs with loops. `Basic.lean` and `Connected.lean` have
+the count of partitions and the theorem for simple graphs that they use. The criterion of Cairns and Mendan and
+the table of values are not part of this proof.
+
+## `ForcedSplits`
+
+Proof for [Forcibly connected partitions of 2*n* for *n* ≤ 40](../preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md).
+
+The build prints the axioms of the final theorem, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+| Theorem | Statement |
+|---|---|
+| `forciblyConnected_iff` | A nonempty list of degrees is not the union of two nonempty graphical ones if and only if every graph with those degrees is connected |
+
+In this statement a list with no graph counts as forcibly connected, so for a graphical partition it is the
+theorem of the paper. The bound for the size of the parts, the Erdős–Gallai criterion and the table of values
+are not part of this proof.
 
 ## `ForciblyConnected`
 

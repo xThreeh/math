@@ -1,0 +1,193 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Forcibly connected partitions of 2n for n<= 40},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Forcibly connected partitions of $2n$ for $n\le 40$}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+A partition of $2n$ is forcibly connected if its parts are the vertex degrees of a simple graph and every simple graph with
+those degrees is connected. We compute the number $a(n)$ of these partitions for $n\le 40$, from the ways to split a
+partition in two. Wang had computed it for the multiples of $5$. The proportion among graphical partitions decreases
+from $n=5$ to $n=40$, as Wang conjectured.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+A partition of $2n$ is \emph{graphical} if its parts are the vertex degrees of a simple graph, and \emph{forcibly connected} if,
+in addition, every simple graph with those degrees is connected. For example, $2+1+1$ is forcibly connected, since a path is the
+only graph with these degrees, while $2+2+2+1+1$ is not: it gives a path on five vertices, and also a triangle and a separate
+edge.
+
+Let $a(n)$ be the number of forcibly connected partitions of $2n$ and $g(n)$ the number of graphical ones, with
+$a(0)=g(0)=1$. Wang~\cite{wan} gave an algorithm to test the property and computed $a(n)$ for the multiples of $5$ up to $n=85$.
+Wang conjectured that $a(n)/g(n)$ tends to $0$, which is proved in an earlier paper~\citep{lim}, and that it decreases for
+$n\ge5$, which is open. We give all the values with $n\le40$. They are sequence A403601 of the OEIS~\citep{oeisf}.
+
+\section{The condition}
+
+We write $B\cup C$ for the partition whose parts are those of $B$ and those of $C$ together.
+
+\begin{theorem}\label{split}
+A graphical partition $d$ is forcibly connected if and only if $d\ne B\cup C$ for all nonempty graphical partitions $B$ and $C$.
+\end{theorem}
+\begin{proof}
+If $d=B\cup C$, a graph with degrees $B$ next to a graph with degrees $C$ is a disconnected graph with degrees $d$. Conversely, in
+a disconnected graph with degrees $d$, let $B$ be the degrees in one component and $C$ those of the other vertices. Both are
+nonempty and graphical.
+\end{proof}
+
+Few partitions $B$ need to be tested.
+
+\begin{corollary}\label{small}
+Let $d$ be graphical with $k$ parts, the largest being $m$. If $d$ is not forcibly connected, then $B$ can be chosen with at
+least $2$ and at most $k-m-1$ parts. In particular, every graphical partition with $k\le m+2$ is forcibly connected.
+\end{corollary}
+\begin{proof}
+Take a disconnected graph with degrees $d$ and a vertex of degree $m$. Its component has at least $m+1$ vertices. Let $B$ be the
+degrees in another component. It has at most $k-m-1$ vertices, and at least $2$ because every degree is positive.
+\end{proof}
+
+\section{Values}
+
+We listed the graphical partitions of $2n$ with the criterion of Erd\H{o}s and Gallai~\cite{eg} and tested each one with
+Theorem~\ref{split} and Corollary~\ref{small}, for $n\le40$ (Table~\ref{t}). The largest case has $g(40)=5\,777\,292$ graphical
+partitions.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}\renewcommand{\gap}{\hspace{1.1em}}
+\caption{Number of forcibly connected partitions of $2n$}\label{t}
+\begin{tabular}{@{}rr@{\gap}rr@{\gap}rr@{\gap}rr@{}}
+\head{n} & \head{a(n)} & \head{n} & \head{a(n)} & \head{n} & \head{a(n)} & \head{n} & \head{a(n)} \\
+$1$ & $1$ & $11$ & $124$ & $21$ & $4\,554$ & $31$ & $87\,921$ \\
+$2$ & $1$ & $12$ & $187$ & $22$ & $6\,296$ & $32$ & $115\,557$ \\
+$3$ & $3$ & $13$ & $273$ & $23$ & $8\,561$ & $33$ & $151\,184$ \\
+$4$ & $4$ & $14$ & $404$ & $24$ & $11\,690$ & $34$ & $197\,182$ \\
+$5$ & $8$ & $15$ & $586$ & $25$ & $15\,748$ & $35$ & $256\,347$ \\
+$6$ & $13$ & $16$ & $841$ & $26$ & $21\,279$ & $36$ & $332\,251$ \\
+$7$ & $21$ & $17$ & $1\,189$ & $27$ & $28\,453$ & $37$ & $429\,154$ \\
+$8$ & $33$ & $18$ & $1\,703$ & $28$ & $38\,000$ & $38$ & $552\,836$ \\
+$9$ & $54$ & $19$ & $2\,359$ & $29$ & $50\,389$ & $39$ & $710\,484$ \\
+$10$ & $81$ & $20$ & $3\,308$ & $30$ & $66\,843$ & $40$ & $909\,945$ \\
+\end{tabular}
+\end{table}
+
+A second count does not test the partitions one by one. It forms every union $B\cup C$ of a partition $B$ of $2i$ that is the
+degree sequence of a connected graph, which is a graphical partition with at most $i+1$ parts~\citep{own}, and a graphical
+partition $C$ of $2(n-i)$, for $1\le i<n$. The number of different unions is $g(n)-a(n)$. The results agree for $n\le40$, and for
+$n\le5$ with a list of all the graphs with the given degrees. The values with $n=5,10,\dots,40$ are those of Table~8 of
+Wang~\cite{wan}.
+
+With these values and those of $g(n)$, the ratio $a(n)/g(n)$ decreases at every step from $n=5$, where it is $8/17$, to $n=40$,
+where it is about $0.158$.
+
+Theorem~\ref{split} was also verified with the proof assistant Lean~4 and its library Mathlib. The formal proof does not cover
+Corollary~\ref{small} or the computed values.
+
+This deposit includes the programs, the values and the Lean files.
+
+\begin{thebibliography}{9}
+\bibitem[Ceballos Rastello(2026a)]{oeisf} \by{Ceballos Rastello, F.}{2026a} Sequence A403601. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A403601}{oeis.org/A403601}.
+\bibitem[Ceballos Rastello(2026b)]{lim} \by{Ceballos Rastello, F.}{2026b} Almost no graphical partition is forcibly connected.
+\href{https://doi.org/10.5281/zenodo.25496784}{\emph{Zenodo}, record 25496784}.
+\bibitem[Ceballos Rastello(2026c)]{own} \by{Ceballos Rastello, F.}{2026c} A formula for connected graphical partitions
+and 68 corrected values of the number of graphical partitions. \href{https://doi.org/10.5281/zenodo.25543953}{\emph{Zenodo}, record 25543953}.
+\bibitem[Erd\H{o}s and Gallai(1960)]{eg} \by{Erd\H{o}s, P. \& Gallai, T.}{1960} Graphs with prescribed degrees of vertices
+(Hungarian). \href{https://users.renyi.hu/~p_erdos/1961-05.pdf}{\emph{Mat. Lapok} \textbf{11}, 264--274}.
+\bibitem[Wang(2018)]{wan} \by{Wang, K.}{2018} An efficient algorithm to test forcibly-connectedness of graphical degree
+sequences. \href{https://doi.org/10.20429/tag.2018.050202}{\emph{Theory Appl. Graphs} \textbf{5}(2), Article 2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,177 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Labeled graphs with exactly one triangle on up to 14 vertices},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Labeled graphs with exactly one triangle\\ on up to 14 vertices}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the number of simple graphs on $n$ labeled vertices with exactly one triangle. The values were known for
+$n\le 10$. We obtain $a(n)$ for $n\le 14$ from the numbers of such graphs without isolated vertices, and confirm all the
+values by a second formula, which runs over the graphs without triangles on $n-3$ vertices.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $a(n)$ be the number of simple graphs on $n$ labeled vertices that contain exactly one triangle. For example, a graph
+on four vertices with exactly one triangle consists of the triangle, which can be chosen in four ways, and a fourth vertex
+joined to at most one of the other three, which gives four choices. Hence $a(4)=16$.
+
+Let $c(n)$ be the number of those graphs that have no isolated vertices. These sequences are A372172 and A372171 in the
+OEIS~\citep{one,cov}. The first was known for $n\le 10$ and the second for $n\le 14$, where the last four values of $c(n)$
+were contributed by Jovovic in 2026~\citep{cov}. We extend $a(n)$ to $n\le 14$.
+
+\section{Isolated vertices}
+
+\begin{proposition}\label{bin}
+For all $n\ge 0$,
+\[ a(n)=\sum_{k=0}^{n}\binom nk c(k). \]
+\end{proposition}
+\begin{proof}
+A graph is determined by the set of its $k$ nonisolated vertices and by the graph induced on them. That graph has no
+isolated vertices, and its triangles are the same.
+\end{proof}
+
+The entry for $a(n)$ already describes it as the binomial transform of $c(n)$. With the published values of $c(n)$,
+Proposition~\ref{bin} reproduces the known values of $a(n)$ and gives those with $11\le n\le 14$
+(Table~\ref{t}).
+
+\section{The vertices outside the triangle}
+
+The next formula does not use the numbers $c(n)$. For a graph $K$ let $d(K)$ be the number of ordered triples $(X,Y,Z)$ of
+pairwise disjoint independent sets of $K$, where any of the sets may be empty.
+
+\begin{proposition}\label{out}
+For $n\ge 3$,
+\[ a(n)=\binom n3\sum_{K}d(K), \]
+where $K$ runs over the graphs without triangles on $n-3$ labeled vertices.
+\end{proposition}
+\begin{proof}
+Let $x$, $y$, $z$ be the vertices of the triangle, which can be chosen in $\binom n3$ ways. Let $K$ be the graph on the other
+vertices, and let $X$, $Y$, $Z$ be the sets of neighbors of $x$, $y$, $z$ in $K$. A second triangle has three, two or one of its
+vertices in $K$. There is none of the first kind if and only if $K$ has no triangle, none of the second if and only if $X$, $Y$
+and $Z$ are independent, and none of the third if and only if they are pairwise disjoint.
+\end{proof}
+
+For $n=4$ the graph $K$ is a single vertex, which belongs to one of the three sets or to none. Hence $d(K)=4$ and
+$a(4)=4\cdot 4=16$, as before.
+
+We evaluated Proposition~\ref{out} for $n\le 14$. Isomorphic graphs $K$ have the same $d(K)$, so each class of isomorphic
+graphs is kept once with its multiplicity. For $n\le 7$ we also listed all the graphs and counted their triangles. Both
+computations agree with Table~\ref{t}. This also confirms the published values of $c(n)$ for $n\le 14$.
+
+\begin{table}[H]
+\centering
+\caption{Number of labeled graphs with exactly one triangle}\label{t}
+\begin{tabular}{@{}rr@{\gap}rr@{}}
+\head{n} & \head{a(n)} & \head{n} & \head{a(n)} \\
+$1$ & $0$ & $8$ & $11\,298\,056$ \\
+$2$ & $0$ & $9$ & $777\,154\,308$ \\
+$3$ & $1$ & $10$ & $76\,560\,083\,040$ \\
+$4$ & $16$ & $11$ & $10\,772\,951\,132\,625$ \\
+$5$ & $290$ & $12$ & $2\,156\,819\,656\,113\,100$ \\
+$6$ & $6\,980$ & $13$ & $611\,657\,566\,194\,524\,564$ \\
+$7$ & $235\,270$ & $14$ & $244\,563\,277\,202\,460\,008\,884$ \\
+\end{tabular}
+\end{table}
+
+This deposit includes the programs and the data.
+
+\begin{thebibliography}{9}
+\bibitem[Wiseman(2024a)]{cov} \by{Wiseman, G.}{2024a} Sequence A372171. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A372171}{oeis.org/A372171}.
+\bibitem[Wiseman(2024b)]{one} \by{Wiseman, G.}{2024b} Sequence A372172. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A372172}{oeis.org/A372172}.
+\end{thebibliography}
+\end{document}

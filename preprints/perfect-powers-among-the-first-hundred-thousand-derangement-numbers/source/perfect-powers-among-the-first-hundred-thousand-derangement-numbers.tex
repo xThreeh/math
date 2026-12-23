@@ -1,0 +1,165 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Sun's conjecture on perfect powers among the first hundred thousand derangement numbers},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Sun's conjecture on perfect powers among the first\\ hundred thousand derangement numbers}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $D(n)$ be the number of permutations of $n$ elements without fixed points. Z.-W. Sun conjectured that $D(4)=3^2$ is
+the only perfect power among the numbers $D(n)$ with $n>2$. We verify the conjecture for $n\le 100\,000$ with two methods that
+share only the recurrence for $D(n)$: a perfect-power test on the exact integers, and a sieve by $q$-th power residues.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+A \emph{derangement} is a permutation without fixed points. For example, the derangements of $1,2,3$ are $231$ and $312$. Let
+$D(n)$ be the number of derangements of $n$ elements. Then $D(0)=1$, $D(1)=0$ and, for $n\ge 2$,
+\begin{equation}\label{rec}
+D(n)=(n-1)\bigl(D(n-1)+D(n-2)\bigr).
+\end{equation}
+The sequence continues with $1,2,9,44,265,1854$ and is A000166 in the OEIS~\citep{oeis}. A \emph{perfect power} is an integer
+$y^k$ with $y\ge 2$ and $k\ge 2$.
+
+\begin{conjecture}[Z.-W. Sun, 2025, in \citealp{oeis}]\label{sun}
+If $n>2$ and $D(n)$ is a perfect power, then $n=4$, where $D(4)=9=3^2$.
+\end{conjecture}
+
+Sun verified the statement for $n\le 1000$. For $n\le 10\,000$ there is a public proof checked in Lean~\citep{lts}, which
+lists the case $n>10\,000$ as open.
+
+\begin{theorem}\label{main}
+For $3\le n\le 100\,000$, the number $D(n)$ is a perfect power only if $n=4$.
+\end{theorem}
+
+The theorem is a computation and gives no information on larger $n$. The largest number tested, $D(100\,000)$, has
+$456\,574$ decimal digits.
+
+\section{Exact integers}
+
+We computed the numbers $D(n)$ from \eqref{rec} as exact integers with the GMP library, and applied its perfect-power test, which
+covers all exponents, to every $D(n)$ with $3\le n\le 100\,000$. No value of $n$ was discarded in advance. The test succeeds only
+for $n=4$.
+
+\section{Power residues}
+
+\begin{lemma}\label{red}
+If $D(n)$ is a perfect power with $n\ge 3$, then $D(n)=y^q$ for some integer $y\ge 2$ and some prime $q\le\log_2 D(n)$. In
+that case, for every prime $\ell\equiv 1\pmod q$ that does not divide $D(n)$,
+\begin{equation}\label{res}
+D(n)^{(\ell-1)/q}\equiv 1\pmod{\ell}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $D(n)=z^k$ with $z,k\ge 2$ and $q$ is a prime divisor of $k$, then $D(n)=y^q$ with $y=z^{k/q}\ge 2$, so
+$2^q\le D(n)$. If $\ell\nmid D(n)$, then $\ell\nmid y$ and, by Fermat's theorem, $D(n)^{(\ell-1)/q}=y^{\ell-1}\equiv 1\pmod \ell$.
+\end{proof}
+
+There are $115\,362$ primes $q\le\log_2 D(100\,000)$. For each of them we computed from \eqref{rec} the residues of $D(n)$ modulo
+the first primes $\ell=2kq+1$. A value of $n$ is discarded for the exponent $q$ as soon as \eqref{res} fails for one $\ell$ that
+does not divide $D(n)$. At most $48$ primes $\ell$ were used for each $q$, and a pair $(n,q)$ that survives all of them goes to an
+exact integer root. The only surviving pair is $(4,2)$, and the exact root gives $D(4)=3^2$.
+
+Both methods find the known power $D(4)$. For $n\le 300$ we also computed the exact integer roots of $D(n)$ for every prime
+$q\le\log_2 D(n)$, without the sieve, with the same result.
+
+This deposit includes the programs and the data.
+
+\begin{thebibliography}{9}
+\bibitem[Left to Solve(2026)]{lts} \by{Left to Solve}{2026} OEIS A000166, partial results checked in Lean. \href{https://lefttosolve.com/p/oeis-a000166}{lefttosolve.com/p/oeis-a000166}.
+\bibitem[OEIS Foundation(2026)]{oeis} \by{OEIS Foundation}{2026} \emph{The On-Line Encyclopedia of Integer Sequences}, A000166. \href{https://oeis.org/A000166}{oeis.org/A000166}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,190 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Hamiltonian and non-Hamiltonian labeled graphs\\ with loops on up to 11 vertices}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $h(n)$ be the number of Hamiltonian simple graphs on $n$ labeled vertices. When each vertex may carry a loop, the
+numbers of Hamiltonian and non-Hamiltonian graphs are $2^nh(n)$ and $2^n\bigl(2^{\binom n2}-h(n)\bigr)$ for $n\ge 2$. From
+the known values of $h(n)$ we obtain both numbers for $n\le 11$, and we confirm those values by adding one vertex at a time.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+We consider graphs on $n$ labeled vertices, without multiple edges, in which each vertex may carry a loop. Let $H(n)$ be the
+number of those that have a Hamiltonian cycle and $N(n)$ the number of those that do not. For example, a graph on three
+vertices is Hamiltonian if and only if it contains the triangle. The loops can then be placed in eight ways, so $H(3)=8$ and
+$N(3)=64-8=56$.
+
+These are sequences A326240 and A326239 of the OEIS~\citep{ham,non}, known for $n\le 6$ and $n\le 5$, respectively. Let
+$h(n)$ be the number of Hamiltonian simple graphs on $n$ labeled vertices, sequence A326208~\citep{simple}. It is known for
+$n\le 11$, where the last five values were contributed by H\"uffner in 2019~\citep{simple}.
+
+\section{Removing the loops}
+
+\begin{proposition}\label{main}
+For $n\ge 2$,
+\begin{gather}
+H(n)=2^n\,h(n),\label{f}\\
+N(n)=2^n\Bigl(2^{\binom n2}-h(n)\Bigr).\label{g}
+\end{gather}
+\end{proposition}
+\begin{proof}
+A Hamiltonian cycle on $n\ge 2$ vertices passes through distinct vertices and does not use loops. Hence a graph with loops
+is Hamiltonian if and only if the simple graph obtained by deleting the loops is. Each simple graph comes from $2^n$ graphs
+with loops, and there are $2^{\binom n2}$ simple graphs in all.
+\end{proof}
+
+Formula \eqref{f} is stated in the entry for $H(n)$, and \eqref{g} follows by taking the complement. Table~\ref{t} lists the
+values for $n\le 11$. Those of $H(n)$ with $n\ge 7$ and of $N(n)$ with $n\ge 6$ are new. For $n=1$ we follow the OEIS, where
+the graph with one vertex is Hamiltonian.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Hamiltonian graphs with loops, $H(n)$, and non-Hamiltonian ones, $N(n)$}\label{t}
+\begin{tabular}{@{}rrr@{}}
+\head{n} & \head{H(n)} & \head{N(n)} \\
+$1$ & $2$ & $0$ \\
+$2$ & $0$ & $8$ \\
+$3$ & $8$ & $56$ \\
+$4$ & $160$ & $864$ \\
+$5$ & $6\,976$ & $25\,792$ \\
+$6$ & $644\,992$ & $1\,452\,160$ \\
+$7$ & $114\,784\,768$ & $153\,650\,688$ \\
+$8$ & $38\,829\,084\,672$ & $29\,890\,392\,064$ \\
+$9$ & $24\,450\,220\,834\,816$ & $10\,734\,151\,254\,016$ \\
+$10$ & $28\,906\,918\,355\,001\,344$ & $7\,121\,878\,663\,962\,624$ \\
+$11$ & $64\,851\,135\,920\,484\,515\,840$ & $8\,935\,840\,374\,353\,690\,624$ \\
+\end{tabular}
+\end{table}
+
+\section{Adding a vertex}
+
+The next formula gives $h(n)$ without the published values. For a graph $G$ let $E(G)$ be the graph on the same vertices in
+which two vertices are adjacent if and only if some Hamiltonian path of $G$ joins them. Let $i(E(G))$ be the number of
+independent sets of $E(G)$, including the empty set.
+
+\begin{proposition}\label{ext}
+For $n\ge 3$,
+\[ h(n)=\sum_{G}\bigl(2^{n-1}-i(E(G))\bigr), \]
+where the sum is over all the simple graphs $G$ on the first $n-1$ labeled vertices.
+\end{proposition}
+\begin{proof}
+Let $z$ be the last vertex, $G$ the graph on the other vertices and $S$ the set of neighbors of $z$. If we delete $z$ from a
+Hamiltonian cycle, a Hamiltonian path of $G$ remains, and both its ends belong to $S$. Conversely, such a path closes to a
+Hamiltonian cycle through $z$. Hence the graph is Hamiltonian if and only if $S$ is not an independent set of $E(G)$.
+\end{proof}
+
+For $n=3$ there are two graphs $G$. If its two vertices are joined, $E(G)$ has one edge and three independent sets. If they
+are not, $E(G)$ has no edges and four independent sets. Hence $h(3)=(4-3)+(4-4)=1$.
+
+\section{Checks}
+
+The formulas reproduce all the values known before. We evaluated Proposition~\ref{ext} for $n\le 11$. Isomorphic graphs $G$
+contribute the same number, so each class of isomorphic graphs is kept once with its multiplicity. For $n=11$ there are
+$12\,005\,168$ classes of graphs on ten vertices. For $n\le 8$ we also tested every simple graph with dynamic programming on
+paths. Both computations agree with the published values of $h(n)$.
+
+This deposit includes the programs and the data.
+
+\begin{thebibliography}{9}
+\bibitem[Wiseman(2019a)]{simple} \by{Wiseman, G.}{2019a} Sequence A326208. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326208}{oeis.org/A326208}.
+\bibitem[Wiseman(2019b)]{non} \by{Wiseman, G.}{2019b} Sequence A326239. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326239}{oeis.org/A326239}.
+\bibitem[Wiseman(2019c)]{ham} \by{Wiseman, G.}{2019c} Sequence A326240. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326240}{oeis.org/A326240}.
+\end{thebibliography}
+\end{document}

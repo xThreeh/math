@@ -13,17 +13,14 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \renewcommand{\labelenumi}{\upshape(\roman{enumi})}
-% a proof ends with its last sentence, without a square, as in Hakimi (1962) and Erdos and Richmond (1993)
 \renewcommand{\qed}{}
 \raggedbottom
 \raggedcolumns
 \urlstyle{same}
 \emergencystretch=1.5em
 \frenchspacing
-% nothing is cut at the foot of a column: no footnotes, no single lines, and a figure stays with the text that explains it
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
 \newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
-% the text: letter, line and spacing of Ranganathan (1966), in the same proportion to the page
 \makeatletter
 \DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
 \DeclareMathSizes{9.5}{9.5}{7}{5.2}
@@ -37,13 +34,10 @@
 \setlength{\parindent}{1em}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
-% Computer Modern with the weight of print, as in Erdos and Richmond (1993): every letter gets a hairline outline, except inside drawings
 \newcommand{\ink}{.24}
 \AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
 \AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
 
-% the title: capitals of Century Schoolbook with a thicker outline, as in Hakimi (1962), in the same proportion to the page;
-% the name, and the place with the date, in the thin Modern roman of the same page
 \DeclareMathVersion{title}
 \DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
 \SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
@@ -62,7 +56,6 @@
 \newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
 \newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
 
-% title, author, place, date and abstract across the page; then two columns, which end at the same height on the last page
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
 \let\abstract\relax\let\endabstract\relax
@@ -71,7 +64,6 @@
   \begin{center}\settitle{\@title}\vspace{13pt}
   \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
-% the abstract takes the width nearest to .86 of the page, from .65 to .96, whose last line is nearly full
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
   \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
@@ -85,16 +77,13 @@
 \titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
 \titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
 
-% open tables with the title above; figures with the title below
 \renewcommand{\figurename}{Fig.}
 \captionsetup{labelsep=period,labelfont=rm,font=small}
 \captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
 \newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
 \newcommand{\gap}{\hspace{1.4em}}
 
-% references by author and year: Hakimi~\cite{x} gives Hakimi (1962), \citep{x} gives (Hakimi, 1962)
 \let\cite\citeyearpar
-% the heading of the references stays with the first one
 \makeatletter
 \renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
 \makeatother

@@ -1,0 +1,200 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={The number of 7x 7 binary matrices whose square has no zero entry},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{The number of $7\times 7$ binary matrices\\ whose square has no zero entry}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the number of $n\times n$ matrices with entries $0$ and $1$ whose square has no zero entry. The values were known
+for $n\le 6$. We obtain $a(7)=32\,246\,907\,334\,993$ by a method that adds one vertex to the associated directed graph, and
+confirm its residue modulo $2520$ by counting the matrices fixed by each nontrivial even permutation of the vertices.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+A matrix $M\in\{0,1\}^{n\times n}$ is the adjacency matrix of a directed graph on $n$ vertices, with loops allowed, and the entry
+$(i,j)$ of $M^2$ is the number of walks $i\to k\to j$. Let $a(n)$ be the number of matrices $M$ such that $M^2$, computed over
+the integers, has no zero entry. Equivalently, every ordered pair of vertices, equal or not, is joined by a walk of length two.
+
+For example, $a(2)=3$, and the squares are
+\begin{gather*}
+\begin{pmatrix}1&1\\1&1\end{pmatrix}^2=\begin{pmatrix}2&2\\2&2\end{pmatrix},\quad
+\begin{pmatrix}1&1\\1&0\end{pmatrix}^2=\begin{pmatrix}2&1\\1&1\end{pmatrix},\\
+\begin{pmatrix}0&1\\1&1\end{pmatrix}^2=\begin{pmatrix}1&1\\1&2\end{pmatrix}.
+\end{gather*}
+
+This is sequence A307232 of the OEIS~\citep{oeis}, known for $n\le 6$. The value $a(6)$ was contributed by Resta in
+2019~\citep{oeis}.
+
+\begin{theorem}\label{main}
+$a(7)=32\,246\,907\,334\,993$.
+\end{theorem}
+
+This is about $5.7\,\%$ of the $2^{49}$ matrices of order $7$. Table~\ref{vals} lists all the values.
+
+\section{Adding a vertex}
+
+Write $M$ in terms of the matrix $A$ of the graph on the first $n-1$ vertices and of the last vertex $z$. Let $c$ be the set of
+vertices $i$ with an arc $i\to z$, let $r$ be the set of vertices $j$ with an arc $z\to j$, and let $l\in\{0,1\}$ indicate a loop
+at $z$. Write $A_{i\cdot}$ and $A_{\cdot j}$ for the sets of out-neighbors of $i$ and in-neighbors of $j$ in the first graph.
+
+\begin{lemma}\label{ext}
+$M^2$ has no zero entry if and only if the following conditions hold.
+\begin{enumerate}
+\item If $(A^2)_{ij}=0$, then $i\in c$ and $j\in r$.
+\item For $i<n$, $A_{i\cdot}\cap c\ne\emptyset$, or $l=1$ and $i\in c$.
+\item For $j<n$, $r\cap A_{\cdot j}\ne\emptyset$, or $l=1$ and $j\in r$.
+\item Either $r\cap c\ne\emptyset$ or $l=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The four conditions express that there is a walk of length two for the pairs $(i,j)$, $(i,z)$, $(z,j)$ and $(z,z)$, with
+$i,j\ne z$. The middle vertex is $z$ or another one.
+\end{proof}
+
+For a fixed $A$ and each $l$, let $C_l$ be the family of the sets $c$ that satisfy (ii) and contain every $i$ with some
+$(A^2)_{ij}=0$, and let $R_l$ be the family of the sets $r$ that satisfy (iii) and contain every $j$ with some $(A^2)_{ij}=0$.
+\begin{proposition}\label{cnt}
+The number of extensions of $A$ to a matrix counted by $a(n)$ is
+\[ |C_1||R_1|+|C_0||R_0|-\sum_{c\in C_0}\#\{r\in R_0:r\cap c=\emptyset\}. \]
+\end{proposition}
+\begin{proof}
+Conditions (i), (ii) and (iii) hold if and only if $c\in C_l$ and $r\in R_l$. Condition (iv) is satisfied when $l=1$, and when
+$l=0$ it excludes the disjoint pairs.
+\end{proof}
+The sum of this number over the $2^{(n-1)^2}$ matrices $A$, that is, $2^{36}$ for $n=7$, gives Theorem~\ref{main}. Two programs with different
+code find this value. The same method gives all the
+known values for $n\le 6$, and an enumeration of all the matrices confirms them for $n\le 5$.
+
+\begin{table}[H]
+\centering
+\caption{Binary matrices whose square has no zero entry}\label{vals}
+\begin{tabular}{rr}
+\head{n} & \head{a(n)} \\
+$1$ & $1$ \\
+$2$ & $3$ \\
+$3$ & $73$ \\
+$4$ & $6\,003$ \\
+$5$ & $2\,318\,521$ \\
+$6$ & $4\,132\,876\,803$ \\
+$7$ & $32\,246\,907\,334\,993$ \\
+\end{tabular}
+\end{table}
+
+\section{A test by symmetry}
+
+\begin{proposition}\label{sym}
+Let $a_\sigma(n)$ be the number of the matrices counted by $a(n)$ that are invariant under the permutation $\sigma$ of the
+vertices. For $n\ge 2$,
+\[ \sum_{\sigma\in A_n}a_\sigma(n)\equiv 0\pmod{n!/2}. \]
+\end{proposition}
+\begin{proof}
+Renaming the vertices preserves the property, so the alternating group $A_n$ acts on the matrices counted by $a(n)$. By the
+Cauchy--Frobenius lemma the sum is $|A_n|=n!/2$ times the number of orbits.
+\end{proof}
+
+The term of the identity permutation is $a(n)$ itself. The other terms are much smaller, and counting them directly determines $a(n)$ modulo
+$n!/2$. This count does not use Proposition~\ref{cnt}. For $3\le n\le 6$ it agrees with the known values, and for
+$n=7$ it gives $a(7)\equiv 1513\pmod{2520}$, the residue of the number in Theorem~\ref{main}. The value itself, as opposed to its
+residue, rests on Proposition~\ref{cnt} and on the two programs.
+
+This deposit includes the programs and the data.
+
+\begin{thebibliography}{9}
+\bibitem[Cormier(2019)]{oeis} \by{Cormier, C.}{2019} Sequence A307232. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A307232}{oeis.org/A307232}.
+\end{thebibliography}
+\end{document}

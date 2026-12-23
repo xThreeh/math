@@ -1,0 +1,214 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Recurrences for the integer part of the reciprocal tails of zeta(4) and zeta(5)},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Recurrences for the integer part of the reciprocal\\ tails of $\zeta(4)$ and $\zeta(5)$}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the integer part of the reciprocal of $\sum_{h>n}h^{-4}$. We prove that $a(n)$ satisfies a linear recurrence of
+order seven for all $n\ge8$. The recurrence printed for this sequence in the OEIS differs from it in one coefficient, and fails
+for every $n\ge8$. We also prove the empirical recurrence printed there for the exponent $5$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+For $n\ge 1$ let
+\[ a(n)=\left\lfloor\Bigl(\zeta(4)-\sum_{h=1}^{n}\frac1{h^4}\Bigr)^{-1}\right\rfloor . \]
+For example, $\zeta(4)-1=0.0823\dots$, whose reciprocal is $12.14\dots$, so $a(1)=12$. This is sequence A248230 of the
+OEIS~\citep{oeis}. Kotesovec conjectured there in 2014 that
+\begin{equation}\label{closed}
+a(n)=3n^3+\frac{9n^2+7n}{2}+1+\left\lfloor\frac n4\right\rfloor .
+\end{equation}
+Xu~\cite{xu} proved an equivalent formula for all $n\ge1$, and Sahu~\cite{sahu} proved that such formulas exist for every
+integer exponent $k\ge2$ in place of $4$, if $n$ is large enough. The entry also gives as empirical the recurrence
+\begin{equation}\label{wrong}
+\begin{split}
+a(n)&=3a(n-1)-a(n-2)+a(n-3)\\
+&{}+a(n-4)-3a(n-5)+3a(n-6)\\
+&{}-a(n-7).
+\end{split}
+\end{equation}
+An automatic comparison of the formulas of the OEIS with their terms found that \eqref{wrong} is false at $n=8$~\citep{uoa}. We
+give the correct recurrence, in which the coefficient of $a(n-2)$ is $-3$.
+
+\section{The recurrence}
+
+\begin{theorem}\label{main}
+For all $n\ge 8$,
+\begin{equation}\label{right}
+\begin{split}
+a(n)&=3a(n-1)-3a(n-2)+a(n-3)\\
+&{}+a(n-4)-3a(n-5)+3a(n-6)\\
+&{}-a(n-7),
+\end{split}
+\end{equation}
+and \eqref{wrong} fails for all $n\ge 8$.
+\end{theorem}
+\begin{proof}
+Let $S$ be the shift $(Sa)(n)=a(n-1)$. Since
+\begin{equation*}
+\begin{split}
+(1-S)^3(1-S^4)&=1-3S+3S^2-S^3\\
+&\quad{}-S^4+3S^5-3S^6+S^7,
+\end{split}
+\end{equation*}
+the identity \eqref{right} says that $(1-S)^3(1-S^4)a=0$. The operator $1-S$ lowers the degree of a polynomial by one and
+divides $1-S^4$. Hence $(1-S)^3(1-S^4)$ contains the factor $(1-S)^4$ and annihilates the cubic polynomial in \eqref{closed}.
+The remaining term satisfies $\lfloor n/4\rfloor-\lfloor (n-4)/4\rfloor=1$, so $1-S^4$ takes it to a constant, which $1-S$
+annihilates. This proves \eqref{right}. The eight terms involved have indices from $n-7$ to $n$, all of them positive when
+$n\ge 8$.
+
+The right-hand side of \eqref{wrong} exceeds that of \eqref{right} by $2a(n-2)$, which is positive. As \eqref{right} holds,
+\eqref{wrong} fails for every $n\ge 8$.
+\end{proof}
+
+For example, $a(8)=1855$ and $a(6)=833$, so that \eqref{wrong} gives $1855+2\cdot 833=3521$ in place of $a(8)$.
+
+\section{The exponent 5}
+
+Let $b(n)$ be defined as $a(n)$, with the exponent $5$ in place of $4$. This is sequence A248234 of the OEIS~\citep{oeis5}, where
+the recurrence
+\begin{equation}\label{five}
+\begin{split}
+b(n)&=4b(n-1)-6b(n-2)+5b(n-3)\\
+&{}-5b(n-4)+6b(n-5)-4b(n-6)\\
+&{}+b(n-7)
+\end{split}
+\end{equation}
+is given as empirical for $n\ge10$.
+
+\begin{proposition}\label{pfive}
+For all $n\ge10$, the numbers $b(n)$ satisfy the recurrence \eqref{five}.
+\end{proposition}
+\begin{proof}
+By the second theorem of Xu~\cite{xu}, for $m=n+1\ge4$ we have
+\begin{equation*}
+\begin{split}
+b(n)&=4m^4-8m^3+9m^2-5m\\
+&\quad{}+\left\lfloor\frac{(m+1)(m-2)}{3}\right\rfloor .
+\end{split}
+\end{equation*}
+The last term is a quadratic polynomial plus a function of $m$ of period $3$, so $b$ is the sum of a polynomial of degree $4$
+and a function of period $3$ for $n\ge3$. The recurrence \eqref{five} says that $(1-S)^4(1-S^3)b=0$. This operator contains the
+factor $(1-S)^5$, which annihilates the polynomial, and $1-S^3$ annihilates the periodic function. If $n\ge10$, all the indices
+involved are at least $3$.
+\end{proof}
+
+\section{Verification}
+
+We computed $a(n)$ from the definition for $n\le 10\,000$, writing the tail as the Hurwitz zeta function $\zeta(4,n+1)$ and
+evaluating it to $60$ digits, and for $n\le200$ also with exact fractions. The results agree with \eqref{closed} for every $n$, \eqref{right} holds for all the $9993$ values
+$8\le n\le 10\,000$, and \eqref{wrong} for none. In the same way, \eqref{five} holds for $10\le n\le2000$.
+
+The formula \eqref{closed} for all $n\ge1$ and Theorem~\ref{main} were also verified, from the definition of $a(n)$, with the
+proof assistant Lean~4 and its library Mathlib. The formal proof does not cover Proposition~\ref{pfive}.
+
+The program and the Lean files are in this deposit.
+
+\begin{thebibliography}{9}
+\bibitem[Kimberling(2014a)]{oeis} \by{Kimberling, C.}{2014a} Sequence A248230. \emph{On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A248230}{oeis.org/A248230}.
+\bibitem[Kimberling(2014b)]{oeis5} \by{Kimberling, C.}{2014b} Sequence A248234. \emph{On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A248234}{oeis.org/A248234}.
+\bibitem[Sahu(2018)]{sahu} \by{Sahu, S.}{2018} On certain reciprocal sums. Preprint,
+\href{https://arxiv.org/abs/1807.05454}{arXiv:1807.05454}.
+\bibitem[UoA eResearch(2026)]{uoa} \by{UoA eResearch}{2026} Audit of the conjectures of the OEIS.
+\href{https://github.com/UoA-eResearch/citations/tree/main/research-lab/runs/experimental-math-oeis-conjecture-audit}{github.com/UoA-eResearch/citations}.
+\bibitem[Xu(2016)]{xu} \by{Xu, H.}{2016} Some computational formulas related the Riemann zeta-function tails.
+\href{https://doi.org/10.1186/s13660-016-1068-2}{\emph{J. Inequal. Appl.}, 2016:132}.
+\end{thebibliography}
+\end{document}

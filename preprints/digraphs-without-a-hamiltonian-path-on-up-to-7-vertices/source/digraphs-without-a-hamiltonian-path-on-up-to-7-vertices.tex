@@ -1,0 +1,170 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Labeled digraphs without a Hamiltonian path on up to 7 vertices},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Labeled digraphs without a Hamiltonian path\\ on up to 7 vertices}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the number of digraphs without loops on $n$ labeled vertices that have no directed Hamiltonian path. The
+values were known for $n\le 4$. We give them for $n\le 7$, as the complement of the number of digraphs that have such a
+path and, independently, by a method that adds one vertex at a time.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+We consider digraphs without loops on $n$ labeled vertices, in which both arcs $u\to v$ and $v\to u$ may be present. A
+\emph{Hamiltonian path} is a directed path that visits every vertex once. For example, the digraph with vertices $1,2,3$
+and arcs $1\to 2$ and $1\to 3$ has no Hamiltonian path, and it acquires one if the arc $2\to 3$ is added.
+
+There are $2^{n(n-1)}$ digraphs on $n$ vertices. Let $h(n)$ be the number of those that have a Hamiltonian path and $a(n)$
+the number of those that do not, so that
+\begin{equation}\label{comp}
+a(n)=2^{n(n-1)}-h(n).
+\end{equation}
+These are sequences A326217 and A326216 of the OEIS~\citep{with,without}. Wiseman gave both for $n\le 4$, and the values
+$h(5)$, $h(6)$ and $h(7)$ were contributed by Dobbelaere in 2023~\citep{with}. With \eqref{comp} they give $a(n)$ for
+$n\le 7$ (Table~\ref{t}). We confirm the result without the use of $h(n)$. For $n=1$ we follow the OEIS, where the single
+vertex counts as a digraph without a Hamiltonian path.
+
+\begin{table}[H]
+\centering
+\caption{Labeled digraphs without a Hamiltonian path}\label{t}
+\begin{tabular}{rr}
+\head{n} & \head{a(n)} \\
+$1$ & $1$ \\
+$2$ & $1$ \\
+$3$ & $16$ \\
+$4$ & $772$ \\
+$5$ & $119\,571$ \\
+$6$ & $58\,991\,274$ \\
+$7$ & $92\,474\,402\,434$ \\
+\end{tabular}
+\end{table}
+
+\section{Adding a vertex}
+
+Let $D$ be a digraph on a set $V$ of $n-1\ge 1$ vertices, and add a vertex $z$ with in-neighbors $I\subseteq V$ and
+out-neighbors $O\subseteq V$. For a nonempty $X\subseteq V$ let $E_X$ and $S_X$ be the sets of last and first vertices of
+the Hamiltonian paths of the induced digraph $D[X]$. For $u\in V$ let $T_u$ be the union of the sets $S_{V\setminus X}$
+over all $X\ne V$ with $u\in E_X$.
+
+\begin{proposition}\label{ext}
+The extended digraph has no Hamiltonian path if and only if
+\[ I\cap E_V=\emptyset\quad\text{and}\quad O\cap\Bigl(S_V\cup\bigcup_{u\in I}T_u\Bigr)=\emptyset. \]
+\end{proposition}
+\begin{proof}
+In a Hamiltonian path of the extended digraph, $z$ is the last vertex, the first, or neither. The first case occurs if and
+only if some $u\in E_V$ belongs to $I$, and the second if and only if some $w\in S_V$ belongs to $O$. In the third case the
+path splits into a Hamiltonian path of $D[X]$ that ends at some $u\in I$ and one of $D[V\setminus X]$ that starts at some
+$w\in O$, for a nonempty proper subset $X$. This is possible if and only if $O$ meets $T_u$ for some $u\in I$.
+\end{proof}
+
+For given $D$ and $I$ with $I\cap E_V=\emptyset$, the number of admissible sets $O$ is thus $2^{n-1-m}$, where $m$ is the
+size of the union in Proposition~\ref{ext}. The sets $E_X$ and $S_X$ are found by dynamic programming over subsets, and the
+sum over all $D$ and $I$ gives $a(n)$. For $n=7$ it runs over the $2^{30}$ digraphs on six vertices.
+
+This sum gives the values of Table~\ref{t} for $2\le n\le 7$. As a further check, without this proposition, we tested the $2^{30}$ digraphs
+on six vertices one by one, and all the digraphs on at most five vertices against every order of the vertices. All these
+counts agree.
+
+This deposit includes the programs and the data.
+
+\begin{thebibliography}{9}
+\bibitem[Wiseman(2019a)]{without} \by{Wiseman, G.}{2019a} Sequence A326216. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326216}{oeis.org/A326216}.
+\bibitem[Wiseman(2019b)]{with} \by{Wiseman, G.}{2019b} Sequence A326217. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326217}{oeis.org/A326217}.
+\end{thebibliography}
+\end{document}

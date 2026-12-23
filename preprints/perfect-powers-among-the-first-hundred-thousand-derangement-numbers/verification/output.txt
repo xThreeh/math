@@ -1,0 +1,6 @@
+python exact.py 100000 8
+3 <= n <= 100000: D(n) is a perfect power for n in [4]
+
+python sieve.py 100000
+3 <= n <= 100000, 115362 primes q: surviving (n, q) [(4, 2)], powers (n, q, root) [(4, 2, 3)]
+3 <= n <= 300, exact roots for every q: powers [(4, 2, 3)]

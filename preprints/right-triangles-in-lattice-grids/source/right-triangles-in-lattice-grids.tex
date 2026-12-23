@@ -1,0 +1,242 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Recurrence for right triangles in lattice grids of fixed width},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Recurrence for right triangles in lattice grids\\ of fixed width}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $T_k(n)$ be the number of right triangles with vertices in the grid $\{0,\dots,n\}\times\{0,\dots,k\}$. We prove that, for
+every $k\ge2$, $T_k(n)$ is a quadratic polynomial in $n$ exactly from $n=k^2$ on, and that the recurrence
+$T_k(n)=3T_k(n-1)-3T_k(n-2)+T_k(n-3)$ holds for all $n>k^2+2$ and fails at $n=k^2+2$. This proves the empirical formulas given
+by Hardin for $k\le14$ and corrects the range of the recurrence in two entries of the OEIS.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $T_k(n)$ be the number of right triangles whose vertices are points of the grid
+$\{0,\dots,n\}\times\{0,\dots,k\}$. The sides need not be parallel to the axes, as in Fig.~\ref{grid}. For example, any three
+points of the grid with $n=k=1$ form a right triangle, so $T_1(1)=4$.
+
+\begin{together}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.62]
+\foreach \x in {0,...,6} \foreach \y in {0,...,3} \fill (\x,\y) circle (1.5pt);
+\draw (0,1)--(2,0)--(3,2)--cycle;
+\draw (4,0)--(6,0)--(4,3)--cycle;
+\end{tikzpicture}
+\caption{Two right triangles for $n=6$, $k=3$.}\label{grid}
+\end{figure}
+\end{together}
+
+The numbers $T_k(n)$ form the table A189814 of the OEIS~\citep{t}, where Hardin gave empirical quadratic formulas for
+$k\le14$, each for $n\ge k^2$ if $k\ge2$. The columns $k=3$ and $k=4$ are the sequences A189808 and A189809. In these two
+entries~\citep{e3,e4} Barker conjectured in 2018 the generating functions, with denominator $(1-x)^3$, and the recurrence
+\begin{equation}\label{rec}
+T_k(n)=3T_k(n-1)-3T_k(n-2)+T_k(n-3),
+\end{equation}
+stated for $n>8$ if $k=3$ and for $n>11$ if $k=4$. The generating functions for $k=3$ and $k=4$ were proved in Lean in November
+2026~\citep{ltsa,ltsb}. The range $n>11$ was then found to be wrong, and Patil~\cite{patil} gave a proof of~\eqref{rec} for $k=4$
+and $n>18$. We treat every $k$.
+
+Wu~\cite{wu} found the same behavior for isosceles, acute, obtuse and right isosceles triangles, with a threshold that is also
+quadratic in the width. Kim~\cite{kim} counts the right triangles of square grids.
+
+\section{The theorem}
+
+The \emph{extent} of a triangle is the difference between the largest and the smallest abscissa of its vertices. We call a right
+triangle \emph{oblique} if none of its legs is parallel to an axis.
+
+\begin{lemma}\label{ext}
+Let $k\ge2$. An oblique right triangle with vertices in $\mathbb{Z}\times\{0,\dots,k\}$ has extent at most $k^2+1$, and exactly
+four of them, up to horizontal translation, have this extent.
+\end{lemma}
+\begin{proof}
+Let $(a,b)$ and $(c,d)$ be the legs, as vectors from the vertex of the right angle. Then $ac=-bd$, and none of the four numbers
+is zero. As $|b|\le k$ and $|d|\le k$, we have $|ac|\le k^2$. If $a$ and $c$ have the same sign, the extent is
+$\max(|a|,|c|)\le k^2$. If they have opposite signs, the extent is
+\[ |a|+|c|\le|ac|+1\le k^2+1, \]
+because $(|a|-1)(|c|-1)\ge0$. Equality requires $|b|=|d|=k$ and $\{|a|,|c|\}=\{1,k^2\}$, and $b=d$ because $bd=-ac>0$. The
+legs are then $(1,b)$ and $(-k^2,b)$, or $(-1,b)$ and $(k^2,b)$, with $b=\pm k$. The height of these four triangles is $k$, so
+their vertical position is determined.
+\end{proof}
+
+By Lemma~\ref{ext}, the oblique right triangles in $\mathbb{Z}\times\{0,\dots,k\}$ are finite in number up to horizontal
+translation. Let $D_k$ be this number and $E_k$ the sum of their extents.
+
+\begin{theorem}\label{main}
+Let $k\ge2$, $b_k=k(k+1)+D_k$ and $c_k=D_k-E_k$. Then
+\begin{equation}\label{q}
+T_k(n)=k(k+1)n^2+b_kn+c_k\qquad(n\ge k^2),
+\end{equation}
+while for $n=k^2-1$ the value of $T_k(n)$ is greater than the right-hand side by $4$.
+\end{theorem}
+\begin{proof}
+A right triangle with a leg parallel to an axis is determined by the vertex of the right angle, another point in its row and
+another in its column. There are $(n+1)(k+1)\cdot n\cdot k$ of them in the grid. An oblique one of extent $e$ has $n+1-e$
+horizontal translates in the grid if $e\le n+1$, and none if $e>n+1$. Hence
+\[ T_k(n)=k(k+1)n(n+1)+\sum_{e\le n+1}(n+1-e), \]
+where the sum is over the oblique right triangles, up to horizontal translation, of extent $e\le n+1$. If $n\ge k^2$, the
+condition always holds by Lemma~\ref{ext}, and the sum is $(n+1)D_k-E_k$, which gives~\eqref{q}. If $n=k^2-1$, it excludes only
+the four triangles of extent $k^2+1$, for which $n+1-e=-1$.
+\end{proof}
+
+\begin{corollary}\label{r}
+For $k\ge2$, the recurrence~\eqref{rec} holds for all $n>k^2+2$. For $n=k^2+2$ its right-hand side is greater than $T_k(n)$
+by $4$.
+\end{corollary}
+\begin{proof}
+Every quadratic polynomial satisfies~\eqref{rec}. If $n>k^2+2$, the four terms are given by~\eqref{q}. If $n=k^2+2$, only
+the last one, $T_k(k^2-1)$, is not, and it is greater by $4$.
+\end{proof}
+
+For $k=1$ the same proof applies, except that only two triangles have extent $2$, and $T_1(n)=2n^2+4n-2$ for $n\ge1$.
+
+\section{Values}
+
+By Corollary~\ref{r}, the recurrence holds for all $n>11$ if $k=3$ and for all $n>18$ if $k=4$. In the ranges stated in the
+entries it fails exactly at $n=10,11$ for $k=3$ and at $n=13,14,17,18$ for $k=4$.
+
+Table~\ref{tab} gives $b_k$ and $c_k$ for $k\le20$, obtained by listing the oblique right triangles. For $k\le14$ they are
+the coefficients found by Hardin, so his formulas are proved, with the exact ranges that he gave for $k\ge2$.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{Coefficients of the quadratic formula}\label{tab}
+\begin{tabular}{@{}rrr@{\gap}rrr@{}}
+\head{k} & \head{b_k} & \head{c_k} & \head{k} & \head{b_k} & \head{c_k} \\
+$1$ & $4$ & $-2$ & $11$ & $7\,016$ & $-105\,016$ \\
+$2$ & $26$ & $-42$ & $12$ & $9\,564$ & $-162\,094$ \\
+$3$ & $88$ & $-240$ & $13$ & $12\,572$ & $-236\,518$ \\
+$4$ & $228$ & $-930$ & $14$ & $16\,230$ & $-337\,676$ \\
+$5$ & $468$ & $-2\,478$ & $15$ & $20\,656$ & $-472\,672$ \\
+$6$ & $886$ & $-6\,080$ & $16$ & $25\,944$ & $-650\,628$ \\
+$7$ & $1\,480$ & $-12\,216$ & $17$ & $31\,908$ & $-867\,546$ \\
+$8$ & $2\,344$ & $-23\,112$ & $18$ & $38\,994$ & $-1\,150\,518$ \\
+$9$ & $3\,516$ & $-40\,434$ & $19$ & $46\,872$ & $-1\,488\,128$ \\
+$10$ & $5\,090$ & $-67\,626$ & $20$ & $56\,068$ & $-1\,915\,562$ \\
+\end{tabular}
+\end{table}
+
+We checked the count behind the table in two other ways: from the definition, with all the triples of points, for $k\le6$ and
+$n\le7$, and by the vertex of the right angle for $k\le4$ and $n\le k^2+8$. The results agree.
+
+The recurrence of Corollary~\ref{r}, its failure at $n=k^2+2$ and the existence of $b_k$ and $c_k$ with the properties of
+Theorem~\ref{main} were also verified, for every $k\ge2$, with the proof assistant Lean~4 and its library Mathlib. The formal
+proof does not cover the expressions of $b_k$ and $c_k$ in terms of $D_k$ and $E_k$, or Table~\ref{tab}.
+
+The program and the Lean files are in this deposit.
+
+\begin{thebibliography}{9}
+\bibitem[Hardin(2011a)]{t} \by{Hardin, R. H.}{2011a} Sequence A189814. \emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A189814}{oeis.org/A189814}.
+\bibitem[Hardin(2011b)]{e3} \by{Hardin, R. H.}{2011b} Sequence A189808. \emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A189808}{oeis.org/A189808}.
+\bibitem[Hardin(2011c)]{e4} \by{Hardin, R. H.}{2011c} Sequence A189809. \emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A189809}{oeis.org/A189809}.
+\bibitem[Kim(2026)]{kim} \by{Kim, M.}{2026} Exact counting of right triangles with vertices at the nodes of an $n\times n$ grid.
+Zenodo, \href{https://doi.org/10.5281/zenodo.23439957}{doi:10.5281/zenodo.23439957}.
+\bibitem[Left to Solve(2026a)]{ltsa} \by{Left to Solve}{2026a} Lean proof for A189808.
+\href{https://lefttosolve.com/p/oeis-a189808}{lefttosolve.com/p/oeis-a189808}.
+\bibitem[Left to Solve(2026b)]{ltsb} \by{Left to Solve}{2026b} Lean proof for A189809.
+\href{https://lefttosolve.com/p/oeis-a189809}{lefttosolve.com/p/oeis-a189809}.
+\bibitem[Patil(2026)]{patil} \by{Patil, D.}{2026} Correction to OEIS A189809, with proofs in Lean.
+\href{https://github.com/Volkopat/math/tree/main/corrections/oeis-a189809}{github.com/Volkopat/math}.
+\bibitem[Wu(2016)]{wu} \by{Wu, C. W.}{2016} Counting the number of isosceles triangles in rectangular regular grids.
+\href{https://arxiv.org/abs/1605.00180}{arXiv:1605.00180}.
+\end{thebibliography}
+\end{document}

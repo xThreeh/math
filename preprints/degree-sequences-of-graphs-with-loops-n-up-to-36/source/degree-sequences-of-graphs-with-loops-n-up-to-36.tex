@@ -1,0 +1,179 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Partitions of 2n that are not degree sequences of graphs with loops, n<= 36},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Partitions of $2n$ that are not degree sequences\\ of graphs with loops, $n\le 36$}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+A partition of $2n$ is loop-graphical if its parts are the vertex degrees of a graph with at most one loop at each vertex,
+where a loop adds two to the degree. We compute the number $a(n)$ of partitions of $2n$ that are not loop-graphical for
+$n\le 36$, with a criterion of Cairns and Mendan. A second method, which does not use the criterion, confirms the values.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+A partition $d=(d_1\ge d_2\ge\dots\ge d_k\ge 1)$ of $2n$ is \emph{loop-graphical} if there is a graph on $k$ vertices with
+degrees $d_1,\dots,d_k$, without multiple edges and with at most one loop at each vertex, where a loop adds two to the degree.
+For example, $3+1$ is loop-graphical, being the degrees of an edge with a loop at one end, while the partition of $4$ into a
+single part is not, since one vertex has degree at most two. It is the only such partition of $4$.
+
+Let $a(n)$ be the number of partitions of $2n$ that are not loop-graphical and $b(n)$ the number of those that are, so that
+\begin{equation}\label{sum}
+a(n)+b(n)=p(2n),
+\end{equation}
+where $p$ is the partition function. These are sequences A339655 and A339656 of the OEIS~\citep{non,yes}, both known for
+$n\le 25$. We extend them to $n\le 36$.
+
+\section{The condition}
+
+Loop-graphical partitions are characterized by an inequality similar to that of Erd\H{o}s and Gallai~\cite{eg} for simple
+graphs.
+
+\begin{theorem}[Cairns and Mendan, \citeyear{cm}]\label{cmt}
+A partition $d$ of an even number is loop-graphical if and only if, for $1\le j\le k$,
+\[ \sum_{i=1}^{j}d_i\;\le\; j(j+1)+\sum_{i=j+1}^{k}\min(d_i,j). \]
+\end{theorem}
+
+This is Theorem~1 in the first version of their preprint. The published paper~\citep{cm2} has a different title and does not
+contain it.
+
+\section{Values}
+
+We tested all the partitions of $2n$ with Theorem~\ref{cmt} for $n\le 36$. The largest case has $p(72)=5\,392\,783$
+partitions. Table~\ref{t} gives $a(n)$, and $b(n)$ follows from \eqref{sum}.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}\renewcommand{\gap}{\hspace{1.1em}}
+\caption{Partitions of $2n$ that are not loop-graphical}\label{t}
+\begin{tabular}{@{}rr@{\gap}rr@{\gap}rr@{\gap}rr@{}}
+\head{n} & \head{a(n)} & \head{n} & \head{a(n)} & \head{n} & \head{a(n)} & \head{n} & \head{a(n)} \\
+$1$ & $0$ & $10$ & $260$ & $19$ & $12\,190$ & $28$ & $260\,939$ \\
+$2$ & $1$ & $11$ & $425$ & $20$ & $17\,634$ & $29$ & $355\,903$ \\
+$3$ & $3$ & $12$ & $680$ & $21$ & $25\,306$ & $30$ & $482\,975$ \\
+$4$ & $7$ & $13$ & $1\,068$ & $22$ & $36\,011$ & $31$ & $652\,422$ \\
+$5$ & $14$ & $14$ & $1\,654$ & $23$ & $50\,902$ & $32$ & $877\,394$ \\
+$6$ & $28$ & $15$ & $2\,524$ & $24$ & $71\,441$ & $33$ & $1\,174\,986$ \\
+$7$ & $51$ & $16$ & $3\,802$ & $25$ & $99\,642$ & $34$ & $1\,567\,065$ \\
+$8$ & $91$ & $17$ & $5\,668$ & $26$ & $138\,107$ & $35$ & $2\,081\,872$ \\
+$9$ & $156$ & $18$ & $8\,350$ & $27$ & $190\,362$ & $36$ & $2\,755\,491$ \\
+\end{tabular}
+\end{table}
+
+The values with $n\le 25$ agree with those known before. For every $n\le 36$ we also counted the partitions
+without Theorem~\ref{cmt}: subtract $2$ from the degrees of the vertices that carry a loop, and test the result with the
+procedure of Havel~\cite{havel} and Hakimi~\cite{hakimi} for simple graphs. It is enough to place the loops on the vertices of
+largest degree. Indeed, let $d_u\ge d_v$, with a loop at $v$ and none at $u$. Then $u$ has two neighbors $x,y\ne v$ that are not
+neighbors of $v$, so we can move the loop to $u$ and replace the edges $ux,uy$ by $vx,vy$. The degrees do not change.
+For $n\le 7$ we used the definition alone, trying every set of distinct pairs of vertices, equal or not. All the results agree.
+
+This deposit includes the programs and the values.
+
+\begin{thebibliography}{9}
+\bibitem[Cairns and Mendan(2013)]{cm} \by{Cairns, G. \& Mendan, S.}{2013} Degree sequences for graphs with loops.
+\href{https://arxiv.org/abs/1303.2145v1}{arXiv:1303.2145v1}.
+\bibitem[Cairns and Mendan(2015)]{cm2} \by{Cairns, G. \& Mendan, S.}{2015} Symmetric bipartite graphs and graphs with loops.
+\href{https://doi.org/10.46298/dmtcs.2119}{\emph{Discrete Math. Theor. Comput. Sci.} \textbf{17}(1)}.
+\bibitem[Erd\H{o}s and Gallai(1960)]{eg} \by{Erd\H{o}s, P. \& Gallai, T.}{1960} Graphs with prescribed degrees of vertices
+(Hungarian). \href{https://users.renyi.hu/~p_erdos/1961-05.pdf}{\emph{Mat. Lapok} \textbf{11}, 264--274}.
+\bibitem[Hakimi(1962)]{hakimi} \by{Hakimi, S. L.}{1962} On realizability of a set of integers as degrees of the vertices of
+a linear graph. I. \href{https://doi.org/10.1137/0110037}{\emph{J. Soc. Indust. Appl. Math.} \textbf{10}, 496--506}.
+\bibitem[Havel(1955)]{havel} \by{Havel, V.}{1955} A remark on the existence of finite graphs (Czech).
+\href{https://doi.org/10.21136/CPM.1955.108220}{\emph{\v{C}asopis P\v{e}st. Mat.} \textbf{80}, 477--480}.
+\bibitem[Wiseman(2020a)]{non} \by{Wiseman, G.}{2020a} Sequence A339655. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A339655}{oeis.org/A339655}.
+\bibitem[Wiseman(2020b)]{yes} \by{Wiseman, G.}{2020b} Sequence A339656. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A339656}{oeis.org/A339656}.
+\end{thebibliography}
+\end{document}

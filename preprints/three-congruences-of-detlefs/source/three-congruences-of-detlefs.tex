@@ -1,0 +1,190 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Composite solutions of three congruences of Detlefs\\ for Franel numbers and binomial coefficients\\ up to ten million}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+Detlefs conjectured in 2013 that $f(n)\equiv 2$, $\binom{3n}{n}\equiv 3$ and $\binom{4n}{n}\equiv 4\pmod{n^3}$ hold, up to
+trivial cases, exactly when $n$ is prime, where $f(n)=\sum_k\binom nk^3$ is the Franel number. That primes satisfy these
+congruences is classical. We show by computation that no composite $n<10^7$ satisfies any of the three.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $f(n)=\sum_{k=0}^{n}\binom{n}{k}^3$ be the $n$-th Franel number. The first values are $f(1)=2$, $f(2)=10$, $f(3)=56$ and
+$f(4)=346$. The OEIS~\citep{oeis} has $f(n)$, $\binom{3n}n$ and $\binom{4n}n$ as sequences A000172, A005809 and
+A005810. Their entries contain the following conjectures.
+
+\begin{conjecture}[Detlefs, 2013, in \citealp{oeis}]\label{det}
+Let $n\ge 2$.
+\begin{enumerate}
+\item $f(n)\equiv 2\pmod{n^3}$ if and only if $n$ is prime.
+\item $\binom{3n}{n}\equiv 3\pmod{n^3}$ if and only if $n$ is prime and greater than $2$.
+\item $\binom{4n}{n}\equiv 4\pmod{n^3}$ if and only if $n$ is prime.
+\end{enumerate}
+\end{conjecture}
+
+For example, $f(3)-2=54$ is a multiple of $27$, while $f(4)-2=344$ is not a multiple of $64$.
+
+In one direction the statements are known. For a prime $p$ and $0<k<p$ the number $\binom pk$ is divisible by $p$, so
+$f(p)\equiv 2\pmod{p^3}$. For $p\ge 5$ the congruence $\binom{kp}{p}\equiv k\pmod{p^3}$ is a consequence of Wolstenholme's
+theorem, as explained in the survey of Me\v{s}trovi\'c~\cite{mes}. The primes $2$ and $3$ are checked by hand. What is open is
+whether a composite number can satisfy one of the congruences. The state of
+(ii) and (iii) is recorded in \citet{ltsb,ltsc}, where a reduction of (ii) leaves the case $n\ge 102$. We know of no larger published bound.
+
+\begin{theorem}\label{main}
+No composite $n<10^7$ satisfies any of the congruences in Conjecture~\ref{det}.
+\end{theorem}
+
+\section{The sieve}
+
+Write $F(n)$ for any of the functions $f(n)$, $\binom{3n}{n}$, $\binom{4n}{n}$, and $c=2,3,4$ for the corresponding constant.
+
+\begin{lemma}\label{luc}
+For every prime $p$ and every $m\ge 1$ we have $F(pm)\equiv F(m)\pmod p$. Hence, if $F(n)\equiv c\pmod{n^3}$, every prime $p$ dividing $n$
+divides $F(n/p)-c$.
+\end{lemma}
+\begin{proof}
+By Lucas' theorem $\binom{kpm}{pm}\equiv\binom{km}{m}\pmod p$. In the same way, $\binom{pm}{j}$ is divisible by $p$ unless
+$j=pi$, and then $\binom{pm}{pi}\equiv\binom mi\pmod p$, so $f(pm)\equiv f(m)\pmod p$. The rest follows modulo $p$.
+\end{proof}
+
+Applied to all the prime divisors of each composite $n<10^7$, the lemma leaves few candidates (Table~\ref{surv}).
+
+\begin{table}[H]
+\centering
+\caption{Composite $n<10^7$ that pass the sieve}\label{surv}
+\begin{tabular}{lrr}
+\emph{congruence modulo} $n^3$ & \emph{candidates} & \emph{solutions}\rule[-6pt]{0pt}{0pt} \\
+$f(n)\equiv 2$ & $788$ & $0$ \\[5pt]
+$\binom{3n}{n}\equiv 3$ & $618$ & $0$ \\[5pt]
+$\binom{4n}{n}\equiv 4$ & $614$ & $0$ \\
+\end{tabular}
+\end{table}
+
+\section{Two tests of the candidates}
+
+Let $p^v$ be the power of $p$ that divides $n$ exactly. A solution $n$ satisfies its congruence modulo $p^{3v}$ for every prime $p$
+that divides $n$. We tested all the candidates with two programs.
+
+The first one works modulo $p^e$, where $e$ is the largest exponent with $e\le 3v$ and $p^e<2^{50}$. The factors $p$ of the numerators
+and denominators are counted apart, and the rest is a running product. Every solution passes this test, and no candidate does.
+
+The second one uses integers of any size and the full modulus. It computes $\binom{3n}n$ and $\binom{4n}n$ modulo $n^3$ from their
+factorization into primes, and $f(n)$ modulo each $p^{3v}$ from half of the sum, since the terms of $k$ and $n-k$ are equal.
+Again no candidate is a solution, which proves Theorem~\ref{main}.
+
+\section{A direct check}
+
+We also evaluated the three functions from their definitions, without the sieve and with the primes included, for $2\le n\le 2500$
+in cases (ii) and (iii) and for $2\le n\le 1200$ in case (i). There the solutions are exactly those of Conjecture~\ref{det}.
+
+The computation covers only $n<10^7$. It does not prove the conjecture.
+
+This deposit includes the programs and the data.
+
+\begin{thebibliography}{9}
+\bibitem[Left to Solve(2026a)]{ltsb} \by{Left to Solve}{2026a} OEIS A005809, status of the conjecture. \href{https://lefttosolve.com/p/oeis-a005809}{lefttosolve.com/p/oeis-a005809}.
+\bibitem[Left to Solve(2026b)]{ltsc} \by{Left to Solve}{2026b} OEIS A005810, status of the conjecture. \href{https://lefttosolve.com/p/oeis-a005810}{lefttosolve.com/p/oeis-a005810}.
+\bibitem[Me\v{s}trovi\'c(2011)]{mes} \by{Me\v{s}trovi\'c, R.}{2011} Wolstenholme's theorem: its generalizations and extensions
+in the last hundred and fifty years (1862--2012). \href{https://arxiv.org/abs/1111.3057}{arXiv:1111.3057}.
+\bibitem[OEIS Foundation(2026)]{oeis} \by{OEIS Foundation}{2026} Sequences \href{https://oeis.org/A000172}{A000172},
+\href{https://oeis.org/A005809}{A005809} and \href{https://oeis.org/A005810}{A005810}. \emph{The On-Line Encyclopedia of Integer
+Sequences}, \href{https://oeis.org}{oeis.org}.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 name = "math"
 version = "0.1.0"
-defaultTargets = ["ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "ForciblyConnected"]
+defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,12 +12,64 @@ scope = "leanprover-community"
 rev = "v4.33.1"
 
 [[lean_lib]]
+name = "DerangementPowers"
+globs = ["DerangementPowers.+"]
+
+[[lean_lib]]
+name = "DetlefsCongruences"
+globs = ["DetlefsCongruences.+"]
+
+[[lean_lib]]
+name = "ZetaTails"
+globs = ["ZetaTails.+"]
+
+[[lean_lib]]
+name = "AttackingKings"
+globs = ["AttackingKings.+"]
+
+[[lean_lib]]
+name = "RightTriangles"
+globs = ["RightTriangles.+"]
+
+[[lean_lib]]
+name = "SquareWithoutZeros"
+globs = ["SquareWithoutZeros.+"]
+
+[[lean_lib]]
+name = "HamiltonianLoops"
+globs = ["HamiltonianLoops.+"]
+
+[[lean_lib]]
+name = "PartialTripleSystems"
+globs = ["PartialTripleSystems.+"]
+
+[[lean_lib]]
+name = "HamiltonianPaths"
+globs = ["HamiltonianPaths.+"]
+
+[[lean_lib]]
+name = "OneTriangle"
+globs = ["OneTriangle.+"]
+
+[[lean_lib]]
+name = "DegreesWithLoops"
+globs = ["DegreesWithLoops.+"]
+
+[[lean_lib]]
 name = "ConnectedGraphicalPartitions"
 globs = ["ConnectedGraphicalPartitions.+"]
 
 [[lean_lib]]
 name = "GraphicalPartitionsFormula"
 globs = ["GraphicalPartitionsFormula.+"]
+
+[[lean_lib]]
+name = "LoopGraphs"
+globs = ["LoopGraphs.+"]
+
+[[lean_lib]]
+name = "ForcedSplits"
+globs = ["ForcedSplits.+"]
 
 [[lean_lib]]
 name = "ForciblyConnected"

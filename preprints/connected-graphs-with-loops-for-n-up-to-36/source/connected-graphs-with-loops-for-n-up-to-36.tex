@@ -1,0 +1,245 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Partitions of 2n that are degree sequences of connected graphs with loops, for n<= 36},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Partitions of $2n$ that are degree sequences\\ of connected graphs with loops, for $n\le 36$}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+We consider graphs with at most one loop at each vertex, where a loop adds two to the degree. We prove that a partition of
+$2n$ into $k$ parts that is the degree sequence of such a graph is the degree sequence of a connected one if and only if
+$k\le n+1$ and the partition is not $2+2$. This gives a formula for the number $a(n)$ of these partitions. We compute it for
+$n\le 36$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+In this paper a \emph{graph with loops} has no multiple edges and at most one loop at each vertex, and a loop adds two to
+the degree. A partition of $2n$ is \emph{loop-graphical} if its parts are the degrees of a graph with loops, and
+\emph{connected loop-graphical} if that graph can be chosen connected. For example, $3+1$ is connected loop-graphical, being
+the degrees of an edge with a loop at one end, while $2+2$ is loop-graphical only as two separate vertices with a loop each.
+
+Let $a(n)$ be the number of connected loop-graphical partitions of $2n$, with $a(0)=1$, and $b(n)$ the number of
+loop-graphical ones. They are sequences A402385 and A339656 of the OEIS~\citep{oeisc,yes}.
+
+\section{The condition}
+
+For simple graphs the condition is the following. It is implicit in Hakimi~\cite{hakimi} and is stated in an equivalent form
+by McLaughlin~\cite{mcl}. A proof is in our earlier paper~\citep{own}.
+
+\begin{theorem}\label{simple}
+Let $d$ be the degree sequence of a simple graph with $k$ vertices and $n$ edges, without isolated vertices. Then $d$ is the
+degree sequence of a connected simple graph if and only if $k\le n+1$.
+\end{theorem}
+
+With loops there is one exception.
+
+\begin{theorem}\label{main}
+For $n\ge1$, a loop-graphical partition of $2n$ with $k$ parts is connected loop-graphical if and only if $k\le n+1$ and it is
+not $2+2$.
+\end{theorem}
+
+The library graph-tool~\citep{gt} states this condition in its documentation, but does not include a proof of it.
+
+\begin{proof}
+A connected graph on $k$ vertices has at least $k-1$ edges that are not loops, so $k\le n+1$. If two vertices of degree $2$
+are joined by an edge, neither can have a loop, and a second edge between them is not allowed. So $2+2$ is not connected
+loop-graphical.
+
+Conversely, let $d$ satisfy the condition and choose a graph with loops, with degrees $d$ and as few components as possible.
+Suppose it is disconnected. If it has no loops, Theorem~\ref{simple} gives a connected graph with degrees $d$, a
+contradiction. So at least one vertex of the graph has a loop.
+
+Let $z$ be a vertex with a loop and $ab$ an edge in another component. Replace the loop at $z$ and the edge $ab$ by the edges
+$za$ and $zb$ (Fig.~\ref{f}). No degree changes and no edge is repeated. Every vertex of the component of $ab$ is still joined
+to $a$ or to $b$, so the two components become one, a contradiction. Hence every edge that is not a loop lies in the component
+of $z$, for every vertex $z$ with a loop.
+
+Take such a vertex $z$ and another component. It contains no edge other than loops, so it is a single vertex $w$, which has a
+loop because its degree is positive. Then every edge that is not a loop lies in the component of $w$, which has none. So the
+graph consists of $k$ separate vertices with a loop each, and $d$ has all its parts equal to $2$. Since $k\ge2$ and $d$ is not
+$2+2$, we have $k\ge3$, and a cycle of length $k$ is connected with degrees $d$, a contradiction.
+\end{proof}
+
+\begin{together}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.9]
+\draw (0,.3) circle (.3);
+\draw (1.3,.55)--(1.3,-.55);
+\foreach \p in {(0,0),(1.3,.55),(1.3,-.55),(4.1,0),(5.4,.55),(5.4,-.55)} \fill \p circle (2pt);
+\draw (5.4,.55)--(4.1,0)--(5.4,-.55);
+\draw[->] (2.2,0)--(3.2,0);
+\node[below] at (0,-.05) {$z$}; \node[right] at (1.3,.55) {$a$}; \node[right] at (1.3,-.55) {$b$};
+\node[below] at (4.1,-.05) {$z$}; \node[right] at (5.4,.55) {$a$}; \node[right] at (5.4,-.55) {$b$};
+\end{tikzpicture}
+\caption{The loop at $z$ and the edge $ab$ are replaced.}\label{f}
+\end{figure}
+\end{together}
+
+\begin{corollary}\label{c}
+For $n\ge3$,
+\begin{equation}\label{id}
+a(n)=b(n)-\sum_{r=0}^{n-2}p(r),
+\end{equation}
+where $p$ is the partition function.
+\end{corollary}
+\begin{proof}
+For $n\ge3$ the partition $2+2$ does not occur, so $b(n)-a(n)$ counts the loop-graphical partitions of $2n$ with at least $n+2$
+parts. By our earlier paper~\citep{own}, all the partitions of $2n$ with so many parts are the degrees of a forest, and their number is
+the sum in~\eqref{id}. Frank, Savage and Sellers~\cite{fss} had counted all the partitions of $2n$ that are the degrees of a forest.
+\end{proof}
+
+For example, $15$ partitions of $8$ are loop-graphical. Four of them have at least six parts: $3+1+1+1+1+1$, $2+2+1+1+1+1$,
+$2+1+1+1+1+1+1$ and $1+1+1+1+1+1+1+1$. This is the sum $p(0)+p(1)+p(2)=4$ of~\eqref{id}, so $a(4)=11$. The other eleven are $4+3+1$, $4+2+2$, $3+3+2$, $5+1+1+1$,
+$4+2+1+1$, $3+3+1+1$, $3+2+2+1$, $2+2+2+2$, $4+1+1+1+1$, $3+2+1+1+1$ and $2+2+2+1+1$. Each one is the degree sequence of a
+connected graph with loops. The first six are not degree sequences of simple graphs.
+
+\section{Values}
+
+We tested the partitions of $2n$ into at most $n+1$ parts for $n\le36$, with the inequality of Cairns and Mendan~\cite{cm} for
+loop-graphical partitions, and counted them with Theorem~\ref{main} (Table~\ref{t}).
+
+A second count, for the same $n$, does not use the inequality or Theorem~\ref{main}. It subtracts $2$ from the degrees of the
+vertices that carry a loop, tests what is left with the procedure of Havel~\cite{havel} and Hakimi~\cite{hakimi}, and requires
+positive degrees and enough edges for Theorem~\ref{simple}. For $n\le6$ we also searched all the graphs with loops with the
+given degrees for a connected one. All the results agree.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}\renewcommand{\gap}{\hspace{1.1em}}
+\caption{Connected loop-graphical partitions of $2n$}\label{t}
+\begin{tabular}{@{}rr@{\gap}rr@{\gap}rr@{\gap}rr@{}}
+\head{n} & \head{a(n)} & \head{n} & \head{a(n)} & \head{n} & \head{a(n)} & \head{n} & \head{a(n)} \\
+$1$ & $2$ & $10$ & $300$ & $19$ & $12\,613$ & $28$ & $254\,152$ \\
+$2$ & $2$ & $11$ & $480$ & $20$ & $18\,107$ & $29$ & $344\,575$ \\
+$3$ & $6$ & $12$ & $756$ & $21$ & $25\,781$ & $30$ & $465\,032$ \\
+$4$ & $11$ & $13$ & $1\,173$ & $22$ & $36\,450$ & $31$ & $624\,709$ \\
+$5$ & $21$ & $14$ & $1\,792$ & $23$ & $51\,150$ & $32$ & $835\,607$ \\
+$6$ & $37$ & $15$ & $2\,707$ & $24$ & $71\,324$ & $33$ & $1\,113\,063$ \\
+$7$ & $65$ & $16$ & $4\,039$ & $25$ & $98\,821$ & $34$ & $1\,476\,850$ \\
+$8$ & $110$ & $17$ & $5\,958$ & $26$ & $136\,144$ & $35$ & $1\,952\,133$ \\
+$9$ & $184$ & $18$ & $8\,712$ & $27$ & $186\,497$ & $36$ & $2\,571\,019$ \\
+\end{tabular}
+\end{table}
+
+Theorem~\ref{main} and Corollary~\ref{c} were also verified with the proof assistant Lean~4 and its library Mathlib. The formal
+proof does not cover the inequality of Cairns and Mendan or the computed values.
+
+This deposit includes the programs, the values and the Lean files.
+
+\begin{thebibliography}{9}
+\bibitem[Cairns and Mendan(2013)]{cm} \by{Cairns, G. \& Mendan, S.}{2013} Degree sequences for graphs with loops.
+\href{https://arxiv.org/abs/1303.2145v1}{arXiv:1303.2145v1}.
+\bibitem[Ceballos Rastello(2026a)]{own} \by{Ceballos Rastello, F.}{2026a} A formula for connected graphical partitions
+and 68 corrected values of the number of graphical partitions. \href{https://doi.org/10.5281/zenodo.25543953}{\emph{Zenodo}, record 25543953}.
+\bibitem[Ceballos Rastello(2026b)]{oeisc} \by{Ceballos Rastello, F.}{2026b} Number of connected loop-graphical partitions of $2n$. Sequence A402385. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A402385}{oeis.org/A402385}.
+\bibitem[Frank, Savage and Sellers(2002)]{fss} \by{Frank, D. A., Savage, C. D. \& Sellers, J. A.}{2002} On the number of
+graphical forest partitions.
+\href{https://combinatorialpress.com/ars-articles/volume-065-ars-articles/on-the-number-of-graphical-forest-partitions/}{\emph{Ars
+Combin.} \textbf{65}, 33--37}.
+\bibitem[Hakimi(1962)]{hakimi} \by{Hakimi, S. L.}{1962} On realizability of a set of integers as degrees of the vertices of
+a linear graph. I. \href{https://doi.org/10.1137/0110037}{\emph{J. Soc. Indust. Appl. Math.} \textbf{10}, 496--506}.
+\bibitem[Havel(1955)]{havel} \by{Havel, V.}{1955} A remark on the existence of finite graphs (Czech).
+\href{https://doi.org/10.21136/CPM.1955.108220}{\emph{\v{C}asopis P\v{e}st. Mat.} \textbf{80}, 477--480}.
+\bibitem[McLaughlin(2015)]{mcl} \by{McLaughlin, J.}{2015} On connected degree sequences.
+\href{https://arxiv.org/abs/1511.09321}{arXiv:1511.09321}.
+\bibitem[Peixoto(2014)]{gt} \by{Peixoto, T. P.}{2014} The graph-tool python library.
+\href{https://doi.org/10.6084/m9.figshare.1164194}{\emph{figshare}}. Function
+\href{https://graph-tool.skewed.de/static/docs/stable/autosummary/graph_tool.generation.realize_degree_sequence.html}{realize\_degree\_sequence},
+documentation of release 4.6, read in December 2026.
+\bibitem[Wiseman(2020)]{yes} \by{Wiseman, G.}{2020} Sequence A339656. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A339656}{oeis.org/A339656}.
+\end{thebibliography}
+\end{document}

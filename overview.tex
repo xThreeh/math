@@ -13,17 +13,14 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \renewcommand{\labelenumi}{\upshape(\roman{enumi})}
-% a proof ends with its last sentence, without a square, as in Hakimi (1962) and Erdos and Richmond (1993)
 \renewcommand{\qed}{}
 \raggedbottom
 \raggedcolumns
 \urlstyle{same}
 \emergencystretch=1.5em
 \frenchspacing
-% nothing is cut at the foot of a column: no footnotes, no single lines, and a figure stays with the text that explains it
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
 \newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
-% the text: letter, line and spacing of Ranganathan (1966), in the same proportion to the page
 \makeatletter
 \DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
 \DeclareMathSizes{9.5}{9.5}{7}{5.2}
@@ -37,13 +34,10 @@
 \setlength{\parindent}{1em}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
-% Computer Modern with the weight of print, as in Erdos and Richmond (1993): every letter gets a hairline outline, except inside drawings
 \newcommand{\ink}{.24}
 \AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
 \AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
 
-% the title: capitals of Century Schoolbook with a thicker outline, as in Hakimi (1962), in the same proportion to the page;
-% the name, and the place with the date, in the thin Modern roman of the same page
 \DeclareMathVersion{title}
 \DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
 \SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
@@ -62,7 +56,6 @@
 \newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
 \newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
 
-% title, author, place, date and abstract across the page; then two columns, which end at the same height on the last page
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
 \let\abstract\relax\let\endabstract\relax
@@ -71,7 +64,6 @@
   \begin{center}\settitle{\@title}\vspace{13pt}
   \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
-% the abstract takes the width nearest to .86 of the page, from .65 to .96, whose last line is nearly full
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
   \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
@@ -84,16 +76,13 @@
 \titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
 \titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
 
-% open tables with the title above; figures with the title below
 \renewcommand{\figurename}{Fig.}
 \captionsetup{labelsep=period,labelfont=rm,font=small}
 \captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
 \newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
 \newcommand{\gap}{\hspace{1.4em}}
 
-% references by author and year: Hakimi~\cite{x} gives Hakimi (1962), \citep{x} gives (Hakimi, 1962)
 \let\cite\citeyearpar
-% the heading of the references stays with the first one
 \makeatletter
 \renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
 \makeatother
@@ -104,8 +93,24 @@
 \begin{document}
 \begin{center}\settitle{Mathematics manuscript collection}\vspace{13pt}
 \setauthor{Franco Ceballos Rastello}\vspace{3pt}{\dateface Santiago, Chile, December 23, 2026\par}\end{center}
+\section*{Number theory}
+\noindent\textbf{\boldmath 1. Sun's conjecture on perfect powers among the first hundred thousand derangement numbers.} The fourth derangement number, $9$, is the only perfect power in the range, by two methods. \emph{Verification of a conjecture in a finite range.}\par\smallskip
+\noindent\textbf{\boldmath 2. Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million.} The converses conjectured by Detlefs have no counterexample below $10^7$. \emph{Verification of three conjectures in a finite range.}\par\smallskip
+\noindent\textbf{\boldmath 3. Recurrences for the integer part of the reciprocal tails of $\zeta(4)$ and $\zeta(5)$.} The published recurrence fails for every $n\ge 8$. The right one differs in one coefficient and follows from a closed form of Sahu. \emph{Correction of a published recurrence.}\par\smallskip
+\section*{Enumeration on lattices and matrices}
+\noindent\textbf{\boldmath 4. Kings with up to 4 attacking pairs on boards up to $16\times 16$.} The values for $10\le n\le 16$ of three sequences, by two transfer-matrix programs. \emph{New terms of three sequences.}\par\smallskip
+\noindent\textbf{\boldmath 5. Recurrence for right triangles in lattice grids of fixed width.} The recurrences hold from $n=12$ and $n=19$, and not from the published indices. \emph{Correction of two published ranges.}\par\smallskip
+\noindent\textbf{\boldmath 6. The number of $7\times 7$ binary matrices whose square has no zero entry.} The number is $32\,246\,907\,334\,993$. It was known up to $6\times 6$. \emph{New term of a sequence.}\par\smallskip
+\section*{Graphs and hypergraphs}
+\noindent\textbf{\boldmath 7. Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices.} Both numbers follow from the number of Hamiltonian simple graphs. \emph{New terms of two sequences.}\par\smallskip
+\noindent\textbf{\boldmath 8. Partial triple systems without isolated points on up to 13 points.} The values for $10\le n\le 13$, by two programs that remove the points in different orders. \emph{New terms of a sequence.}\par\smallskip
+\noindent\textbf{\boldmath 9. Labeled digraphs without a Hamiltonian path on up to 7 vertices.} The values for $5\le n\le 7$, by complementation and by adding one vertex at a time. \emph{New terms of a sequence.}\par\smallskip
+\noindent\textbf{\boldmath 10. Labeled graphs with exactly one triangle on up to 14 vertices.} The values for $11\le n\le 14$, from the graphs without isolated vertices. \emph{New terms of a sequence.}\par\smallskip
 \section*{Degree sequences}
-\noindent\textbf{\boldmath 1. Connected graphical partitions of $2n$ for $n\le 36$.} The values for $9\le n\le 36$, published in the OEIS. \emph{New terms of a sequence.}\par\smallskip
-\noindent\textbf{\boldmath 2. A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions.} All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected. \emph{Formula, new terms and correction of a table.}\par\smallskip
-\noindent\textbf{\boldmath 3. Almost no graphical partition is forcibly connected.} The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis. \emph{Proof of a conjecture.}\par\smallskip
+\noindent\textbf{\boldmath 11. Partitions of $2n$ that are not degree sequences of graphs with loops, $n\le 36$.} The values for $26\le n\le 36$, by two methods. \emph{New terms of a sequence.}\par\smallskip
+\noindent\textbf{\boldmath 12. Connected graphical partitions of $2n$ for $n\le 36$.} The values for $9\le n\le 36$, published in the OEIS. \emph{New terms of a sequence.}\par\smallskip
+\noindent\textbf{\boldmath 13. A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions.} All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected. \emph{Formula, new terms and correction of a table.}\par\smallskip
+\noindent\textbf{\boldmath 14. Partitions of $2n$ that are degree sequences of connected graphs with loops, for $n\le 36$.} A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4. \emph{Theorem, formula and new sequence.}\par\smallskip
+\noindent\textbf{\boldmath 15. Forcibly connected partitions of $2n$ for $n\le 40$.} The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$. \emph{New sequence.}\par\smallskip
+\noindent\textbf{\boldmath 16. Almost no graphical partition is forcibly connected.} The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis. \emph{Proof of a conjecture.}\par\smallskip
 \end{document}
