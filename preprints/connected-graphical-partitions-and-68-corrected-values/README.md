@@ -18,11 +18,11 @@ python tools/math_graphical_dp.py 1720
 python tools/math_barnes_savage.py 1170 g_mod_p.json
 ```
 
-With Lean 4, from [`verification/lean/`](verification/lean/):
+The proof in Lean 4 is [`GraphicalPartitions`](../../lean/GraphicalPartitions/). To check it, from [`lean/`](../../lean/):
 
 ```sh
 lake exe cache get
-lake build
+lake build GraphicalPartitions
 ```
 
 The source of the paper is [`connected-graphical-partitions-and-68-corrected-values.tex`](source/connected-graphical-partitions-and-68-corrected-values.tex).

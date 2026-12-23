@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "forciblyConnected",
+ "name": "math",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

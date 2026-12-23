@@ -18,11 +18,11 @@ With Python 3, from [`verification/`](verification/):
 python verify.py 36
 ```
 
-With Lean 4, from [`verification/lean/`](verification/lean/):
+The proof in Lean 4 is [`GraphicalPartitions`](../../lean/GraphicalPartitions/). To check it, from [`lean/`](../../lean/):
 
 ```sh
 lake exe cache get
-lake build
+lake build GraphicalPartitions
 ```
 
 The source of the paper is [`connected-graphical-partitions-of-2n-for-n-up-to-36.tex`](source/connected-graphical-partitions-of-2n-for-n-up-to-36.tex).
