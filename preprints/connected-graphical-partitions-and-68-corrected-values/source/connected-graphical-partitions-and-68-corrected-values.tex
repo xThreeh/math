@@ -221,7 +221,13 @@ $400$ & $1\,884\,120\,829\,550\,719\,632\,424\,496\,453$ & $5.2\cdot10^{-8}$ \\
 \end{tabular}
 \end{table}
 
-This deposit includes the programs and the data.
+\section{Formal verification}
+
+Theorems~\ref{main} and~\ref{hak} and Lemma~\ref{forest} were also verified, for $n\ge1$, with the proof assistant Lean~4 and
+its library Mathlib. The formal proof takes no result from the literature as a hypothesis. It does not cover
+Corollary~\ref{rate} or the computed values.
+
+This deposit includes the programs, the data and the Lean files.
 
 \begin{thebibliography}{99}
 \bibitem[Barnes and Savage(1995)]{bs} \by{Barnes, T. M. \& Savage, C. D.}{1995} A recurrence for counting graphical

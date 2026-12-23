@@ -1,0 +1,3 @@
+import GraphicalPartitions.Basic
+import GraphicalPartitions.Connected
+import GraphicalPartitions.Axioms
