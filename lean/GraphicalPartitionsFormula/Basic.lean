@@ -12,7 +12,7 @@ partitions of `j` (subtract one from every part and drop the zeros).
 
 open Finset
 
-namespace GraphicalPartitions
+namespace GraphicalPartitionsFormula
 
 /-- Subtract one from every part and drop the zeros. -/
 def down {j k : ℕ} (p : Nat.Partition (j + k)) (hp : p.parts.card = k) : Nat.Partition j where
@@ -202,4 +202,4 @@ theorem card_many_parts (n : ℕ) :
   · intro k _
     rfl
 
-end GraphicalPartitions
+end GraphicalPartitionsFormula

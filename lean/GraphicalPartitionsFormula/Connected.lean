@@ -1,4 +1,4 @@
-import GraphicalPartitions.Basic
+import GraphicalPartitionsFormula.Basic
 
 /-!
 # Connected graphical partitions
@@ -17,7 +17,7 @@ the literature:
 
 open Finset SimpleGraph
 
-namespace GraphicalPartitions
+namespace GraphicalPartitionsFormula
 
 /-- The multiset of the degrees of a graph. -/
 noncomputable def degs {V : Type} [Fintype V] (G : SimpleGraph V) : Multiset ℕ :=
@@ -421,4 +421,4 @@ theorem card_graphical (n : ℕ) (hn : 1 ≤ n) :
     have := (connGraphical_iff hn p (let ⟨G, hG, _⟩ := hp; ⟨G, hG⟩)).1 hp
     omega
 
-end GraphicalPartitions
+end GraphicalPartitionsFormula

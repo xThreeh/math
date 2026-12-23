@@ -8,14 +8,26 @@ lake exe cache get
 lake build
 ```
 
+Each manuscript with a Lean proof has its own library, and no library imports another.
 `lake build` followed by the name of a library checks only that one.
 
-## `GraphicalPartitions`
+## `ConnectedGraphicalPartitions`
 
-Used in:
+Proof for [Connected graphical partitions of 2*n* for *n* ≤ 36](../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md).
 
-- [Connected graphical partitions of 2*n* for *n* ≤ 36](../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md)
-- [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](../preprints/connected-graphical-partitions-and-68-corrected-values/README.md)
+The build prints the axioms of the final theorem, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+| Theorem | Statement |
+|---|---|
+| `connGraphical_iff` | For `n ≥ 1`, a graphical partition of `2n` is connected graphical if and only if it has at most `n + 1` parts |
+
+`Criterion.lean` has the definitions and the proof. The Erdős–Gallai criterion and the computed values
+are not part of it.
+
+## `GraphicalPartitionsFormula`
+
+Proof for [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](../preprints/connected-graphical-partitions-and-68-corrected-values/README.md).
 
 The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
