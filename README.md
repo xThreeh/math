@@ -12,7 +12,8 @@ Mathematical results by Franco Ceballos Rastello, with the programs needed to ch
 
 ## Verification
 
-Each manuscript directory states how to reproduce its numbers. The [Lean page](lean/README.md) states
+Each manuscript directory states how to reproduce its numbers.
+The [Lean page](lean/README.md) states
 which theorems are checked and which published results they assume.
 
 ## Versions and citations
