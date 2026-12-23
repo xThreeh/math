@@ -8,6 +8,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 - [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf)
 - [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf)
+- [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf)
 
 ## December 22, 2026
 

@@ -1,0 +1,223 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Almost no graphical partition is forcibly connected},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+% a proof ends with its last sentence, without a square, as in Hakimi (1962) and Erdos and Richmond (1993)
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+% nothing is cut at the foot of a column: no footnotes, no single lines, and a figure stays with the text that explains it
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+% the text: letter, line and spacing of Ranganathan (1966), in the same proportion to the page
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% Computer Modern with the weight of print, as in Erdos and Richmond (1993): every letter gets a hairline outline, except inside drawings
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+% the title: capitals of Century Schoolbook with a thicker outline, as in Hakimi (1962), in the same proportion to the page;
+% the name, and the place with the date, in the thin Modern roman of the same page
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+% title, author, place, date and abstract across the page; then two columns, which end at the same height on the last page
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+% the abstract takes the width nearest to .86 of the page, from .65 to .96, whose last line is nearly full
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+% open tables with the title above; figures with the title below
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+% references by author and year: Hakimi~\cite{x} gives Hakimi (1962), \citep{x} gives (Hakimi, 1962)
+\let\cite\citeyearpar
+% the heading of the references stays with the first one
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Almost no graphical partition is forcibly connected}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+\providecommand{\keywords}[1]{}
+\keywords{graphical partitions, integer partitions, degree sequences, forcibly connected, asymptotic enumeration}
+
+\begin{document}
+\begin{abstract}
+A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ edges and no isolated vertices. It is forcibly connected if every graph with those degrees is connected. Wang conjectured in 2018 that the proportion of forcibly connected partitions among the graphical partitions of $2n$ tends to $0$. I prove this, with the rate $O(\log n/\sqrt n)$. The proof also shows that the numbers of graphical partitions of $2n-2$ and of $2n$ are asymptotically equal.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $A(n)$ be the number of graphical partitions of $2n$ (sequence A000569) and let $F(n)$ be the number of those that are forcibly connected. Wang~\cite[][Section~4.3]{Wan18} conjectured that $F(n)/A(n)\to0$. He also conjectured that this ratio decreases for $n\ge5$, which is not treated here.
+
+\begin{theorem}\label{thm:main}
+For some constant $C$ and all $n\ge2$,
+\[
+F(n)\;\le\;A(n)-A(n-1)\;\le\;C\,\frac{\log n}{\sqrt n}\,A(n).
+\]
+Hence $F(n)/A(n)\to0$ and $A(n-1)/A(n)\to1$.
+\end{theorem}
+
+The first inequality is short. If $d$ is a graphical partition of $2n-2$ and $n\ge2$, then $d\cup\{1,1\}$ is realized by a realization of $d$ together with a disjoint edge, so it is graphical and not forcibly connected. The map $d\mapsto d\cup\{1,1\}$ is injective, hence $F(n)\le A(n)-A(n-1)$. The rest of the note proves the second inequality of Theorem~\ref{thm:main}.
+
+\section{Slacks and critical partitions}
+Write $\lambda=(\lambda_1\ge\lambda_2\ge\cdots)$ for a partition, with $\lambda_i=0$ beyond its last part, $\lambda'$ for its conjugate and $D=D(\lambda)=\#\{i:\lambda_i\ge i\}$ for the side of its Durfee square. Put
+\[
+S_i(\lambda)=\sum_{k=1}^{i}(\lambda'_k-\lambda_k-1),\qquad 1\le i\le D .
+\]
+By the Nash-Williams form of the Erd\H{o}s--Gallai theorem \citep[see][]{RA95}, a partition of an even number is graphical if and only if $S_i(\lambda)\ge0$ for all $i\le D$.
+
+Call a graphical partition $\lambda$ of $2n$ \emph{critical} if it is not of the form $d\cup\{1,1\}$ with $d$ graphical. For $n\ge2$ there are exactly $A(n)-A(n-1)$ critical partitions. A critical partition with $D\ge2$ is of one of two types.
+\begin{enumerate}\renewcommand{\labelenumi}{\upshape(\Roman{enumi})}
+\item It has at most one part equal to $1$.
+\item It has at least two parts equal to $1$, and $\min_iS_i(\lambda)\in\{0,1\}$.
+\end{enumerate}
+Indeed, deleting two parts equal to $1$ lowers $\lambda'_1$ by $2$ and changes nothing else in rows or columns $1,\dots,D$, because $\lambda_D\ge D\ge2$. So $D$ is unchanged and every $S_i$ drops by exactly $2$, and the result fails to be graphical exactly when some $S_i\le1$.
+
+\section{The injections}
+For integers $j\ge1$ and $t\ge1$ let $\varphi_{j,t}(\lambda)$ be obtained from $\lambda$ by replacing $\lambda_j$ with $\lambda_j-2t$ and adding $2t$ new parts equal to $1$.
+
+\begin{lemma}\label{lem:inj}
+Let $\lambda$ be a graphical partition of $2n$, let $j$ and $t$ be integers with $1\le j<D(\lambda)$ and $1\le t\le\frac12(\lambda_j-\lambda_{j+1})$. Then $\mu=\varphi_{j,t}(\lambda)$ is a graphical partition of $2n$. For fixed $j$, the map $(\lambda,t)\mapsto\varphi_{j,t}(\lambda)$ is injective on the pairs with $\lambda$ critical of type \emph{(I)}, and also on the pairs with $\lambda$ critical of type \emph{(II)}.
+\end{lemma}
+\begin{proof}
+The size does not change, and $\lambda_j-2t\ge\lambda_{j+1}$, so the rows stay in order. Since $j<D$ we have $\lambda_{j+1}\ge D\ge j+1$. Hence $D(\mu)=D(\lambda)=D$, and the cells removed from row $j$ lie in columns with index larger than $\lambda_{j+1}\ge D$. Of the columns $1,\dots,D$ only the first changes, and it grows by $2t$. So
+\begin{equation}\label{eq:shift}
+S_i(\mu)=S_i(\lambda)+2t+2t\,[\,i\ge j\,],\quad 1\le i\le D ,
+\end{equation}
+which is nonnegative, so $\mu$ is graphical.
+
+Given $j$, $t$ and $\mu$, the partition $\lambda$ is recovered by deleting $2t$ ones and adding $2t$ to row $j$. It remains to see that $\mu$ determines $t$. In type (I), $\lambda$ has $0$ or $1$ parts equal to $1$, and $\lambda_{j}-2t\ge\lambda_{j+1}\ge2$, so $\mu$ has $2t$ or $2t+1$ of them; this fixes $t$. In type (II), by~\eqref{eq:shift}, $t$ satisfies
+\[
+\min_{1\le i\le D}\bigl(S_i(\mu)-2t-2t\,[\,i\ge j\,]\bigr)\in\{0,1\}.
+\]
+The left side is a function of $t$ that decreases by at least $2$ when $t$ increases by $1$, so $t$ is unique.
+\end{proof}
+
+\begin{corollary}\label{cor:weight}
+Let $J\ge1$ be an integer and let $\mathcal C_J$ be the set of critical partitions of $2n$ with $D>J$. Then
+\[
+\sum_{\lambda\in\mathcal C_J}W_J(\lambda)\le 2J\,A(n),
+\]
+where $W_J(\lambda)=\sum_{j=1}^{J}\bigl\lfloor\tfrac12(\lambda_j-\lambda_{j+1})\bigr\rfloor$.
+\end{corollary}
+\begin{proof}
+For each $j\le J$ and each of the two types, the pairs $(\lambda,t)$ inject into the $A(n)$ graphical partitions.
+\end{proof}
+
+\section{Few partitions have small gaps}
+Let $N=2n$, let $p(N)$ be the number of partitions of $N$, and set $\alpha=\pi/\sqrt{6N}$ and $x=e^{-\alpha}$. All constants below are absolute.
+
+\begin{lemma}\label{lem:boltz}
+Give each partition $\lambda$ the probability $P_x(\lambda)=x^{|\lambda|}\prod_{k\ge1}(1-x^k)$. Then the number of partitions of $N$ in any set $E$ of partitions is at most $C_1N^{5/4}P_x(E)\,A(n)$.
+\end{lemma}
+\begin{proof}
+The number of partitions of $N$ in $E$ is at most ${P_x(E)\,x^{-N}\prod_k(1-x^k)^{-1}}$. By the Hardy--Ramanujan formula $p(N)\sim e^{\pi\sqrt{2N/3}}/(4\sqrt3N)$ and
+\[
+\log\prod_{k\ge1}(1-e^{-k\alpha})^{-1}=\frac{\pi^2}{6\alpha}+\frac12\log\frac{\alpha}{2\pi}+O(\alpha),
+\]
+we get $p(N)\,x^N\prod_k(1-x^k)\sim c\,N^{-3/4}$ with $c>0$. So $E$ contains at most $C\,N^{3/4}P_x(E)\,p(N)$ partitions of $N$. Finally $A(n)\ge p(N)-p(N-1)\ge c'p(N)/\sqrt N$, where the first inequality is due to Erd\H{o}s and Richmond~\cite{ER93}, see also \citet{RA95}, and the second follows from the estimate ${p(N)-p(N-1)\sim\frac{\pi}{\sqrt{6N}}\,p(N)}$ \citep[p.~59]{ER93}, which needs more than the leading term of $p(N)$.
+\end{proof}
+
+\begin{lemma}\label{lem:gaps}
+Let $J=\lceil3\log N\rceil$ and $s=1/(2\alpha)$. The number of partitions $\lambda$ of $N$ with $\lambda_1-\lambda_{J+1}\le s$ is $O(N^{-1})\,A(n)$, and so is the number of partitions $\lambda$ of $N$ with $D(\lambda)\le J$.
+\end{lemma}
+\begin{proof}
+The number $m_j=\lambda_j-\lambda_{j+1}$ is the multiplicity of the part $j$ in $\lambda'$, and conjugation permutes the partitions of $N$. So we may count the partitions of $N$ in which the multiplicities satisfy $m_1+\dots+m_J\le s$. Under $P_x$ the $m_j$ are independent with $P_x(m_j\ge r)=x^{jr}$. By Markov's inequality applied to $x^{J(m_1+\cdots+m_J)}$,
+\[
+P_x(m_1+\dots+m_J\le s)\le x^{-Js}\prod_{j=1}^{J}\frac{1-x^j}{1-x^{j+J}} .
+\]
+Here $x^{-Js}=e^{J/2}$. Let $N$ be large enough that $\alpha J<1$. From $u-u^2/2\le1-e^{-u}\le u$ for $u\ge0$, each factor is at most $\frac{j}{j+J}(1-\alpha J)^{-1}$, and since $\alpha J^2\to0$ the product is at most $2\binom{2J}{J}^{-1}\le2(2J+1)4^{-J}$ for large $N$. The probability is at most $2(2J+1)(\sqrt e/4)^J=O(N^{-5/2})$, because $3\log(4/\sqrt e)>2.65$. Now use Lemma~\ref{lem:boltz}.
+
+A partition with Durfee square of side $D$ is determined by $D$ and by two partitions with at most $D$ parts, each part at most $N$. So at most ${(J+1)(N+1)^{2J}}=e^{O(\log^2N)}$ partitions of $N$ have $D\le J$, while $A(n)\ge c'p(N)/\sqrt N=e^{(\pi\sqrt{2/3}+o(1))\sqrt N}$.
+\end{proof}
+
+\section{End of the proof}
+Take $J$ and $s$ as in Lemma~\ref{lem:gaps}. All but $O(N^{-1})A(n)$ of the critical partitions of $N=2n$ have $D>J$ and $\lambda_1-\lambda_{J+1}>s$, so ${W_J(\lambda)\ge(\lambda_1-\lambda_{J+1}-J)/2}\ge(s-J)/2\ge s/4$ for large $n$, since $J=o(s)$. By Corollary~\ref{cor:weight} there are at most $8JA(n)/s=16\alpha J\,A(n)$ of these. Therefore
+\[
+\begin{split}A(n)-A(n-1)&\le\bigl(16\alpha J+O(N^{-1})\bigr)A(n)\\&=O\!\left(\frac{\log n}{\sqrt n}\right)A(n)\end{split}
+\]
+for large $n$, and the constant can be enlarged to cover the remaining $n\ge2$.
+
+\section{Computer checks}
+The combinatorial steps were also checked by exhaustive enumeration for $2\le n\le24$: the criterion $S_i\ge0$ against the Erd\H{o}s--Gallai inequalities, the number of critical partitions, their two types, and Lemma~\ref{lem:inj}. For $n=24$ there are $54996$ graphical partitions, $15529$ of them critical, and the $31633$ triples $(\lambda,j,t)$ give no collision. Without the hypothesis that $\lambda$ is critical, the same program finds $42614$ collisions. The program accompanies this note.
+
+Theorem~\ref{thm:main} was also verified with the proof assistant Lean~4 and its library Mathlib. The four results quoted from the literature enter there as hypotheses: the Nash-Williams criterion, the Hardy--Ramanujan formula, the estimate for $p(N)-p(N-1)$ and the inequality $A(n)\ge p(N)-p(N-1)$. The first inequality of the theorem uses none of them. In Section~4 the formal proof needs only the bound $\prod_k(1-x^k)^{-1}\le e^{\pi^2/(6\alpha)}$. The Lean files accompany this note.
+
+The logarithm may not be needed. With the values of $A(n)$ in A000569, $\sqrt n\,\bigl(1-A(n-1)/A(n)\bigr)$ is $1.49$, $1.58$, $1.64$, $1.69$ and $1.73$ for $n=50$, $100$, $200$, $400$ and $860$. It still grows slowly in this range, so this does not settle the question.
+
+\begin{thebibliography}{99}
+\bibitem[Erd\H{o}s and Richmond(1993)]{ER93} \by{Erd\H{o}s, P., Richmond, L. B.}{1993} On graphical partitions. \emph{Combinatorica} 13, 57--63.\newline \href{https://doi.org/10.1007/BF01202789}{doi:10.1007/BF01202789}
+\bibitem[Rousseau and Ali(1995)]{RA95} \by{Rousseau, C. C., Ali, F.}{1995} A note on graphical partitions. \emph{J. Combin. Theory Ser. B} 64, 314--318.\newline \href{https://doi.org/10.1006/jctb.1995.1038}{doi:10.1006/jctb.1995.1038}
+\bibitem[Wang(2018)]{Wan18} \by{Wang, K.}{2018} An efficient algorithm to test forcibly-\hspace{0pt}connectedness of graphical degree sequences. \emph{Theory Appl. Graphs} 5(2), Article 2.\newline \href{https://doi.org/10.20429/tag.2018.050202}{doi:10.20429/tag.2018.050202}
+\end{thebibliography}
+\end{document}
