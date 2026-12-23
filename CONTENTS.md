@@ -1,9 +1,7 @@
 # Mathematics manuscript collection
 
-[**Read the overview PDF**](overview.pdf).
+**1 manuscript in 1 subject.**
 
-## Manuscript map
+## Degree sequences
 
-**001. [Connected graphical partitions](preprints/Connected-graphical-partitions-December-22-2026/paper.pdf).** The number of partitions of 2*n* whose parts are the
-vertex degrees of a connected simple graph, computed for *n* ≤ 36. Terms *n* = 9 to 36 are published in
-[OEIS A320921](https://oeis.org/A320921). ([details](preprints/Connected-graphical-partitions-December-22-2026/README.md))
+**001. [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf).** The values for $9\le n\le 36$, published in the OEIS. *New terms of a sequence.* ([details and verification](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md))

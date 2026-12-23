@@ -1,7 +1,15 @@
 # History
 
+Corrected manuscripts keep their earlier versions, linked from this page. A withdrawn manuscript keeps its directory, with a README that explains the gap.
+
+## December 23, 2026
+
+**New manuscripts**
+
+- [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf)
+
 ## December 22, 2026
 
-**New Results Added**
+**New manuscripts**
 
-- [Connected graphical partitions](preprints/Connected-graphical-partitions-December-22-2026/paper.pdf)
+- [Connected graphical partitions](https://github.com/xThreeh/math/blob/9c85dff/preprints/Connected-graphical-partitions-December-22-2026/paper.pdf), first version, replaced by the one published at Zenodo

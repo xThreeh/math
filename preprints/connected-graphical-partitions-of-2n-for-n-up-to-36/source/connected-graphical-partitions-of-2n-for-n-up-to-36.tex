@@ -1,0 +1,217 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Connected graphical partitions of 2n for n<= 36},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+% a proof ends with its last sentence, without a square, as in Hakimi (1962) and Erdos and Richmond (1993)
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+% nothing is cut at the foot of a column: no footnotes, no single lines, and a figure stays with the text that explains it
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+% the text: letter, line and spacing of Ranganathan (1966), in the same proportion to the page
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% Computer Modern with the weight of print, as in Erdos and Richmond (1993): every letter gets a hairline outline, except inside drawings
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+% the title: capitals of Century Schoolbook with a thicker outline, as in Hakimi (1962), in the same proportion to the page;
+% the name, and the place with the date, in the thin Modern roman of the same page
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+% title, author, place, date and abstract across the page; then two columns, which end at the same height on the last page
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+% the abstract takes the width nearest to .86 of the page, from .65 to .96, whose last line is nearly full
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+% open tables with the title above; figures with the title below
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+% references by author and year: Hakimi~\cite{x} gives Hakimi (1962), \citep{x} gives (Hakimi, 1962)
+\let\cite\citeyearpar
+% the heading of the references stays with the first one
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Connected graphical partitions of $2n$ for $n\le 36$}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 23, 2026}
+
+\begin{document}
+\begin{abstract}
+A partition of $2n$ is graphical if its parts are the vertex degrees of a simple graph, and connected graphical if the
+graph can be chosen connected. We compute the number $a(n)$ of connected graphical partitions of $2n$ for $n\le 36$.
+Two classical theorems reduce the condition to a test on the partition alone, and a second criterion confirms the
+values.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+A partition $d=(d_1\ge d_2\ge\dots\ge d_L\ge 1)$ of $2n$ is \emph{graphical} if there is a simple graph on $L$ vertices
+with degrees $d_1,\dots,d_L$, and \emph{connected graphical} if at least one such graph is connected. For example,
+$2+2+1+1$ is connected graphical, being the degrees of a path on four vertices, while $2+1+1+1+1$ is graphical but not
+connected graphical.
+
+Let $a(n)$ be the number of connected graphical partitions of $2n$, with $a(0)=1$. Erd\H{o}s and Richmond~\cite{er}
+observed that almost all graphical partitions are connected graphical. The sequence $a(n)$ is A320921 in the
+OEIS~\citep{oeisa}, where Wiseman gave the values for $n\le 8$. We
+extend them to $n\le 36$, and the entry gives the new values since December 2026.
+
+\section{The condition}
+
+\begin{theorem}[Erd\H{o}s and Gallai, \citeyear{eg}]\label{eg}
+A partition $d$ of an even number is graphical if and only if, for $1\le k\le L$,
+\[ \sum_{i=1}^{k} d_i\;\le\; k(k-1)+\sum_{i=k+1}^{L}\min(d_i,k). \]
+\end{theorem}
+
+The next condition is implicit in Hakimi~\cite{hakimi} and is stated in an equivalent form by McLaughlin~\cite{mcl}. We include a proof.
+
+\begin{theorem}\label{hak}
+A graphical partition of $2n$ with $L$ parts is connected graphical if and only if $L\le n+1$.
+\end{theorem}
+\begin{proof}
+A connected graph on $L$ vertices has at least $L-1$ edges, so the condition is necessary. Conversely, let $L\le n+1$
+and choose a graph with degrees $d$ and as few components as possible. Suppose it is disconnected. It has
+$n\ge L-1$ edges, more than a forest with at least two components can have, so some component contains a cycle. Let
+$uv$ be an edge of that cycle and $xy$ an edge of another component, which exists because every degree is positive.
+Replace $uv$ and $xy$ by $ux$ and $vy$. No degree changes and no edge is repeated. The first component stays connected
+without $uv$, and every vertex of the second is still joined to $x$ or to $y$, so the two components become one. This
+contradicts the choice of the graph.
+\end{proof}
+
+\begin{corollary}\label{c}
+For $n\ge1$, $a(n)$ counts the partitions of $2n$ into at most $n+1$ parts that satisfy the inequalities of
+Theorem~\ref{eg}.
+\end{corollary}
+
+\begin{together}
+The graphical partitions of $6$ are drawn in Fig.~\ref{f}. Here $n=3$, and the three with at most four parts are
+connected graphical, so $a(3)=3$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\foreach \p in {
+  (0.00,-0.00),(0.28,-0.00),(0.00,-0.28),(0.28,-0.28),(0.00,-0.56),(0.28,-0.56),
+  (1.45,-0.00),(1.73,-0.00),(1.45,-0.28),(1.73,-0.28),(1.45,-0.56),(1.45,-0.84),
+  (2.90,-0.00),(3.18,-0.00),(3.46,-0.00),(2.90,-0.28),(2.90,-0.56),(2.90,-0.84),
+  (4.60,-0.00),(4.88,-0.00),(4.60,-0.28),(4.60,-0.56),(4.60,-0.84),(4.60,-1.12),
+  (6.05,-0.00),(6.05,-0.28),(6.05,-0.56),(6.05,-0.84),(6.05,-1.12),(6.05,-1.40)}
+  \fill \p circle (2pt);
+\end{tikzpicture}
+\caption{The graphical partitions of $6$, a row for each part.}\label{f}
+\end{figure}
+\end{together}
+
+\section{Values}
+
+We computed $a(n)$ with Corollary~\ref{c}, by testing the partitions of $2n$ one by one. We then recomputed every value
+with $n\ge1$ using the reduction procedure of Havel~\cite{havel} and Hakimi~\cite{hakimi} in place of
+Theorem~\ref{eg}, and those with $1\le n\le5$ also by listing every connected graph on at most six vertices. The three
+methods agree (Table~\ref{t}).
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}\renewcommand{\gap}{\hspace{1.1em}}
+\caption{Number of connected graphical partitions of $2n$}\label{t}
+\begin{tabular}{@{}rr@{\gap}rr@{\gap}rr@{\gap}rr@{}}
+\head{n} & \head{a(n)} & \head{n} & \head{a(n)} & \head{n} & \head{a(n)} & \head{n} & \head{a(n)} \\
+$1$ & $1$ & $10$ & $177$ & $19$ & $8\,591$ & $28$ & $183\,753$ \\
+$2$ & $1$ & $11$ & $290$ & $20$ & $12\,451$ & $29$ & $250\,199$ \\
+$3$ & $3$ & $12$ & $468$ & $21$ & $17\,869$ & $30$ & $339\,175$ \\
+$4$ & $5$ & $13$ & $738$ & $22$ & $25\,465$ & $31$ & $457\,383$ \\
+$5$ & $10$ & $14$ & $1\,148$ & $23$ & $35\,961$ & $32$ & $614\,094$ \\
+$6$ & $19$ & $15$ & $1\,763$ & $24$ & $50\,488$ & $33$ & $820\,927$ \\
+$7$ & $35$ & $16$ & $2\,665$ & $25$ & $70\,341$ & $34$ & $1\,092\,895$ \\
+$8$ & $60$ & $17$ & $3\,973$ & $26$ & $97\,464$ & $35$ & $1\,449\,209$ \\
+$9$ & $106$ & $18$ & $5\,884$ & $27$ & $134\,185$ & $36$ & $1\,914\,512$ \\
+\end{tabular}
+\end{table}
+
+The programs are at \href{https://github.com/xThreeh/math}{github.com/xThreeh/math}.
+
+\begin{thebibliography}{9}
+\bibitem[Erd\H{o}s and Gallai(1960)]{eg} \by{Erd\H{o}s, P. \& Gallai, T.}{1960} Graphs with prescribed degrees of vertices
+(Hungarian). \href{https://users.renyi.hu/~p_erdos/1961-05.pdf}{\emph{Mat. Lapok} \textbf{11}, \mbox{264--274}}.
+\bibitem[Erd\H{o}s and Richmond(1993)]{er} \by{Erd\H{o}s, P. \& Richmond, L. B.}{1993} On graphical partitions.
+\href{https://doi.org/10.1007/BF01202789}{\emph{Combinatorica} \textbf{13}, 57--63}.
+\bibitem[Hakimi(1962)]{hakimi} \by{Hakimi, S. L.}{1962} On realizability of a set of integers as degrees of the vertices of
+a linear graph. I. \href{https://doi.org/10.1137/0110037}{\emph{J. Soc. Indust. Appl. Math.} \textbf{10}, 496--506}.
+\bibitem[Havel(1955)]{havel} \by{Havel, V.}{1955} A remark on the existence of finite graphs (Czech).
+\href{https://doi.org/10.21136/CPM.1955.108220}{\emph{\v{C}asopis P\v{e}st. Mat.} \textbf{80}, 477--480}.
+\bibitem[McLaughlin(2015)]{mcl} \by{McLaughlin, J.}{2015} On connected degree sequences.
+\href{https://arxiv.org/abs/1511.09321}{arXiv:1511.09321}.
+\bibitem[Wiseman(2018)]{oeisa} \by{Wiseman, G.}{2018} Sequence A320921. \emph{The On-Line Encyclopedia of Integer
+Sequences}, \href{https://oeis.org/A320921}{oeis.org/A320921}.
+\end{thebibliography}
+\end{document}
