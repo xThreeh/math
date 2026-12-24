@@ -16,7 +16,7 @@
 
 **005. [Recurrence for right triangles in lattice grids of fixed width](preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf).** The recurrences hold from $n=12$ and $n=19$, and not from the published indices. *Correction of two published ranges.* ([details and verification](preprints/right-triangles-in-lattice-grids/README.md))
 
-**006. [The number of 7×7 binary matrices whose square has no zero entry](preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf).** The number is $32\thinspace 246\thinspace 907\thinspace 334\thinspace 993$. It was known up to $6\times 6$. *New term of a sequence.* ([details and verification](preprints/binary-matrices-whose-square-has-no-zero-entry/README.md))
+**006. [The number of 7×7 binary matrices whose square has no zero entry](preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf).** The number is $32\thinspace 246\thinspace 907\thinspace 334\thinspace 993$, by two methods. It was known up to $6\times 6$. *New term of a sequence.* ([details and verification](preprints/binary-matrices-whose-square-has-no-zero-entry/README.md))
 
 ## Graphs and hypergraphs
 

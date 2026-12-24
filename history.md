@@ -22,6 +22,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 - [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf)
 - [Forcibly connected partitions of 2*n* for *n* ≤ 40](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf)
 - [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf)
+- [The number of 7×7 binary matrices whose square has no zero entry](https://github.com/xThreeh/math/blob/b24651c/preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf), first version ([doi:10.5281/zenodo.25511435](https://doi.org/10.5281/zenodo.25511435)), replaced by version 2, which adds a second method
 
 **Lean**
 

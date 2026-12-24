@@ -100,8 +100,9 @@
 \begin{document}
 \begin{abstract}
 Let $a(n)$ be the number of $n\times n$ matrices with entries $0$ and $1$ whose square has no zero entry. The values were known
-for $n\le 6$. We obtain $a(7)=32\,246\,907\,334\,993$ by a method that adds one vertex to the associated directed graph, and
-confirm its residue modulo $2520$ by counting the matrices fixed by each nontrivial even permutation of the vertices.
+for $n\le 6$. We obtain $a(7)=32\,246\,907\,334\,993$ by two methods. One adds a vertex to the associated directed graph,
+and the other works only with the rows of the matrix. We also confirm the residue modulo $2520$ by counting the matrices fixed by
+each nontrivial even permutation of the vertices.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -160,6 +161,29 @@ The sum of this number over the $2^{(n-1)^2}$ matrices $A$, that is, $2^{36}$ fo
 code find this value. The same method gives all the
 known values for $n\le 6$, and an enumeration of all the matrices confirms them for $n\le 5$.
 
+\section{Counting by rows}
+
+The second method does not use Lemma~\ref{ext} or Proposition~\ref{cnt}. Let $V$ be the set of the $n$ vertices, let $z$ be the
+last one, and let $N_i$ be the set of columns where row $i$ of $M$ has a $1$. The entry $(i,j)$ of $M^2$ is not zero if and only
+if $j\in N_k$ for some $k\in N_i$.
+\begin{proposition}\label{rows}
+The matrix $M$ is counted by $a(n)$ if and only if its rows satisfy three conditions.
+\begin{enumerate}
+\item If $i\ne z$ and $z\notin N_i$, then $\bigcup_{k\in N_i}N_k=V$.
+\item If $i\ne z$ and $z\in N_i$, then $N_z$ contains every vertex that is not in $\bigcup_{k\in N_i,\,k\ne z}N_k$.
+\item For every $j\in V$, $N_z$ contains some $k\ne z$ with $j\in N_k$, or it contains both $z$ and $j$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Row $i$ of $M^2$ has no zero if and only if $\bigcup_{k\in N_i}N_k=V$. For $i\ne z$ this is (ii) if $z\in N_i$ and (i) if
+$z\notin N_i$. For $i=z$ it is (iii), where the vertex $k$ is different from $z$ or equal to $z$.
+\end{proof}
+When the first $n-1$ rows are fixed, (i) does not depend on $N_z$, and the possible last rows are the sets $N_z$ that satisfy (ii)
+and (iii). A third program counts these sets for all the choices of the first $n-1$ rows and adds the numbers. Renaming the vertices other than the first one preserves the property, so for the first row
+it is enough to consider one set for each size, with and without the loop, and to multiply by the number of sets of that size. This gives
+again the value in Theorem~\ref{main} and the known values for $2\le n\le 6$. For these $n\le 6$ the program was also run over every
+first row, with the same result.
+
 \begin{table}[H]
 \centering
 \caption{Binary matrices whose square has no zero entry}\label{vals}
@@ -188,9 +212,9 @@ Cauchy--Frobenius lemma the sum is $|A_n|=n!/2$ times the number of orbits.
 \end{proof}
 
 The term of the identity permutation is $a(n)$ itself. The other terms are much smaller, and counting them directly determines $a(n)$ modulo
-$n!/2$. This count does not use Proposition~\ref{cnt}. For $3\le n\le 6$ it agrees with the known values, and for
-$n=7$ it gives $a(7)\equiv 1513\pmod{2520}$, the residue of the number in Theorem~\ref{main}. The value itself, as opposed to its
-residue, rests on Proposition~\ref{cnt} and on the two programs.
+$n!/2$. This count does not use Propositions~\ref{cnt} and~\ref{rows}. For $3\le n\le 6$ it agrees with the known values, and for
+$n=7$ it gives $a(7)\equiv 1513\pmod{2520}$, the residue of the number in Theorem~\ref{main}. This test confirms
+the residue. The value itself comes from the two methods above, which agree.
 
 This deposit includes the programs and the data.
 

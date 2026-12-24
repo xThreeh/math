@@ -1,0 +1,60 @@
+  n=2 row0=0 weight=1 count=0
+  n=2 row0=1 weight=1 count=0
+  n=2 row0=2 weight=1 count=1
+  n=2 row0=3 weight=1 count=2
+2 3
+  n=3 row0=0 weight=1 count=0
+  n=3 row0=1 weight=1 count=0
+  n=3 row0=2 weight=2 count=5
+  n=3 row0=3 weight=2 count=12
+  n=3 row0=6 weight=1 count=13
+  n=3 row0=7 weight=1 count=26
+3 73
+  n=4 row0=0 weight=1 count=0
+  n=4 row0=1 weight=1 count=0
+  n=4 row0=2 weight=3 count=95
+  n=4 row0=3 weight=3 count=264
+  n=4 row0=6 weight=3 count=395
+  n=4 row0=7 weight=3 count=620
+  n=4 row0=14 weight=1 count=703
+  n=4 row0=15 weight=1 count=1178
+4 6003
+  n=5 row0=0 weight=1 count=0
+  n=5 row0=1 weight=1 count=0
+  n=5 row0=2 weight=4 count=8699
+  n=5 row0=3 weight=4 count=26550
+  n=5 row0=6 weight=6 count=51763
+  n=5 row0=7 weight=6 count=89214
+  n=5 row0=14 weight=4 count=97385
+  n=5 row0=15 weight=4 count=135366
+  n=5 row0=30 weight=1 count=161965
+  n=5 row0=31 weight=1 count=238694
+5 2318521
+  n=6 row0=0 weight=1 count=0
+  n=6 row0=1 weight=1 count=0
+  n=6 row0=2 weight=5 count=3488099
+  n=6 row0=3 weight=5 count=11346504
+  n=6 row0=6 weight=10 count=32082173
+  n=6 row0=7 weight=10 count=58628336
+  n=6 row0=14 weight=10 count=66933581
+  n=6 row0=15 weight=10 count=95377182
+  n=6 row0=30 weight=5 count=101743979
+  n=6 row0=31 weight=5 count=130337744
+  n=6 row0=62 weight=1 count=157328131
+  n=6 row0=63 weight=1 count=210754322
+6 4132876803
+  n=7 row0=0 weight=1 count=0
+  n=7 row0=1 weight=1 count=0
+  n=7 row0=2 weight=6 count=6113704235
+  n=7 row0=3 weight=6 count=20823142602
+  n=7 row0=6 weight=15 count=86024863927
+  n=7 row0=7 weight=15 count=164813077986
+  n=7 row0=14 weight=20 count=208848318971
+  n=7 row0=15 weight=20 count=301986972246
+  n=7 row0=30 weight=15 count=318445526215
+  n=7 row0=31 weight=15 count=405917843898
+  n=7 row0=62 weight=6 count=437724862205
+  n=7 row0=63 weight=6 count=531364966062
+  n=7 row0=126 weight=1 count=632061236353
+  n=7 row0=127 weight=1 count=793960543286
+7 32246907334993
