@@ -23,11 +23,11 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 - [Forcibly connected partitions of 2*n* for *n* ≤ 40](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf)
 - [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf)
 - [The number of 7×7 binary matrices whose square has no zero entry](https://github.com/xThreeh/math/blob/b24651c/preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf), first version ([doi:10.5281/zenodo.25511435](https://doi.org/10.5281/zenodo.25511435)), replaced by version 2, which adds a second method
+- [Almost no graphical partition is forcibly connected](https://github.com/xThreeh/math/blob/a89f349/preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf), first version ([doi:10.5281/zenodo.25496784](https://doi.org/10.5281/zenodo.25496784)), replaced by version 2, whose Lean proof takes no published result as a hypothesis
 
 **Lean**
 
 - Each manuscript has its own Lean proof. The library that two manuscripts shared is now [`ConnectedGraphicalPartitions`](lean/ConnectedGraphicalPartitions/) and [`GraphicalPartitionsFormula`](lean/GraphicalPartitionsFormula/).
-- The Lean proof of [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) no longer takes published results as hypotheses. The PDF describes the earlier Lean proof, which took four.
 - The [statements of the theorems](lean/Challenge/) are there without their proofs, and [Comparator](lean/comparator/README.md) checks that the libraries prove exactly those statements.
 - Nine manuscripts have a Lean proof of their method that was written after their publication at Zenodo: [`DerangementPowers`](lean/DerangementPowers/), [`DetlefsCongruences`](lean/DetlefsCongruences/), [`AttackingKings`](lean/AttackingKings/), [`SquareWithoutZeros`](lean/SquareWithoutZeros/), [`HamiltonianLoops`](lean/HamiltonianLoops/), [`PartialTripleSystems`](lean/PartialTripleSystems/), [`HamiltonianPaths`](lean/HamiltonianPaths/), [`OneTriangle`](lean/OneTriangle/), [`DegreesWithLoops`](lean/DegreesWithLoops/). Each README says what the proof covers.
 
