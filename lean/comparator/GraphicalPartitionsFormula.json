@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.GraphicalPartitionsFormula",
+  "solution_module": "GraphicalPartitionsFormula.Connected",
+  "theorem_names": [
+    "GraphicalPartitionsFormula.card_many_parts",
+    "GraphicalPartitionsFormula.exists_forest",
+    "GraphicalPartitionsFormula.ForestDegrees.graphical",
+    "GraphicalPartitionsFormula.connGraphical_iff",
+    "GraphicalPartitionsFormula.card_graphical"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

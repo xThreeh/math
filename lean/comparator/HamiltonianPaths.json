@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.HamiltonianPaths",
+  "solution_module": "HamiltonianPaths.Extension",
+  "theorem_names": [
+    "HamiltonianPaths.no_path_iff",
+    "HamiltonianPaths.card_avoid",
+    "HamiltonianPaths.card_no_path"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

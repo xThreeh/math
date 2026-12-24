@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.PartialTripleSystems",
+  "solution_module": "PartialTripleSystems.Axioms",
+  "theorem_names": [
+    "PartialTripleSystems.system_top",
+    "PartialTripleSystems.removal",
+    "PartialTripleSystems.binomial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

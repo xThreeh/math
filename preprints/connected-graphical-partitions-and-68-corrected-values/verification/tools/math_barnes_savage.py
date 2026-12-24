@@ -1,16 +1,15 @@
-"""Independent count of graphical partitions g(N) (N even) by the Barnes-Savage recurrence
-(EJC 2 (1995) #R11, Theorem 1), modulo one prime below 2^32. Shares no code with
-tools/math_graphical_dp.py (Kohnert's Durfee-square method).
+"""The number g(n) of graphical partitions of 2n (OEIS A000569), modulo a prime, by the recurrence of Barnes and Savage.
 
-|P(n,k,l,s)| = partitions of n, at most l parts, largest part <= k, with s + sum_{i<=j} r_i >= j
-for j <= Durfee size, r_i = pi'_i - pi_i. g(N) = |P(N,N,N,0)|.
+T. M. Barnes and C. D. Savage, "A recurrence for counting graphical partitions", Electron. J. Combin. 2 (1995) #R11,
+Theorem 1. P(a,b,c,d) is the number of partitions of a with at most c parts, all of them at most b, that satisfy
+d + sum_{i<=j} r_i >= j for every j up to the size of the Durfee square, where r_i is the i-th part of the conjugate
+minus the i-th part. Then g(n) = P(2n,2n,2n,0).
 
-Layers c = l = 0..N. Block a holds entries (b, d) with b, d <= a (clamping rules 4 and 6).
-F[a] freezes layer c = a (used when l > n, rule 5).
+The program goes through c = 0, ..., N. The block of a holds the values with b, d <= a, because larger values of b or
+d do not change P. F keeps the values with c = a, which are also those with c > a.
 
-Usage: python tools/math_barnes_savage.py NMAX OUT.json
-
-It decides between the OEIS b-file of A000569 (n = 517..585) and tools/math_graphical_dp.py.
+Usage: python tools/math_barnes_savage.py N OUT.json
+  N is the largest weight 2n. OUT.json receives g(n) modulo the prime for every n <= N/2.
 """
 import json, sys, time
 import numpy as np
@@ -28,7 +27,7 @@ def run(N, p):
     prev = np.zeros(size, dtype=np.uint32)
     cur = np.zeros(size, dtype=np.uint32)
     F = np.zeros(size, dtype=np.uint32)
-    # layer c = 0: P(n,k,0,s) = [n == 0]
+    # c = 0: only the empty partition
     for d in range(1):
         prev[off[0]] = 1
     F[off[0]] = 1  # P(0,0,0,0) = 1
@@ -44,7 +43,7 @@ def run(N, p):
                         v = 0
                     else:
                         v = np.int64(cur[base + (b - 1) * w + d])  # P(a,b-1,c,d)
-                        # P(a,b,c-1,d) - P(a,b-1,c-1,d), layer c-1 >= 0, c-1 <= a
+                        # P(a,b,c-1,d) - P(a,b-1,c-1,d)
                         v += np.int64(prev[base + b * w + d])
                         v -= np.int64(prev[base + (b - 1) * w + d])
                         # P(a-b-c+1, b-1, c-1, d+c-b-1)

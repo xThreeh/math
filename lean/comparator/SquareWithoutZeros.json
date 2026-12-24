@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.SquareWithoutZeros",
+  "solution_module": "SquareWithoutZeros.Extension",
+  "theorem_names": [
+    "SquareWithoutZeros.square_ne_zero",
+    "SquareWithoutZeros.good_extend",
+    "SquareWithoutZeros.card_extensions",
+    "SquareWithoutZeros.card_good",
+    "SquareWithoutZeros.symmetry"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

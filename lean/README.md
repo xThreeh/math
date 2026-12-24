@@ -11,6 +11,9 @@ lake build
 Each manuscript with a Lean proof has its own library, and no library imports another.
 `lake build` followed by the name of a library checks only that one.
 
+The folder [`Challenge/`](Challenge/) has the statements of the theorems without their proofs, to be read against the
+papers. [Comparator](comparator/README.md) checks that the libraries prove exactly those statements.
+
 ## `DerangementPowers`
 
 Proof for [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](../preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md).

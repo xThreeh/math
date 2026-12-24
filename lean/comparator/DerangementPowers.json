@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.DerangementPowers",
+  "solution_module": "DerangementPowers.Sieve",
+  "theorem_names": [
+    "DerangementPowers.recurrence",
+    "DerangementPowers.prime_exponent",
+    "DerangementPowers.residue",
+    "DerangementPowers.not_power",
+    "DerangementPowers.four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

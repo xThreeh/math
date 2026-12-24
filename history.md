@@ -28,7 +28,12 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 - Each manuscript has its own Lean proof. The library that two manuscripts shared is now [`ConnectedGraphicalPartitions`](lean/ConnectedGraphicalPartitions/) and [`GraphicalPartitionsFormula`](lean/GraphicalPartitionsFormula/).
 - The Lean proof of [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) no longer takes published results as hypotheses. The PDF describes the earlier Lean proof, which took four.
+- The [statements of the theorems](lean/Challenge/) are there without their proofs, and [Comparator](lean/comparator/README.md) checks that the libraries prove exactly those statements.
 - Nine manuscripts have a Lean proof of their method that was written after their publication at Zenodo: [`DerangementPowers`](lean/DerangementPowers/), [`DetlefsCongruences`](lean/DetlefsCongruences/), [`AttackingKings`](lean/AttackingKings/), [`SquareWithoutZeros`](lean/SquareWithoutZeros/), [`HamiltonianLoops`](lean/HamiltonianLoops/), [`PartialTripleSystems`](lean/PartialTripleSystems/), [`HamiltonianPaths`](lean/HamiltonianPaths/), [`OneTriangle`](lean/OneTriangle/), [`DegreesWithLoops`](lean/DegreesWithLoops/). Each README says what the proof covers.
+
+**Programs**
+
+- `math_barnes_savage.py` and `math_graphical_dp.py` of [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](preprints/connected-graphical-partitions-and-68-corrected-values/README.md) have new comments. Their calculations are the same as in the Zenodo package.
 
 ## December 22, 2026
 

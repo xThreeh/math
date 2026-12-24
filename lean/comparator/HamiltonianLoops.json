@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.HamiltonianLoops",
+  "solution_module": "HamiltonianLoops.Count",
+  "theorem_names": [
+    "HamiltonianLoops.card_hamiltonian",
+    "HamiltonianLoops.card_simple",
+    "HamiltonianLoops.card_not_hamiltonian"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

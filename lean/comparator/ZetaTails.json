@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.ZetaTails",
+  "solution_module": "ZetaTails.Main",
+  "theorem_names": [
+    "ZetaTails.tail_eq",
+    "ZetaTails.closed_form",
+    "ZetaTails.recurrence",
+    "ZetaTails.printed_fails"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

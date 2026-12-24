@@ -1,30 +1,29 @@
-"""A(n) and G(n) for large n by the Durfee-square dominance count of Kohnert (2004).
+"""The numbers A(n) and G(n) of graphical partitions, by the method of Kohnert.
 
 A(n) = number of graphical partitions of 2n (OEIS A000569).
 G(n) = number of graphical partitions of 2n with at most one part equal to 1.
 
 Usage: python tools/math_graphical_dp.py WMAX [PRIMES]
-  WMAX is the largest weight 2n. Writes data/math/graphical_dp.json.
+  WMAX is the largest weight 2n. The program writes data/math/graphical_dp.json, beside the folder tools.
 
-Method (Kohnert, "Dominance order and graphical partitions", EJC 11 (2004) #N4; implementation
-details in K. Wang, CSCI 2023, DOI 10.1109/CSCI62032.2023.00074). A partition lambda with Durfee
-square d splits into L = (lambda'_j - d)_{j<=d}, M = ((d-1)^d) and R = (lambda_j - d + 1)_{j<=d};
-lambda (even weight) is graphical iff L dominates R. So A counts pairs (mu, nu) with mu >= nu in
-dominance order, l(mu) <= d, l(nu) = d, |mu| + |nu| = 2n - d(d-1).
+Method: A. Kohnert, "Dominance order and graphical partitions", Electron. J. Combin. 11 (2004) #N4, in the form of
+K. Wang, CSCI 2023, DOI 10.1109/CSCI62032.2023.00074. A partition lambda with Durfee square d splits into
+L = (lambda'_j - d)_{j<=d}, M = ((d-1)^d) and R = (lambda_j - d + 1)_{j<=d}; lambda (of even weight) is graphical
+iff L dominates R. So A counts the pairs (mu, nu) with mu >= nu in dominance order, l(mu) <= d, l(nu) = d and
+|mu| + |nu| = 2n - d(d-1).
 
-p(m,k,n,l) = #pairs with |mu|=m, l(mu)=k, |nu|=n, l(nu)=l, mu >= nu. Kohnert's Lemma 2 (strip the
-first column of both): p(m,k,n,l) = sum_{i<=k, j<=l} p(m-k, i, n-l, j), with base p(m,0,n,l) =
-[m=n=l=0]. We keep the 2-D prefix sums S over (i, j), so each entry costs O(1), and only the last
-d+1 values of m (the recurrence lowers m by k <= d).
+Let p(m,k,n,l) be the number of pairs with |mu| = m, l(mu) = k, |nu| = n, l(nu) = l and mu >= nu. Without the first
+column of both (Lemma 2 of Kohnert), p(m,k,n,l) = sum_{i<=k, j<=l} p(m-k, i, n-l, j), with p(m,0,n,l) = [m=n=l=0].
+With the prefix sums S over (i, j), each entry costs O(1). Only the last d+1 values of m are stored, because the
+recurrence lowers m by k <= d.
 
-Restriction to at most one 1. The number of parts equal to 1 in lambda is lambda'_1 - lambda'_2,
-which is L_1 - L_2 when d >= 2 (for d = 1 no graphical partition of weight >= 2 has at most one 1).
-Stripping a column of mu keeps mu_1 - mu_2 when l(mu) >= 2, so p1 (pairs with mu_1 - mu_2 <= 1)
-obeys the same recurrence for k >= 2, with base p1(m,0,..) = p(m,0,..) and
-p1(m,1,n,l) = p(m,1,n,l) [m <= 1].
+At most one part equal to 1: the number of such parts of lambda is lambda'_1 - lambda'_2, which is L_1 - L_2 when
+d >= 2; for d = 1 no graphical partition of weight >= 2 has at most one. Without its first column, mu has the same
+mu_1 - mu_2 when l(mu) >= 2, so p1, the number of pairs with mu_1 - mu_2 <= 1, satisfies the same recurrence for
+k >= 2, with p1(m,0,n,l) = p(m,0,n,l) and p1(m,1,n,l) = p(m,1,n,l) [m <= 1].
 
-Arithmetic is modulo several primes below 2^61 and joined by the Chinese remainder theorem; the
-run is repeated with one extra prime and both answers must agree.
+The arithmetic is modulo several primes below 2^61, joined by the Chinese remainder theorem. The result is computed
+with one prime more than needed, and both answers must agree.
 """
 import json, sys, time
 from pathlib import Path
@@ -116,7 +115,7 @@ def crt(residues, primes):
 def main():
     W = int(sys.argv[1])
     nprimes = int(sys.argv[2]) if len(sys.argv) > 2 else 0
-    # bound: A(n) <= p(2n) < exp(pi*sqrt(2*2n/3)) ; bits needed
+    # A(n) <= p(2n) < exp(pi*sqrt(2*2n/3)), which gives the number of bits
     import math
     bits = math.pi * math.sqrt(2 * W / 3) / math.log(2) + 8
     if nprimes == 0:
@@ -140,7 +139,7 @@ def main():
         g2, _ = crt([r[1][n] for r in res], primes)
         assert a1 == a2 and g1 == g2, f"CRT unstable at n={n}"
         out[n] = {"A": a1, "G": g1}
-    # G(0): the empty partition has no 1s
+    # the empty partition
     out[0]["G"] = 1
     out[0]["A"] = 1
     dst = Path(__file__).resolve().parents[1] / "data" / "math" / "graphical_dp.json"

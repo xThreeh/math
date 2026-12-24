@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.OneTriangle",
+  "solution_module": "OneTriangle.Isolated",
+  "theorem_names": [
+    "OneTriangle.binomial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

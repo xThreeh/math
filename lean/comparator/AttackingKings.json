@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.AttackingKings",
+  "solution_module": "AttackingKings.Rows",
+  "theorem_names": [
+    "AttackingKings.first_row",
+    "AttackingKings.next_row",
+    "AttackingKings.last_row"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

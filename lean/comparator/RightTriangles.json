@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.RightTriangles",
+  "solution_module": "RightTriangles.Main",
+  "theorem_names": [
+    "RightTriangles.quadratic",
+    "RightTriangles.recurrence",
+    "RightTriangles.recurrence_fails"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

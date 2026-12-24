@@ -74,3 +74,7 @@ globs = ["ForcedSplits.+"]
 [[lean_lib]]
 name = "ForciblyConnected"
 globs = ["ForciblyConnected.+"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge.+"]

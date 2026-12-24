@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.ConnectedGraphicalPartitions",
+  "solution_module": "ConnectedGraphicalPartitions.Criterion",
+  "theorem_names": [
+    "ConnectedGraphicalPartitions.connGraphical_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

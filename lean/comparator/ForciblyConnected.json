@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.ForciblyConnected",
+  "solution_module": "ForciblyConnected.Main",
+  "theorem_names": [
+    "Forcibly.main",
+    "Forcibly.wang_conjecture",
+    "Forcibly.ratio_tendsto",
+    "Forcibly.finite_card"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

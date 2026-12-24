@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.DetlefsCongruences",
+  "solution_module": "DetlefsCongruences.Sieve",
+  "theorem_names": [
+    "DetlefsCongruences.franel_reduce",
+    "DetlefsCongruences.choose_reduce",
+    "DetlefsCongruences.franel_sieve",
+    "DetlefsCongruences.three_sieve",
+    "DetlefsCongruences.four_sieve",
+    "DetlefsCongruences.franel_prime"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
