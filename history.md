@@ -2,6 +2,12 @@
 
 Corrected manuscripts keep their earlier versions, linked from this page. A withdrawn manuscript keeps its directory, with a README that explains the gap.
 
+## December 25, 2026
+
+**New manuscripts**
+
+- [Seventeen points in general position determine at least 182 convex pentagons](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf)
+
 ## December 23, 2026
 
 **New manuscripts**

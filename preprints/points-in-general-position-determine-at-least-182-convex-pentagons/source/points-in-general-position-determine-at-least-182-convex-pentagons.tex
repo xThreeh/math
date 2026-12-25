@@ -1,0 +1,238 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Seventeen points in general position determine at least 182 convex pentagons},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Seventeen points in general position determine\\ at least 182 convex pentagons}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 25, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $\mu_5(n)$ be the minimum number of convex pentagons determined by $n$ points in the plane, no three on a line. We prove
+with a computer search that $\mu_5(17)=182$. It follows that $\mu_5(18)=252$. These are the values conjectured by
+Subercaseaux, Mackey, Heule and Martins, who had proved them for $n\le16$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Take $n$ points in the plane, no three on a line. Five of them determine a \emph{convex pentagon} if they are the vertices of
+one. Let $\mu_5(n)$ be the minimum number of convex pentagons over all such sets. Subercaseaux, Mackey, Heule and
+Martins~\cite{smhm} proved that
+\begin{equation}\label{up}
+\mu_5(n)\le\binom{\lfloor n/2\rfloor}{5}+\binom{\lceil n/2\rceil}{5}
+\end{equation}
+and conjectured that equality holds for all $n$. They proved it for $n\le16$ with MaxSAT solvers. Mackey and
+Subercaseaux~\cite{ms} studied the conjecture without computation. For $n=17$ and $n=18$ the bound \eqref{up} is $182$ and
+$252$, and the best lower bounds were $160$ and $237$, by Choi, Lidick\'y, Kim and Joo~\cite{clkj}.
+
+\begin{theorem}\label{main}
+$\mu_5(17)=182$.
+\end{theorem}
+
+\begin{corollary}\label{c}
+$\mu_5(18)=252$ and $\mu_5(19)\ge342$.
+\end{corollary}
+
+\begin{proof}
+Each convex pentagon of a set of $n$ points is in $n-5$ of its subsets with $n-1$ points, so
+$(n-5)\,\mu_5(n)\ge n\,\mu_5(n-1)$. Hence $\mu_5(18)\ge18\cdot182/13=252$, and \eqref{up} gives the equality. Then
+$\mu_5(19)\ge19\cdot252/14=342$.
+\end{proof}
+
+The bound for $19$ points was $340$~\citep{clkj}, and the conjectured value is $378$.
+
+Figure~\ref{f} shows a set that attains \eqref{up} for $n=17$. The points are on two curves that bulge towards each other, and
+a pentagon is convex only when its five vertices are on the same curve. The rest of the paper proves that no set has fewer.
+
+\begin{together}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=.86,yscale=.62]
+\draw[thin,black!45] plot[smooth] coordinates {(-4,2.06) (-3,1.64) (-2,1.34) (-1,1.16) (0,1.1) (1,1.16) (2,1.34) (3,1.64) (4,2.06)};
+\draw[thin,black!45] plot[smooth] coordinates {(-3.5,-1.835) (-2.5,-1.475) (-1.5,-1.235) (-0.5,-1.115) (0.5,-1.115) (1.5,-1.235) (2.5,-1.475) (3.5,-1.835)};
+\foreach \p in {(-4,2.06),(-3,1.64),(-2,1.34),(-1,1.16),(0,1.1),(1,1.16),(2,1.34),(3,1.64),(4,2.06)} \fill \p circle (1.5pt);
+\foreach \p in {(-3.5,-1.835),(-2.5,-1.475),(-1.5,-1.235),(-0.5,-1.115),(0.5,-1.115),(1.5,-1.235),(2.5,-1.475),(3.5,-1.835)} \fill \p circle (1.5pt);
+\end{tikzpicture}
+\caption{A set with $\binom95+\binom85=182$ pentagons.}\label{f}
+\end{figure}
+\end{together}
+
+\section{Reduction to eleven points}\label{red}
+
+Suppose that a set of $n$ points has at most $T$ convex pentagons. The \emph{degree} of a point is the number of pentagons that
+have it as a vertex. The degrees add up to five times the number of pentagons, so if we remove a point of largest degree, at
+most
+\[
+\Big\lfloor T\,\frac{n-5}{n}\Big\rfloor
+\]
+pentagons are left. We start with $n=17$ and $T=181$ and repeat. The numbers of pentagons left are at most those in the second
+column of Table~\ref{t}. In the opposite direction, a set of $17$ points with at most $181$ pentagons is obtained from one of
+$11$ points with at most $12$ by adding six points, one at a time, such that each new point has the largest degree at the moment
+when it is added.
+
+Two consequences shorten the search. The degrees of the added points never decrease, because the degree of an old point does not
+decrease when a point is added. Also, the degree of the new point is at least the average degree. If these two conditions
+force more than $181$ pentagons at $17$ points, the set is discarded.
+
+\section{The search}
+
+We only use the orientation of each triple of points. The orientations of a set of points satisfy the axioms of an
+abstract order type~\citep{knuth}: if the points are sorted around a vertex of the convex hull, the signs of the four triples of
+every other four points, in lexicographic order, change at most once. We enumerate all the orientations that satisfy these axioms, whether or not they
+come from points in the plane. A lower bound for them is a lower bound for sets of points.
+
+\emph{Adding a point.} Let $p$ be the new point and $a$ an old one. The orientations of the triples $a,x,p$ are determined by the
+place of $p$ in the order of the other $n-1$ points around $a$. There are $2(n-1)$ places, because the line through $a$ and each
+$x$ has two rays. So $p$ is given by one choice at each old point.
+
+A new convex pentagon consists of $p$ and a convex quadrilateral of old points, and $p$ must be on the outer side of exactly one of its
+four edges. If the quadrilateral has the diagonal $ab$, the choices at $a$ and $b$ decide this. The number of new pentagons is
+therefore half of a sum over the pairs $a,b$ of a function of the two choices. We go through the choices by branch and bound: a branch is
+abandoned when the terms already fixed plus the minimum of the others exceed the number of pentagons allowed.
+
+\emph{Checking a solution.} Each solution is tested against the axioms, and its pentagons are counted again from the
+orientations. It is kept only if $p$ has the largest degree. When several points are tied, it is kept only if $p$ is one whose
+removal gives the smallest canonical form. In this way each configuration is obtained once, up to relabeling and reflection.
+
+\emph{Result.} Table~\ref{t} has the number of configurations at each step. None of the $132\,435\,840$ configurations with $16$
+points can be extended to $17$ points with at most $181$ pentagons. This proves Theorem~\ref{main}. \qed
+
+\begin{table}[H]
+\centering
+\caption{Configurations with $n$ points in the search for $17$ points with at most $181$ convex pentagons}\label{t}
+\begin{tabular}{@{}r@{\gap}r@{\gap}r@{}}
+\head{n} & pentagons & configurations \\
+$11$ & $\le12$ & $408\,767$ \\
+$12$ & $\le22$ & $4\,788\,149$ \\
+$13$ & $\le37$ & $33\,857\,480$ \\
+$14$ & $\le58$ & $127\,351\,488$ \\
+$15$ & $\le87$ & $172\,019\,709$ \\
+$16$ & $\le127$ & $132\,435\,840$ \\
+$17$ & $\le181$ & $0$ \\
+\end{tabular}
+\end{table}
+
+\section{Verification}
+
+The proof depends on the programs, and it has not been checked with a proof assistant. We tested them as follows.
+\begin{enumerate}
+\item A second program, simpler and slower, gives the same numbers for $n=11$ and $n=12$ in Table~\ref{t}. Without a limit on
+the pentagons it gives $2$, $3$, $16$, $135$, $3315$ and $158\,830$ abstract order types for $n=4,\dots,9$, which are the known
+values~\citep{aak}. The second program does not use the two conditions at the end of Section~\ref{red}. With $13$ points and at most
+$37$ pentagons it finds $38\,207\,840$ configurations. The first program finds the same number without the conditions, and also the
+same number for each number of pentagons. Of these, $33\,857\,480$ satisfy the conditions, as in Table~\ref{t}.
+\item The search finds no configurations below the known values of $\mu_5(n)$ for $n=11,\dots,15$, and at the known value it
+finds some for $n=11,\dots,14$.
+\item We removed points of largest degree from the set of Figure~\ref{f} until $12$ were left. From these $12$ points, with the limit
+$182$, the search finds $1496$ configurations of $17$ points, and the set of Figure~\ref{f} is one of them. With the limit
+$181$ it finds none.
+\item We ran the search twice. The $408\,767$ configurations were divided into $4088$ blocks, and the two versions of the program exchanged their blocks in the second run. The two runs agree in every block.
+\end{enumerate}
+
+The programs and their output are distributed with the paper.
+
+\begin{thebibliography}{9}
+\bibitem[Aichholzer, Aurenhammer and Krasser(2002)]{aak} \by{Aichholzer, O., Aurenhammer, F. \& Krasser, H.}{2002} Enumerating order
+types for small point sets with applications. \href{https://doi.org/10.1023/A:1021231927255}{\emph{Order} \textbf{19}, 265--281}.
+\bibitem[Choi et~al.(2026)]{clkj} \by{Choi, I., Lidick\'y, B., Kim, J. H. \& Joo, W.}{2026} New computational bounds for convex
+$k$-gons: AI-assisted search and flag algebras. \href{https://arxiv.org/abs/2612.20719}{arXiv:2612.20719}.
+\bibitem[Knuth(1992)]{knuth} \by{Knuth, D. E.}{1992} \href{https://doi.org/10.1007/3-540-55611-7}{\emph{Axioms and Hulls}, Lecture Notes in Computer
+Science \textbf{606}, Springer}.
+\bibitem[Mackey and Subercaseaux(2024)]{ms} \by{Mackey, J. \& Subercaseaux, B.}{2024} Pentagon minimization without computation.
+\href{https://arxiv.org/abs/2409.17098}{arXiv:2409.17098}.
+\bibitem[Subercaseaux et~al.(2024)]{smhm} \by{Subercaseaux, B., Mackey, J., Heule, M. J. H. \& Martins, R.}{2024} Automated
+mathematical discovery and verification: minimizing pentagons in the plane.
+\href{https://doi.org/10.1007/978-3-031-66997-2_2}{\emph{Intelligent Computer Mathematics}, Springer, 21--41}.
+\end{thebibliography}
+\end{document}

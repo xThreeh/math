@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**16 manuscripts in 4 subjects.**
+**17 manuscripts in 5 subjects.**
 
 ## Number theory
 
@@ -28,16 +28,20 @@
 
 **010. [Labeled graphs with exactly one triangle on up to 14 vertices](preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/graphs-with-exactly-one-triangle-on-up-to-14-vertices.pdf).** The values for $11\le n\le 14$, from the graphs without isolated vertices. *New terms of a sequence.* ([details and verification](preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/README.md))
 
+## Discrete geometry
+
+**011. [Seventeen points in general position determine at least 182 convex pentagons](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf).** The minimum is $182$ for $17$ points and $252$ for $18$ points, as Subercaseaux, Mackey, Heule and Martins conjectured in 2024. They proved it for $n\le 16$. *Proof by computer search of two cases of a conjecture.* ([details and verification](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md))
+
 ## Degree sequences
 
-**011. [Partitions of 2*n* that are not degree sequences of graphs with loops, *n* ≤ 36](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/degree-sequences-of-graphs-with-loops-n-up-to-36.pdf).** The values for $26\le n\le 36$, by two methods. *New terms of a sequence.* ([details and verification](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md))
+**012. [Partitions of 2*n* that are not degree sequences of graphs with loops, *n* ≤ 36](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/degree-sequences-of-graphs-with-loops-n-up-to-36.pdf).** The values for $26\le n\le 36$, by two methods. *New terms of a sequence.* ([details and verification](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md))
 
-**012. [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf).** The values for $9\le n\le 36$, published in the OEIS. *New terms of a sequence.* ([details and verification](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md))
+**013. [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf).** The values for $9\le n\le 36$, published in the OEIS. *New terms of a sequence.* ([details and verification](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md))
 
-**013. [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf).** All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected. *Formula, new terms and correction of a table.* ([details and verification](preprints/connected-graphical-partitions-and-68-corrected-values/README.md))
+**014. [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf).** All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected. *Formula, new terms and correction of a table.* ([details and verification](preprints/connected-graphical-partitions-and-68-corrected-values/README.md))
 
-**014. [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf).** A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4. *Theorem, formula and new sequence.* ([details and verification](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md))
+**015. [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf).** A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4. *Theorem, formula and new sequence.* ([details and verification](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md))
 
-**015. [Forcibly connected partitions of 2*n* for *n* ≤ 40](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf).** The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$. *New sequence.* ([details and verification](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md))
+**016. [Forcibly connected partitions of 2*n* for *n* ≤ 40](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf).** The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$. *New sequence.* ([details and verification](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md))
 
-**016. [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf).** The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis. *Proof of a conjecture.* ([details and verification](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md))
+**017. [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf).** The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis. *Proof of a conjecture.* ([details and verification](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md))
