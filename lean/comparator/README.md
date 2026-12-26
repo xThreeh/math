@@ -35,6 +35,9 @@ accepted, and a copy of its formula without `N n` was rejected. `ForciblyConnect
 `ForciblyBiconnected`, `KimberlingHardCount`, `IgnatowskyN1` and `ZeilbergerUnfairBet` were accepted too, and for each one a
 copy with an altered statement was rejected.
 
+The same day all 27 libraries were accepted with `--paranoid`, in the sandbox and
+[on GitHub](https://github.com/xThreeh/math/actions/runs/51948401623).
+
 These results of the papers are outside the Lean proofs, besides the computed values and the theorems quoted from
 others:
 
