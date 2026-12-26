@@ -2,18 +2,17 @@ name: Lean and Comparator
 
 on:
   push:
-    branches: [main, lean-check]
+    branches: [main]
     paths: ["lean/**", ".github/workflows/lean.yml"]
   pull_request:
     paths: ["lean/**", ".github/workflows/lean.yml"]
   workflow_dispatch:
+  schedule:
+    - cron: "17 9 1 * *"  # everything from scratch, once a month
 
 permissions:
   contents: read
-
-concurrency:
-  group: lean-${{ github.ref }}
-  cancel-in-progress: true
+  actions: read
 
 jobs:
   list:
@@ -22,11 +21,21 @@ jobs:
       libraries: ${{ steps.find.outputs.libraries }}
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
       - id: find
-        run: echo "libraries=$(ls lean/comparator/*.json | xargs -n1 basename -s .json | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+        name: Choose the libraries that changed since the last good check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=""
+          if [ "$GITHUB_EVENT_NAME" = push ] || [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lean.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
+          fi
+          echo "libraries=$(python3 lean/comparator/affected.py "$base")" | tee -a "$GITHUB_OUTPUT"
 
   check:
     needs: list
+    if: needs.list.outputs.libraries != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:

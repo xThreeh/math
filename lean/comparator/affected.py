@@ -1,0 +1,45 @@
+"""The libraries that a change can touch, as a JSON list: affected.py [BASE].
+
+A library is checked when one of the files that its statement or its proof imports, directly or not, changed since
+BASE. Without BASE, or if the Lean version, Mathlib or the check itself changed, all of them are checked.
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+LEAN = Path(__file__).resolve().parents[1]
+FOR_ALL = {"lean/lakefile.toml", "lean/lake-manifest.json", "lean/lean-toolchain", "lean/comparator/affected.py",
+           ".github/workflows/lean.yml"}
+
+
+def closure(modules):
+    """The files that the modules would have in this repository, with all they import."""
+    files, left = set(), list(modules)
+    while left:
+        path = LEAN.joinpath(*left.pop().split(".")).with_suffix(".lean")
+        if path in files:
+            continue
+        files.add(path)  # also when it is missing: a deleted file is a change
+        if path.exists():
+            left += re.findall(r"^(?:public |meta )*import (?:all )?([\w.«»]+)", path.read_text(encoding="utf-8"), re.M)
+    return {"lean/" + p.relative_to(LEAN).as_posix() for p in files}
+
+
+def affected(changed):
+    chosen = []
+    for config in sorted((LEAN / "comparator").glob("*.json")):
+        c = json.loads(config.read_text(encoding="utf-8"))
+        files = closure([c["challenge_module"], c["solution_module"]]) | {f"lean/comparator/{config.name}"}
+        if changed is None or changed & FOR_ALL or changed & files:
+            chosen.append(config.stem)
+    return chosen
+
+
+if __name__ == "__main__":
+    changed = None
+    if len(sys.argv) > 1 and sys.argv[1]:
+        p = subprocess.run(["git", "diff", "--no-renames", "--name-only", sys.argv[1], "HEAD"], cwd=LEAN.parent, capture_output=True, text=True)
+        changed = set(p.stdout.split()) if p.returncode == 0 else None
+    print(json.dumps(affected(changed)))
