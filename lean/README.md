@@ -194,6 +194,23 @@ The build prints the axioms of the final theorems, which are the three standard 
 
 The paper is the case `m = 1`. The values of `c` and the second formula, over the graphs without triangles on `n - 3` vertices, are not part of this proof.
 
+## `HamiltonSquares`
+
+Proof for [A multiplication theorem for squares of Hamilton cycles](../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/README.md).
+
+The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Each single order is
+checked in the kernel, one row of neighbours at a time. On Linux with 12 threads the whole build takes about three minutes
+once Mathlib is there. `lake build HamiltonSquares.Results` checks the first two theorems alone.
+
+| Theorem of the paper | In Lean |
+|---|---|
+| 1, multiplication by 13, 17 and 29 | `sqDec_mul13`, `sqDec_mul17`, `sqDec_mul29` |
+| 2, families `m q` | `sqDec_9_mul`, `sqDec_13_mul`, `sqDec_17_mul`, `sqDec_21_mul`, `sqDec_25_mul`, `sqDec_29_mul`, `sqDec_37_mul` |
+| 3, single orders | `sqDec_73` to `sqDec_253`, one in each file `Order<n>.lean`, from the cycles in `Cycles<n>.lean` |
+
+The proof does not cover the primes solved by Parczyk, Rathke and Szabó, which the paper cites, nor the count of solved
+orders up to 2000.
+
 ## `DegreesWithLoops`
 
 Proof for [Partitions of 2*n* that are not degree sequences of graphs with loops, *n* ≤ 36](../preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md).
@@ -302,3 +319,38 @@ which is enough because a power of `N` only changes the constant of the theorem.
 The first inequality, `F(n) + A(n-1) ≤ A(n)` for `n ≥ 2` (`F_add_le`), needs no estimate.
 Section 4 of the note uses the asymptotic value of `∏ 1/(1 - x^k)`. The Lean proof uses instead
 the bound `∏ 1/(1 - x^k) ≤ exp(π²/(6α))`, which is enough.
+
+## `LensShearTen`
+
+Proof for [An isothermal elliptical galaxy with shear can have ten bright images](../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md).
+
+`LensShearTen/Main.lean` proves that the equation `ζ = arcsin (k / conj ζ) + ω + α conj ζ`, with
+`k = 2.028`, `α = -0.132` and `ω = 0.927 i`, has at least ten solutions with the principal arcsine
+(`ten_bright_images`), all outside an ellipse with foci `±k` and axes in ratio `40 : 1`, and that
+the bound of eight in Conjecture 4.1 (ii) of Khavinson and Lundberg (arXiv:0908.3310) therefore
+fails (`not_at_most_eight`).
+
+It does not cover the astrophysical model that leads to the equation, nor an upper bound for the
+number of images.
+
+Build it with Lean 4.33.1 and Mathlib 4.33.1 by `lake build`. The two theorems use only the axioms
+`propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the file, and three altered
+copies are rejected: a wrong center, a wrong shear and a count of eleven.
+
+## `IsingLeafMonotonicity`
+
+Proof for [A stronger pendant edge slows the Glauber dynamics of the Ising model](../preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md).
+
+The two theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| Theorem of the paper | In Lean |
+|---|---|
+| Theorem 1, a pendant edge of any finite graph | `spectralGap_antitone_leaf` |
+| Corollary 2, every edge of a star | `spectralGap_star_antitone` |
+
+- `Algebra.lean`: the identity of Lemma 5 and the sign of the derivative.
+- `Basic.lean`: the Gibbs distribution, the Dirichlet form, and the change of the test function with the coupling.
+- `Gap.lean`: the spectral gap as a minimum, an increasing function that attains it, and the two theorems.
+
+The proof does not cover the numerical example of the introduction. The gap in Lean is the minimum of formula (1) of the
+paper, and its equality with the least positive eigenvalue of the generator is not part of the library.

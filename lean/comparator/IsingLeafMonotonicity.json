@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.IsingLeafMonotonicity",
+  "solution_module": "IsingLeafMonotonicity.Gap",
+  "theorem_names": [
+    "IsingLeafMonotonicity.spectralGap_antitone_leaf",
+    "IsingLeafMonotonicity.spectralGap_star_antitone"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

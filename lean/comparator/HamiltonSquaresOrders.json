@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge.HamiltonSquaresOrders",
+  "solution_module": "HamiltonSquares.AllOrders",
+  "theorem_names": [
+    "HamiltonSquares.sqDec_73",
+    "HamiltonSquares.sqDec_77",
+    "HamiltonSquares.sqDec_81",
+    "HamiltonSquares.sqDec_85",
+    "HamiltonSquares.sqDec_89",
+    "HamiltonSquares.sqDec_93",
+    "HamiltonSquares.sqDec_117",
+    "HamiltonSquares.sqDec_121",
+    "HamiltonSquares.sqDec_133",
+    "HamiltonSquares.sqDec_145",
+    "HamiltonSquares.sqDec_153",
+    "HamiltonSquares.sqDec_161",
+    "HamiltonSquares.sqDec_165",
+    "HamiltonSquares.sqDec_209",
+    "HamiltonSquares.sqDec_221",
+    "HamiltonSquares.sqDec_253"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,261 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={A stronger pendant edge slows the Glauber dynamics of the Ising model},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+\title{A stronger pendant edge slows the Glauber dynamics\\ of the Ising model}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 25, 2026}
+
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\begin{document}
+\begin{abstract}
+Peres asked if the spectral gap of the Glauber dynamics of a ferromagnetic Ising model never increases when a coupling
+increases. We prove it for the coupling of every pendant edge, on any finite graph, when the leaf has no external field. In particular it
+holds for every edge of a star with arbitrary couplings. The other vertices can have any field.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $G=(V,E)$ be a finite simple graph with couplings $J_e\ge0$ and fields $h_x\in\mathbb R$. The Ising model gives to
+$\sigma\in\{-1,1\}^V$ the probability
+\[
+\pi(\sigma)=\frac1Z\exp\Bigl(\sum_{xy\in E}J_{xy}\sigma_x\sigma_y+\sum_{x\in V}h_x\sigma_x\Bigr).
+\]
+In the heat-bath Glauber dynamics each vertex, at rate one, takes a new spin from its conditional law given the other spins. Let $\gamma$
+be the spectral gap of this process, the least positive eigenvalue of its negative generator.
+
+Without fields, is $\gamma$ nonincreasing in each coupling? The question is due to Peres. It is Conjecture~2 of Nacu~\cite{nacu}, who proved it
+for cycles, and an open question in the book of Levin and Peres~\cite{lp}. Kargin~\cite{kargin} proved it for the complete graph when all the couplings are
+equal and change together. With a field on all the vertices the answer is negative, already for a path with three vertices~\citep{pei}. For stars with equal couplings that change together, the
+gap decreases~\citep{newlin}. The same source leaves open the star with three different couplings.
+
+\begin{theorem}\label{main}
+Let $v$ be a vertex of degree $1$ in $G$, with neighbor $u$, and let $h_v=0$. Then $\gamma$ is a nonincreasing function of
+$J_{uv}\ge0$, for all values $J_e\ge0$ of the other couplings and all fields on $V\setminus\{v\}$.
+\end{theorem}
+
+\begin{corollary}
+On a star with no field on the leaves, $\gamma$ is nonincreasing in each coupling, for all values $J_e\ge0$ of the others.
+\end{corollary}
+
+\begin{proof}
+Every edge of a star is pendant.
+\end{proof}
+
+The condition $h_v=0$ is necessary. In a star with couplings $1,\frac12,\frac12$ and a field equal to $3$ only on the leaf of the first edge, the derivative
+of $\gamma$ with respect to the first coupling is $0.2114$ by a numerical computation.
+
+The idea is to change the test function together with the coupling. As $J_{uv}$ varies, we keep the variance of the function
+and all the terms of its Dirichlet form except the one of~$u$, and that term decreases if the function is increasing.
+
+\section{An increasing minimizer}
+
+Write $\mathcal E(f)=\sum_{x\in V}\E\Var(f\mid\sigma_{V\setminus x})$. Then
+\begin{equation}\label{ray}
+\gamma=\min\{\mathcal E(f):\Var f=1\}.
+\end{equation}
+A function on $\{-1,1\}^V$ is \emph{increasing} if it does not decrease when a spin changes from $-1$ to $1$.
+
+\begin{lemma}\label{mono}
+The minimum in~\eqref{ray} is reached at an increasing function.
+\end{lemma}
+
+\begin{proof}
+Let $K_x$ be the conditional expectation given the spins outside~$x$, and $K=\frac12I+\frac1{2|V|}\sum_xK_x$. It is self-adjoint in
+$L^2(\pi)$ and positive, and its largest eigenvalue on functions of mean zero is $\lambda=1-\gamma/(2|V|)$. The functions that attain the minimum
+are, up to constants, eigenfunctions of~$\lambda$. As $J\ge0$, $K$ takes increasing functions to increasing functions. The increasing functions span all
+the functions, so some increasing $g$ of mean zero has a nonzero projection $g_\lambda$ on the space of~$\lambda$. Then
+$\lambda^{-n}K^ng$ converges to $g_\lambda$, which is increasing.
+\end{proof}
+
+\section{Proof of the theorem}
+
+We write $J$ for $J_{uv}$ and fix the rest. Fix also $J_0\ge0$ and let $f$ be an increasing function that attains the minimum in~\eqref{ray}
+for $J=J_0$. Since $h_v=0$, the law of $\sigma'=\sigma_{V\setminus v}$ does not depend on~$J$, and $\E(\sigma_v\mid\sigma')=\sigma_u\tanh J$. Hence
+\[
+\varphi_J=\sigma_v\cosh J-\sigma_u\sinh J
+\]
+has conditional mean $0$ and variance $1$ given~$\sigma'$. There are functions $a,b$ of $\sigma'$ with $f=a+b\varphi_{J_0}$, and we put
+\[
+f_J=a+b\varphi_J.
+\]
+
+\begin{lemma}\label{inv}
+$\Var f_J$ and the terms of $\mathcal E(f_J)$ for the vertices $x\ne u$ do not depend on~$J$.
+\end{lemma}
+
+\begin{proof}
+We have $\Var f_J=\Var a+\E b^2$, and the term of $v$ is $\E b^2$. Let $x\ne u,v$. Given the spins outside $x$, the law of $\sigma_x$
+does not depend on $\sigma_v$ and $\varphi_J$ is constant, so the conditional variance is
+\[
+\Var_x a+2\varphi_J\Cov_x(a,b)+\varphi_J^2\Var_x b.
+\]
+Its mean given $\sigma'$ is $\Var_xa+\Var_xb$.
+\end{proof}
+
+It remains to study the vertex~$u$. Fix the spins $\tau$ outside $u$ and $v$, and let $\eta$ be the field that they and $h_u$ produce on~$u$. Let $a_\pm$ and
+$b_\pm$ be the values of $a$ and $b$ for $\sigma_u=\pm1$. The probability of $\sigma_v=s$ given $\tau$ is
+$\cosh(\eta+sJ)/(2\cosh\eta\cosh J)$, and then $\sigma_u=\pm1$ with probabilities proportional to $e^{\pm(\eta+sJ)}$. So the
+mean given $\tau$ of the conditional variance is $Q(J)/(8\cosh\eta)$ with
+\[
+Q(J)=\frac1{\cosh J}\left(\frac{D_+(J)^2}{\cosh(\eta+J)}+\frac{D_-(J)^2}{\cosh(\eta-J)}\right),
+\]
+\[
+\begin{aligned}
+D_+(J)&=a_+-a_-+e^{-J}b_+-e^{J}b_-,\\
+D_-(J)&=a_+-a_--e^{J}b_++e^{-J}b_-.
+\end{aligned}
+\]
+
+\begin{lemma}\label{q}
+$Q'(J_0)\le0$.
+\end{lemma}
+
+\begin{proof}
+Write $f_{\pm\pm}$ for the values of $f$ at $(\sigma_u,\sigma_v)$. Then $D_+(J_0)=f_{++}-f_{-+}$ and $D_-(J_0)=f_{+-}-f_{--}$. If we change
+$\eta$ to $-\eta$ and $f(\sigma)$ to $-f(-\sigma)$, which is increasing too, $Q$ stays the same and $D_+$ and $D_-$ are exchanged. So we can suppose
+$D_-(J_0)\ge D_+(J_0)$. Let
+\[
+\begin{gathered}
+\alpha=D_+(J_0),\qquad \beta=f_{++}-f_{+-},\\
+\delta=D_-(J_0)-D_+(J_0),\quad x=e^{\eta},\quad y=e^{J_0}.
+\end{gathered}
+\]
+Here $\alpha,\beta,\delta\ge0$ and $y\ge1$. With
+\[
+P=x^2y^2+1,\qquad S=x^2+y^2,\qquad R=y^2+1,
+\]
+a direct computation gives
+\[
+\begin{aligned}
+&Q'(J_0)=-\frac{8xy^2}{P^2RS^2}\Bigl[x^2(x^2+1)(y^2-1)R^2\alpha^2\\
+&\quad+(x^2+1)PRS\,\alpha\beta\\
+&\quad+PR\bigl(x^2(y^2-1)+x^2y^2+y^2\bigr)\alpha\delta\\
+&\quad+P^2S\,\beta\delta+y^2P^2\delta^2\Bigr].
+\end{aligned}
+\]
+All the terms in the bracket are nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For every $J\ge0$ we have $\gamma(J)\le\mathcal E_J(f_J)$, because $\Var f_J=1$, with equality for $J=J_0$. By Lemmas~\ref{inv} and~\ref{q} the derivative of the right side at
+$J_0$ is not positive. Hence
+\[
+\limsup_{J\downarrow J_0}\frac{\gamma(J)-\gamma(J_0)}{J-J_0}\le0
+\]
+for every $J_0\ge0$. The function $\gamma$ is continuous, so it does not increase in any interval.
+\end{proof}
+
+\section{Remarks}
+
+The proof uses the leaf twice. The law of the other spins does not depend on $J$, and only the term of $u$ changes. For an edge with both ends of degree
+at least $2$ neither is true, and the question remains open.
+
+The theorem and the corollary were verified with the proof assistant Lean~4 and its library Mathlib. The identity for $Q'(J_0)$ was also checked in exact
+arithmetic at random rational points, and the sign of the derivative with a numerical computation on $150$ random graphs.
+
+\begin{thebibliography}{9}
+\bibitem[Kargin(2011)]{kargin} \by{Kargin, V.}{2011} Relaxation time is monotone in temperature in the mean-field Ising model.
+\href{https://doi.org/10.1016/j.spl.2011.03.001}{\emph{Statist. Probab. Lett.} \textbf{81}, 1094--1097}.
+\bibitem[Levin and Peres(2017)]{lp} \by{Levin, D. A. \& Peres, Y.}{2017} \href{https://doi.org/10.1090/mbk/107}{\emph{Markov Chains and Mixing Times}},
+second edition. American Mathematical Society, Chapter~26, Question~2.
+\bibitem[mnewlin(2026)]{newlin} \by{mnewlin}{2026} Physics Commons PC-651: partial resolution and certified obstructions.
+\url{https://github.com/mnewlin/physics-commons-pc651}.
+\bibitem[Nacu(2003)]{nacu} \by{Nacu, \c S.}{2003} Glauber dynamics on the cycle is monotone.
+\href{https://doi.org/10.1007/s00440-003-0279-x}{\emph{Probab. Theory Related Fields} \textbf{127}, 177--185}.
+\bibitem[Pei(2026)]{pei} \by{Pei, Y. R.}{2026} Coupling monotonicity of the Glauber spectral gap fails in a uniform field.
+\href{https://doi.org/10.5281/zenodo.24993928}{Zenodo}.
+\end{thebibliography}
+\end{document}

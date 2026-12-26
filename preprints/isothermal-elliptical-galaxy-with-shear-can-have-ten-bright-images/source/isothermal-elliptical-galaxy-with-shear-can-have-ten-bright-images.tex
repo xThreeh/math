@@ -1,0 +1,254 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={An isothermal elliptical galaxy with shear can have ten bright images},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{An isothermal elliptical galaxy with shear\\ can have ten bright images}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 25, 2026}
+
+\begin{document}
+\begin{abstract}
+Khavinson and Lundberg conjectured that an isothermal elliptical galaxy with an external shear produces at most eight bright
+images of a point source. We give an example with ten. The proof reduces the lens equation, for a source on the minor axis,
+to four sign changes of a function of one variable.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+A galaxy between us and a distant source can produce several images of it. Consider a thin lens whose projected density is
+isothermal on an ellipse with semiaxes $a>b$ and zero outside it. Outside the ellipse, the images of a source at the point
+$\omega$ of the complex plane are the solutions $\zeta$ of
+\begin{equation}\label{lens}
+\zeta=\arcsin\frac{c}{\overline{\zeta}}+\omega+\alpha\overline{\zeta},\qquad c^2=a^2-b^2,
+\end{equation}
+where $\arcsin$ is the principal branch, $\alpha$ is the shear and the unit of length is chosen so that the arcsine has
+coefficient $1$. The equation without shear is due to Fassnacht, Keeton and Khavinson~\cite{fkk}. These images are called
+\emph{bright}, to separate them from a possible faint image inside the ellipse.
+
+Khavinson and Lundberg~\cite{kl} proved that the number of bright images is bounded when $\alpha=0$. They conjectured that it
+is at most $6$ without shear and at most $8$ with it (Conjecture~4.1). Bergweiler and Eremenko~\cite{be} proved the first part. For the second, the known
+examples with $8$ images come from a different model, in which the density extends to infinity~\citep{kmw}. We show that the second part is false.
+
+\begin{theorem}\label{main}
+Let $c=2.028$, $\alpha=-0.132$ and $\omega=0.927i$. Then \eqref{lens} has at least ten solutions, and all of them lie outside the
+ellipse with foci $\pm c$ and $b/a=1/40$.
+\end{theorem}
+
+\begin{together}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.72]
+\draw[thin,black!45] (-2.25,0)--(2.25,0) (0,-.86)--(0,2.2);
+\filldraw[fill=black!18,draw=black!75,line width=.3pt] (0,0) ellipse (2.0286 and 0.0507);
+\foreach \p in {(0.0000,2.0677),(0.0000,-0.8192),(1.3487,-0.0444),(-1.3487,-0.0444),(1.2565,-0.1472),(-1.2565,-0.1472),(1.1111,-0.2983),(-1.1111,-0.2983),(0.3068,-0.7819),(-0.3068,-0.7819)} \fill \p circle (.9pt);
+\draw (-.035,.892) rectangle (.035,.962);
+\node[right] at (.06,.927) {source};
+\node[above] at (1.62,.05) {galaxy};
+\end{tikzpicture}
+\caption{The ten images of Theorem~\ref{main} (dots), the source and the galaxy with $b/a=1/40$.}\label{f}
+\end{figure}
+\end{together}
+
+The galaxy is very thin, but the conjecture does not restrict $b/a$, and the example with six images and no shear in~\citep{kl}
+has $b/a=0.041$.
+
+\section{Proof}
+
+Let $w=0.927$ and $\zeta=x+iy$. For the shear of the theorem, $p=1-\alpha$ is $1.132$ and $q=1+\alpha$ is $0.868$. Then
+\[
+\zeta-\omega-\alpha\overline{\zeta}=px+i(qy-w).
+\]
+If $|px|<\pi/2$, equation~\eqref{lens} says that $c$ is the product of $\overline{\zeta}$ and the sine of this number. The
+imaginary and the real parts of that equation are
+\begin{gather}
+x\cos px\,\sinh Y=y\sin px\,\cosh Y,\label{im}\\
+x\sin px\,\cosh Y+y\cos px\,\sinh Y=c,\label{re}
+\end{gather}
+with $Y=qy-w$.
+
+\emph{Images on the axis.} If $x=0$, then \eqref{im} holds and \eqref{re} is $y\sinh(qy-w)=c$. The difference of its two sides
+is $0.138$, $-0.083$, $-0.228$ and $0.115$ at $y=-0.85$, $-0.8$, $2$ and $2.1$. This gives two solutions.
+
+\emph{Images off the axis.} Let $x>0$ and $y=-t$ with $t>0$, and put $T=qt+w$. Then \eqref{im} becomes
+\begin{equation}\label{x}
+x\cot px=t\coth T.
+\end{equation}
+The left side decreases from $1/p$ to $0$ on $0<x<\pi/2p$. The right side increases with $t$, because
+$\sinh T\cosh T>T>qt$, and at $t=0.81$ it is $0.875<1/p=0.883$. So for $0<t\le0.81$ equation~\eqref{x} has exactly one solution
+$x=x(t)$, which is continuous in $t$, and \eqref{re} becomes $R(t)=0$ with
+\[
+R(t)=x\sin px\,\cosh T+t\cos px\,\sinh T-c.
+\]
+
+By Table~\ref{t1}, $R$ changes sign four times, so it has at least four zeros (Fig.~\ref{g}). Each one gives a solution
+$x(t)-it$ of~\eqref{lens}. Since $\omega$ is imaginary and $\alpha$ is real, $-\overline{\zeta}$ is a solution whenever $\zeta$ is, and we
+obtain four more with $x<0$. In total there are at least $2+4+4=10$ solutions.
+
+\begin{table}[H]
+\centering\renewcommand{\gap}{\hspace{1.6em}}
+\caption{Values of $x(t)$ and $R(t)$}\label{t1}
+\begin{tabular}{@{}l@{\gap}l@{\gap}r@{}}
+\head{t} & \head{x(t)} & \head{10^5R(t)} \\
+$0.01$ & $1.378892$ & $-14.9$ \\
+$0.09$ & $1.308272$ & $4.89$ \\
+$0.22$ & $1.188394$ & $-6.42$ \\
+$0.5$ & $0.8792901$ & $81.5$ \\
+$0.81$ & $0.1519650$ & $-51.4$ \\
+\end{tabular}
+\end{table}
+
+\emph{They are outside the galaxy.} The ellipse with foci $\pm c$ through $\zeta$ has major axis
+$|\zeta-c|+|\zeta+c|$. The last column of Table~\ref{t2} is its ratio $b/a$ for each solution. A solution is outside the galaxy
+when the ratio of the galaxy is smaller. The smallest value of the column is $0.0293>1/40$. \qed
+
+\begin{together}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.95]
+\draw[->] (0,0)--(7.35,0) node[right] {$t$};
+\draw[->] (0,-1.05)--(0,2.25) node[below right] {$10^4R(t)$};
+\draw[line width=.7pt] plot[smooth] coordinates {(0.086,-0.253) (0.172,-0.157) (0.258,-0.080) (0.344,-0.021) (0.430,0.023) (0.516,0.053) (0.602,0.073) (0.688,0.082) (0.774,0.083) (0.860,0.078) (0.946,0.067) (1.032,0.052) (1.118,0.034) (1.204,0.015) (1.290,-0.006) (1.376,-0.026) (1.462,-0.046) (1.548,-0.064) (1.634,-0.080) (1.720,-0.093) (1.806,-0.103) (1.892,-0.109) (1.978,-0.111) (2.064,-0.109) (2.150,-0.102) (2.236,-0.091) (2.322,-0.074) (2.408,-0.053) (2.494,-0.026) (2.580,0.006) (2.666,0.043) (2.752,0.085) (2.838,0.131) (2.924,0.183) (3.010,0.239) (3.096,0.299) (3.182,0.363) (3.268,0.431) (3.354,0.502) (3.440,0.576) (3.526,0.653) (3.612,0.732) (3.698,0.813) (3.784,0.895) (3.870,0.978) (3.956,1.061) (4.042,1.144) (4.128,1.226) (4.214,1.307) (4.300,1.386) (4.386,1.463) (4.472,1.536) (4.558,1.606) (4.644,1.671) (4.730,1.732) (4.816,1.786) (4.902,1.834) (4.988,1.876) (5.074,1.909) (5.160,1.934) (5.246,1.949) (5.332,1.955) (5.418,1.950) (5.504,1.933) (5.590,1.904) (5.676,1.862) (5.762,1.807) (5.848,1.736) (5.934,1.651) (6.020,1.549) (6.106,1.430) (6.192,1.293) (6.278,1.138) (6.364,0.963) (6.450,0.768) (6.536,0.552) (6.622,0.314) (6.708,0.053) (6.794,-0.231) (6.880,-0.540) (6.966,-0.874)};
+\foreach \p in {(0.3819,0),(1.2662,0),(2.5651,0),(6.7246,0)} \fill \p circle (1.6pt);
+\foreach \x/\l in {1.72/0.2,3.44/0.4,5.16/0.6,6.88/0.8} \draw (\x,.05)--(\x,-.05) node[below] {$\l$};
+\foreach \y/\l in {.85/5,1.7/10,-.85/-5} \draw (.05,\y)--(-.05,\y) node[left] {$\l$};
+\end{tikzpicture}
+\caption{The function $R$ and its four zeros.}\label{g}
+\end{figure}
+\end{together}
+
+\begin{table}[H]
+\centering\renewcommand{\gap}{\hspace{1.6em}}
+\caption{The ten solutions $\zeta=x+iy$, and $b/a$ for the ellipse through each one}\label{t2}
+\begin{tabular}{@{}r@{\gap}r@{\gap}r@{}}
+\head{x} & \head{y} & \head{b/a} \\
+$0$ & $2.0676736$ & $0.7139$ \\
+$\pm 1.3487052$ & $-0.0444049$ & $0.0293$ \\
+$\pm 1.2565149$ & $-0.1472312$ & $0.0919$ \\
+$\pm 1.1110758$ & $-0.2982655$ & $0.1721$ \\
+$\pm 0.3067503$ & $-0.7819298$ & $0.3629$ \\
+$0$ & $-0.8192300$ & $0.3746$ \\
+\end{tabular}
+\end{table}
+
+\section{Remarks}
+
+The graph of $R$ shows no other zeros, so this lens appears to have exactly ten bright images. Between its first three zeros $|R|$ is small, less than $7\cdot10^{-5}$. We verified the signs in Table~\ref{t1} with
+interval arithmetic. We also isolated the ten solutions with a second program, which encloses each one in a box where
+\eqref{lens} has exactly one solution. Theorem~\ref{main} was verified with the proof assistant Lean~4 and its library
+Mathlib.
+
+All ten solutions are nondegenerate, so they persist when $c$, $\alpha$ and $\omega$ change a little. The example is not isolated,
+but the region is narrow: with the source at $0.92i$ instead of $0.927i$, the eight images off the axis disappear.
+
+The galaxy can be less thin. For $c=2.031$, $\alpha=-0.134$ and $\omega=0.93132i$ there are also ten images, and they are outside the
+galaxy when $b/a\le0.0623$. We computed this ratio numerically and found no larger one.
+
+We do not know if ten is the maximum. The example says nothing about the model in which the density extends to infinity.
+
+The programs and the Lean files are distributed with the paper.
+
+\begin{thebibliography}{9}
+\bibitem[Bergweiler and Eremenko(2010)]{be} \by{Bergweiler, W. \& Eremenko, A.}{2010} On the number of solutions of a
+transcendental equation arising in the theory of gravitational lensing.
+\href{https://doi.org/10.1007/BF03321770}{\emph{Comput. Methods Funct. Theory} \textbf{10}, 303--324}.
+\bibitem[Fassnacht, Keeton and Khavinson(2009)]{fkk} \by{Fassnacht, C. D., Keeton, C. R. \& Khavinson, D.}{2009}
+Gravitational lensing by elliptical galaxies, and the Schwarz function.
+\href{https://doi.org/10.1007/978-3-7643-9906-1_6}{\emph{Analysis and Mathematical Physics}, Birkh\"auser, 115--129}.
+\bibitem[Keeton, Mao and Witt(2000)]{kmw} \by{Keeton, C. R., Mao, S. \& Witt, H. J.}{2000} Gravitational lenses with more than
+four images. I. Classification of caustics. \href{https://doi.org/10.1086/309087}{\emph{Astrophys. J.} \textbf{537}, 697--707}.
+\bibitem[Khavinson and Lundberg(2010)]{kl} \by{Khavinson, D. \& Lundberg, E.}{2010} Transcendental harmonic mappings and
+gravitational lensing by isothermal galaxies. \href{https://doi.org/10.1007/s11785-010-0050-0}{\emph{Complex Anal. Oper. Theory}
+\textbf{4}, 515--524}.
+\end{thebibliography}
+\end{document}

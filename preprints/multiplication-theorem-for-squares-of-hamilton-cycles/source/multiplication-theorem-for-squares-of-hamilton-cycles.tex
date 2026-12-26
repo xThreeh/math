@@ -1,0 +1,273 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={A multiplication theorem for squares of Hamilton cycles},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+\title{A multiplication theorem for squares\\ of Hamilton cycles}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 25, 2026}
+
+\usepackage{array}
+\begin{document}
+\begin{abstract}
+Parczyk, Rathke and Szab\'o conjectured that the edges of $K_n$ can be partitioned into squares of Hamilton cycles for every
+$n\equiv1\pmod4$ except $n=9$, and proved it for infinitely many primes. We prove that a partition for $K_n$ with $n\ge9$ gives
+one for $K_{13n}$, and also for $K_{17n}$ and $K_{29n}$ when $17$ and $29$, respectively, do not divide~$n$. We also obtain
+seven infinite families of composite orders and sixteen single orders, the first of them $73$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+The square $C_n^2$ of a cycle joins the vertices at distance $1$ or $2$ in the cycle. For $n\ge5$ it is $4$-regular, so the
+edges of the complete graph $K_n$ can be partitioned into copies of $C_n^2$ only if $n\equiv1\pmod4$, and then there are
+$(n-1)/4$ copies. We say that such an $n$ is \emph{solved} if the partition exists.
+
+Parczyk, Rathke and Szab\'o~\cite{prs} observed that $9$ is not solved and conjectured that every other $n\equiv1\pmod4$ is. They
+solved every prime $p\equiv1\pmod4$ for which $4$ divides the order of $2$ modulo~$p$, which includes the primes
+$p\equiv5\pmod8$, and also $n=105$ and the other orders up to $69$. The least order that they left open is $73$. For large $n$ the conjecture is a special case
+of one of Glock, Joos, Kim, K\"uhn and Osthus~\cite{gjkko}. Ferber, Lee and Mousset~\cite{flm} proved that disjoint copies of $C_n^2$ cover almost all the
+edges.
+
+\begin{theorem}\label{mult}
+Let $n\ge9$ be solved. Then $13n$ is solved. If $17\nmid n$, then $17n$ is solved. If $29\nmid n$, then $29n$ is solved.
+\end{theorem}
+
+In particular every power of $13$ is solved, and each solved order gives infinitely many.
+
+\begin{theorem}\label{fam}
+Let $m\in\{9,13,17,21,25,29,37\}$ and let $q\ge11$ be a prime that does not divide $m$ and such that $4$ divides the order of $2$
+modulo $q$. If $m=21$, let also $q\ge23$. Then $mq$ is solved.
+\end{theorem}
+
+\begin{theorem}\label{single}
+The orders $73$, $77$, $81$, $85$, $89$, $93$, $117$, $121$, $133$, $145$, $153$, $161$, $165$, $209$, $221$ and $253$ are solved.
+\end{theorem}
+
+There are $498$ orders $n\le2000$ with $n\equiv1\pmod4$ and $n\ne9$. The results of~\citep{prs} solve $133$ of them, and with the three theorems the
+number is $239$. The least open order is now $125$.
+
+\section{Multiplication}
+
+Let $m$ be $13$, $17$ or $29$, and let $n\ge9$ be odd. We work on $\mathbb Z_n\times\mathbb Z_m$ and call the first coordinate the
+\emph{column} and the second the \emph{height}. Let $G$ be the graph that joins two points when their columns are at distance $1$ or $2$ in the
+cycle $\mathbb Z_n$, and let $G^+$ be $G$ with all the edges inside the columns.
+
+\begin{lemma}\label{hollow}
+$G$ can be partitioned into $m$ squares of Hamilton cycles.
+\end{lemma}
+
+\begin{proof}
+Choose $s(c)\in\{0,1,2,3,4\}$ for each column $c$ so that columns at distance $1$ or $2$ have different values. For this,
+repeat $0,1,2$ and change the last column to $3$ if $n\equiv1\pmod3$, and the last two to $3,4$ if $n\equiv2\pmod3$. For $j\in\mathbb Z_m$ take the cycle that goes
+round the columns $m$ times and, on turn $k$, visits column $c$ at height $j+s(c)k$ if $s(c)\ne0$ and at height $k$ if $s(c)=0$.
+It visits every point once. Consider two columns at distance $1$ or $2$, with values $s\ne s'$, and one height in each. On consecutive columns the turn
+is the same $k$, or it changes from $k$ to $k+1$ at the end of the turn. In both cases the two heights are affine functions of
+$(j,k)$ with determinant $\pm(s-s')$, or $\pm s$ if the other value is $0$. The determinant is not $0$ modulo $m$, so exactly one pair $(j,k)$ gives
+the two heights.
+\end{proof}
+
+A \emph{straight} cycle with slopes $f(c)$ goes from $(c,y)$ to $(c+1,y+f(c))$. It is a Hamilton cycle exactly when
+the sum of the $n$ slopes is prime to~$m$.
+
+\begin{lemma}\label{walk}
+Let $a\in\mathbb Z_m$ be different from $0$. There are three straight Hamilton cycles whose squares are disjoint and cover, between columns at
+distance $1$ and also between columns at distance $2$, exactly the pairs with height difference $0$, $a$ or $-a$.
+\end{lemma}
+
+\begin{proof}
+Write $n=3t+r$ with $0\le r\le2$ and take the numbers $(t+1,t,t-1)$, $(t+2,t,t-1)$ or $(t+2,t+1,t-1)$ for $r=0,1,2$. Their sum is
+$n$, none is greater than $(n-1)/2$ because $n\ge9$, and their differences are not $0$ modulo $m$. Hence there is a cyclic word of length $n$ in
+three letters without equal neighbors that uses the letters that many times. Give the letters the slopes $0,a,-a$ in the three cyclic
+orders. The three cycles have different slopes in each column. The sum of two different elements of $\{0,a,-a\}$ is the negative of
+the third one, so at distance $2$ the three differences are again $0,a,-a$. The sum of the slopes of a cycle is $a$ times the difference
+of two of the numbers, and it is prime to $m$ because $m$ is prime.
+\end{proof}
+
+\begin{lemma}\label{full}
+$G^+$ can be partitioned into $m+(m-1)/4$ squares of Hamilton cycles, if $m=13$ or $m\nmid n$.
+\end{lemma}
+
+\begin{proof}
+Table~\ref{t} gives $m$ points $(x_i,y_i)$, with one point at each height, and a number $w$ prime to $n$. Put $x_{i+m}=x_i+w$ and
+$y_{i+m}=y_i$. For each $a\in\mathbb Z_m$ the cycle $(x_i,y_i+a)$, $i=0,1,\dots$, visits every point once. The $m$ cycles are translates of
+each other in height, and each one is invariant when the columns move by $w$. So their squares cover, for each step $(x_i,y_i)\to(x_{i+1},y_{i+1})$ or $(x_{i},y_{i})\to(x_{i+2},y_{i+2})$, all
+the edges with the same column and height differences. From the table, these $2m$ differences are, up to sign, all those with column difference $0$ and,
+for column differences $1$ and $2$, all except
+\predisplaypenalty=0
+\[
+\begin{array}{r@{\quad}l@{\quad}l}
+m&\text{difference }1&\text{difference }2\\
+13&0,\pm1&0,\pm1\\
+17&0,\pm4,1&0,\pm4,2\\
+29&0,\pm1,F&0,\pm1,2F
+\end{array}
+\]
+with $F=\{4,10,17,27\}$. Lemma~\ref{walk} covers $0$ and $\pm1$, or $0$ and $\pm4$. Each other difference $f$ is covered by the straight
+cycle of constant slope $f$, whose square also covers $2f$ at distance~$2$. It is a Hamilton cycle because $m\nmid n$. The number of
+squares is $m+3$, $m+4$ and $m+7$, which is $m+(m-1)/4$ in the three cases.
+\end{proof}
+
+\begin{table}[H]
+\caption{The points $(x_i,y_i)$ of Lemma~\ref{full}, for $i=0,\dots,m-1$.}\label{t}
+\centering\small
+\begin{tabular}{@{}rr>{\raggedright\arraybackslash}p{.76\columnwidth}@{}}
+$m$&$w$&points\\
+$13$&$2$&$(0,0)$ $(-2,5)$ $(0,10)$ $(0,11)$ $(2,7)$ $(1,1)$ $(1,3)$ $(2,8)$ $(3,6)$ $(1,12)$ $(1,4)$ $(0,2)$ $(0,9)$\\
+$17$&$1$&$(0,0)$ $(1,6)$ $(2,15)$ $(1,7)$ $(0,8)$ $(0,2)$ $(-2,14)$ $(0,5)$ $(-2,10)$ $(0,3)$ $(0,13)$ $(-2,4)$ $(-1,16)$ $(0,1)$ $(0,9)$ $(-1,11)$ $(1,12)$\\
+$29$&$2$&$(0,0)$ $(-2,23)$ $(-2,17)$ $(-4,10)$ $(-2,3)$ $(-4,8)$ $(-4,18)$ $(-2,5)$ $(-2,27)$ $(0,9)$ $(-2,19)$ $(-1,1)$ $(0,21)$ $(-1,14)$ $(-1,15)$ $(-2,25)$ $(-2,28)$ $(-3,4)$ $(-1,22)$ $(-2,7)$ $(-3,24)$ $(-1,12)$ $(-3,20)$ $(-3,2)$ $(-2,16)$ $(-2,11)$ $(-1,13)$ $(0,26)$ $(0,6)$\\
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{mult}]
+Take a partition of $K_n$ into $k=(n-1)/4$ squares and replace each vertex by a column of $m$ points. The edges of the first square, with those inside the
+columns, form a copy of $G^+$, and the edges of each other square form a copy of $G$. By Lemmas~\ref{hollow} and~\ref{full} the number of squares is
+$m+(m-1)/4+m(k-1)=(mn-1)/4$.
+\end{proof}
+
+For $m=17$ and $m=29$ the condition $m\nmid n$ is needed only by the cycles of constant slope.
+
+\section{Seven families}
+
+Let $q$ be as in Theorem~\ref{fam}, and use the points $\mathbb Z_q\times\mathbb Z_m$. Now all the column differences
+$d\in\{1,\dots,(q-1)/2\}$ appear. Since $q$ is prime and $4$ divides the order of $2$, doubling arranges these differences, up to sign, in cycles
+$(d,2d,4d,\dots)$ of the same even length $L$. If $q\ge11$ then $L\ge4$, and if $q\ge23$ then $L\ge6$.
+
+A straight cycle of step $d$ goes from column $c$ to column $c+d$. Let $(t_0,\dots,t_{k-1})$ be a list of odd length $k\le q$ of slopes. Take a closed walk of length $q$ that
+goes once round the list and spends the other $q-k$ steps, an even number, going back and forth between neighbors. The $k$ straight cycles that follow this walk,
+each one starting at a different place of the list, cover the slopes $t_i$ at column difference $d$ and the sums $t_i+t_{i+1}$ at column
+difference $2d$. If $k=1$ the slope is constant.
+
+\begin{proof}[Proof of Theorem~\ref{fam}]
+For each $m$ we give a finite certificate. It has $m$ points $(x_i,y_i)$ and a number $w=\pm2^j$, used as in Lemma~\ref{full}, and lists of slopes for
+the column differences $1,2,4,\dots,2^{\ell-1}$, where $\ell=6$ for $m=21$ and $\ell=4$ for the others. For each of these differences, three sets
+partition $\mathbb Z_m$: the height differences covered by the points, the slopes of its lists, and the sums of neighbors in the lists of the previous
+difference. The last one has no lists. The points cover all the edges inside the columns.
+
+There remain $L-\ell$ differences in the cycle of $1$ and $L$ in each other cycle. Both are even, so we divide them
+into pairs $(d,2d)$. For all the pairs we use the same lists: their slopes are $\mathbb Z_m$, each once, and so are their sums of
+neighbors.
+
+It remains to see that each straight cycle has a sum of slopes prime to $m$. If $q$ grows by $2m$, we add $m$ passages back and forth along
+the same edge of the list, and the sum does not change modulo $m$. So a finite number of values of $q$ is enough, and we checked them.
+\end{proof}
+
+For example, for $m=9$ the certificate has $w=-2$ and the points
+\[
+\begin{gathered}
+(0,0),(0,4),(-8,5),(-8,8),(-10,6),\\
+(-6,2),(-2,3),(-2,1),(-3,7).
+\end{gathered}
+\]
+The lists are $(0,4,1,8,7)$ for difference $1$, $(1)$ for $2$ and $(0,3,6,4,7)$ for $4$, and those of the pairs are $(0,6,8)$,
+$(3,1,2,7,4)$ and $(5)$. The other six certificates are in the data of this paper.
+
+\section{Single orders and verification}
+
+The partitions of Theorem~\ref{single} were found by computer. In most of them the cycles are invariant under a group that acts on
+the points with few orbits. The cycles are in the data.
+
+The three theorems were verified with the proof assistant Lean~4 and its library Mathlib, from the definition of the partition as a set of cyclic
+orders of the points in which each pair is at distance $1$ or $2$ exactly once. A separate program builds the partitions
+of $K_{169}$, $K_{221}$, $K_{377}$ and $K_{2197}$ from that of $K_{13}$, and one of each family, and checks every edge.
+
+For other multipliers the method needs another list of points. We found none for $m=5$, and do not know if one exists. The
+conjecture remains open.
+
+\begin{thebibliography}{9}
+\bibitem[Ferber, Lee and Mousset(2017)]{flm} \by{Ferber, A., Lee, C. \& Mousset, F.}{2017} Packing spanning graphs from separable families.
+\href{https://doi.org/10.1007/s11856-017-1504-0}{\emph{Israel J. Math.} \textbf{219}, 959--982}.
+\bibitem[Glock et~al.(2021)]{gjkko} \by{Glock, S., Joos, F., Kim, J., K\"uhn, D. \& Osthus, D.}{2021} Resolution of the Oberwolfach problem.
+\href{https://doi.org/10.4171/JEMS/1060}{\emph{J. Eur. Math. Soc.} \textbf{23}, 2511--2547}.
+\bibitem[Parczyk, Rathke and Szab\'o(2026)]{prs} \by{Parczyk, O., Rathke, S. \& Szab\'o, T.}{2026} The maximum diameter of $2$-dimensional simplicial
+complexes. \href{https://doi.org/10.1007/s00454-026-00844-8}{\emph{Discrete Comput. Geom.} \textbf{76}, 1687--1724}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,345 @@
+# Paths are relative to lean/.
+version: "v0.4"
+
+project:
+  name: "Mathematics"
+  description: "Lean proofs of a collection of manuscripts."
+  authors: ["Franco Ceballos Rastello"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Sun's conjecture on perfect powers among the first hundred thousand derangement numbers"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/perfect-powers-among-the-first-hundred-thousand-derangement-numbers.pdf
+    type: article
+  - title: "Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/three-congruences-of-detlefs/three-congruences-of-detlefs.pdf
+    type: article
+  - title: "Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf
+    type: article
+  - title: "Kings with up to 4 attacking pairs on boards up to 16×16"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/kings-with-up-to-4-attacking-pairs/kings-with-up-to-4-attacking-pairs.pdf
+    type: article
+  - title: "Recurrence for right triangles in lattice grids of fixed width"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf
+    type: article
+  - title: "The number of 7×7 binary matrices whose square has no zero entry"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf
+    type: article
+  - title: "Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/graphs-with-loops-on-up-to-11-vertices/graphs-with-loops-on-up-to-11-vertices.pdf
+    type: article
+  - title: "Partial triple systems without isolated points on up to 13 points"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/triple-systems-without-isolated-points-on-up-to-13-points/triple-systems-without-isolated-points-on-up-to-13-points.pdf
+    type: article
+  - title: "Labeled digraphs without a Hamiltonian path on up to 7 vertices"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices.pdf
+    type: article
+  - title: "Labeled graphs with exactly one triangle on up to 14 vertices"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/graphs-with-exactly-one-triangle-on-up-to-14-vertices.pdf
+    type: article
+  - title: "A multiplication theorem for squares of Hamilton cycles"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf
+    type: article
+  - title: "Partitions of 2n that are not degree sequences of graphs with loops, n ≤ 36"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/degree-sequences-of-graphs-with-loops-n-up-to-36.pdf
+    type: article
+  - title: "Connected graphical partitions of 2n for n ≤ 36"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf
+    type: article
+  - title: "A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf
+    type: article
+  - title: "Partitions of 2n that are degree sequences of connected graphs with loops, for n ≤ 36"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf
+    type: article
+  - title: "Forcibly connected partitions of 2n for n ≤ 40"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf
+    type: article
+  - title: "Almost no graphical partition is forcibly connected"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf
+    type: article
+  - title: "An isothermal elliptical galaxy with shear can have ten bright images"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf
+    type: article
+  - title: "A stronger pendant edge slows the Glauber dynamics of the Ising model"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf
+    type: article
+
+status:
+  scope: "The front page says which papers are proved whole."
+  main_results:
+    - comparator_config: comparator/DerangementPowers.json
+      declaration: DerangementPowers.recurrence
+      file: DerangementPowers/Sieve.lean
+    - comparator_config: comparator/DerangementPowers.json
+      declaration: DerangementPowers.prime_exponent
+      file: DerangementPowers/Sieve.lean
+    - comparator_config: comparator/DerangementPowers.json
+      declaration: DerangementPowers.residue
+      file: DerangementPowers/Sieve.lean
+    - comparator_config: comparator/DerangementPowers.json
+      declaration: DerangementPowers.not_power
+      file: DerangementPowers/Sieve.lean
+    - comparator_config: comparator/DerangementPowers.json
+      declaration: DerangementPowers.four
+      file: DerangementPowers/Sieve.lean
+    - comparator_config: comparator/DetlefsCongruences.json
+      declaration: DetlefsCongruences.franel_reduce
+      file: DetlefsCongruences/Sieve.lean
+    - comparator_config: comparator/DetlefsCongruences.json
+      declaration: DetlefsCongruences.choose_reduce
+      file: DetlefsCongruences/Sieve.lean
+    - comparator_config: comparator/DetlefsCongruences.json
+      declaration: DetlefsCongruences.franel_sieve
+      file: DetlefsCongruences/Sieve.lean
+    - comparator_config: comparator/DetlefsCongruences.json
+      declaration: DetlefsCongruences.three_sieve
+      file: DetlefsCongruences/Sieve.lean
+    - comparator_config: comparator/DetlefsCongruences.json
+      declaration: DetlefsCongruences.four_sieve
+      file: DetlefsCongruences/Sieve.lean
+    - comparator_config: comparator/DetlefsCongruences.json
+      declaration: DetlefsCongruences.franel_prime
+      file: DetlefsCongruences/Sieve.lean
+    - comparator_config: comparator/ZetaTails.json
+      declaration: ZetaTails.tail_eq
+      file: ZetaTails/Basic.lean
+    - comparator_config: comparator/ZetaTails.json
+      declaration: ZetaTails.closed_form
+      file: ZetaTails/Basic.lean
+    - comparator_config: comparator/ZetaTails.json
+      declaration: ZetaTails.recurrence
+      file: ZetaTails/Main.lean
+    - comparator_config: comparator/ZetaTails.json
+      declaration: ZetaTails.printed_fails
+      file: ZetaTails/Main.lean
+    - comparator_config: comparator/AttackingKings.json
+      declaration: AttackingKings.first_row
+      file: AttackingKings/Rows.lean
+    - comparator_config: comparator/AttackingKings.json
+      declaration: AttackingKings.next_row
+      file: AttackingKings/Rows.lean
+    - comparator_config: comparator/AttackingKings.json
+      declaration: AttackingKings.last_row
+      file: AttackingKings/Rows.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.quadratic
+      file: RightTriangles/Main.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.recurrence
+      file: RightTriangles/Main.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.recurrence_fails
+      file: RightTriangles/Main.lean
+    - comparator_config: comparator/SquareWithoutZeros.json
+      declaration: SquareWithoutZeros.square_ne_zero
+      file: SquareWithoutZeros/Extension.lean
+    - comparator_config: comparator/SquareWithoutZeros.json
+      declaration: SquareWithoutZeros.good_extend
+      file: SquareWithoutZeros/Extension.lean
+    - comparator_config: comparator/SquareWithoutZeros.json
+      declaration: SquareWithoutZeros.card_extensions
+      file: SquareWithoutZeros/Extension.lean
+    - comparator_config: comparator/SquareWithoutZeros.json
+      declaration: SquareWithoutZeros.card_good
+      file: SquareWithoutZeros/Extension.lean
+    - comparator_config: comparator/SquareWithoutZeros.json
+      declaration: SquareWithoutZeros.symmetry
+      file: SquareWithoutZeros/Extension.lean
+    - comparator_config: comparator/HamiltonianLoops.json
+      declaration: HamiltonianLoops.card_hamiltonian
+      file: HamiltonianLoops/Count.lean
+    - comparator_config: comparator/HamiltonianLoops.json
+      declaration: HamiltonianLoops.card_simple
+      file: HamiltonianLoops/Count.lean
+    - comparator_config: comparator/HamiltonianLoops.json
+      declaration: HamiltonianLoops.card_not_hamiltonian
+      file: HamiltonianLoops/Count.lean
+    - comparator_config: comparator/PartialTripleSystems.json
+      declaration: PartialTripleSystems.system_top
+      file: PartialTripleSystems/Removal.lean
+    - comparator_config: comparator/PartialTripleSystems.json
+      declaration: PartialTripleSystems.removal
+      file: PartialTripleSystems/Removal.lean
+    - comparator_config: comparator/PartialTripleSystems.json
+      declaration: PartialTripleSystems.binomial
+      file: PartialTripleSystems/Cover.lean
+    - comparator_config: comparator/HamiltonianPaths.json
+      declaration: HamiltonianPaths.no_path_iff
+      file: HamiltonianPaths/Extension.lean
+    - comparator_config: comparator/HamiltonianPaths.json
+      declaration: HamiltonianPaths.card_avoid
+      file: HamiltonianPaths/Extension.lean
+    - comparator_config: comparator/HamiltonianPaths.json
+      declaration: HamiltonianPaths.card_no_path
+      file: HamiltonianPaths/Extension.lean
+    - comparator_config: comparator/OneTriangle.json
+      declaration: OneTriangle.binomial
+      file: OneTriangle/Isolated.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_mul13
+      file: HamiltonSquares/Main.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_13_pow
+      file: HamiltonSquares/Main.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_mul17
+      file: HamiltonSquares/Mul17.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_mul29
+      file: HamiltonSquares/Mul29.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_9_mul
+      file: HamiltonSquares/Family9.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_13_mul
+      file: HamiltonSquares/Family13.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_17_mul
+      file: HamiltonSquares/Family17.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_21_mul
+      file: HamiltonSquares/Family21.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_25_mul
+      file: HamiltonSquares/Family25.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_29_mul
+      file: HamiltonSquares/Family29.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_37_mul
+      file: HamiltonSquares/Family37.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_6409
+      file: HamiltonSquares/Products.lean
+    - comparator_config: comparator/HamiltonSquares.json
+      declaration: HamiltonSquares.sqDec_1989
+      file: HamiltonSquares/Products.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_73
+      file: HamiltonSquares/Order73.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_77
+      file: HamiltonSquares/Order77.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_81
+      file: HamiltonSquares/Order81.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_85
+      file: HamiltonSquares/Order85.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_89
+      file: HamiltonSquares/Order89.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_93
+      file: HamiltonSquares/Order93.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_117
+      file: HamiltonSquares/Order117.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_121
+      file: HamiltonSquares/Order121.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_133
+      file: HamiltonSquares/Order133.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_145
+      file: HamiltonSquares/Order145.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_153
+      file: HamiltonSquares/Order153.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_161
+      file: HamiltonSquares/Order161.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_165
+      file: HamiltonSquares/Order165.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_209
+      file: HamiltonSquares/Order209.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_221
+      file: HamiltonSquares/Order221.lean
+    - comparator_config: comparator/HamiltonSquaresOrders.json
+      declaration: HamiltonSquares.sqDec_253
+      file: HamiltonSquares/Order253.lean
+    - comparator_config: comparator/DegreesWithLoops.json
+      declaration: DegreesWithLoops.move_loop
+      file: DegreesWithLoops/Criterion.lean
+    - comparator_config: comparator/DegreesWithLoops.json
+      declaration: DegreesWithLoops.loops_first
+      file: DegreesWithLoops/Criterion.lean
+    - comparator_config: comparator/DegreesWithLoops.json
+      declaration: DegreesWithLoops.cairns_mendan
+      file: DegreesWithLoops/Criterion.lean
+    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      declaration: ConnectedGraphicalPartitions.connGraphical_iff
+      file: ConnectedGraphicalPartitions/Criterion.lean
+    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      declaration: GraphicalPartitionsFormula.card_many_parts
+      file: GraphicalPartitionsFormula/Basic.lean
+    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      declaration: GraphicalPartitionsFormula.exists_forest
+      file: GraphicalPartitionsFormula/Connected.lean
+    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      declaration: GraphicalPartitionsFormula.ForestDegrees.graphical
+      file: GraphicalPartitionsFormula/Connected.lean
+    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      declaration: GraphicalPartitionsFormula.connGraphical_iff
+      file: GraphicalPartitionsFormula/Connected.lean
+    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      declaration: GraphicalPartitionsFormula.card_graphical
+      file: GraphicalPartitionsFormula/Connected.lean
+    - comparator_config: comparator/LoopGraphs.json
+      declaration: LoopGraphs.connLoopGraphical_iff
+      file: LoopGraphs/Loops.lean
+    - comparator_config: comparator/LoopGraphs.json
+      declaration: LoopGraphs.card_loopGraphical
+      file: LoopGraphs/Loops.lean
+    - comparator_config: comparator/ForcedSplits.json
+      declaration: ForcedSplits.forciblyConnected_iff
+      file: ForcedSplits/Splits.lean
+    - comparator_config: comparator/ForciblyConnected.json
+      declaration: Forcibly.main
+      file: ForciblyConnected/Main.lean
+    - comparator_config: comparator/ForciblyConnected.json
+      declaration: Forcibly.wang_conjecture
+      file: ForciblyConnected/Main.lean
+    - comparator_config: comparator/ForciblyConnected.json
+      declaration: Forcibly.ratio_tendsto
+      file: ForciblyConnected/Main.lean
+    - comparator_config: comparator/ForciblyConnected.json
+      declaration: Forcibly.finite_card
+      file: ForciblyConnected/Combinatorics.lean
+    - comparator_config: comparator/LensShearTen.json
+      declaration: LensShearTen.ten_bright_images
+      file: LensShearTen/Main.lean
+    - comparator_config: comparator/LensShearTen.json
+      declaration: LensShearTen.not_at_most_eight
+      file: LensShearTen/Main.lean
+    - comparator_config: comparator/IsingLeafMonotonicity.json
+      declaration: IsingLeafMonotonicity.spectralGap_antitone_leaf
+      file: IsingLeafMonotonicity/Gap.lean
+    - comparator_config: comparator/IsingLeafMonotonicity.json
+      declaration: IsingLeafMonotonicity.spectralGap_star_antitone
+      file: IsingLeafMonotonicity/Gap.lean

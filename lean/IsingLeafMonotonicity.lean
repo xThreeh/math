@@ -1,0 +1,6 @@
+import IsingLeafMonotonicity.Algebra
+import IsingLeafMonotonicity.Basic
+import IsingLeafMonotonicity.Gap
+
+#print axioms IsingLeafMonotonicity.spectralGap_antitone_leaf
+#print axioms IsingLeafMonotonicity.spectralGap_star_antitone

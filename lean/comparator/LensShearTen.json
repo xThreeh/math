@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.LensShearTen",
+  "solution_module": "LensShearTen.Main",
+  "theorem_names": [
+    "LensShearTen.ten_bright_images",
+    "LensShearTen.not_at_most_eight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

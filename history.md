@@ -6,7 +6,10 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **New manuscripts**
 
+- [A multiplication theorem for squares of Hamilton cycles](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf)
 - [Seventeen points in general position determine at least 182 convex pentagons](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf)
+- [An isothermal elliptical galaxy with shear can have ten bright images](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf)
+- [A stronger pendant edge slows the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf)
 
 ## December 23, 2026
 

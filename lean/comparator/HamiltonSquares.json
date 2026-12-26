@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge.HamiltonSquares",
+  "solution_module": "HamiltonSquares.Results",
+  "theorem_names": [
+    "HamiltonSquares.sqDec_mul13",
+    "HamiltonSquares.sqDec_13_pow",
+    "HamiltonSquares.sqDec_mul17",
+    "HamiltonSquares.sqDec_mul29",
+    "HamiltonSquares.sqDec_9_mul",
+    "HamiltonSquares.sqDec_13_mul",
+    "HamiltonSquares.sqDec_17_mul",
+    "HamiltonSquares.sqDec_21_mul",
+    "HamiltonSquares.sqDec_25_mul",
+    "HamiltonSquares.sqDec_29_mul",
+    "HamiltonSquares.sqDec_37_mul",
+    "HamiltonSquares.sqDec_6409",
+    "HamiltonSquares.sqDec_1989"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -1,6 +1,6 @@
 name = "math"
 version = "0.1.0"
-defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected"]
+defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "LensShearTen", "IsingLeafMonotonicity"]
 
 [leanOptions]
 autoImplicit = false
@@ -52,6 +52,10 @@ name = "OneTriangle"
 globs = ["OneTriangle.+"]
 
 [[lean_lib]]
+name = "HamiltonSquares"
+globs = ["HamiltonSquares.+"]
+
+[[lean_lib]]
 name = "DegreesWithLoops"
 globs = ["DegreesWithLoops.+"]
 
@@ -74,6 +78,14 @@ globs = ["ForcedSplits.+"]
 [[lean_lib]]
 name = "ForciblyConnected"
 globs = ["ForciblyConnected.+"]
+
+[[lean_lib]]
+name = "LensShearTen"
+globs = ["LensShearTen.+"]
+
+[[lean_lib]]
+name = "IsingLeafMonotonicity"
+globs = ["IsingLeafMonotonicity.+"]
 
 [[lean_lib]]
 name = "Challenge"
