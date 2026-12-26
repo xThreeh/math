@@ -8,9 +8,10 @@ git clone -q --depth 1 --branch v4.33.0 https://github.com/leanprover/comparator
 cp lean-toolchain "$RUNNER_TEMP/comparator/"  # it reads the compiled files, so it needs the same Lean
 (cd "$RUNNER_TEMP/comparator" && lake build comparator lean4export)
 GOBIN="$RUNNER_TEMP/bin" go install github.com/zouuup/landrun/cmd/landrun@latest
-bash comparator/packages.sh  # without their history
+date; bash comparator/packages.sh  # without their history
+date; du -sm .lake/packages/mathlib/.git
 lake build @mathlib/cache  # the program that downloads Mathlib
-du -sm ~/.elan "$RUNNER_TEMP/comparator" .lake/packages/* .lake/packages/mathlib/.git .lake/packages/mathlib/.lake
+du -m --max-depth=2 .lake/packages/mathlib | sort -rn | head -12; date
 # From here on nothing makes programs: without the linker, the static libraries and the index for editors it travels faster.
 cd "$(lean --print-prefix)"
 find . -name '*.a' -delete; find . -name '*.ilean' -delete
