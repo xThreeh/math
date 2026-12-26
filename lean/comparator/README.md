@@ -5,26 +5,23 @@ without proofs. [Comparator](https://github.com/leanprover/comparator) checks th
 exactly those statements, with the same definitions and only the three standard axioms of Lean (`propext`,
 `Classical.choice`, `Quot.sound`). A reader has to compare only these short files with the paper.
 
-This folder has the settings of Comparator for each library. To repeat the check:
-
-1. Build Comparator v4.33.0, which also builds `lean4export`, with the sandbox `landrun` that it asks for. Set
-   `COMPARATOR_LANDRUN` and `COMPARATOR_LEAN4EXPORT` to the two programs.
-2. In the folder `lean`, run:
+This folder has the settings of Comparator for each library. Lean includes Comparator since version 4.35, so nothing
+else has to be built. It needs Linux, with `bubblewrap` for its sandbox. For each library, for example `ZetaTails`, run
+in the folder `lean`:
 
 ```sh
 lake exe cache get
-lake build
-lake build Challenge
+lake comparator --config comparator/ZetaTails.json
 ```
 
-3. For each library, for example `ZetaTails`, run in the same folder:
+It accepts only with exit code 0 and the message "Your solution is okay!". It warns that the statements use `sorry`,
+because they have no proofs. With `--paranoid` it also checks the proof with two more kernels, written independently.
 
-```sh
-lake env comparator comparator/ZetaTails.json
-```
+[Every change](https://github.com/xThreeh/math/actions/workflows/lean.yml) runs this check for the libraries that it
+touches, and all of them are checked once a month.
 
-It accepts only with exit code 0 and the message "Your solution is okay!". `lake build Challenge` warns that the
-statements use `sorry`, because they have no proofs.
+The papers name the version of Lean of the day they were published. The files here follow newer versions, with the same
+statements: only the proofs of `ForciblyConnected` had to be adapted to 4.37.1, in three files.
 
 ## Results of December 23, 2026
 

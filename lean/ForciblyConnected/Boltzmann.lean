@@ -134,7 +134,7 @@ theorem gap_count (N J g : ℕ) (hJ : J ≤ N) (x : ℝ) (h0 : 0 < x) (h1 : x < 
         omega
     _ = ∏ i : Fin N, ∑ r ∈ range (N + 1), (x ^ ex J i) ^ r := (prod_univ_sum _ _).symm
     _ ≤ ∏ i : Fin N, 1 / (1 - x ^ ex J i) := by
-        refine prod_le_prod (fun i _ => sum_nonneg fun r _ => pow_nonneg (pow_nonneg h0.le _) _)
+        refine prod_le_prod₀ (fun i _ => sum_nonneg fun r _ => pow_nonneg (pow_nonneg h0.le _) _)
           fun i _ => geom_le (pow_nonneg h0.le _) (pow_lt_one₀ h0.le h1 ?_) _
         unfold ex; omega
     _ = _ := Fin.prod_univ_eq_prod_range (fun i => 1 / (1 - x ^ ex J i)) N

@@ -98,7 +98,7 @@ theorem exists_transfer {V : Type*} [Finite V] (G : SimpleGraph V) {u v : V} (hu
         · rintro (a | ⟨a, b⟩)
           · exact Or.inr (Or.inr ⟨trivial, a⟩)
           · exact Or.inl ⟨a, fun e => hxu e.1, fun e => b e.2⟩
-      rw [e, Set.ncard_insert_of_notMem (fun h => hw2 (SimpleGraph.Adj.symm h.1))]
+      rw [e, Set.ncard_insert_of_notMem (fun h : v ∈ G.neighborSet x \ {u} => hw2 (SimpleGraph.Adj.symm h.1))]
       exact Set.ncard_sdiff_singleton_add_one (s := G.neighborSet x) hw1.symm
     · congr 1
       ext y

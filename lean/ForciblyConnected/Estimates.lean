@@ -120,7 +120,7 @@ theorem ratio_le (α : ℝ) (hα : 0 < α) (J : ℕ) (hJ : 1 ≤ J) (h : α * (J
     have h1 : exp (-α) ≤ 1 := exp_le_one_iff.2 (by linarith)
     exact div_nonneg (sub_nonneg.2 (pow_le_one₀ (exp_pos _).le h1))
       (sub_nonneg.2 (pow_le_one₀ (exp_pos _).le h1))
-  refine (prod_le_prod nn fac).trans ?_
+  refine (prod_le_prod₀ nn fac).trans ?_
   rw [prod_mul_distrib, prod_const, card_range]
   have b1 : 1 / 2 ≤ q ^ J := by
     have := one_add_mul_le_pow (a := -(α * J)) (by linarith) J

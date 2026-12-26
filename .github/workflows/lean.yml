@@ -36,16 +36,14 @@ jobs:
           libraries=$(python3 lean/comparator/affected.py "$base")
           echo "libraries=$libraries" | tee -a "$GITHUB_OUTPUT"
           echo "one=$(jq -r 'if length == 1 then .[0] else "" end' <<< "$libraries")" | tee -a "$GITHUB_OUTPUT"
-      - name: Lean, Comparator, its sandbox and the packages, if they were prepared before
+      - name: Lean and the packages, if they were prepared before
         id: tools
         uses: actions/cache/restore@v4
         with:
           path: |
             ~/.elan
-            ${{ runner.temp }}/comparator
-            ${{ runner.temp }}/bin
             lean/.lake/packages
-          key: all-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/p*.sh') }}
+          key: lean-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/prepare.sh') }}
           lookup-only: ${{ !steps.find.outputs.one }}
       - name: Prepare them
         if: steps.find.outputs.libraries != '[]' && steps.tools.outputs.cache-hit != 'true'
@@ -56,8 +54,6 @@ jobs:
         with:
           path: |
             ~/.elan
-            ${{ runner.temp }}/comparator
-            ${{ runner.temp }}/bin
             lean/.lake/packages
           key: ${{ steps.tools.outputs.cache-primary-key }}
       - name: Check the only library that changed
@@ -76,14 +72,12 @@ jobs:
     name: ${{ matrix.library }}
     steps:
       - uses: actions/checkout@v5
-      - name: Lean, Comparator, its sandbox and the packages
+      - name: Lean and the packages
         uses: actions/cache/restore@v4
         with:
           path: |
             ~/.elan
-            ${{ runner.temp }}/comparator
-            ${{ runner.temp }}/bin
             lean/.lake/packages
-          key: all-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/p*.sh') }}
+          key: lean-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/prepare.sh') }}
           fail-on-cache-miss: true
       - run: bash lean/comparator/check.sh "${{ matrix.library }}"

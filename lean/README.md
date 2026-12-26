@@ -1,6 +1,6 @@
 # Lean proofs
 
-The proofs of the collection are one project in Lean 4 (v4.33.1) with Mathlib (v4.33.1). To check them all,
+The proofs of the collection are one project in Lean 4 (v4.37.1) with Mathlib (v4.37.1). To check them all,
 install Lean and run in this folder:
 
 ```sh
@@ -333,7 +333,7 @@ fails (`not_at_most_eight`).
 It does not cover the astrophysical model that leads to the equation, nor an upper bound for the
 number of images.
 
-Build it with Lean 4.33.1 and Mathlib 4.33.1 by `lake build`. The two theorems use only the axioms
+Build it with Lean 4.37.1 and Mathlib 4.37.1 by `lake build`. The two theorems use only the axioms
 `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the file, and three altered
 copies are rejected: a wrong center, a wrong shear and a count of eleven.
 
