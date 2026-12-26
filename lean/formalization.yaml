@@ -76,9 +76,33 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf
     type: article
+  - title: "An exact formula for the number of forcibly connected graphical partitions"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions.pdf
+    type: article
+  - title: "The proportion of forcibly connected graphical partitions is of order 1/√n"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/proportion-of-forcibly-connected-graphical-partitions-is-of-order.pdf
+    type: article
+  - title: "The proportion of forcibly biconnected graphical partitions is not monotone"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone.pdf
+    type: article
   - title: "An isothermal elliptical galaxy with shear can have ten bright images"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf
+    type: article
+  - title: "How many numbers can be left out of Kimberling's Hard Count"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf
+    type: article
+  - title: "Ignatowsky's theorem in dimension n+1 with a proof in Lean"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf
+    type: article
+  - title: "Proof that constant words give the most unfair bets in Litt's game"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf
     type: article
   - title: "A stronger pendant edge slows the Glauber dynamics of the Ising model"
     authors: ["Franco Ceballos Rastello"]
@@ -335,12 +359,123 @@ status:
     - comparator_config: comparator/ForciblyConnected.json
       declaration: Forcibly.finite_card
       file: ForciblyConnected/Combinatorics.lean
+    - comparator_config: comparator/ForcedFormula.json
+      declaration: Forcibly.F_formula
+      file: ForcedFormula/Formula.lean
+    - comparator_config: comparator/ForcedFormula.json
+      declaration: Forcibly.finite_card
+      file: ForcedFormula/Basic.lean
+    - comparator_config: comparator/ForciblyConnectedOrder.json
+      declaration: Forcibly.fraction_le
+      file: ForciblyConnectedOrder/UpperBound.lean
+    - comparator_config: comparator/ForciblyConnectedOrder.json
+      declaration: Forcibly.exact_order
+      file: ForciblyConnectedOrder/LowerBound.lean
+    - comparator_config: comparator/ForciblyConnectedOrder.json
+      declaration: Forcibly.falls_eventually
+      file: ForciblyConnectedOrder/LowerBound.lean
+    - comparator_config: comparator/ForciblyConnectedOrder.json
+      declaration: Forcibly.card_parts_eq
+      file: ForciblyConnectedOrder/ConjectureThree.lean
+    - comparator_config: comparator/ForciblyConnectedOrder.json
+      declaration: Forcibly.conjecture_three_end
+      file: ForciblyConnectedOrder/ConjectureThree.lean
+    - comparator_config: comparator/ForciblyConnectedOrder.json
+      declaration: Forcibly.largest_stable
+      file: ForciblyConnectedOrder/ConjectureSeven.lean
+    - comparator_config: comparator/ForciblyConnectedOrder.json
+      declaration: Forcibly.conjecture_seven_end
+      file: ForciblyConnectedOrder/ConjectureSeven.lean
+    - comparator_config: comparator/ForciblyConnectedOrder.json
+      declaration: Forcibly.finite_card
+      file: ForciblyConnectedOrder/Combinatorics.lean
+    - comparator_config: comparator/ForciblyBiconnected.json
+      declaration: Forcibly.F_eight
+      file: ForciblyBiconnected/Values.lean
+    - comparator_config: comparator/ForciblyBiconnected.json
+      declaration: Forcibly.F2_eight
+      file: ForciblyBiconnected/Values.lean
+    - comparator_config: comparator/ForciblyBiconnected.json
+      declaration: Forcibly.F_nine
+      file: ForciblyBiconnected/Values.lean
+    - comparator_config: comparator/ForciblyBiconnected.json
+      declaration: Forcibly.F2_nine
+      file: ForciblyBiconnected/Values.lean
+    - comparator_config: comparator/ForciblyBiconnected.json
+      declaration: Forcibly.ratio_up
+      file: ForciblyBiconnected/Values.lean
+    - comparator_config: comparator/ForciblyBiconnected.json
+      declaration: Forcibly.not_antitone
+      file: ForciblyBiconnected/Values.lean
+    - comparator_config: comparator/ForciblyBiconnected.json
+      declaration: Forcibly.finite_card
+      file: ForciblyBiconnected/Combinatorics.lean
     - comparator_config: comparator/LensShearTen.json
       declaration: LensShearTen.ten_bright_images
       file: LensShearTen/Main.lean
     - comparator_config: comparator/LensShearTen.json
       declaration: LensShearTen.not_at_most_eight
       file: LensShearTen/Main.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.card_missing_le
+      file: KimberlingHardCount/Missing.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.card_never_le
+      file: KimberlingHardCount/Missing.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.never_sparse
+      file: KimberlingHardCount/Missing.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.card_le_of_noPass_from
+      file: KimberlingHardCount/Passing.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.passes_for_ever
+      file: KimberlingHardCount/Passing.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.one_new_of_noPass
+      file: KimberlingHardCount/Passing.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.odd_never_written
+      file: KimberlingHardCount/OddStart.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.never_written
+      file: KimberlingHardCount/EvenStart.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.run_from_one_exists
+      file: KimberlingHardCount/Passing.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.run_exists
+      file: KimberlingHardCount/OddStart.lean
+    - comparator_config: comparator/KimberlingHardCount.json
+      declaration: HardCount.wave_run_exists
+      file: KimberlingHardCount/EvenStart.lean
+    - comparator_config: comparator/IgnatowskyN1.json
+      declaration: IgnatowskyN1.ignatowsky
+      file: IgnatowskyN1/Basic.lean
+    - comparator_config: comparator/IgnatowskyN1.json
+      declaration: IgnatowskyN1.ignatowsky_nonneg
+      file: IgnatowskyN1/Sign.lean
+    - comparator_config: comparator/IgnatowskyN1.json
+      declaration: IgnatowskyN1.galilei_family
+      file: IgnatowskyN1/Basic.lean
+    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.zeilberger_most_unfair_bet
+      file: ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.zeilberger_most_unfair_bet_eq_iff
+      file: ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.zeilberger_full_alphabet_bound
+      file: ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.full_alphabet_extremal_attains
+      file: ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.zeilberger_full_alphabet_eq_iff
+      file: ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.zeilberger_full_alphabet_q_minus_one
+      file: ZeilbergerUnfairBet/Basic.lean
     - comparator_config: comparator/IsingLeafMonotonicity.json
       declaration: IsingLeafMonotonicity.spectralGap_antitone_leaf
       file: IsingLeafMonotonicity/Gap.lean
@@ -362,9 +497,3 @@ status:
     - comparator_config: comparator/ConvexPentagons.json
       declaration: ConvexPentagons.nineteen
       file: ConvexPentagons/Values.lean
-    - comparator_config: comparator/ForcedFormula.json
-      declaration: Forcibly.F_formula
-      file: ForcedFormula/Formula.lean
-    - comparator_config: comparator/ForcedFormula.json
-      declaration: Forcibly.finite_card
-      file: ForcedFormula/Basic.lean

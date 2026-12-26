@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge.ForciblyBiconnected",
+  "solution_module": "ForciblyBiconnected.Values",
+  "theorem_names": [
+    "Forcibly.F_eight",
+    "Forcibly.F2_eight",
+    "Forcibly.F_nine",
+    "Forcibly.F2_nine",
+    "Forcibly.ratio_up",
+    "Forcibly.not_antitone",
+    "Forcibly.finite_card"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

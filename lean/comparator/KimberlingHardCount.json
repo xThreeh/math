@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge.KimberlingHardCount",
+  "solution_module": "KimberlingHardCount.Results",
+  "theorem_names": [
+    "HardCount.card_missing_le",
+    "HardCount.card_never_le",
+    "HardCount.never_sparse",
+    "HardCount.card_le_of_noPass_from",
+    "HardCount.passes_for_ever",
+    "HardCount.one_new_of_noPass",
+    "HardCount.odd_never_written",
+    "HardCount.never_written",
+    "HardCount.run_from_one_exists",
+    "HardCount.run_exists",
+    "HardCount.wave_run_exists"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

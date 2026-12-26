@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.IgnatowskyN1",
+  "solution_module": "IgnatowskyN1",
+  "theorem_names": [
+    "IgnatowskyN1.ignatowsky",
+    "IgnatowskyN1.ignatowsky_nonneg",
+    "IgnatowskyN1.galilei_family"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

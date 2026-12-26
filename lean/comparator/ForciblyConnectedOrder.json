@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge.ForciblyConnectedOrder",
+  "solution_module": "ForciblyConnectedOrder.Results",
+  "theorem_names": [
+    "Forcibly.fraction_le",
+    "Forcibly.exact_order",
+    "Forcibly.falls_eventually",
+    "Forcibly.card_parts_eq",
+    "Forcibly.conjecture_three_end",
+    "Forcibly.largest_stable",
+    "Forcibly.conjecture_seven_end",
+    "Forcibly.finite_card"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

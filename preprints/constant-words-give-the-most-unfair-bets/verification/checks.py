@@ -1,0 +1,186 @@
+"""Checks of the paper: the two theorems, with the pairs that attain the maximum, on all the pairs of short words,
+and the table. It uses only Python and only the definitions.
+
+    python checks.py          a few seconds
+"""
+import re
+from itertools import combinations, permutations, product
+from math import pi
+
+
+def C(u, v, q):
+    n = len(u)
+    return sum(q ** (n - s) for s in range(1, n) if u[s:] == v[:n - s])
+
+
+def constants(q, n):
+    """M and D_0 of the paper."""
+    M = sum(q ** j for j in range(1, n))
+    return M, q ** n + M - sum(q ** j for j in range(1, n - q + 2))
+
+
+def compare(q, n):
+    """All the pairs of words of length n with C(B,B) > C(A,A). Returns how many there are."""
+    words = list(product(range(q), repeat=n))
+    own = {w: C(w, w, q) for w in words}
+    M, D0 = constants(q, n)
+    pairs, best, best_full = 0, set(), set()
+    for b in words:
+        for a in words:
+            x = own[b] - own[a]
+            if x <= 0:
+                continue
+            pairs += 1
+            D = q ** n + own[a] + own[b] - C(a, b, q) - C(b, a, q)
+            assert D > 0 and q ** n * x * x <= M * M * D, (q, a, b)
+            if q ** n * x * x == M * M * D:
+                best.add((a, b))
+            if n >= q - 1 and len(set(a + b)) == q:
+                assert D0 * x * x <= M * M * D, (q, a, b)
+                if D0 * x * x == M * M * D:
+                    best_full.add((a, b))
+    assert best == {(a, (c,) * n) for c in range(q) for d in range(q) if d != c
+                    for a in ((c,) * (n - 1) + (d,), (d,) + (c,) * (n - 1))}, (q, n)
+    if n >= q - 1:
+        run = n - q + 1
+        assert best_full == {(a, (c,) * n) for c in range(q) for w in permutations(set(range(q)) - {c})
+                             for a in ((c,) * run + w, w + (c,) * run)}, (q, n)
+    return pairs
+
+
+def main(last={2: 8, 3: 5, 4: 4, 5: 3}):
+    pairs = sum(compare(q, n) for q in last for n in range(2, last[q] + 1))
+    print(f"both theorems hold, with the stated equality, for {pairs} pairs of words")
+    assert [first_n(2, 2, 80), first_n(2, 3, 80), first_n(2, 4, 80), first_n(3, 2, 60)] == [3, 13, 27, 11]
+    # the words 011, 0111 and 0011 against the constant one, and the pairs obtained by exchanging letters or reversing
+    before = {(3, n): "011" for n in range(5, 13)} | {(4, n): "0111" if n < 22 else "0011" for n in range(7, 27)}
+    for size, last in ((3, 12), (4, 26)):
+        diff = {p: differences(*p, 2, last) for p in combinations(product(range(2), repeat=size), 2)}
+        for n in (n for s, n in before if s == size):
+            top = max(abs(x[n]) for x in diff.values())
+            A = tuple(map(int, before[size, n]))
+            other = tuple(1 - x for x in A)
+            assert {frozenset(p) for p, x in diff.items() if abs(x[n]) == top} == {
+                frozenset(p) for p in ((A, (0,) * size), (A[::-1], (0,) * size), (other, (1,) * size), (other[::-1], (1,) * size))}
+    print("the exact differences are the largest ones from the stated n")
+
+
+def lengths(A, c):
+    """The numbers p and r of the paper."""
+    p = next(i for i, x in enumerate(A) if x != c)
+    return p, next(i for i, x in enumerate(reversed(A)) if x != c)
+
+
+def differences(A, B, q, last):
+    """{n: q^n (P(Alice wins) - P(Bob wins))} for n up to last, exactly, by the distribution of the score."""
+    size, K = len(A), q ** len(A)
+    a, b = (sum(x * q ** (size - 1 - i) for i, x in enumerate(w)) for w in (A, B))
+    state = [[0] * (2 * last + 3) for _ in range(K)]
+    for w in range(K):
+        state[w][last + (w == a) - (w == b)] = 1
+    out = {}
+    for n in range(size, last + 1):
+        out[n] = sum(sum(row[last + 1:]) - sum(row[:last]) for row in state)
+        new = []
+        for v in range(K):
+            row = [sum(t) for t in zip(*(state[v // q + x * q ** (size - 1)] for x in range(q)))]
+            new.append([0] + row[:-1] if v == a else row[1:] + [0] if v == b else row)
+        state = new
+    return out
+
+
+def first_n(q, size, last):
+    """The first n from which, up to last, the pairs of the first theorem are the only ones with the largest difference."""
+    words = list(product(range(q), repeat=size))
+    diff = {p: differences(*p, q, last) for p in combinations(words, 2)}
+    stated = {frozenset((a, (c,) * size)) for c in range(q) for d in range(q) if d != c
+              for a in ((c,) * (size - 1) + (d,), (d,) + (c,) * (size - 1))}
+    good = []
+    for n in range(size, last + 1):
+        top = max(abs(x[n]) for x in diff.values())
+        good.append({frozenset(p) for p, x in diff.items() if abs(x[n]) == top} == stated)
+    k = good.index(True)
+    assert all(good[k:]) and not any(good[:k])
+    return size + k
+
+
+def printed_formulas():
+    """The displayed formulas that are not one of the theorems, each one on all the short words."""
+    ok = dict.fromkeys(("sets", "limit", "M", "lemma", "six", "two", "three"), True)
+    for q, last in ((2, 6), (3, 4), (4, 3)):
+        for n in range(2, last + 1):
+            M, D0 = constants(q, n)
+            ok["M"] &= M * (q - 1) == q ** n - q
+            if q > 2 and n > 2:
+                ok["six"] &= 6 * (q - 1) * M == 6 * q ** n - 6 * q < (q - 1) * (2 * q ** n + 3 * q ** (n - 1))
+            words = list(product(range(q), repeat=n))
+            for A in words:
+                for B in words:
+                    if A == B:
+                        continue
+                    # the shifts, with the letters numbered from 1 as in the definition
+                    theta = {s for s in range(1, n) if all(A[s + i - 1] == B[i - 1] for i in range(1, n - s + 1))}
+                    ok["sets"] &= C(A, B, q) == sum(q ** (n - s) for s in theta)
+                    D = q ** n + C(A, A, q) + C(B, B, q) - C(A, B, q) - C(B, A, q)
+                    x = C(B, B, q) - C(A, A, q)
+                    if len(set(B)) == 1:
+                        low = q ** n + M - sum(q ** j for j in range(1, max(lengths(A, B[0])) + 1))
+                        ok["lemma"] &= D >= low and (D == low or C(A, A, q) > 0)
+                    elif x > 0 and q == 2:
+                        ok["two"] &= 4 * 2 ** n * x * x < 2 ** n * M * M <= 4 * M * M * D
+                    elif x > 0:
+                        for E in {q ** n} | ({D0} if n >= q - 1 else set()):
+                            ok["three"] &= 9 * E * x * x < E * M * M < 3 * q ** n * M * M < 9 * M * M * D
+    # the asymptotic formula: the error times n stays bounded when n grows
+    for A, B in (("01", "00"), ("001", "000"), ("010", "000"), ("011", "010")):
+        A, B = tuple(map(int, A)), tuple(map(int, B))
+        D = 2 ** len(A) + C(A, A, 2) + C(B, B, 2) - C(A, B, 2) - C(B, A, 2)
+        x = C(B, B, 2) - C(A, A, 2)
+        real = differences(A, B, 2, 400)
+        ok["limit"] &= all(abs(real[n] / 2 ** n - x / (2 * (pi * D * n) ** .5)) * n < 1 for n in (100, 200, 400))
+    return ok
+
+
+def check(F):
+    """The displayed formulas, the two maxima and the table of the paper, from the definitions."""
+    main({2: 6, 3: 4, 4: 3, 5: 3})
+    ok = printed_formulas()
+    F.exactly(r"C(U,V) =\sum", r"C(U,V)=\sum_{s\in\Theta(U,V)}q^{\ell-s}", ok["sets"])
+    # D(A,B) is printed in two lines
+    F.exactly(r"D(A,B) =q^\ell", r"D(A,B)=q^\ell+C(A,A)+C(B,B)", ok["limit"])
+    F.exactly(r"-C(A,B)-C(B,A).", r"-C(A,B)-C(B,A)", ok["limit"])
+    F.exactly(r"\delta_n=", r"\delta_n=\frac{C(B,B)-C(A,A)}{2\sqrt{\pi D(A,B)\,n}}+O(n^{-1})", ok["limit"])
+    F.defines(r"\mu(A,B)=\frac")
+    F.exactly(r"M=\sum", r"M=\sum_{j=1}^{\ell-1}q^j=\frac{q^\ell-q}{q-1}", ok["M"])
+    F.exactly(r"\mu(A,B)\le\frac", r"\mu(A,B)\le\frac{M}{2\,q^{\ell/2}}", True)  # main() stops if it fails
+    F.exactly(r"D_0=q^\ell+M", r"D_0=q^\ell+M-\sum_{j=1}^{m}q^j", True)
+    F.exactly(r"D(A,B)\ge q^\ell+M", r"D(A,B)\ge q^\ell+M-\sum_{j=1}^{\max(p,r)}q^j", ok["lemma"])
+    F.exactly(r"6(q-1)M", r"6(q-1)M=6q^\ell-6q<(q-1)(2q^\ell+3q^{\ell-1})", ok["six"])
+    F.exactly(r"4\cdot2^\ell x^2", r"4\cdot2^\ell x^2<2^\ell M^2\le4M^2D(A,B)", ok["two"])
+    F.exactly(r"9Ex^2", r"9Ex^2<EM^2<3q^\ell M^2<9M^2D(A,B)", ok["three"])
+
+    def word(row):
+        return tuple(map(int, re.sub(r"\D", "", str(row["A"]))))
+
+    def number(x):
+        return float(re.sub(r"[^\d.]", "", str(x)))
+
+    def values(row):
+        q, A = int(number(row["q"])), word(row)
+        B = (1,) * len(A)
+        D = q ** len(A) + C(A, A, q) + C(B, B, q) - C(A, B, q) - C(B, A, q)
+        return D, (C(B, B, q) - C(A, A, q)) / (2 * D ** .5)
+
+    def is_extremal(row):
+        q, A = int(number(row["q"])), word(row)
+        m = len(A) - q + 1
+        return A[:m] == (1,) * m and sorted(A[m:]) == list(range(2, q + 1))
+
+    F.table(1, r"\ell", lambda row: len(word(row)) == int(number(row[r"\ell"])))
+    F.table(1, "A", is_extremal)
+    F.table(1, "D_0", lambda row: values(row)[0] == constants(int(number(row["q"])), len(word(row)))[1] == int(number(row["D_0"])))
+    F.table(1, r"\mu", lambda row: abs(values(row)[1] - number(row[r"\mu"])) < 6e-6)
+
+
+if __name__ == "__main__":
+    main()

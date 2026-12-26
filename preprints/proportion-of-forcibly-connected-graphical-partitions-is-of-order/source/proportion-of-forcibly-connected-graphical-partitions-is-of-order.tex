@@ -1,0 +1,305 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={The proportion of forcibly connected graphical partitions is of order 1/sqrt(n)},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{The proportion of forcibly connected graphical\\ partitions is of order $1/\sqrt n$}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ edges and no isolated vertices. It is forcibly connected if every graph with those degrees is connected. Let $A(n)$ and $F(n)$ be the numbers of graphical partitions of $2n$ and of forcibly connected ones. I prove that $F(n)/A(n)$ is of exact order $1/\sqrt n$. This removes the logarithm from the known upper bound and adds a lower bound of the same order. So the proportion at $m$ is smaller than at $n$ when $n$ is large and $m\ge Kn$, for some constant~$K$. I also prove the final part of two conjectures made by Wang in 2018 on the numbers of forcibly connected partitions with a given number of parts and with a given largest part.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $A(n)$ be the number of graphical partitions of $2n$ and $F(n)$ the number of those that are forcibly connected. Wang~\cite[][Section~4.3]{Wan18} asked for the order of $F(n)$ relative to $A(n)$, and conjectured that $F(n)/A(n)$ tends to $0$ and that it decreases for $n\ge5$. The first conjecture was proved with the bound $O(\log n/\sqrt n)$ \citep{Ceb26}. The second is open.
+
+\begin{theorem}\label{thm:order}
+There are constants $c,C>0$ such that $F(n)/A(n)\le C/\sqrt n$ for all $n\ge2$ and $F(n)/A(n)\ge c/\sqrt n$ for all large $n$.
+\end{theorem}
+
+\begin{corollary}\label{cor:falls}
+There is a constant $K$ such that $F(m)/A(m)<F(n)/A(n)$ holds for every large $n$ and for every integer $m$ with $m\ge Kn$.
+\end{corollary}
+\begin{proof}
+Take $K>(C/c)^2$. Then $C/\sqrt m<c/\sqrt n$.
+\end{proof}
+
+Wang also conjectured that two lists of numbers are unimodal: the numbers of forcibly connected partitions of $2n$ with $k$ parts, for fixed $k$ and growing $n$ (his conjecture~3), and the numbers of those with largest part $\Delta$, for fixed $n$ and growing $\Delta$ (his conjecture~7). The next two theorems give the end of each list.
+
+\begin{theorem}\label{thm:three}
+Let $k\ge3$ and $0\le 2j\le k$. The number of forcibly connected partitions of $k(k-1)-2j$ with $k$ parts is $A(j)$, with $A(0)=1$. So these numbers do not increase along the sizes from $k(k-1)-2\lfloor k/2\rfloor$ to $k(k-1)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:seven}
+Let $f(n,j)$ be the number of forcibly connected partitions of $2n$ with largest part $n-j$. If $j\ge1$ and $n\ge3j$, then $f(n+1,j)=f(n,j)$ and $f(n,j-1)<f(n,j)$. So the numbers decrease strictly along the largest parts from $\lceil 2n/3\rceil$ to $n$.
+\end{theorem}
+
+The four statements are also proved in Lean~4, and that proof accompanies the paper.
+
+\section{Partitions as walks}
+Let $\lambda$ be a partition with conjugate $\lambda'$, and let $D$ be the side of its Durfee square. For $1\le k\le D$ let $m_k$ be the number of parts equal to $k$ below the square, and let $g_k$ be the number of columns of height $k$ to its right. These numbers are free, and they determine $\lambda$ together with $D$. The size is $D^2+\sum_k k(m_k+g_k)$. Put $\xi_k=m_k-g_k$ and
+\[
+V_i=\sum_{k=1}^{D}\min(i,k)\,\xi_k ,\qquad 1\le i\le D .
+\]
+Then $V_i-i$ is the sum of $\lambda'_k-\lambda_k-1$ over $k\le i$. By the Nash-Williams form of the Erd\H{o}s--Gallai theorem \citep[see][]{RA95}, a partition of an even number is graphical if and only if $V_i\ge i$ for all $i\le D$. The least of the numbers $V_i-i$ is the \emph{slack}. A graphical partition is \emph{tight} if its slack is $0$ or $1$.
+
+\begin{lemma}\label{lem:tight}
+A tight partition is forcibly connected. A forcibly connected partition of $2n\ge4$ with at least two parts equal to $1$ is tight.
+\end{lemma}
+\begin{proof}
+For $i\le D$ we have
+\[
+V_i-i=i(i-1)+\sum_{l>i}\min(i,\lambda_l)-\sum_{l\le i}\lambda_l .
+\]
+Suppose that $\lambda$ is the union of two graphical partitions. Of the $i$ largest parts, $a$ come from one and $b$ from the other. If $a,b\ge1$, add the Erd\H{o}s--Gallai inequalities of the two partitions, for $a$ and for $b$. Since $i(i-1)=a(a-1)+b(b-1)+2ab$, we get $V_i-i\ge2ab\ge2$. If $b=0$, the second partition has at least two parts, all of them in the first sum, and again $V_i-i\ge2$. So the slack is at least~$2$.
+
+For the second statement, deleting two parts equal to $1$ does not change $D$ and lowers every $V_i$ by $2$. If the slack is at least $2$, the result is graphical, and $\lambda$ has a realization with an isolated edge.
+\end{proof}
+
+We also need a way to discard rare partitions. Let $\alpha=\pi/\sqrt{12n}$ and $x=e^{-\alpha}$, and give each partition $\lambda$ the probability $P(\lambda)=x^{|\lambda|}\prod_{k\ge1}(1-x^k)$. Given $D$, the numbers $m_k$ and $g_k$ with $k\le D$ are independent, and each is at least $r$ with probability $x^{kr}$. All constants below are absolute, and $C$ may change from line to line.
+
+\begin{lemma}\label{lem:rare}
+For $N\le2n$, a set $E$ of partitions contains at most $Cn^{5/4}P(E)A(n)$ partitions of $N$. The event $D\le1/(4\alpha)$ has probability at most $e^{-c\sqrt n}$.
+\end{lemma}
+\begin{proof}
+The number is at most $P(E)x^{-2n}$ divided by $\prod_k(1-x^k)$. By the Hardy--Ramanujan formula this is at most $Cn^{3/4}P(E)p(2n)$, where $p$ counts all partitions, and $A(n)\ge p(2n)-p(2n-1)$ and $p(2n)-p(2n-1)\ge cp(2n)/\sqrt n$ \citep{ER93}. The probability of the side $D+1$ divided by that of $D$ is $x^{2D+1}/(1-x^{D+1})^2$. For $D+1\le1/(2\alpha)$ it is at least $1/(e(1-e^{-1/2})^2)>2$, which gives the second statement.
+\end{proof}
+
+\section{The upper bound}
+Let $n\ge2$. Adding $1$ to $m_1$ and to $g_1$ keeps every $V_i$ and raises the size by $2$. So the number of graphical partitions of $2n$ with $\min(m_1,g_1)=0$ is $A(n)-A(n-1)$. On the other hand $F(n)\le A(n)-A(n-1)$, because the union of a graphical partition of $2n-2$ and $\{1,1\}$ is graphical and not forcibly connected.
+
+Let $\lambda$ be graphical with $\min(m_1,g_1)=0$, and let $j\ge2$ be such that $m_j,g_j\ge1$. Subtract $1$ from $m_j$ and $g_j$, and add $j$ to $m_1$ and $g_1$. The size and all the $V_i$ are the same, so the result is graphical. It determines $j$, which is now $\min(m_1,g_1)$, and hence $\lambda$. So the sum of $d(\lambda)$ over these partitions is at most $A(n)$, where $d(\lambda)$ is the number of possible $j$.
+
+Let $L=\lfloor1/(4\alpha)\rfloor$. If $D\ge L$, each $j$ from $2$ to $L$ is possible with probability $x^{2j}\ge e^{-1/2}$, independently. By Chernoff's inequality, $d\ge L/4$ except with probability $e^{-c\sqrt n}$. By Lemma~\ref{lem:rare},
+\begin{equation}\label{eq:upper}
+\begin{split}
+A(n)-A(n-1)&\le\Bigl(\frac4L+Cn^{5/4}e^{-c\sqrt n}\Bigr)A(n)\\&\le\frac{C}{\sqrt n}A(n)
+\end{split}
+\end{equation}
+for large $n$, and for all $n\ge2$ with a larger $C$. This proves the first part of Theorem~\ref{thm:order}.
+
+\begin{lemma}\label{lem:growth}
+For large $n$ and $0\le a\le n$ we have
+\[
+\begin{split}A(n+a)&\le e^{Ca/\sqrt n}A(n),\\ A(n-a)&\le Ce^{-ca/\sqrt n}A(n).\end{split}
+\]
+\end{lemma}
+\begin{proof}
+The first inequality follows from \eqref{eq:upper}. For the second, let $a\ge K\sqrt n$ and $\delta\sqrt n\le1/(4\alpha)$. Take a graphical partition of $2n-2a$ with $D\ge\delta\sqrt n$ and an integer $i\le\delta\sqrt n$. Add $\lfloor a/i\rfloor$ to $m_i$ and $g_i$, and add $a-i\lfloor a/i\rfloor$ to $m_1$ and $g_1$. The result is a graphical partition of $2n$ with $2i\min(m_i,g_i)\ge a$. The sum of $2i\min(m_i,g_i)$ over $i$ is at most $2n$, so at most $2n/a$ values of $i$ are possible for a given result, and $i$ determines the original. Therefore at most $(2n/a)A(n)/\lfloor\delta\sqrt n\rfloor$ partitions of $2n-2a$ have $D\ge\delta\sqrt n$. By Lemma~\ref{lem:rare} the others are few, and $A(n-a)\le A(n)/2$ if $K$ is large. Repeat this with steps of $\lceil K\sqrt n\rceil$.
+\end{proof}
+
+\section{The lower bound}
+Let $\lambda$ be a graphical partition of $2n$ with slack $s$, and let $a=\lfloor s/2\rfloor$. If $m_1\ge a$, delete $a$ parts equal to $1$ and add $a$ to the largest part. This lowers $m_1$ by $a$ and raises $g_1$ by $a$, so every $V_i$ falls by $2a$. The new slack is $0$ or $1$, and the result is forcibly connected by Lemma~\ref{lem:tight}. The result and $a$ determine $\lambda$. So, for each $T$,
+\begin{equation}\label{eq:step}
+\#\{\lambda: a\le T,\ m_1\ge a\}\le(T+1)F(n).
+\end{equation}
+
+\begin{proposition}\label{prop:first}
+There is a constant $C_0$ such that, for large $n$, at least $A(n)/4$ graphical partitions of $2n$ satisfy $V_1\le C_0\sqrt n$.
+\end{proposition}
+
+This gives the lower bound. For large $N$ let $r=\lceil C_0\sqrt N\rceil$ and $n=N-r$. Take the partitions of Proposition~\ref{prop:first} for $n$ and add $r$ to $m_1$ and $g_1$. The results are different graphical partitions of $2N$ with the same $V_i$. Their slack is less than $V_1\le r$, and $m_1\ge r$. By \eqref{eq:step}, $A(n)/4\le(r+1)F(N)$, and $A(n)\ge cA(N)$ by Lemma~\ref{lem:growth}. So $F(N)\ge cA(N)/\sqrt N$.
+
+It remains to prove Proposition~\ref{prop:first}. Put $T_j=\sum_{k\le j}k\xi_k$ and $h_j=j^{7/8}\sqrt n$. We show that most graphical partitions satisfy $T_j\le h_j$ for all $j$ from a constant $J$ on.
+
+\begin{lemma}\label{lem:large}
+The partitions of $2n$ with $T_j>h_j$ for some $j\le D$ with $j^5>n$ are $o(A(n))$.
+\end{lemma}
+\begin{proof}
+Let $0<\beta\le1/2$. For $k\le D$ and $y=x^k$,
+\[
+\begin{split}
+\mathbb E\,e^{\beta\alpha k\xi_k}&=\frac{(1-y)^2}{(1-ye^{\beta\alpha k})(1-ye^{-\beta\alpha k})}\\
+&=\Bigl(1-\frac{\sinh^2(\beta\alpha k/2)}{\sinh^2(\alpha k/2)}\Bigr)^{-1}\\
+&\le\frac1{1-\beta^2}\le e^{2\beta^2},
+\end{split}
+\]
+because $\sinh\beta u\le\beta\sinh u$ for $u\ge0$. So the probability of $T_j>h_j$, given $D\ge j$, is at most $\exp(2\beta^2j-\beta\alpha h_j)$. With $\beta=\alpha h_j/(4j)<1/2$ this is $\exp(-\alpha^2h_j^2/(8j))$, which is $\exp(-\pi^2j^{3/4}/96)$. For $j^5>n$ it is at most $e^{-cn^{3/20}}$. Sum over $j\le2n$ and use Lemma~\ref{lem:rare}.
+\end{proof}
+
+\begin{lemma}\label{lem:uniform}
+Let $j\ge4$ and $\delta\ge j^3/2$. Among the partitions of $M$ into parts at most $2j$, those in which the parts at most $j$ have a sum that differs from $M/2$ by at least $\delta$ are a proportion of at most $Cj^2\exp(-\delta^2(j-1)/(2M^2))$.
+\end{lemma}
+\begin{proof}
+If $M<j^3$ there are none, so let $M\ge j^3$. We use volumes of simplices. The partitions of $M$ into parts at most $2j$ correspond to the choices of the numbers of parts equal to $2,\dots,2j$ with sum at most $M$, so there are at least $M^{2j-1}/((2j-1)!\,(2j)!)$. In the same way, those of $u$ into parts at most $j$ are at most $(u+j^2)^{j-1}/((j-1)!\,j!)$. Those of $M-u$ into parts from $j+1$ to $2j$ are at most $2j(M-u+2j^2)^{j-1}j!/((j-1)!\,(2j)!)$, because the others determine the number of parts equal to $j+1$.
+
+Write $X=u+j^2$ and $Y=M-u+2j^2$. Then $X+Y$ is $M+3j^2$ and
+\[
+4XY=(X+Y)^2\Bigl(1-\frac{(X-Y)^2}{(X+Y)^2}\Bigr).
+\]
+Here $|X-Y|\ge2\delta-j^2\ge\frac32\delta$ and $X+Y\le\frac74M$. Also $(1+3j^2/M)^{2j-2}\le e^6$ and $(2j-1)!\le2j\,4^{j-1}(j-1)!^2$. At most $M+1$ values of $u$ are in question. Together their proportion is at most
+\[
+\frac{M+1}{M}\,4j^2e^6\exp\Bigl(-(j-1)\frac{36\,\delta^2}{49\,M^2}\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:flip}
+Let $L,s,q\ge1$ and $W\ge0$ be integers with $3W\le2sq$. The number of partitions of $2n$ with $D\ge L$, with $V_i\ge i$ for $L\le i\le D$, and with $\sum_{k\le L}k(m_k+g_k)\le W$ is at most $2^{s(1+\log_2L)}A(n+q)$.
+\end{lemma}
+\begin{proof}
+Divide the integers $k\le L$ into blocks: $k$ and $k'$ are in the same block if they are in the same interval $[2^e,2^{e+1})$ and $\lfloor sk/2^e\rfloor=\lfloor sk'/2^e\rfloor$. Then $|k-k'|\le k/s$, and there are at most $s(1+\log_2L)$ blocks. In each block $B$ with $\sum_B\xi_k<0$ exchange $m_k$ and $g_k$ for all $k\in B$. Let $\xi'_k$ and $V'_i$ be the new values. Now every block has $\sum_B\xi'_k\ge0$. Let $w$ be a function on $[1,L]$ with $w\ge0$ and $|w(k)-w(k')|\le|k-k'|$. Comparing $w$ with its value at one element of the block, we get
+\begin{equation}\label{eq:block}
+\sum_{k\in B}w(k)\,\xi'_k\ge-\frac1s\sum_{k\in B}k\,|\xi_k| .
+\end{equation}
+In an exchanged block, \eqref{eq:block} with $w(k)=k$ shows that the change $2\sum_Bk\xi'_k$ of the sum $\sum_Bk\xi_k$ is at least $-(2/s)\sum_Bk|\xi_k|$. So $V'_i\ge V_i-2W/s$ for $i\ge L$. For $i<L$ use $w(k)=\min(i,k)-ik/L$, which is nonnegative. For $k>L$ we have $\min(i,k)=i=(i/L)\min(L,k)$, so
+\[
+V'_i\ge\frac iL\,V'_L-\frac Ws\ge i-\frac{3W}s\ge i-2q .
+\]
+Finally add $2q$ parts equal to $1$. This raises every $V_i$ by $2q$ and gives a graphical partition of $2(n+q)$. It determines the original once we know which blocks were exchanged.
+\end{proof}
+
+\begin{lemma}\label{lem:scale}
+There is a constant $j_0$ such that, for large $n$ and for $j\ge j_0$ with $j^5\le n$, at most $2A(n)/j^2$ graphical partitions of $2n$ satisfy $D\ge2j$, $T_j>h_j$ and $T_{2j}\le h_{2j}$.
+\end{lemma}
+\begin{proof}
+Deleting columns of height $k$ to the right of the square raises the $V_i$. If $kg_k\ge y\ge4k$, delete $2\lfloor y/(2k)\rfloor$ of them. The result is a graphical partition of $2n-2a$ with $a\ge y/4$, and it determines the original. So by Lemma~\ref{lem:growth} at most $Ce^{-cy/\sqrt n}A(n)$ graphical partitions have $kg_k\ge y$. Take $y=C_1\sqrt n\log j$ with $C_1$ large and add over $k\le2j$. All but $A(n)/j^2$ graphical partitions have $G=\sum_{k\le2j}kg_k\le Y$, where $Y=2C_1j\log j\,\sqrt n$. If also $T_{2j}\le h_{2j}$, then the sum $M$ of $km_k$ over $k\le2j$ is at most $Y+h_{2j}\le2Y$.
+
+Let $M_j$ and $G_j$ be the sums over $k\le j$. Since $h_{2j}\le1.84\,h_j$,
+\[
+\Bigl(M_j-\frac M2\Bigr)-\Bigl(G_j-\frac G2\Bigr)=T_j-\frac{T_{2j}}2>0.08\,h_j,
+\]
+so one of the two differences is at least $\delta=h_j/25$ in absolute value. For large $j$ we have $\delta\ge j^3/2$, because $\sqrt n\ge j^{5/2}$.
+
+Let $Q$ be the set of the partitions of $2n$ with $D\ge2j$, $M,G\le2Y$ and $V_i\ge i$ for $2j\le i\le D$. These conditions depend on the numbers $m_k$ and $g_k$ with $k\le2j$ only through $M$ and $G$. So for fixed $D$, $M$, $G$ and fixed $m_k$, $g_k$ with $k>2j$, the small rows run over all the partitions of $M$ into parts at most $2j$, and the small columns over those of $G$. By Lemma~\ref{lem:uniform}, the elements of $Q$ in which one of the differences is at least $\delta$ are at most
+\[
+Cj^2\exp\Bigl(-\frac{cj^{3/4}}{\log^2j}\Bigr)\,|Q|.
+\]
+By Lemma~\ref{lem:flip} with $L=2j$, $W=\lfloor4Y\rfloor$, $s=\lceil\sqrt j\,\rceil$ and $q=\lceil6Y/s\rceil$, and then by Lemma~\ref{lem:growth}, we have
+\[
+|Q|\le2^{s(2+\log_2j)}A(n+q)\le\exp(C\sqrt j\log j)\,A(n).
+\]
+The product is at most $A(n)/j^2$ for large $j$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:first}]
+Let $J\ge j_0$. By Lemma~\ref{lem:rare} we may suppose that $D\ge2n^{1/5}$ and $D\ge J$. If $T_j>h_j$ for some $j$ with $J\le j\le D$, take the largest such $j$. Either $j^5>n$, or $j^5\le n$, $2j\le D$ and $T_{2j}\le h_{2j}$. By Lemmas~\ref{lem:large} and~\ref{lem:scale} this happens for at most $\bigl(\sum_{j\ge J}2/j^2+o(1)\bigr)A(n)$ graphical partitions, which is at most $A(n)/4$ for a suitable constant $J$. With this $J$, and with the bound for $kg_k$ in the last proof, there is a constant $R$ such that $\sum_{k\le J}kg_k\le R\sqrt n$ except for $A(n)/4$ more.
+
+In the remaining partitions, which are at least $A(n)/4$, for $j<J$
+\[
+T_j=T_J-\sum_{j<k\le J}k\xi_k\le h_J+R\sqrt n .
+\]
+Summation by parts gives
+\[
+V_1=\sum_{k=1}^{D}\xi_k=\frac{T_D}D+\sum_{j<D}\frac{T_j}{j(j+1)}\le C_0\sqrt n,
+\]
+because $h_D/D\le\sqrt n$ and the sum of $j^{7/8}/(j(j+1))$ over all $j\ge1$ is finite.
+\end{proof}
+
+\section{The end of two lists}
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+A graph with $k$ vertices has the degrees $d_1,\dots,d_k$ if and only if its complement has the degrees $k-1-d_l$. So the graphical sequences of $k$ numbers $d_l\ge0$ with sum $k(k-1)-2j$ correspond to the graphical partitions of $2j$ with at most $k$ parts. As $2j\le k$, there are $A(j)$. A graph whose complement has $j$ edges is connected, since a graph with $k$ vertices that is not connected lacks at least $k-1$ edges and $j\le k/2<k-1$. For the same reason no $d_l$ is $0$. So all these sequences are forcibly connected partitions with $k$ parts. Finally $A(j)\le A(j+1)$, by adding two parts equal to $1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+Let $n\ge3j$, let $\lambda$ be a graphical partition of $2n$ with largest part $\Delta=n-j$, and let $k$ be the number of its other parts, whose sum is $n+j$. Then $V_1-1=k-\Delta\ge0$, and at least $2k-(n+j)$ of these parts are equal to $1$. If $\lambda$ is not tight, then $k\ge\Delta+2$ and at least $n-3j+4\ge4$ parts are equal to $1$. By Lemma~\ref{lem:tight}, $\lambda$ is not forcibly connected. So $f(n,j)$ is the number of tight partitions of $2n$ with largest part $n-j$, and the same holds for $f(n+1,j)$.
+
+Add $1$ to the largest part and add a new part equal to $1$. This keeps every $V_i$, so it maps the partitions counted by $f(n,j)$ to those counted by $f(n+1,j)$, injectively. A graphical partition $\mu$ of $2n+2$ with largest part $n+1-j$ is in the image if it has a part equal to $1$ and its largest part appears once. The first condition holds because at least $2(n+1-j)-(n+1+j)\ge1$ parts are equal to $1$. If the largest part appears twice, then $n+1+j\ge2(n+1-j)-1$. So $n=3j$ and $\mu$ has two parts $2j+1$ and $2j$ parts equal to $1$, which is not graphical. This proves $f(n+1,j)=f(n,j)$.
+
+Now let $\lambda$ be counted by $f(n,j-1)$. It has at least three parts equal to $1$, and its second part is at most $2j-1$, less than the largest. Add $1$ to the second part and replace a part $1$ with a part $2$. The result has size $2n+2$ and largest part $n+1-j$. If the second part of $\lambda$ is at least $2$, then $D$ and every $V_i$ are the same, and the result is tight. If it is $1$, then $V_1-1=2j-2$, so $j=1$ and $\lambda$ is $(n,1^n)$, where exponents count equal parts. The result is $(n,2^2,1^{n-2})$, which is tight. The map is injective, because $1$ can be subtracted again from the second part and a part $2$ replaced with $1$. So $f(n,j-1)\le f(n+1,j)=f(n,j)$. The inequality is strict. For $j=1$ the tight partition $(n,2,1^n)$ is not in the image. For $j\ge2$ the images have a second part greater than the third, and so the tight partition $(\Delta,2^{2j},1^{\Delta-2j})$ with $\Delta=n+1-j$ is not in the image.
+\end{proof}
+
+The common values of $f(n,j)$ for $n\ge3j$, computed for $j$ from $0$ to $9$, are $1$, $2$, $5$, $12$, $22$, $44$, $78$, $140$, $231$ and $396$.
+
+\section{What remains open}
+Theorem~\ref{thm:order} does not give values for $c$ and $C$, nor the first $n$ from which the lower bound holds. It is not known if $F(n)/A(n)$ decreases at every step from $n=5$ on, nor if the rest of the two lists is as Wang conjectured.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Ceballos Rastello(2026)]{Ceb26} \by{Ceballos Rastello, F.}{2026} Almost no graphical partition is forcibly connected. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25578503}{doi:10.5281/zenodo.25578503}
+\bibitem[Erd\H{o}s and Richmond(1993)]{ER93} \by{Erd\H{o}s, P., Richmond, L. B.}{1993} On graphical partitions. \emph{Combinatorica} 13, 57--63.\newline \href{https://doi.org/10.1007/BF01202789}{doi:10.1007/BF01202789}
+\bibitem[Rousseau and Ali(1995)]{RA95} \by{Rousseau, C. C., Ali, F.}{1995} A note on graphical partitions. \emph{J. Combin. Theory Ser. B} 64, 314--318.\newline \href{https://doi.org/10.1006/jctb.1995.1038}{doi:10.1006/jctb.1995.1038}
+\bibitem[Wang(2018)]{Wan18} \by{Wang, K.}{2018} An efficient algorithm to test forcibly-\hspace{0pt}connectedness of graphical degree sequences. \emph{Theory Appl. Graphs} 5(2), Article 2.\newline \href{https://doi.org/10.20429/tag.2018.050202}{doi:10.20429/tag.2018.050202}
+\end{thebibliography}
+\end{document}

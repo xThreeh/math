@@ -320,6 +320,55 @@ The first inequality, `F(n) + A(n-1) ≤ A(n)` for `n ≥ 2` (`F_add_le`), needs
 Section 4 of the note uses the asymptotic value of `∏ 1/(1 - x^k)`. The Lean proof uses instead
 the bound `∏ 1/(1 - x^k) ≤ exp(π²/(6α))`, which is enough.
 
+## `ForcedFormula`
+
+Proof for [An exact formula for the number of forcibly connected graphical partitions](../preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/README.md).
+
+The build prints the axioms of the final theorem, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+For the partitions of `2n`, `A n` counts the graphical ones, `F n` the forcibly connected ones, and `N n` the graphical
+ones with at most one part equal to 1 that are not forcibly connected.
+
+| Theorem | Statement |
+|---|---|
+| `F_formula` | `F n + A (n - 1) + N n = A n` for every `n ≥ 2` |
+| `remove_leaves` | A graph that is not connected and has no isolated vertex can lose two leaves while every other vertex keeps its degree |
+
+The values of `A`, `F` and `N` are computed by programs and are not part of this proof.
+
+## `ForciblyConnectedOrder`
+
+Proof for [The proportion of forcibly connected graphical partitions is of order 1/√*n*](../preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/README.md).
+
+The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. No published theorem is taken as a hypothesis.
+
+| Statement of the paper | In Lean |
+|---|---|
+| Theorem 1, the upper bound for `n >= 2` | `fraction_le` in `UpperBound.lean` |
+| Theorem 1, both bounds for large `n` | `exact_order` in `LowerBound.lean` |
+| Corollary 2 | `falls_eventually` in `LowerBound.lean` |
+| Theorem 3 | `card_parts_eq`, `conjecture_three_end` in `ConjectureThree.lean` |
+| Theorem 4 | `largest_stable`, `conjecture_seven_end` in `ConjectureSeven.lean` |
+
+The proof in Lean of the large scales (`LargeScale.lean`) and of the bound for rare partitions differs in detail from the
+one in the paper. The list of the ten common values of Theorem 4 is a computation, outside the proof.
+
+## `ForciblyBiconnected`
+
+Proof for [The proportion of forcibly biconnected graphical partitions is not monotone](../preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/README.md).
+
+The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| Statement of the paper | In Lean |
+|---|---|
+| Theorem 1, the four counts | `F_eight`, `F2_eight`, `F_nine`, `F2_nine` in `Values.lean` |
+| Theorem 1, the proportion rises | `ratio_up`, `not_antitone` |
+| The split criterion | `Splitting.lean` |
+| The program that counts, and its correctness | `Counting.lean` |
+
+The counts for the other values of `n` and the third program are outside the proof.
+
 ## `LensShearTen`
 
 Proof for [An isothermal elliptical galaxy with shear can have ten bright images](../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md).
@@ -337,25 +386,58 @@ Build it with Lean 4.37.1 and Mathlib 4.37.1 by `lake build`. The two theorems u
 `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the file, and three altered
 copies are rejected: a wrong center, a wrong shear and a count of eleven.
 
-## `ForcedFormula`
+## `KimberlingHardCount`
 
-An exact formula for the number of forcibly connected graphical partitions. It has no manuscript yet. It goes with
-[Almost no graphical partition is forcibly connected](../preprints/almost-no-graphical-partition-is-forcibly-connected/README.md),
-where the inequality `F(n) + A(n-1) ≤ A(n)` is proved: the formula says what the difference is.
+Proof for [How many numbers can be left out of Kimberling's Hard Count](../preprints/how-many-numbers-can-be-left-out/README.md).
 
-The build prints the axioms of the final theorem, which are the three standard ones of Lean
+The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| Statement of the paper | In Lean |
+|---|---|
+| Lemma 1 | `count_le` in `Passing.lean` |
+| Theorem 2, and the remark on density | `card_missing_le`, `card_never_le`, `never_sparse` in `Missing.lean` |
+| Theorem 3 | `card_le_of_noPass_from` in `Passing.lean` |
+| Corollaries 4 and 5 | `passes_for_ever`, `one_new_of_noPass` in `Passing.lean` |
+| Theorem 6 | `odd_never_written` in `OddStart.lean`, `never_written` in `EvenStart.lean` |
+
+`run_from_one_exists`, `run_exists` and `wave_run_exists` show that the runs exist, so the statements are not empty.
+The figures for 3000 steps are a computation, outside the proof.
+
+## `IgnatowskyN1`
+
+Proof for [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](../preprints/dimension-n-1-with-a-proof-in-lean/README.md).
+
+The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| Statement of the paper | In Lean |
+|---|---|
+| Hypotheses (H1) to (H7) | the structure `Family` in `Basic.lean` |
+| The boost, equation (1) | `boost` in `Basic.lean` |
+| Theorem 1 | `ignatowsky_nonneg` in `Sign.lean` |
+| The invariant quadratic form | `boost_quadratic` in `Basic.lean` |
+| The hypotheses are consistent | `galilei_family` in `Basic.lean` |
+
+## `ZeilbergerUnfairBet`
+
+Proof for [Proof that constant words give the most unfair bets in Litt's game](../preprints/constant-words-give-the-most-unfair-bets/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
-For the partitions of `2n`, `A n` counts the graphical ones, `F n` the forcibly connected ones, and `N n` the graphical
-ones with at most one part equal to 1 that are not forcibly connected.
+Words are functions `Fin l → Fin q`. `corr q l U V` is `C(U,V)` of the paper, `cMax q l` is `M`, `denomInt q l A B` is
+`D(A,B)`, and `dFull q l` is `D_0`.
 
 | Theorem | Statement |
 |---|---|
-| `F_formula` | `F n + A (n - 1) + N n = A n` for every `n ≥ 2` |
-| `remove_leaves` | A graph that is not connected and has no isolated vertex can lose two leaves while every other vertex keeps its degree |
+| `zeilberger_most_unfair_bet` | `D(A,B) > 0` and `q^l (C(B,B) - C(A,A))^2 ≤ M^2 D(A,B)` if `C(B,B) > C(A,A)` |
+| `zeilberger_most_unfair_bet_eq_iff` | Equality holds exactly for `B = c…c` and `A = c…cd` or `dc…c` |
+| `zeilberger_full_alphabet_bound` | `D_0 (C(B,B) - C(A,A))^2 ≤ M^2 D(A,B)` if every letter is used and `l ≥ q` |
+| `full_alphabet_extremal_attains` | A pair that attains the previous bound |
+| `zeilberger_full_alphabet_eq_iff` | All the pairs that attain it |
+| `zeilberger_full_alphabet_q_minus_one` | The bound and the equality for `l = q - 1` |
 
-The values of `A`, `F` and `N` are computed by programs and are not part of this proof. The formula does not give a closed
-expression for `N n`.
+The asymptotic formula of Janson, Nica and Segert, which relates these numbers to the probabilities of winning, is not
+part of this proof.
 
 ## `ConvexPentagons`
 

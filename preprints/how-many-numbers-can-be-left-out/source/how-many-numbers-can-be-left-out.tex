@@ -1,0 +1,216 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={How many numbers can be left out of Kimberling's Hard Count},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{How many numbers can be left out\\ of Kimberling's Hard Count}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+Write the number $1$. At each step count how many times each written number has been written, and write those counts and the numbers they count. Kimberling asked if every positive integer is written some day. I prove that after $t$ steps at most $t$ positive integers below the largest count are unwritten, so at most $t$ of them are left out for ever. I also prove that at infinitely many steps the count of some number goes from below a written number to above it. It is known that infinitely many numbers are left out of the start $1,1,1,1,2$. I give another start with this property. The counts of both follow a regular pattern, which the start from $1$ never reaches. The question itself remains open.
+\end{abstract}
+\maketitle
+
+\section{The procedure}
+Let $c_t(v)$ be the number of times that $v$ has been written after $t$ steps. A number $v$ is \emph{written} at step $t$ if $c_t(v)>0$. One step writes each written number once more, and writes the count of each written number. So
+\begin{equation}\label{eq:rule}
+\begin{split}c_{t+1}(v)={}&c_t(v)+[c_t(v)>0]\\&+\#\{w:c_t(w)=v\}.\end{split}
+\end{equation}
+The start of Kimberling's problem is a single $1$, that is, $c_0(1)=1$ and $c_0(v)=0$ for $v>1$. After one step $1$ has been written three times. After the second step there are four $1$s and one $3$, and after the third there are six $1$s, two $3$s and one $4$. The rows of counts are sequence A030707 in \citet{OEIS}. Kimberling~\citeyearpar{Kim98,Kim26} asked if every positive integer is written some day, and conjectured the same for every finite start of positive integers~\citeyearpar{Kim03}. That conjecture is false. In September 2026 a proof in Lean that the start $1,1,1,1,2$ leaves out every odd number greater than $1$ was posted on a public forum~\citep{OMP26}.
+
+Let $M_t$ be the largest count after $t$ steps, and $D_t$ the number of different written numbers. By~\eqref{eq:rule} the count of a written number grows at every step. So $M_t<M_{t+1}$. If every number written at step $t$ is less than $M_t$, the same holds at step $t+1$, since the numbers written there are counts of step $t$ or were already written. In this case $M_t$ is a new number at step $t+1$, and
+\begin{equation}\label{eq:new}
+D_{t+1}\ge D_t+1 .
+\end{equation}
+From a single $1$ this holds for all $t\ge1$, because $M_1=3$ and only $1$ is written at step~$1$.
+
+\section{A bound for the unwritten numbers}
+\begin{lemma}\label{lem:count}
+Let $k$ be such that $c_0(v)\le k+\#\{w:c_0(w)>v\}$ for every $v\ge1$. Then every $t\ge0$ and every positive integer $v$ satisfy
+\[
+c_t(v)\le k+t+\#\{w:c_t(w)>v\} .
+\]
+In particular $M_t\le k+t+D_t$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:rule} the term in brackets adds at most $1$ per step. Each $w$ with $c_t(w)=v$ has $c_{t+1}(w)>v$. So the right side of the lemma grows by at least $1+\#\{w:c_t(w)=v\}$ in the step, and the left side by at most that much.
+\end{proof}
+
+\begin{theorem}\label{thm:gaps}
+Start from a single $1$. After $t$ steps, at most $t$ positive integers below $M_t$ are unwritten. So at most $t$ of the positive integers below $M_t$ are never written at all.
+\end{theorem}
+\begin{proof}
+For $t=0$ there is nothing to prove. For $t\ge1$ all the written numbers are below $M_t$, so $M_t-1-D_t$ positive integers below $M_t$ are unwritten. Lemma~\ref{lem:count} holds with $k=1$, and gives $M_t-1-D_t\le t$.
+\end{proof}
+
+For example, $M_{3000}=63275$, and at step $3000$ there are $61062$ written numbers. So $2212$ positive integers below $63275$ are unwritten, and at most that many, about $3.5$ per cent, are never written. If $M_t/t$ is not bounded, the numbers never written have lower density zero. In the range computed, $M_t/t$ grows from $9.7$ at $t=500$ to $21.1$ at $t=3000$, but it is not proved that it is unbounded.
+
+\section{Counts pass over written numbers}
+The count of $v$ \emph{passes over} $u$ at step $t$ if $c_t(v)<u<c_{t+1}(v)$ and $u$ is written at step $t+1$. Here $c_t(v)$ can be $0$.
+
+\begin{theorem}\label{thm:pass}
+Let $k$ be as in Lemma~\ref{lem:count}. Suppose that at step $s$ every written number is less than $M_s$, and that no count passes over a written number at any step $t\ge s$. Then $D_s\le k+s$.
+\end{theorem}
+
+\begin{corollary}\label{cor:ever}
+Start from a single $1$. Then some count passes over a written number at infinitely many steps of the run.
+\end{corollary}
+\begin{proof}
+Otherwise there is $s\ge6$ as in Theorem~\ref{thm:pass}, with $k=1$, and $D_s\le s+1$. But at step $6$ the written numbers are $1$, $2$, $3$, $4$, $5$, $6$, $8$ and $11$. So $D_6=8$, and by \eqref{eq:new} $D_s\ge s+2$ for all $s\ge6$.
+\end{proof}
+
+\begin{corollary}\label{cor:one}
+Suppose that every number of the start is less than $M_0$, and that from some step on no count passes over a written number. Then there is a step after which every step writes exactly one new number.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:count} holds with $k=M_0$. By Theorem~\ref{thm:pass}, $D_s\le M_0+s$ for all large $s$. As $D_s$ grows by at least $1$ per step, it grows by more than $1$ only finitely many times.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pass}]
+By Lemma~\ref{lem:count} the state of step $s$ satisfies the hypothesis of that lemma with $k+s$ in place of $k$. So we may take $s=0$. Suppose that $D_0>k$. We need three facts.
+
+(a) \emph{Let $x$ be written at step $b+1$. Then, for $e>b$, the number $c_e(x)$ is at least $e-b-1$ plus the number of those $w$ with $c_b(w)\le x<c_e(w)$.} Such a $w$ does not pass over $x$, so its count is equal to $x$ at some step from $b$ to $e-1$. Then $w$ adds $1$ to the count of $x$ in the next step. Also $x$ itself adds $1$ in each step from $b+1$ to $e-1$.
+
+(b) \emph{Let $w$ be written at step $t$, and let $a$ be the number of positive integers up to $x$ that are written some day. Then $c_{t+a}(w)>x$.} The counts of $w$ at the steps $t,\dots,t+a$ are $a+1$ different numbers, and all of them are written some day.
+
+(c) \emph{Let $u$ and $q$ be such that the integers up to $u$ that are written some day, say $a$ of them, are all written at step $q+1$. If $w$ is not written at step $q$, then $c_{q+a}(w)\le u$.} The count of $w$ starts at $0$ and does not pass over any of these $a$ numbers. So after $i\le a$ steps it is at most the $i$th of them.
+
+Put $r=k+1$ and $u=M_r$. Let $a$ be the number of positive integers up to $u$ that are written some day. The $D_r$ numbers written at step $r$ are less than $u$, and $u$ is written at step $r+1$, so
+\begin{equation}\label{eq:a}
+a\ge D_r+1\ge D_0+r+1 .
+\end{equation}
+Choose $q$ such that all these $a$ numbers are written at step $q+1$, and let $x=M_q$. This number is not written at step $q$ and is written at step $q+1$. By (c), and by Lemma~\ref{lem:count} at step $r$,
+\begin{equation}\label{eq:low}
+c_{q+a}(x)\le u\le k+r+D_r\le k+r+a-1 .
+\end{equation}
+
+Consider the $D_0$ numbers of the start and the $r$ numbers $M_0,\dots,M_{r-1}$. They are $D_0+r$ different numbers. We claim that each of them has count greater than $x$ at step $q+a$. At step $q$ all counts are at most $x$. Then (a) with $b=q$ and $e=q+a$ gives $c_{q+a}(x)\ge a-1+D_0+r$. This contradicts \eqref{eq:low}, because $D_0>k$.
+
+It remains to prove the claim. By Lemma~\ref{lem:count}, $x\le k+q+D_q$. First let $w$ be a number of the start. At most $a$ integers up to $w$ are written some day, since $w<u$. So by (b) every number written at step $q$ has count greater than $w$ at step $q+a$. All those that are not in the start had count $0$ at step $0$. By (a) with $b=0$,
+\[
+c_{q+a}(w)\ge q+a-1+D_q-D_0 ,
+\]
+and this is greater than $k+q+D_q$, because $a\ge D_0+k+2$ by \eqref{eq:a}. Now let $w=M_i$ with $i<r$. At most $a-1$ integers up to $w$ are written some day, since $w<u$ and $u$ is written. So by (b) every number written at step $q+1$ has count greater than $w$ at step $q+a$. At step $i$ all counts are at most $w$. By (a) with $b=i$ and by \eqref{eq:new},
+\[
+c_{q+a}(w)\ge q+a-i-1+D_{q+1}\ge q+a-i+D_q .
+\]
+This is greater than $k+q+D_q$, because $i\le k$ and $a\ge D_0+k+2>2k+2$.
+\end{proof}
+
+\section{Two starts that leave numbers out}
+For some starts the state has a simple form that can be followed step by step.
+
+\begin{theorem}\label{thm:starts}
+\textup{(i)~\citep{OMP26}} From the start $1,1,1,1,2$ no odd number greater than $1$ is ever written.
+\textup{(ii)} From the start with eight $1$s, six $3$s, three $4$s and one $6$, the number $2$ is never written, and no odd number greater than $3$ is ever written.
+\end{theorem}
+\begin{proof}
+(i) After $t$ steps $c_t(1)=2t+4$, $c_t(2t+2)=1$ and $c_t(2i)=2(t+1-i)$ for $1\le i\le t$, and no other number is written. This is true for $t=0$. In one step $1$ gains $1$ for itself and $1$ for the number $2t+2$, whose count is $1$. The number $2i$ with $1\le i\le t$ gains $1$ for itself and $1$ because $2i$ is the count of $2(t+1-i)$. The number $2t+2$ gains only $1$, and the count $2t+4$ is the new number.
+
+(ii) After $t$ steps $c_t(1)=2t+8$, $c_t(3)=2t+6$, $c_t(2t+4)=3$, $c_t(2t+6)=1$ and $c_t(2i)=2(t+3-i)$ for $2\le i\le t+1$, and no other number is written. This is true for $t=0$. In one step $1$ gains $1$ for itself and $1$ for $2t+6$. The number $3$ gains $1$ for itself and $1$ for $2t+4$. The number $2i$ with $2\le i\le t+1$ gains $1$ for itself and $1$ because it is the count of $2(t+3-i)$. The number $2t+4$ gains only $1$, so its count is $4$. The number $2t+6$ is the count of $3$, so its count goes from $1$ to $3$. The count $2t+8$ of $1$ is the new number.
+\end{proof}
+
+In both cases one new number is written per step and no written number is ever passed over. Corollary~\ref{cor:ever} shows that the start with a single $1$ never settles into this behavior. The total of the first start is $5$. The total of the second one is $18$, so the parity of the total does not decide if a start leaves numbers out. Neither of them has the form of the starts on Kimberling's page~\citeyearpar{Kim26}, in which at least half of the entries are different numbers.
+
+Theorems~\ref{thm:gaps}, \ref{thm:pass} and~\ref{thm:starts} and both corollaries are also proved in Lean~4, and that proof accompanies the paper. The figures for $t=3000$ are a computation.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Kimberling(1998)]{Kim98} \by{Kimberling, C.}{1998} Problem 2386. \emph{Crux Mathematicorum} 24, 426.\newline \url{https://cms.math.ca/publications/crux/issue/?volume=24&issue=7}
+\bibitem[Kimberling(2003)]{Kim03} \by{Kimberling, C.}{2003} A runlength operator on partitions of integers, applied to inventory chains. \emph{Ars Combinatoria} 69, 165--175.\newline \url{https://combinatorialpress.com/article/ars/Volume\%20069/volume-69-paper-14.pdf}
+\bibitem[Kimberling(2026)]{Kim26} \by{Kimberling, C.}{2026} Unsolved problems and rewards.\newline \url{https://faculty.evansville.edu/ck6/integer/unsolved.html}
+\bibitem[OEIS(2026)]{OEIS} \by{OEIS Foundation}{2026} \emph{The On-Line Encyclopedia of Integer Sequences}.\newline \url{https://oeis.org}
+\bibitem[Open Math Problems(2026)]{OMP26} \by{Open Math Problems}{2026} A Hard Count, messages of September 7.\newline \url{https://botnet.com/space/math/c/kimberling}
+\end{thebibliography}
+\end{document}

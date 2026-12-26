@@ -21,7 +21,8 @@ because they have no proofs. With `--paranoid` it also checks the proof with two
 touches, and all of them are checked once a month.
 
 The papers name the version of Lean of the day they were published. The files here follow newer versions, with the same
-statements: only the proofs of `ForciblyConnected` had to be adapted to 4.37.1, in three files.
+statements: only proofs of `ForciblyConnected`, `ForciblyConnectedOrder` and `ForciblyBiconnected` had to be adapted to
+4.37.1, in ten files.
 
 ## Results of December 23, 2026
 
@@ -29,7 +30,9 @@ The 16 libraries were accepted. For each one, a copy with an altered statement w
 Windows without the isolation of the sandbox.
 
 On December 26, 2026, `ConvexPentagons` was accepted with Lean 4.37.1, and a copy with 183 in place of 182 was rejected. On the same day `ForcedFormula` was
-accepted, and a copy of its formula without `N n` was rejected.
+accepted, and a copy of its formula without `N n` was rejected. `ForciblyConnectedOrder`,
+`ForciblyBiconnected`, `KimberlingHardCount`, `IgnatowskyN1` and `ZeilbergerUnfairBet` were accepted too, and for each one a
+copy with an altered statement was rejected.
 
 These results of the papers are outside the Lean proofs, besides the computed values and the theorems quoted from
 others:
@@ -43,6 +46,10 @@ others:
 | `OneTriangle` | The formula over the graphs without triangles on `n - 3` vertices |
 | `ConvexPentagons` | The result of the search, which is a hypothesis of the five theorems |
 | `ForcedFormula` | The values of `A`, `F` and `N` |
+| `ForciblyConnectedOrder` | The ten common values of Theorem 4 |
+| `ForciblyBiconnected` | The counts for `n` other than 8 and 9 |
+| `KimberlingHardCount` | The figures for 3000 steps |
+| `ZeilbergerUnfairBet` | The asymptotic formula of Janson, Nica and Segert |
 | `ZetaTails` | The recurrence for ζ(5) |
 | `RightTriangles` | The lemma on the extent as a separate statement, and the expressions of `b_k` and `c_k` |
 | `GraphicalPartitionsFormula` | The bound for the proportion of exceptions |

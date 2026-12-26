@@ -1,0 +1,195 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Ignatowsky's theorem in dimension n+1 with a proof in Lean},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Ignatowsky's theorem in dimension $n+1$\\ with a proof in Lean}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+Ignatowsky showed in 1910 that the principle of relativity leads to the Lorentz transformations, with an unknown constant in place of the speed of light. I give a statement of this theorem for a space of any dimension, with seven hypotheses on a family of linear maps, and a short proof with reflections. The hypotheses imply that the constant is the same for all velocities and that it is not negative. Group closure is assumed only for velocities in the same direction. The theorem is verified in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+Ignatowsky~\citeyearpar{Ign10} did not use any assumption about light. Gorini~\citeyearpar{Gor71} gave a form of the theorem for space-time of dimension $n+1$, and Anker and Ziegler~\citeyearpar{AZ20} gave a shorter proof of it. These papers start from a group of linear maps. Here we start from one map for each velocity, and we state all the hypotheses about signs, because a proof assistant needs them.
+
+Let $E$ be a real inner product space, of any dimension. The points of $\mathbb R\times E$ are events $(t,x)$. A linear isometry $R$ of $E$ onto $E$ acts on events by $R(t,x)=(t,Rx)$. Let $D\subseteq E$ be the set of admissible velocities, and for each $v\in D$ let $\Lambda_v$ be a linear map from $\mathbb R\times E$ to itself. We assume the following.
+\begin{enumerate}
+\item[(H1)] $0\in D$, and $\Lambda_0$ is the identity.
+\item[(H2)] The moving origin has velocity $v$, that is, the spatial part of $\Lambda_v(t,tv)$ is $0$.
+\item[(H3)] Space is isotropic. If $v\in D$ and $R$ is a linear isometry, then $Rv\in D$ and $\Lambda_{Rv}R=R\Lambda_v$.
+\item[(H4)] Reciprocity holds, so $\Lambda_v\Lambda_{-v}$ is the identity.
+\item[(H5)] If $r$ is real and both $v$ and $rv$ are in $D$, then there is $w\in D$ with ${\Lambda_v\Lambda_{rv}=\Lambda_w}$.
+\item[(H6)] The time part of $\Lambda_v(1,0)$ is positive.
+\item[(H7)] If $w$ is orthogonal to $v$ and $y$ is the spatial part of $\Lambda_v(0,w)$, then $\langle y,w\rangle\ge0$.
+\end{enumerate}
+By (H3) with $R=-1$, the velocity $-v$ is in $D$ when $v$ is. Closure is assumed only for velocities on one line, since the product of two boosts in different directions is not a boost. Hypotheses (H6) and (H7) fix signs. Linearity is assumed.
+
+\begin{theorem}\label{thm:main}
+Under these hypotheses there is a constant $K\ge0$ such that, for every $v\in D$, $1-K\|v\|^2>0$ and $\Lambda_v(t,x)=(t',x')$ with
+\begin{equation}\label{eq:boost}
+\begin{split}
+t'&=\gamma\,(t-K\langle v,x\rangle),\\
+x'&=x+\Bigl(\frac{\gamma-1}{\|v\|^2}\langle v,x\rangle-\gamma t\Bigr)v,
+\end{split}
+\end{equation}
+where $\gamma=1/\sqrt{1-K\|v\|^2}$. For $v=0$ the map is the identity of $\mathbb R\times E$.
+\end{theorem}
+
+With $K=0$ these are the Galilean transformations $(t,x-tv)$. With $K=1/c^2$ they are the Lorentz boosts of limit speed $c$. All the maps~\eqref{eq:boost} preserve $t^2-K\|x\|^2$. The hypotheses are consistent, since the Galilean transformations for $D=E$ satisfy them.
+
+\section{The map of one velocity}
+For $w\ne0$ let $S_w$ be the reflection that sends $w$ to $-w$ and fixes the vectors orthogonal to $w$. Fix $v\in D$ with $v\ne0$. If $w$ is orthogonal to $v$, then $S_wv=v$, and (H3) shows that $\Lambda_v$ commutes with $S_w$. Also $S_vv=-v$, so
+\begin{equation}\label{eq:neg}
+\Lambda_{-v}=S_v\Lambda_vS_v .
+\end{equation}
+
+\begin{lemma}\label{lem:trans}
+If the vector $w$ is orthogonal to $v$, then we have ${\Lambda_v(0,w)=(0,w)}$.
+\end{lemma}
+\begin{proof}
+Let $w\ne0$ and $\Lambda_v(0,w)=(\tau,y)$. As $\Lambda_v$ commutes with $S_w$, we have $(\tau,S_wy)=-(\tau,y)$. So $\tau=0$ and $S_wy=-y$, that is, $y=cw$ for some real $c$. By (H7), $c\ge0$. By~\eqref{eq:neg}, $\Lambda_{-v}(0,w)=(0,cw)$ too. Then (H4) gives $c^2=1$, so $c=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:long}
+There are real numbers $a>0$ and $\beta$ such that $\Lambda_v(1,0)=(a,-av)$, $\Lambda_v(0,v)=(\beta,av)$ and $a^2+a\beta=1$.
+\end{lemma}
+\begin{proof}
+For each $w\ne0$ orthogonal to $v$, the reflection $S_w$ fixes $(1,0)$ and $(0,v)$. So it fixes their images, and the spatial parts of these are orthogonal to all such $w$. Therefore they are multiples of $v$, and we can write $\Lambda_v(1,0)=(a,bv)$ and $\Lambda_v(0,v)=(\beta,dv)$. By (H2), $b=-d$. By~\eqref{eq:neg}, $\Lambda_{-v}(1,0)=(a,-bv)$ and $\Lambda_{-v}(0,v)=(-\beta,dv)$. We apply $\Lambda_v$ to both of these, and then (H4) gives
+\[
+a^2-b\beta=1,\quad b(a-d)=0,\quad d^2-b\beta=1 .
+\]
+If $b=0$ then $d=0$, against the last equation. So $d=a$ and $b=-a$. By (H6), $a>0$.
+\end{proof}
+
+Put $K_v=-\beta/(a\|v\|^2)$. Lemma~\ref{lem:long} gives
+\begin{equation}\label{eq:gamma}
+1-K_v\|v\|^2=\frac{a^2+a\beta}{a^2}=\frac1{a^2}>0 .
+\end{equation}
+So $a=1/\sqrt{1-K_v\|v\|^2}$. Every $x$ is the sum of $(\langle v,x\rangle/\|v\|^2)v$ and a vector orthogonal to $v$. By linearity and the two lemmas, $\Lambda_v$ is given by~\eqref{eq:boost} with $K_v$ in place of $K$.
+
+\section{One constant for all velocities}
+\begin{lemma}\label{lem:line}
+If $v$ and $rv$ are nonzero and both are in $D$, then $K_{rv}=K_v$.
+\end{lemma}
+\begin{proof}
+Let $a,\beta$ be the numbers of Lemma~\ref{lem:long} for $v$, and $a',\beta'$ those for $rv$. In the basis $(1,0),(0,v)$ the maps $\Lambda_v$ and $\Lambda_{rv}$ have the matrices
+\[
+\begin{pmatrix}a&\beta\\-a&a\end{pmatrix},\qquad
+\begin{pmatrix}a'&\beta'/r\\-ra'&a'\end{pmatrix}.
+\]
+By (H5) their product is the matrix of some $\Lambda_w$. If $w\ne0$, then $\Lambda_w(1,0)$ has spatial part $-a''w$ with $a''>0$, so $w$ is a multiple of $v$. In all cases both diagonal entries of the matrix of $\Lambda_w$ are equal, as they are in the two matrices above. The diagonal entries of the product are $aa'-r\beta a'$ and $aa'-a\beta'/r$. So $\beta/a=\beta'/(r^2a')$, which is $K_v=K_{rv}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $D=\{0\}$ take $K=0$. If not, let $v$ and $v'$ be nonzero elements of $D$, and let $u=(\|v\|/\|v'\|)v'$. Since $\|u\|=\|v\|$, there is a linear isometry $R$ with $Rv=u$, which is $S_{v-u}$ if $u\ne v$. By (H3), $u\in D$ and the numbers $a$ and $\beta$ of $u$ are those of $v$. So $K_u=K_v$. By Lemma~\ref{lem:line}, $K_{v'}=K_u$. This proves~\eqref{eq:boost} with one constant $K$.
+
+It remains to exclude $K<0$. Let $v\in D$ with $v\ne0$, let $\kappa=\sqrt{-K}$, and let $\theta=\arctan(\kappa\|v\|)$. Then $0<\theta<\pi/2$ and $\gamma=\cos\theta$. For $x=sv/\|v\|$ put $X=\kappa s$. In the coordinates $(t,X)$ the formula~\eqref{eq:boost} is
+\[
+t'=t\cos\theta+X\sin\theta,\qquad X'=X\cos\theta-t\sin\theta ,
+\]
+a rotation by the angle $\theta$. By (H5) and induction on $m$, there is a multiple of $v$ in $D$ whose map is the rotation by $m\theta$ on this plane. As $\theta<\pi/2$, some $m$ has $\pi/2\le m\theta<\pi$. The time part of the image of $(1,0)$ is then $\cos m\theta\le0$, against (H6).
+\end{proof}
+
+\section{The proof in Lean}
+The proof that accompanies the paper uses Lean~4 with Mathlib. The space $E$ is any real inner product space, with no hypothesis on its dimension or completeness. The hypotheses (H1) to (H7) are the fields of the structure \texttt{Family}, and \texttt{boost} is the map~\eqref{eq:boost}. Theorem~\ref{thm:main} is \texttt{ignatowsky\_nonneg}. The invariance of $t^2-K\|x\|^2$ is \texttt{boost\_quadratic}, and \texttt{galilei\_family} shows that the Galilean transformations satisfy the hypotheses. The corresponding fact for the boosts with $K>0$ is well known and is not part of the Lean proof.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Anker and Ziegler(2020)]{AZ20} \by{Anker, J.-P. and Ziegler, F.}{2020} Relativity without light: a new proof of Ignatowski's theorem. \emph{Journal of Geometry and Physics} 158, 103871.\newline \url{https://doi.org/10.1016/j.geomphys.2020.103871}
+\bibitem[Gorini(1971)]{Gor71} \by{Gorini, V.}{1971} Linear kinematical groups. \emph{Communications in Mathematical Physics} 21, 150--163.\newline \url{https://doi.org/10.1007/bf01646749}
+\bibitem[Ignatowsky(1910)]{Ign10} \by{Ignatowsky, W. von}{1910} Einige allgemeine Bemerkungen zum Relativit\"atsprinzip. \emph{Verhandlungen der Deutschen Physikalischen Gesellschaft} 12, 788--796.\newline \url{https://en.wikisource.org/wiki/Translation:Some_General_Remarks_on_the_Relativity_Principle}
+\end{thebibliography}
+\end{document}

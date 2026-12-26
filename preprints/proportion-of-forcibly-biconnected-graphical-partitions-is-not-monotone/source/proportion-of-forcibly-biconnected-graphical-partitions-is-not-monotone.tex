@@ -1,0 +1,207 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={The proportion of forcibly biconnected graphical partitions is not monotone},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{The proportion of forcibly biconnected graphical\\ partitions is not monotone}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ edges and no isolated vertices. It is forcibly connected, or forcibly biconnected, if every simple graph with those degrees is connected, or $2$-connected. Wang conjectured in 2019 that the proportion of forcibly biconnected partitions among the forcibly connected partitions of $2n$ decreases for $n\ge5$. This is false: the proportion rises from $4/33$ at $n=8$ to $7/54$ at $n=9$. We give both counts for $3\le n\le32$, each obtained by two independent programs, and they agree with Wang's table at the six values of $n$ in common. Up to $n=32$ the proportion rises exactly at $n=9$, $14$, $15$, $18$, $22$, $24$, $26$ and $28$, so for $21\le n\le32$ only at even $n$. Within each parity class it decreases from $n=13$ up to $n=32$, with one exception at $n=15$.
+\end{abstract}
+\maketitle
+
+\section{The conjecture}
+Let $g_{1f}(2n)$ and $g_{2f}(2n)$ be the numbers of graphical partitions of $2n$ that are forcibly connected and forcibly biconnected, in the notation of Wang~\cite{Wan19}. A $2$-connected graph is a connected graph with at least three vertices and no cut vertex. Every forcibly biconnected partition is forcibly connected, so $g_{2f}(2n)\le g_{1f}(2n)$.
+
+Wang computed $g_{2f}(2n)$ and $g_{1f}(2n)$ for $2n\le170$ and listed them for $2n=10,20,\dots,170$ \citep[Table~7]{Wan19}. In the list of questions and conjectures at the end of the paper \citep[Section~4.4, question~2]{Wan19} he conjectured that $g_{2f}(2n)/g_{1f}(2n)\to0$, and also that this ratio is monotonically decreasing for $n\ge5$. The same question appears in the preprint version \citep[Section~4.3]{Wan18b}. The second statement fails.
+
+\begin{theorem}\label{thm:main}
+For $2n=16$ the counts are ${g_{1f}=33}$ and ${g_{2f}=4}$, and for $2n=18$ they are ${g_{1f}=54}$ and ${g_{2f}=7}$. Hence
+\[
+\frac{g_{2f}(18)}{g_{1f}(18)}=\frac{7}{54}\;>\;\frac{4}{33}=\frac{g_{2f}(16)}{g_{1f}(16)} .
+\]
+\end{theorem}
+
+The four partitions counted by $g_{2f}(16)$ are
+\begin{gather*}
+(4,4,3,3,2),\quad (4,4,2,2,2,2),\\
+(4,3,3,3,3),\quad (3,3,3,3,2,2),
+\end{gather*}
+and the seven counted by $g_{2f}(18)$ are
+\begin{gather*}
+(5,5,2,2,2,2),\quad (5,4,3,2,2,2),\\
+(4,4,4,3,3),\quad (4,4,4,2,2,2),\\
+(4,4,3,3,2,2),\quad (4,3,3,3,3,2),\\
+(3,3,3,3,3,3).
+\end{gather*}
+The difference of the two ratios is $7/54-4/33=5/594$. The proof of Theorem~\ref{thm:main} is the enumeration described in Section~\ref{sec:methods}. The four counts and the inequality are also proved in Lean~4 from the definitions of the two kinds of partition, and that proof accompanies the paper. The counts for the other values of $n$ are outside it.
+
+\section{Two ways to count}\label{sec:methods}
+The first method rests on a criterion for the existence of a realization that is not $2$-connected.
+
+\begin{lemma}\label{lem:split}
+Let $d$ be a graphical partition with at least three parts. Some realization of $d$ is not $2$-connected if and only if there are a part $v$ of $d$, integers $a,b\ge0$ with $a+b=v$, and a division of the other parts into two nonempty multisets $A$ and $B$ such that $A\cup\{a\}$ and $B\cup\{b\}$ are graphical (a part equal to $0$ is dropped).
+\end{lemma}
+\begin{proof}
+Suppose such $v$, $a$, $b$, $A$, $B$ exist. Take disjoint realizations of $A\cup\{a\}$ and of $B\cup\{b\}$ and identify the vertex of degree $a$ with the vertex of degree $b$; if $a=0$ or $b=0$ that vertex is added to the other graph. The result is a simple graph with degree sequence $d$. If $a=0$ or $b=0$ it is disconnected. Otherwise the identified vertex separates the vertices of $A$ from those of $B$, so it is a cut vertex. Either way the graph is not $2$-connected.
+
+Conversely, let $G$ be a realization that is not $2$-connected. If $G$ is disconnected, let $C$ be the vertex set of one component and let $v$ be a vertex outside $C$. Put $A$ the degrees of $C$, $B$ the degrees of the other vertices except $v$, $a=0$ and $b=v$. The set $B$ is nonempty because $v$ has a neighbor, and it lies outside $C$. If $G$ is connected, it has a cut vertex $v$ because it has at least three vertices. Divide the components of $G-v$ into two nonempty groups, let $A$ and $B$ be the degrees in $G$ of the vertices of each group, and let $a$ and $b$ be the numbers of neighbors of $v$ in each group. Every neighbor of a vertex of the first group lies in that group or is $v$, so the subgraph induced by the first group and $v$ realizes $A\cup\{a\}$; likewise for $B\cup\{b\}$.
+\end{proof}
+
+The program enumerates the partitions of $2n$, keeps the graphical ones by the Erd\H{o}s--Gallai inequalities, keeps the forcibly connected ones by the test of Wang~\cite{Wan18a} (no division of the parts into two nonempty graphical multisets), and applies Lemma~\ref{lem:split} to each of these. A partition passes when no choice of $v$, $a$, $b$, $A$ and $B$ works.
+
+The second method does not use Lemma~\ref{lem:split}. It starts from one labeled realization, built by the Havel--Hakimi procedure, and visits every labeled realization with the same degree at each vertex by $2$-switches. A $2$-switch replaces two edges $vy$ and $xw$ by $vx$ and $yw$, when $v,x,y,w$ are distinct and $vx$, $yw$ are not edges. These moves connect all such realizations. Hakimi proved this for graphs in which parallel edges are allowed \citep[Lemma~1]{Hak63}; for simple graphs the following argument suffices. Fix a vertex $v$ and let $S$ be the set of the first $\deg(v)$ other vertices in an order of nonincreasing degree. If the neighborhood of $v$ is not $S$, take $x\in S$ not adjacent to $v$ and a neighbor $y\notin S$ of $v$. As $\deg(x)\ge\deg(y)$ and $v$ is adjacent to $y$ but not to $x$, some $w\ne y$ is adjacent to $x$ but not to $y$, and the switch above brings one more vertex of $S$ into the neighborhood of $v$. So every realization can be moved to one where the neighborhood of $v$ is $S$. Delete $v$ and use induction on the number of vertices; since the moves are reversible, any two realizations are joined.
+
+Each graph visited is tested for $2$-connectivity. The partition is forcibly biconnected exactly when every visited graph is $2$-connected. This walk is slow, so it was used only for small $n$. On all the graphical partitions of $2n$ with $3\le n\le8$, $206$ in total, the two methods agree on every partition.
+
+For larger $n$ the counts were checked by a third program that searches no division of the target partition. It builds the set of partitions of $2n$ with a realization that is not $2$-connected directly: the unions of a partition with a connected realization and any graphical partition (disconnected realizations), and the partitions obtained from two partitions with connected realizations by removing one part $a$ from the first and one part $b$ from the second and adding the part $a+b$ (realizations with a cut vertex, as in the proof of Lemma~\ref{lem:split}). A graphical partition with at least three parts is forcibly biconnected exactly when it is not in this set. The graphical partitions of $2n$ that are not among the unions of the first kind are the forcibly connected ones. This program gives the same $g_{1f}(2n)$ and $g_{2f}(2n)$ as the first one for every $n\le32$.
+
+The first program also reproduces Wang's counts of both kinds for $2n=10,20,\dots,60$ \citep[Table~7]{Wan19}, which were obtained with a different algorithm. All the counts of forcibly connected partitions below agree with those of \citet[Table~8]{Wan18a} at the values of $n$ listed there.
+
+\section{Counts up to \texorpdfstring{$n=32$}{n=32}}
+Table~\ref{tab:counts} gives both counts and their ratio $r(n)=g_{2f}(2n)/g_{1f}(2n)$ for $3\le n\le32$. For $n=1$ and $2$ there is no forcibly biconnected partition.
+
+The ratio rises at $n=9$, $14$, $15$, $18$, $22$, $24$, $26$ and $28$. The rise at $n=14$ is only $37/404-25/273=1/110292$, so the ratios are compared in exact arithmetic. For $21\le n\le32$ the rises occur only at even $n$, and they are small: about $0.0032$ at $n=22$, $0.0014$ at $24$, $0.0005$ at $26$ and $0.0009$ at $28$. There is none at $n=30$ or $n=32$.
+
+Comparing $n$ with $n+2$ removes most of the oscillation. For $3\le n\le30$ we have $r(n+2)<r(n)$ except at $n=8$ and $n=13$. So in the range computed, $r$ decreases along even $n$ from $n=10$ and along odd $n$ from $n=15$.
+
+These data suggest a corrected form of the conjecture: ${r(n+2)<r(n)}$ for all ${n\ge14}$, and ${r(n+1)<r(n)}$ for all ${n\ge N}$, for some ${N\ge28}$. Both are open, as is Wang's first conjecture, $r(n)\to0$. The ratio is $0.0602$ at $n=32$ and $0.0316$ at $2n=170$ \citep[Table~7]{Wan19}.
+
+\begin{table}[H]\centering\small
+\caption{Forcibly connected and biconnected partitions of $2n$. An asterisk marks $r(n)>r(n-1)$.}
+\label{tab:counts}
+\begin{tabular}{r@{\gap}r@{\gap}r@{\gap}l}
+\head{n} & \head{g_{1f}(2n)} & \head{g_{2f}(2n)} & \head{r(n)}\\
+3 & 3 & 1 & 0.33333\\
+4 & 4 & 1 & 0.25000\\
+5 & 8 & 2 & 0.25000\\
+6 & 13 & 2 & 0.15385\\
+7 & 21 & 3 & 0.14286\\
+8 & 33 & 4 & 0.12121\\
+9 & 54 & 7 & 0.12963$^{\ast}$\\
+10 & 81 & 10 & 0.12346\\
+11 & 124 & 14 & 0.11290\\
+12 & 187 & 20 & 0.10695\\
+13 & 273 & 25 & 0.09158\\
+14 & 404 & 37 & 0.09158$^{\ast}$\\
+15 & 586 & 55 & 0.09386$^{\ast}$\\
+16 & 841 & 76 & 0.09037\\
+17 & 1189 & 97 & 0.08158\\
+18 & 1703 & 143 & 0.08397$^{\ast}$\\
+19 & 2359 & 188 & 0.07969\\
+20 & 3308 & 262 & 0.07920\\
+21 & 4554 & 331 & 0.07268\\
+22 & 6296 & 478 & 0.07592$^{\ast}$\\
+23 & 8561 & 603 & 0.07044\\
+24 & 11690 & 840 & 0.07186$^{\ast}$\\
+25 & 15748 & 1062 & 0.06744\\
+26 & 21279 & 1446 & 0.06795$^{\ast}$\\
+27 & 28453 & 1847 & 0.06491\\
+28 & 38000 & 2502 & 0.06584$^{\ast}$\\
+29 & 50389 & 3147 & 0.06245\\
+30 & 66843 & 4171 & 0.06240\\
+31 & 87921 & 5305 & 0.06034\\
+32 & 115557 & 6951 & 0.06015\\
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Hakimi(1963)]{Hak63} \by{Hakimi, S. L.}{1963} On realizability of a set of integers as degrees of the vertices of a linear graph. II. Uniqueness. \emph{J. Soc. Indust. Appl. Math.} 11, 135--147. \href{https://doi.org/10.1137/0111010}{doi:10.1137/0111010}
+\bibitem[Wang(2018a)]{Wan18a} \by{Wang, K.}{2018a} An efficient algorithm to test forcibly-\hspace{0pt}con\-nect\-ed\-ness of graphical degree sequences. \emph{Theory Appl.\ Graphs}~5(2), Article 2. \href{https://doi.org/10.20429/tag.2018.050202}{doi:10.20429/tag.2018.050202}
+\bibitem[Wang(2018b)]{Wan18b} \by{Wang, K.}{2018b} An efficient algorithm to test forcibly-biconnectedness of graphical degree sequences. Preprint. \href{https://arxiv.org/abs/1805.01771}{arXiv:1805.01771}
+\bibitem[Wang(2019)]{Wan19} \by{Wang, K.}{2019} Forcibly-biconnected graphical degree sequences: decision algorithms and enumerative results. \emph{Theory Appl. Graphs} 6(2), Article 4. \href{https://doi.org/10.20429/tag.2019.060204}{doi:10.20429/tag.2019.060204}
+\end{thebibliography}
+\end{document}

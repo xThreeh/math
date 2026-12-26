@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.ZeilbergerUnfairBet",
+  "solution_module": "ZeilbergerUnfairBet.Basic",
+  "theorem_names": [
+    "ZeilbergerUnfairBet.zeilberger_most_unfair_bet",
+    "ZeilbergerUnfairBet.zeilberger_most_unfair_bet_eq_iff",
+    "ZeilbergerUnfairBet.zeilberger_full_alphabet_bound",
+    "ZeilbergerUnfairBet.full_alphabet_extremal_attains",
+    "ZeilbergerUnfairBet.zeilberger_full_alphabet_eq_iff",
+    "ZeilbergerUnfairBet.zeilberger_full_alphabet_q_minus_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

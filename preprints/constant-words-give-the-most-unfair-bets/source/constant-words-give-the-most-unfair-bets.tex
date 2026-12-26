@@ -1,0 +1,252 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Proof that constant words give the most unfair bets in Litt's game},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Proof that constant words give the most\\ unfair bets in Litt's game}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, and I find all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet, for $\ell\ge q-1$. The proofs are elementary once the asymptotic formula of Janson, Nica and Segert is given.
+\end{abstract}
+\maketitle
+
+\section{The game and the results}
+Let $\mathcal A$ be an alphabet with $q\ge2$ letters, and let $A\ne B$ be two words of length $\ell\ge2$. We choose $n$ letters at random, uniformly and independently. Alice gets a point for each occurrence of $A$ and Bob one for each occurrence of $B$, and the player with more points wins. Litt proposed the game for a coin with $HH$ against $HT$, and \citet{EZ24} studied it for other words. On the web page of that paper they conjecture that the most unfair bet for words of length $\ell$ is $H^{\ell-1}T$ against $H^\ell$, and that the analogous statement holds for larger alphabets. They checked it for the coin up to $\ell=6$ and offered a donation to the OEIS for a proof.
+
+For two words $U=u_1\cdots u_\ell$ and $V=v_1\cdots v_\ell$ let $\Theta(U,V)$ be the set of shifts $s$ with $1\le s\le\ell-1$ and $u_{s+1}\cdots u_\ell=v_1\cdots v_{\ell-s}$. Define
+\begin{align*}
+C(U,V)&=\sum_{s\in\Theta(U,V)}q^{\ell-s},\\
+D(A,B)&=q^\ell+C(A,A)+C(B,B)\\&\quad{}-C(A,B)-C(B,A).
+\end{align*}
+Let $\delta_n=P(\text{Alice wins})-P(\text{Bob wins})$. \citet{JNS25} proved that, if $C(A,A)\ne C(B,B)$,
+\begin{equation}\label{eq:jns}
+\delta_n=\frac{C(B,B)-C(A,A)}{2\sqrt{\pi D(A,B)\,n}}+O(n^{-1}).
+\end{equation}
+If $C(A,A)=C(B,B)$ the game is fair for every $n$ \citep{Bas24}. So the unfairness of a bet is measured by
+\[
+\mu(A,B)=\frac{|C(B,B)-C(A,A)|}{2\sqrt{D(A,B)}},
+\]
+which is also the quantity in the conjecture. We exchange the players if necessary and assume that $C(B,B)>C(A,A)$. Let
+\[
+M=\sum_{j=1}^{\ell-1}q^j=\frac{q^\ell-q}{q-1}.
+\]
+Then $C(U,U)\le M$ for every word $U$, with equality if and only if $U$ is constant.
+
+\begin{theorem}\label{thm:all}
+Let $q\ge2$, $\ell\ge2$ and $C(B,B)>C(A,A)$. Then
+\[
+\mu(A,B)\le\frac{M}{2\,q^{\ell/2}}.
+\]
+Equality holds if and only if $B=c^\ell$ and $A$ is $c^{\ell-1}d$ or $dc^{\ell-1}$, with $c\ne d$.
+\end{theorem}
+
+For the coin the maximum is $2^{\ell/2-1}-2^{-\ell/2}$.
+
+\begin{corollary}\label{cor:prob}
+For each $q$ and $\ell$ there is an $n_0$ such that, for every $n\ge n_0$, the difference $|\delta_n|$ is largest exactly for the pairs of Theorem~\ref{thm:all}, in either order.
+\end{corollary}
+\begin{proof}
+A permutation of the letters does not change the probabilities. Neither does reversing both words, since the random letters can be read backwards. So all the pairs of Theorem~\ref{thm:all} have the same $|\delta_n|$ for every $n$. The other pairs are finitely many and have a smaller $\mu$, and \eqref{eq:jns} gives the result.
+\end{proof}
+
+With more than two letters, Ekhad and Zeilberger consider pairs of words that together use the whole alphabet. For $q=3$ they find $1^{\ell-2}23$ against $1^\ell$.
+
+\begin{theorem}\label{thm:full}
+Let $q\ge2$ and $\ell\ge q-1$, with $\ell\ge2$, and suppose that every letter is in $A$ or in $B$ and that $C(B,B)>C(A,A)$. Let $m=\ell-q+1$ and
+\[
+D_0=q^\ell+M-\sum_{j=1}^{m}q^j.
+\]
+Then $\mu(A,B)\le M/(2\sqrt{D_0})$. Equality holds if and only if $B=c^\ell$ and $A$ is $c^mw$ or $wc^m$, where $w$ has each letter different from $c$ exactly once.
+\end{theorem}
+
+Corollary~\ref{cor:prob} holds for these pairs too, with the same proof. For $q=2$ the two theorems are the same. If $\ell<q-1$ no constant word can be part of such a pair, and this case is not considered here. Table~\ref{tab:max} gives the first maxima of Theorem~\ref{thm:full}, with $B=1^\ell$. For the coin and for $q=3$ they agree with the output files of \citet{EZ24}.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{Most unfair bets that use the whole alphabet, against $1^\ell$}\label{tab:max}
+\begin{tabular}{@{}rr@{\gap}l@{\gap}rr@{}}
+\head{q} & \head{\ell} & \head{A} & \head{D_0} & \head{\mu} \\
+$2$ & $2$ & $12$ & $4$ & $0.50000$ \\
+$2$ & $3$ & $112$ & $8$ & $1.06066$ \\
+$2$ & $4$ & $1112$ & $16$ & $1.75000$ \\
+$2$ & $5$ & $11112$ & $32$ & $2.65165$ \\
+$2$ & $6$ & $111112$ & $64$ & $3.87500$ \\
+$2$ & $7$ & $1111112$ & $128$ & $5.56847$ \\
+$3$ & $2$ & $23$ & $12$ & $0.43301$ \\
+$3$ & $3$ & $123$ & $36$ & $1.00000$ \\
+$3$ & $4$ & $1123$ & $108$ & $1.87639$ \\
+$3$ & $5$ & $11123$ & $324$ & $3.33333$ \\
+$3$ & $6$ & $111123$ & $972$ & $5.82162$ \\
+$4$ & $3$ & $234$ & $84$ & $1.09109$ \\
+$4$ & $4$ & $1234$ & $336$ & $2.29129$ \\
+$4$ & $5$ & $11234$ & $1344$ & $4.63713$ \\
+\end{tabular}
+\end{table}
+
+\section{Constant words}
+If $s\in\Theta(A,B)$, $t\in\Theta(B,A)$ and $s+t<\ell$, then $s+t$ is in $\Theta(A,A)$ and in $\Theta(B,B)$. Also, reversing both words keeps $C(A,A)$, $C(B,B)$ and $D(A,B)$ and exchanges $C(A,B)$ with $C(B,A)$. We use both facts below.
+
+\begin{lemma}\label{lem:const}
+Let $B=c^\ell$ and $A\ne B$, and let $p$ and $r$ be the numbers of letters $c$ at the beginning and at the end of $A$ before another letter appears. Then
+\[
+D(A,B)\ge q^\ell+M-\sum_{j=1}^{\max(p,r)}q^j,
+\]
+and equality holds if $C(A,A)=0$. In particular, $D(A,B)\ge q^\ell$ always holds.
+\end{lemma}
+\begin{proof}
+A shift $s$ is in $\Theta(B,A)$ if and only if the first $\ell-s$ letters of $A$ are $c$. So $C(B,A)=\sum_{j=1}^pq^j$, and in the same way $C(A,B)=\sum_{j=1}^rq^j$. If $\ell-s\le\min(p,r)$, the first and the last $\ell-s$ letters of $A$ are all $c$ and $s\in\Theta(A,A)$. Then $C(A,A)\ge\sum_{j=1}^{\min(p,r)}q^j$, and the bound follows because $C(B,B)=M$. If $C(A,A)=0$ then $\min(p,r)=0$ and the bound is an equality. Finally $p,r\le\ell-1$, and the last sum is at most $M$.
+\end{proof}
+
+\section{Words that are not constant}
+\begin{lemma}\label{lem:self}
+Let $\ell\ge3$ and suppose that $B$ is not constant. Then $(q^2-1)\,C(B,B)<q^\ell$. So $2\,C(B,B)<M$, and $3\,C(B,B)<M$ if $q\ge3$.
+\end{lemma}
+\begin{proof}
+The shift $1$ is not in $\Theta(B,B)$. If $2$ is not there either, $C(B,B)$ is a sum of different powers of $q$ with exponents at most $\ell-3$. So $(q-1)\,C(B,B)$ is less than $q^{\ell-2}$, and we multiply by $q+1$, which is less than $q^2$. If $2\in\Theta(B,B)$, the letters of $B$ alternate between two different ones and all the shifts in $\Theta(B,B)$ are even. Then $C(B,B)\le q^{\ell-2}+q^{\ell-4}+\cdots$, where the exponents are positive, and this is less than $q^\ell/(q^2-1)$.
+
+Since $(q^2-1)M=(q+1)q^\ell-(q+1)q$, the other two inequalities follow from $(q+1)q\le(q-1)q^3$ for $q\ge2$ and $(q+1)q\le(q-2)q^3$ for $q\ge3$.
+\end{proof}
+
+\begin{lemma}\label{lem:den}
+Let $\ell\ge3$, suppose that $B$ is not constant and let $C(B,B)>C(A,A)$. Then $3D(A,B)>q^\ell$ if $q\ge3$, and $4D(A,B)\ge2^\ell$ if $q=2$.
+\end{lemma}
+\begin{proof}
+If $1$ is in both $\Theta(A,B)$ and $\Theta(B,A)$, the words $A$ and $B$ alternate the same two letters, one starting with each of them, and $C(A,A)=C(B,B)$. So this does not happen.
+
+Let $q\ge3$. Then $C(A,B)+C(B,A)\le2M-q^{\ell-1}$, so $3D(A,B)\ge3q^\ell-6M+3q^{\ell-1}$. This is greater than $q^\ell$ because
+\[
+6(q-1)M=6q^\ell-6q<(q-1)(2q^\ell+3q^{\ell-1}).
+\]
+
+Now let $q=2$, where $M=2^\ell-2$.
+
+\emph{Case 1: $1\in\Theta(A,B)$.} If also $2\in\Theta(A,B)$, the first $\ell-1$ letters of $B$ are equal. As $B$ is not constant its last letter is different, and $C(B,B)=0$, a contradiction. So $C(A,B)\le M-2^{\ell-2}=3\cdot2^{\ell-2}-2$. If $s\in\Theta(B,A)$ and $s\le\ell-2$, then $s+1$ is in $\Theta(A,A)$ and in $\Theta(B,B)$, and it adds $2^{\ell-s}$ to $C(A,A)+C(B,B)$, the same as $s$ adds to $C(B,A)$. The shift $\ell-1$ adds at most $2$. So $C(B,A)\le C(A,A)+C(B,B)+2$, and $D(A,B)\ge2^\ell-2-C(A,B)\ge2^{\ell-2}$. If $1\in\Theta(B,A)$ we reverse both words.
+
+\emph{Case 2: $1$ is in neither set, and $2$ is not in both.} Then $C(A,B)+C(B,A)\le2M-2^\ell-2^{\ell-2}<3\cdot2^{\ell-2}$, and $D(A,B)>2^{\ell-2}$.
+
+\emph{Case 3: $1$ is in neither set, and $2$ is in both.} If $\ell=3$, then $C(A,B)+C(B,A)=4$ and $D(A,B)>4$. Let $\ell\ge4$. If $3$ is in neither set, $C(A,B)+C(B,A)\le2M-2^\ell-2^{\ell-2}$, as in Case~2. If $3$ is in one of them, we may reverse both words and take $3\in\Theta(A,B)$. Together with $2\in\Theta(A,B)$ this says that the first $\ell-2$ letters of $B$ are equal to one letter $c$. Also $4\in\Theta(B,B)$ if $\ell\ge5$, because $2$ is in both sets.
+
+If $\ell\ge6$, the last two letters of $B$ are equal to letters in the first $\ell-2$, and $B$ is constant, a contradiction. If $\ell=5$, then $B=cccdc$ with $d\ne c$, and the first letter of $A$ is the third of $B$, which is $c$. So $3\notin\Theta(B,A)$, and $C(A,B)\le8+4+2$ and $C(B,A)\le8+2$, which gives $D(A,B)>32-24=2^{\ell-2}$. If $\ell=4$ and $3\in\Theta(B,A)$, the last letter of $B$ is the first of $A$, which is the third of $B$. Then $B=ccdd$ and $C(B,B)=0$, a contradiction. So $C(A,B)\le4+2$ and $C(B,A)\le4$, and $D(A,B)>16-10>2^{\ell-2}$.
+\end{proof}
+
+\section{Proof of the theorems}
+Suppose first that $B=c^\ell$. Then $0<C(B,B)-C(A,A)\le M$, and Lemma~\ref{lem:const} gives $D(A,B)\ge q^\ell$, which proves the bound of Theorem~\ref{thm:all}. There is equality if and only if $C(A,A)=0$ and $\max(p,r)=\ell-1$, that is, if $A$ is $c^{\ell-1}d$ or $dc^{\ell-1}$. Both words satisfy $C(A,A)=0$. In Theorem~\ref{thm:full} the other $q-1$ letters are all in $A$, so $p,r\le m$ and $D(A,B)\ge D_0$. There is equality if and only if $C(A,A)=0$ and $\max(p,r)=m$. Then the $q-1$ places that are left in $A$ have the other letters once each, and $A$ is $c^mw$ or $wc^m$. Conversely, in these words the part different from $c$ is at one end only and has no repeated letter, so $C(A,A)=0$.
+
+Suppose now that $B$ is not constant. If $\ell=2$ then $C(B,B)=0$, which is not possible, so $\ell\ge3$. Write $x=C(B,B)-C(A,A)$. For $q=2$, Lemmas~\ref{lem:self} and~\ref{lem:den} give
+\[
+4\cdot2^\ell x^2<2^\ell M^2\le4M^2D(A,B),
+\]
+and the inequality of Theorem~\ref{thm:all} is strict. In Theorem~\ref{thm:full} we have $D_0=2^\ell$ for $q=2$. For $q\ge3$, both $q^\ell$ and $D_0$ are at most $q^\ell+M<3q^\ell$. If $E$ is either of them,
+\[
+9Ex^2<EM^2<3q^\ell M^2<9M^2D(A,B),
+\]
+and both inequalities are strict. This also shows that $D(A,B)>0$ in all cases.
+
+\section{Checks}
+A program that uses only the definitions compared all the pairs of words for $q=2$ and $\ell\le8$, $q=3$ and $\ell\le5$, $q=4$ and $\ell\le4$, and $q=5$ and $\ell\le3$. In every case the maxima of both theorems and the pairs that attain them are the ones stated.
+
+The same program computes $\delta_n$ exactly, which shows how large $n$ has to be in Corollary~\ref{cor:prob}. For the coin, the pairs of Theorem~\ref{thm:all} are the only ones with the largest $|\delta_n|$ for every $n$ from $3$ to $80$ if $\ell=2$, from $13$ to $80$ if $\ell=3$, and from $27$ to $80$ if $\ell=4$. For $q=3$ and $\ell=2$ this happens from $n=11$ to $60$. For every smaller $n$ it is false.
+
+For smaller $n$ other pairs have the largest difference. For the coin and $\ell=3$, it is the one of $HTT$ against $HHH$ for $n$ from $5$ to $12$. For $\ell=4$ it is the one of $HTTT$ against $HHHH$ for $n$ from $7$ to $21$, and the one of $HHTT$ against $HHHH$ for $n$ from $22$ to $26$. In each case only the pairs obtained by symmetry are equal.
+
+Both theorems, with the pairs that attain the maximum, are also proved in Lean~4 as inequalities between integers, and that proof accompanies the paper. The formula~\eqref{eq:jns} and Corollary~\ref{cor:prob} are not part of it.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Basdevant et~al.(2024)]{Bas24} \by{Basdevant, A.-L., H\'enard, O., Maurel-Segala, E. and Singh, A.}{2024} On cases where Litt's game is fair. arXiv:2406.20049.\newline \href{https://doi.org/10.48550/arXiv.2406.20049}{doi:10.48550/arXiv.2406.20049}
+\bibitem[Ekhad and Zeilberger(2024)]{EZ24} \by{Ekhad, S. B. and Zeilberger, D.}{2024} How to answer questions of the type: if you toss a coin $n$ times, how likely is HH to show up more than HT? arXiv:2405.13561, with a web page updated on June 14, 2024.\newline \url{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/litt.html}
+\bibitem[Janson et~al.(2025)]{JNS25} \by{Janson, S., Nica, M. and Segert, S.}{2025} The generalized Alice HH vs Bob HT problem. \emph{J. Theoret. Probab.} 38, Article 83.\newline \href{https://doi.org/10.1007/s10959-025-01452-7}{doi:10.1007/s10959-025-01452-7}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,217 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={An exact formula for the number of forcibly connected graphical partitions},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{An exact formula for the number of forcibly\\ connected graphical partitions}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ edges and no isolated vertices. It is forcibly connected if every graph with those degrees is connected. Let $A(n)$ and $F(n)$ be the numbers of graphical partitions of $2n$ and of forcibly connected ones. I prove that $F(n)=A(n)-A(n-1)-N(n)$ for $n\ge2$, where $N(n)$ counts the graphical partitions of $2n$ that have at most one part equal to $1$ and are not forcibly connected. Only these partitions have to be tested one by one, and this gives $F(n)$ for all $n\le90$. The formula does not give $N(n)$ in closed form.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+All the graphs are simple. A graphical partition of $2n$ is the list of the degrees of a graph with $n$ edges and no isolated vertices, and such a graph is a realization of it. The partition is forcibly connected if all its realizations are connected. Wang~\cite{Wan18} gave an algorithm that tests this property and computed the number $F(n)$ of forcibly connected partitions of $2n$ for some $n$. Let $A(n)$ be the number of graphical partitions of $2n$, which is sequence A000569 of the OEIS \citep{OEIS}. In \citet{Ceb26a} I used the inequality $F(n)\le A(n)-A(n-1)$ to prove that $F(n)/A(n)$ tends to $0$. Here I find the difference between the two sides.
+
+Let $N(n)$ be the number of graphical partitions of $2n$ that have at most one part equal to $1$ and are not forcibly connected.
+
+\begin{theorem}\label{thm:main}
+For $n\ge2$,
+\[
+F(n)=A(n)-A(n-1)-N(n).
+\]
+\end{theorem}
+
+The proof uses one lemma.
+
+\begin{lemma}\label{lem:leaves}
+Let $d$ be a graphical partition of $2n$, $n\ge2$, with at least two parts equal to $1$. If $d$ has a realization that is not connected, then $d$ without two of its parts $1$ is graphical.
+\end{lemma}
+\begin{proof}
+Let $G$ be the realization, and let $u$ and $v$ be two vertices of degree $1$, adjacent to $a$ and $b$. We remove $u$ and $v$ and find a graph on the other vertices with the same degrees as in $G$. If $a=v$, the graph left has those degrees. Otherwise $a$ and $b$ are not $u$ or $v$, and each edge removed lowers one of their degrees by $1$.
+
+If $a\ne b$ and $ab$ is not an edge, add the edge $ab$. In the other cases $a=b$ or $ab$ is an edge, so $u$, $v$, $a$ and $b$ are in the same component. As $G$ is not connected and has no isolated vertices, another component has an edge $xy$. Replace $xy$ with the edges $ax$ and $by$. They are not edges of $G$, and they are different because $x\ne y$. The degrees of $x$ and $y$ do not change, and those of $a$ and $b$ are again the ones in $G$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a graphical partition of $2n-2$ and add two parts equal to $1$. The result is a graphical partition of $2n$, realized by a graph with $n-1\ge1$ edges and one more component with a single edge. So it is not forcibly connected. This map is injective, and its image has $A(n-1)$ elements, all with at least two parts equal to $1$.
+
+By Lemma~\ref{lem:leaves}, every graphical partition of $2n$ with at least two parts equal to $1$ that is not forcibly connected is in the image. So the partitions that are not forcibly connected are the $A(n-1)$ of the image and those with at most one part equal to $1$, which are $N(n)$. Then $A(n)-F(n)=A(n-1)+N(n)$.
+\end{proof}
+
+The theorem and the lemma are also proved in Lean~4, and that proof accompanies the paper. It does not include the next proposition or the values of Section~\ref{sec:values}.
+
+\section{Bounds for the last term}
+Let $G(m)$ be the number of graphical partitions of $2m$ with at most one part equal to $1$.
+
+\begin{proposition}\label{prop:bounds}
+For $n\ge4$ we have $G(n-3)\le N(n)\le G(n)$. Also, $N(n)=0$ for $2\le n\le5$ and $N(n)\ge1$ for $n\ge6$.
+\end{proposition}
+\begin{proof}
+The partitions counted by $N(n)$ are among those counted by $G(n)$, which gives the upper bound. For the lower bound, add three parts equal to $2$ to a graphical partition of $2(n-3)$ with at most one part equal to $1$. The result is realized by the old graph and a separate triangle, so it is not forcibly connected, and the map is injective.
+
+Let $n\le5$ and suppose that $N(n)>0$. Some graph with $n$ edges has two components or more, and one of them has at most two edges. That component is a path with one or two edges, so the graph has two vertices of degree $1$, a contradiction. For $n\ge6$ the partition of $2n$ into $n$ parts equal to $2$ is realized by a triangle and a separate cycle of length $n-3$. So it is not forcibly connected, and $N(n)\ge1$.
+\end{proof}
+
+So the inequality $F(n)\le A(n)-A(n-1)$ is an equality exactly for $2\le n\le5$.
+
+\section{Values}\label{sec:values}
+The numbers $A(n)$ come from the recurrence of \citet{Koh04}, as in \citet{Ceb26b}. For $N(n)$ a program lists the graphical partitions of $2n$ with at most one part equal to $1$ and tests if each one is the union of two graphical partitions, which holds if and only if it is not forcibly connected. For $n=90$ there are $23\,591\,534\,660$ partitions to test, while $A(90)=242\,116\,891\,036$.
+
+Table~\ref{tab:F} gives $F(n)$ for $41\le n\le90$. The values for $n\le40$ are in \citet{Ceb26c}, where they were found without the formula, and the formula gives the same ones. As a second check, the number of partitions listed by the program agrees with the value of $G(n)$ given by the recurrence for every $n\le90$, and for $n\le27$ another program obtains $N(n)$ by joining pairs of smaller graphical partitions. For $n>40$ the test of the listed partitions was made with only one program. These values are a computation and not part of the Lean proof.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{Number of forcibly connected partitions of $2n$}\label{tab:F}
+\begin{tabular}{@{}rr@{\gap}rr@{}}
+\head{n} & \head{F(n)} & \head{n} & \head{F(n)} \\
+$41$ & $1\,163\,060$ & $66$ & $276\,079\,318$ \\
+$42$ & $1\,482\,313$ & $67$ & $336\,502\,691$ \\
+$43$ & $1\,885\,010$ & $68$ & $409\,592\,239$ \\
+$44$ & $2\,390\,348$ & $69$ & $497\,965\,273$ \\
+$45$ & $3\,026\,907$ & $70$ & $604\,601\,758$ \\
+$46$ & $3\,820\,414$ & $71$ & $733\,222\,437$ \\
+$47$ & $4\,815\,656$ & $72$ & $888\,125\,428$ \\
+$48$ & $6\,053\,599$ & $73$ & $1\,074\,486\,342$ \\
+$49$ & $7\,598\,133$ & $74$ & $1\,298\,457\,606$ \\
+$50$ & $9\,512\,939$ & $75$ & $1\,567\,370\,784$ \\
+$51$ & $11\,894\,913$ & $76$ & $1\,889\,845\,977$ \\
+$52$ & $14\,834\,933$ & $77$ & $2\,276\,195\,681$ \\
+$53$ & $18\,478\,735$ & $78$ & $2\,738\,642\,566$ \\
+$54$ & $22\,966\,107$ & $79$ & $3\,291\,483\,474$ \\
+$55$ & $28\,504\,221$ & $80$ & $3\,951\,974\,440$ \\
+$56$ & $35\,304\,954$ & $81$ & $4\,740\,086\,169$ \\
+$57$ & $43\,674\,163$ & $82$ & $5\,679\,786\,592$ \\
+$58$ & $53\,916\,123$ & $83$ & $6\,798\,966\,227$ \\
+$59$ & $66\,479\,380$ & $84$ & $8\,131\,146\,124$ \\
+$60$ & $81\,823\,499$ & $85$ & $9\,714\,690\,421$ \\
+$61$ & $100\,575\,129$ & $86$ & $11\,596\,275\,345$ \\
+$62$ & $123\,419\,416$ & $87$ & $13\,829\,196\,870$ \\
+$63$ & $151\,269\,717$ & $88$ & $16\,477\,621\,371$ \\
+$64$ & $185\,099\,308$ & $89$ & $19\,615\,226\,867$ \\
+$65$ & $226\,224\,550$ & $90$ & $23\,330\,714\,835$ \\
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:N} compares the last term with the difference $A(n)-A(n-1)$. Its share grows from $0.07$ for $n=6$ to $0.42$ for $n=90$.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{The two terms of the formula}\label{tab:N}
+\begin{tabular}{@{}r@{\gap}r@{\gap}r@{}}
+\head{n} & \head{A(n)-A(n-1)} & \head{N(n)} \\
+$5$ & $8$ & $0$ \\
+$6$ & $14$ & $1$ \\
+$10$ & $93$ & $12$ \\
+$20$ & $4\,245$ & $937$ \\
+$30$ & $92\,694$ & $25\,851$ \\
+$40$ & $1\,335\,513$ & $425\,568$ \\
+$60$ & $129\,929\,178$ & $48\,105\,679$ \\
+$90$ & $39\,934\,002\,600$ & $16\,603\,287\,765$ \\
+\end{tabular}
+\end{table}
+
+With these values the proportion $F(n)/A(n)$ decreases at every step from $n=5$ to $n=90$. Wang conjectured that it decreases for all $n\ge5$, and this is still open.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Ceballos Rastello(2026a)]{Ceb26a} \by{Ceballos Rastello, F.}{2026a} Almost no graphical partition is forcibly connected. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25578503}{doi:10.5281/zenodo.25578503}
+\bibitem[Ceballos Rastello(2026b)]{Ceb26b} \by{Ceballos Rastello, F.}{2026b} A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25543953}{doi:10.5281/zenodo.25543953}
+\bibitem[Ceballos Rastello(2026c)]{Ceb26c} \by{Ceballos Rastello, F.}{2026c} Forcibly connected partitions of $2n$ for $n\le40$. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25579496}{doi:10.5281/zenodo.25579496}
+\bibitem[Kohnert(2004)]{Koh04} \by{Kohnert, A.}{2004} Dominance order and graphical partitions. \emph{Electron. J. Combin.} 11(1), N4.\newline \href{https://doi.org/10.37236/1845}{doi:10.37236/1845}
+\bibitem[OEIS(2026)]{OEIS} \by{OEIS Foundation Inc.}{2026} Sequence A000569. \emph{The On-Line Encyclopedia of Integer Sequences}.\newline \url{https://oeis.org/A000569}
+\bibitem[Wang(2018)]{Wan18} \by{Wang, K.}{2018} An efficient algorithm to test forcibly-\hspace{0pt}connectedness of graphical degree sequences. \emph{Theory Appl. Graphs} 5(2), Article 2.\newline \href{https://doi.org/10.20429/tag.2018.050202}{doi:10.20429/tag.2018.050202}
+\end{thebibliography}
+\end{document}

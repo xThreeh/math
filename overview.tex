@@ -1,5 +1,5 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=2.8cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{lmodern}
@@ -72,6 +72,7 @@
     \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
     \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
   \fi}
+\AtEndDocument{\end{multicols}}
 \makeatother
 \titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
 \titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
@@ -90,34 +91,68 @@
 \setlength{\bibhang}{1.2em}
 \setlength{\bibsep}{1pt}
 \newcommand{\by}[2]{\textsc{#1} (#2).}
+\newdimen\evenwidth \newdimen\trywidth \newcount\evenlines \newcount\trylines \newbox\evenbox \newbox\subjectbox
+\newcommand{\tryeven}[1]{\setbox\evenbox\vtop{\hsize=\trywidth\leftskip=0pt\rightskip=0pt plus 1fil\parfillskip=0pt\parindent=0pt
+  \hyphenpenalty=10000\exhyphenpenalty=10000\noindent\strut#1\unskip\strut\par\global\trylines=\prevgraf}}
+\newcommand{\even}[1]{\trywidth=\dimexpr\columnwidth-1.9em\relax \tryeven{#1}\evenlines=\trylines
+  \ifnum\evenlines>1 \loop \evenwidth=\trywidth \advance\trywidth by -2pt \tryeven{#1}\ifnum\trylines=\evenlines \repeat
+  \trywidth=\evenwidth \tryeven{#1}\fi \box\evenbox}
+\newcommand{\result}[4]{\par\addvspace{9pt}\begingroup\parindent=0pt
+\noindent\hbox to 1.9em{\bfseries#1.\hfil}\even{\bfseries\boldmath#2}\par\nobreak
+{\interlinepenalty=10000 \leftskip=1.9em \rightskip=0pt plus 3.5em \parfillskip=0pt plus .55\columnwidth
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999 \noindent\strut#3\unskip\strut\par}\nobreak
+\noindent\hskip1.9em\even{\itshape#4.}\par\endgroup}
+\newenvironment{subject}[1]{\par\setbox\subjectbox\vbox\bgroup\hsize=\columnwidth\begin{center}\bfseries\boldmath#1\end{center}\nobreak\vspace{-3pt}}
+  {\par\egroup\ifdim\ht\subjectbox>.9\textheight\vskip 0pt plus .4\textheight\penalty-500\vskip 0pt plus -.4\textheight\unvbox\subjectbox\else\noindent\box\subjectbox\fi\par\vspace{14pt plus 4pt}}
+\title{Mathematics manuscript collection}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
 \begin{document}
-\begin{center}\settitle{Mathematics manuscript collection}\vspace{13pt}
-\setauthor{Franco Ceballos Rastello}\vspace{3pt}{\dateface Santiago, Chile, December 25, 2026\par}\end{center}
-\section*{Number theory}
-\noindent\textbf{\boldmath 1. Sun's conjecture on perfect powers among the first hundred thousand derangement numbers.} The fourth derangement number, $9$, is the only perfect power in the range, by two methods. \emph{Verification of a conjecture in a finite range.}\par\smallskip
-\noindent\textbf{\boldmath 2. Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million.} The converses conjectured by Detlefs have no counterexample below $10^7$. \emph{Verification of three conjectures in a finite range.}\par\smallskip
-\noindent\textbf{\boldmath 3. Recurrences for the integer part of the reciprocal tails of $\zeta(4)$ and $\zeta(5)$.} The published recurrence fails for every $n\ge 8$. The right one differs in one coefficient and follows from a closed form of Sahu. \emph{Correction of a published recurrence.}\par\smallskip
-\section*{Enumeration on lattices and matrices}
-\noindent\textbf{\boldmath 4. Kings with up to 4 attacking pairs on boards up to $16\times 16$.} The values for $10\le n\le 16$ of three sequences, by two transfer-matrix programs. \emph{New terms of three sequences.}\par\smallskip
-\noindent\textbf{\boldmath 5. Recurrence for right triangles in lattice grids of fixed width.} The recurrences hold from $n=12$ and $n=19$, and not from the published indices. \emph{Correction of two published ranges.}\par\smallskip
-\noindent\textbf{\boldmath 6. The number of $7\times 7$ binary matrices whose square has no zero entry.} The number is $32\,246\,907\,334\,993$, by two methods. It was known up to $6\times 6$. \emph{New term of a sequence.}\par\smallskip
-\section*{Graphs and hypergraphs}
-\noindent\textbf{\boldmath 7. Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices.} Both numbers follow from the number of Hamiltonian simple graphs. \emph{New terms of two sequences.}\par\smallskip
-\noindent\textbf{\boldmath 8. Partial triple systems without isolated points on up to 13 points.} The values for $10\le n\le 13$, by two programs that remove the points in different orders. \emph{New terms of a sequence.}\par\smallskip
-\noindent\textbf{\boldmath 9. Labeled digraphs without a Hamiltonian path on up to 7 vertices.} The values for $5\le n\le 7$, by complementation and by adding one vertex at a time. \emph{New terms of a sequence.}\par\smallskip
-\noindent\textbf{\boldmath 10. Labeled graphs with exactly one triangle on up to 14 vertices.} The values for $11\le n\le 14$, from the graphs without isolated vertices. \emph{New terms of a sequence.}\par\smallskip
-\noindent\textbf{\boldmath 11. A multiplication theorem for squares of Hamilton cycles.} A partition for $K_n$ with $n\ge 9$ gives one for $K_{13n}$, and for $K_{17n}$ and $K_{29n}$ if $17$ and $29$ do not divide $n$. There are also seven infinite families and sixteen single orders. \emph{Infinitely many cases of a conjecture.}\par\smallskip
-\section*{Discrete geometry}
-\noindent\textbf{\boldmath 12. Seventeen points in general position determine at least 182 convex pentagons.} The minimum is $182$ for $17$ points and $252$ for $18$ points, as Subercaseaux, Mackey, Heule and Martins conjectured in 2024. They proved it for $n\le 16$. \emph{Proof by computer search of two cases of a conjecture.}\par\smallskip
-\section*{Degree sequences}
-\noindent\textbf{\boldmath 13. Partitions of $2n$ that are not degree sequences of graphs with loops, $n\le 36$.} The values for $26\le n\le 36$, by two methods. \emph{New terms of a sequence.}\par\smallskip
-\noindent\textbf{\boldmath 14. Connected graphical partitions of $2n$ for $n\le 36$.} The values for $9\le n\le 36$, published in the OEIS. \emph{New terms of a sequence.}\par\smallskip
-\noindent\textbf{\boldmath 15. A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions.} All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected. \emph{Formula, new terms and correction of a table.}\par\smallskip
-\noindent\textbf{\boldmath 16. Partitions of $2n$ that are degree sequences of connected graphs with loops, for $n\le 36$.} A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4. \emph{Theorem, formula and new sequence.}\par\smallskip
-\noindent\textbf{\boldmath 17. Forcibly connected partitions of $2n$ for $n\le 40$.} The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$. \emph{New sequence.}\par\smallskip
-\noindent\textbf{\boldmath 18. Almost no graphical partition is forcibly connected.} The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis. \emph{Proof of a conjecture.}\par\smallskip
-\section*{Gravitational lensing}
-\noindent\textbf{\boldmath 19. An isothermal elliptical galaxy with shear can have ten bright images.} Khavinson and Lundberg conjectured in 2010 that there are at most eight. The example has ten, so the conjecture is false. \emph{Counterexample to a conjecture.}\par\smallskip
-\section*{Probability}
-\noindent\textbf{\boldmath 20. A stronger pendant edge slows the Glauber dynamics of the Ising model.} The spectral gap does not increase with the coupling of a pendant edge whose leaf has no field. This answers a question of Peres for those edges. \emph{Case of an open question.}\par\smallskip
+\begin{abstract}This collection has 26 manuscripts in nine subjects, all of them published at Zenodo. For each one I give the title, what is proved or computed, and the kind of result. The programs, the proofs in Lean 4 and the citation of each manuscript are in the repository \url{https://github.com/xThreeh/math}.\end{abstract}
+\maketitle
+\begin{subject}{Number theory}
+\result{1}{Sun's conjecture on perfect powers among the first hundred thousand derangement numbers}{The fourth derangement number, $9$, is the only perfect power in the range, by two methods.}{Verification of a conjecture in a finite range}
+\result{2}{Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million}{The converses conjectured by Detlefs have no counterexample below $10^7$.}{Verification of three conjectures in a finite range}
+\result{3}{Recurrences for the integer part of the reciprocal tails of $\zeta(4)$ and $\zeta(5)$}{The published recurrence fails for every $n\ge 8$. The right one differs in one coefficient and follows from a closed form of Sahu.}{Correction of a published recurrence}
+\end{subject}
+\begin{subject}{Enumeration on lattices and matrices}
+\result{4}{Kings with up to 4 attacking pairs on boards up to $16\times 16$}{The values for $10\le n\le 16$ of three sequences, by two transfer-matrix programs.}{New terms of three sequences}
+\result{5}{Recurrence for right triangles in lattice grids of fixed width}{The recurrences hold from $n=12$ and $n=19$, and not from the published indices.}{Correction of two published ranges}
+\result{6}{The number of $7\times 7$ binary matrices whose square has no zero entry}{The number is $32\,246\,907\,334\,993$, by two methods. It was known up to $6\times 6$.}{New term of a sequence}
+\end{subject}
+\begin{subject}{Graphs and hypergraphs}
+\result{7}{Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices}{Both numbers follow from the number of Hamiltonian simple graphs.}{New terms of two sequences}
+\result{8}{Partial triple systems without isolated points on up to 13 points}{The values for $10\le n\le 13$, by two programs that remove the points in different orders.}{New terms of a sequence}
+\result{9}{Labeled digraphs without a Hamiltonian path on up to 7 vertices}{The values for $5\le n\le 7$, by complementation and by adding one vertex at a time.}{New terms of a sequence}
+\result{10}{Labeled graphs with exactly one triangle on up to 14 vertices}{The values for $11\le n\le 14$, from the graphs without isolated vertices.}{New terms of a sequence}
+\result{11}{A multiplication theorem for squares of Hamilton cycles}{A partition for $K_n$ with $n\ge 9$ gives one for $K_{13n}$, and for $K_{17n}$ and $K_{29n}$ if $17$ and $29$ do not divide $n$. There are also seven infinite families and sixteen single orders.}{Infinitely many cases of a conjecture}
+\end{subject}
+\begin{subject}{Discrete geometry}
+\result{12}{Seventeen points in general position determine at least 182 convex pentagons}{The minimum is $182$ for $17$ points and $252$ for $18$ points, as Subercaseaux, Mackey, Heule and Martins conjectured in 2024. They proved it for $n\le 16$.}{Proof by computer search of two cases of a conjecture}
+\end{subject}
+\begin{subject}{Degree sequences}
+\result{13}{Partitions of $2n$ that are not degree sequences of graphs with loops, $n\le 36$}{The values for $26\le n\le 36$, by two methods.}{New terms of a sequence}
+\result{14}{Connected graphical partitions of $2n$ for $n\le 36$}{The values for $9\le n\le 36$, published in the OEIS.}{New terms of a sequence}
+\result{15}{A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions}{All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected.}{Formula, new terms and correction of a table}
+\result{16}{Partitions of $2n$ that are degree sequences of connected graphs with loops, for $n\le 36$}{A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4.}{Theorem, formula and new sequence}
+\result{17}{Forcibly connected partitions of $2n$ for $n\le 40$}{The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$.}{New sequence}
+\result{18}{Almost no graphical partition is forcibly connected}{The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis.}{Proof of a conjecture}
+\result{19}{An exact formula for the number of forcibly connected graphical partitions}{$F(n)=A(n)-A(n-1)-N(n)$ for $n\ge 2$, where $A(n)$ counts the graphical partitions of $2n$ and $N(n)$ a small part of them.}{Formula and new terms}
+\result{20}{The proportion of forcibly connected graphical partitions is of order $1/\sqrt n$}{The proportion of forcibly connected partitions among the graphical partitions of $2n$ is of exact order $1/\sqrt n$.}{Theorem}
+\result{21}{The proportion of forcibly biconnected graphical partitions is not monotone}{Wang conjectured in 2019 that the proportion of forcibly biconnected partitions among the forcibly connected ones decreases for $n\ge 5$. It does not.}{Counterexample to a conjecture}
+\end{subject}
+\begin{subject}{Gravitational lensing}
+\result{22}{An isothermal elliptical galaxy with shear can have ten bright images}{Khavinson and Lundberg conjectured in 2010 that there are at most eight. The example has ten, so the conjecture is false.}{Counterexample to a conjecture}
+\end{subject}
+\begin{subject}{Integer sequences}
+\result{23}{How many numbers can be left out of Kimberling's Hard Count}{After $t$ steps at most $t$ positive integers below the largest count are unwritten.}{Partial answer to an open question}
+\end{subject}
+\begin{subject}{Mathematical physics}
+\result{24}{Ignatowsky's theorem in dimension $n+1$ with a proof in Lean}{The principle of relativity leads to the Lorentz transformations in a space of any dimension, from seven hypotheses.}{Theorem with a proof in Lean}
+\end{subject}
+\begin{subject}{Probability}
+\result{25}{Proof that constant words give the most unfair bets in Litt's game}{Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet.}{Proof of a conjecture}
+\result{26}{A stronger pendant edge slows the Glauber dynamics of the Ising model}{The spectral gap does not increase with the coupling of a pendant edge whose leaf has no field. This answers a question of Peres for those edges.}{Case of an open question}
+\end{subject}
 \end{document}

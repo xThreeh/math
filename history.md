@@ -4,10 +4,22 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 ## December 26, 2026
 
+**New manuscripts**
+
+- [An exact formula for the number of forcibly connected graphical partitions](preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions.pdf)
+- [The proportion of forcibly connected graphical partitions is of order 1/√*n*](preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/proportion-of-forcibly-connected-graphical-partitions-is-of-order.pdf)
+- [The proportion of forcibly biconnected graphical partitions is not monotone](preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone.pdf)
+- [How many numbers can be left out of Kimberling's Hard Count](preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf)
+- [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
+- [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
+
+**Programs**
+
+- `math_forcibly_biconnected.py` of [The proportion of forcibly biconnected graphical partitions is not monotone](preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/README.md) has a shorter comment. Its calculation is the same as in the Zenodo package.
+
 **Lean**
 
 - [`ConvexPentagons`](lean/ConvexPentagons/) proves that the values 182 and 252 for 17 and 18 points follow from a search written in Lean. The search is still running.
-- [`ForcedFormula`](lean/ForcedFormula/) proves an exact formula for the number of forcibly connected graphical partitions of 2n: F(n) = A(n) - A(n-1) - N(n), for n ≥ 2. It has no manuscript yet.
 
 ## December 25, 2026
 
