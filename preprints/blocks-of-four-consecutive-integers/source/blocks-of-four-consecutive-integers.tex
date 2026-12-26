@@ -1,0 +1,185 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Proof that two disjoint blocks of four consecutive integers have different least common multiples},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Proof that two disjoint blocks of four consecutive\\ integers have different least\\ common multiples}
+\author{Franco Ceballos Rastello}
+\place{Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $M(n,k)$ be the least common multiple of $n+1,\dots,n+k$. Erd\H{o}s asked whether $M(n,k)\ne M(m,k)$ whenever $m\ge n+k$. I give a short proof that for $k=4$ the only equality with $n<m$ is $M(1,4)=M(2,4)=60$, so that the answer is yes for $k=4$. The equality reduces to the equation $Y(Y+1)(Y+2)(Y+3)=3X(X+1)(X+2)(X+3)$, solved by Ponnudurai in 1975. The proof here uses only the Pell equation $U^2-3V^2=-2$, congruences and the Jacobi symbol, and it is also checked in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For integers $n\ge0$ and $k\ge1$ let $M(n,k)$ be the least common multiple of the $k$ consecutive integers $n+1,\dots,n+k$. Erd\H{o}s asked whether $M(n,k)\ne M(m,k)$ for all $m\ge n+k$, that is, whether two disjoint blocks of $k$ consecutive integers always have different least common multiples \citep[problem B35]{Guy04}. For fixed $k$ the Thue--Siegel theorem gives only finitely many exceptions. Blocks of different lengths can have the same least common multiple, as in $M(3,4)=M(19,2)=420$.
+
+For $k=2$ the answer is immediate, because $n+1$ and $n+2$ are coprime, so $M(n,2)=(n+1)(n+2)$, which increases with $n$. Here I treat $k=4$.
+
+\begin{theorem}\label{thm:main}
+If $0\le n<m$ and $M(n,4)=M(m,4)$, then $n=1$ and $m=2$. In particular $M(n,4)\ne M(m,4)$ whenever $m\ge n+4$.
+\end{theorem}
+
+Indeed $M(1,4)$ and $M(2,4)$, the least common multiples of $2,3,4,5$ and of $3,4,5,6$, are both $60$, but these blocks overlap. Section~2 reduces the theorem to a question about the solutions of a Pell equation, and Sections~3 and~4 answer it. The reduction leads to the equation of \citet{Pon75}, who determined all its solutions, so the theorem also follows from that work. The proof given here is short and self-contained, and it rules out the remaining cases with two Jacobi symbols.
+
+\section{The reduction}
+Let $P(n)=(n+1)(n+2)(n+3)(n+4)$. Only the primes $2$ and $3$ can divide two of the four factors. Exactly two factors are even, and one of them is $2$ modulo $4$, so the power of $2$ in $P(n)$ is twice the power of $2$ in $M(n,4)$. Two factors are multiples of $3$ only when $n+1$ is one, and then one of them, $n+1$ or $n+4$, is not a multiple of $9$. Therefore
+\[ 2M(n,4)=P(n)\quad\text{if }n\not\equiv2\pmod3, \]
+and
+\[ 6M(n,4)=P(n)\quad\text{if }n\equiv2\pmod3. \]
+Since $P$ increases, $M(n,4)=M(m,4)$ with $n<m$ forces $P(m)=3P(n)$, with $m\equiv2$ and $n\not\equiv2\pmod 3$. This is the equation $Y(Y+1)(Y+2)(Y+3)=3X(X+1)(X+2)(X+3)$ with $X=n+1$ and $Y=m+1$.
+
+Pairing the outer and the inner factors gives $(n+1)(n+4)=V-1$ and $(n+2)(n+3)=V+1$, so
+\[ P(n)=V^2-1,\qquad V=n^2+5n+5. \]
+With $U=m^2+5m+5$, the equation $P(m)=3P(n)$ takes the form of the Pell equation
+\[ U^2-3V^2=-2. \]
+Its solutions in positive integers are the pairs $(u_k,v_k)$, $k\ge0$, with $u_0=v_0=1$ and
+\[ u_{k+1}=2u_k+3v_k,\qquad v_{k+1}=u_k+2v_k. \]
+This is the usual descent: if $V>1$, then $(2U-3V,2V-U)$ is a smaller solution in positive integers, and the only solution with $V=1$ is $(1,1)$. Besides, $U$ and $V$ must have the special form
+\[ 4U+5=(2m+5)^2,\qquad 4V+5=(2n+5)^2. \]
+So the theorem says that $4u_k+5$ and $4v_k+5$ are both squares only for $k=0$ and $k=2$, and that $k=0$ gives no solution.
+
+\section{Congruences}
+Since $m\equiv2\pmod3$, $9$ divides $(2m+5)^2=4U+5$. Modulo $9$ the sequence $u_k$ has period $6$ and runs through $1,5,1,8,4,8$, so $9\mid4u_k+5$ forces $k$ to be even. Write $k=2t$, $U_t=u_{2t}$ and $V_t=v_{2t}$. Then $U_0=V_0=1$, $U_1=19$, $V_1=11$ and
+\[ U_{t+1}=7U_t+12V_t,\qquad V_{t+1}=4U_t+7V_t. \]
+Modulo $13$ these sequences have period $6$, and Table~\ref{tab:mod13} gives $4U_t+5$ and $4V_t+5$ modulo $13$. The squares modulo $13$ are $0$, $1$, $3$, $4$, $9$, $10$ and $12$, so both numbers are squares only when $t$ is congruent to $0$, $1$ or $3$ modulo $6$.
+
+\begin{table}[H]\centering
+\caption{Residues modulo $13$}\label{tab:mod13}
+\begin{tabular}{@{}ccc@{}}
+\head{t}&\head{4U_t+5}&\head{4V_t+5}\\
+$0$&$9$&$9$\\
+$1$&$3$&$10$\\
+$2$&$12$&$6$\\
+$3$&$1$&$1$\\
+$4$&$7$&$0$\\
+$5$&$11$&$4$
+\end{tabular}
+\end{table}
+
+For $t=0$ we get $(2m+5)^2=9$, which is impossible. For $t=1$ we get $(2m+5)^2=81$ and $(2n+5)^2=49$, that is, $m=2$ and $n=1$. It remains to show that $4V_t+5$ is not a square when $t\ge3$ is odd and when $t\ge3$ is a multiple of $3$, which covers every $t\ge3$ with $t\equiv0$, $1$ or $3\pmod6$.
+
+\section{The Jacobi symbol}
+The step $(u,v)\mapsto(2u+3v,u+2v)$ is multiplication by $2+\sqrt3$, so $U_t+V_t\sqrt3$ is $(1+\sqrt3)\varepsilon^t$ with $\varepsilon=7+4\sqrt3$. Let $a_j$ and $b_j$ be the integers with $a_j+b_j\sqrt3$ equal to $\varepsilon^j$. Since $\varepsilon^j+\varepsilon^{-j}$ is $2a_j$, every sequence $X_t$ that satisfies the recurrence above has $X_{s+2j}$ equal to $2a_jX_{s+j}-X_s$, and in particular
+\[ V_{s+2j}\equiv-V_s\pmod{a_j}. \]
+In both cases below, a square $y^2$ has Jacobi symbol $0$ or $1$ with respect to any odd modulus, so it is enough to find an odd modulus for which $4V_t+5$ has symbol $-1$.
+
+\emph{Odd $t\ge3$.} Write $t-1=2\cdot2^rq$ with $q$ odd, and let $a=a_{2^r}$. Applying the congruence $q$ times gives $V_t\equiv-V_1=-11\pmod a$, and hence
+\[ 4V_t+5\equiv-39\pmod a. \]
+For $r=0$, $a=7$ and $-39\equiv3$ is not a square modulo $7$. For $r\ge1$, the doubling formula $a_{2j}=2a_j^2-1$ starts from $a_2=97$ and keeps $a\equiv1\pmod8$ and $a\equiv19\pmod{39}$, because $2\cdot19^2-1\equiv19\pmod{39}$. Then $a\equiv1\pmod4$, $a\equiv1\pmod3$ and $a\equiv6\pmod{13}$. By quadratic reciprocity,
+\[ \bigl(\tfrac{-39}a\bigr)=\bigl(\tfrac a3\bigr)\bigl(\tfrac a{13}\bigr)=\bigl(\tfrac6{13}\bigr)=-1. \]
+
+\emph{Multiples of $3$.} Write $t=3^rq$ with $r\ge1$ and $3\nmid q$, let $L=3^r$ and let $(2+\sqrt3)^L=c+e\sqrt3$, so that $c^2-3e^2=1$, and $a_L=2c^2-1$ and $b=b_L=2ce$. Let $N=4e^2+1$. Since $L$ is odd, $c\equiv2\pmod3$, and
+\[ 3N=(2c-1)(2c+1)=3f_1f_2, \]
+with $f_1=(2c-1)/3$ and $f_2=2c+1$. One checks that $b\equiv e\pmod{f_1}$, that $b\equiv-e\pmod{f_2}$, and that the product
+\[ (3+4e)(3-4e)=13-4N. \]
+From $V_{s+L}$ written with $a_L$ and $b_L$, and from $4b^2\equiv-1\pmod N$, one gets $2V_t+1\equiv\pm2b\pmod N$, with the sign $+$ when $q\equiv1$ and $-$ when $q\equiv2\pmod3$, and then
+\[ 4V_t+5\equiv3\pm4b\pmod N, \]
+with the same sign. Because $L\equiv3$ or $9\pmod{12}$, one has $c\equiv0$ and $e\equiv2$ or $11\pmod{13}$, so $f_1\equiv4$, $f_2\equiv1$ and $3+4e\equiv11$ or $8\pmod{13}$, and $N\equiv1\pmod4$. The identity above shows that $N$ and $3+4e$ have no common factor except possibly $13$, which does not divide $3+4e$. Since $4N\equiv13\pmod{3+4e}$,
+\[ \bigl(\tfrac{3+4e}N\bigr)=\bigl(\tfrac N{3+4e}\bigr)=\bigl(\tfrac{13}{3+4e}\bigr)=\bigl(\tfrac{3+4e}{13}\bigr)=-1, \]
+because $8$ and $11$ are not squares modulo $13$. Modulo $f_2$ the product $(3+4e)(3-4e)$ is $13$, and $(13/f_2)=(f_2/13)=1$, so $3+4e$ and $3-4e$ have the same symbol with respect to $f_2$. Splitting $N=f_1f_2$,
+\[ \bigl(\tfrac{3\pm4b}N\bigr)=\bigl(\tfrac{3\pm4e}{f_1}\bigr)\bigl(\tfrac{3\mp4e}{f_2}\bigr)=\bigl(\tfrac{3+4e}{f_1}\bigr)\bigl(\tfrac{3+4e}{f_2}\bigr)=-1. \]
+For the lower sign the middle step also uses $(13/f_1)=(f_1/13)=(4/13)=1$, which gives $3-4e$ and $3+4e$ the same symbol with respect to $f_1$. In both cases $4V_t+5$ is not a square, and this proves Theorem~\ref{thm:main}.
+
+\section{Checks}
+Theorem~\ref{thm:main} is also proved in Lean~4, without Mathlib, with $M(n,4)$ defined as an iterated least common multiple. The Lean files prove quadratic reciprocity for the Jacobi symbol from Euler's criterion and the lemmas of Gauss and Eisenstein, and then each step of Sections~2 to~4. They also prove that $M(n,2)\ne M(m,2)$ for $n<m$.
+
+The program that accompanies the paper checks the formulas for $M(n,4)$ and $P(n)$, finds that $(1,2)$ is the only pair $n<m<20000$ with $M(n,4)=M(m,4)$, and checks Table~\ref{tab:mod13} and the congruences and symbols of Section~4 for the smallest values of $r$ and $q$.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Guy(2004)]{Guy04} \by{Guy, R.~K.}{2004} \emph{Unsolved Problems in Number Theory}, third edition. Springer, New York.\newline \href{https://doi.org/10.1007/978-0-387-26677-0}{doi:10.1007/978-0-387-26677-0}
+\bibitem[Ponnudurai(1975)]{Pon75} \by{Ponnudurai, T.}{1975} The Diophantine equation $Y(Y+1)(Y+2)(Y+3)=3X(X+1)(X+2)(X+3)$. \emph{Journal of the London Mathematical Society} (2) 10, 232--240.\newline \href{https://doi.org/10.1112/jlms/s2-10.2.232}{doi:10.1112/jlms/s2-10.2.232}
+\end{thebibliography}
+\end{document}

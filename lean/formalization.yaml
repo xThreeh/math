@@ -20,6 +20,10 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf
     type: article
+  - title: "Proof that two disjoint blocks of four consecutive integers have different least common multiples"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/blocks-of-four-consecutive-integers/blocks-of-four-consecutive-integers.pdf
+    type: article
   - title: "Kings with up to 4 attacking pairs on boards up to 16×16"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/kings-with-up-to-4-attacking-pairs/kings-with-up-to-4-attacking-pairs.pdf
@@ -51,6 +55,10 @@ sources:
   - title: "A multiplication theorem for squares of Hamilton cycles"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf
+    type: article
+  - title: "Proof that the pebbling number of the Kneser graph K(9,4) is at most 131"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/pebbling-number-of-the-kneser-graph/pebbling-number-of-the-kneser-graph.pdf
     type: article
   - title: "Partitions of 2n that are not degree sequences of graphs with loops, n ≤ 36"
     authors: ["Franco Ceballos Rastello"]
@@ -165,6 +173,15 @@ status:
     - comparator_config: comparator/ZetaTails.json
       declaration: ZetaTails.printed_fails
       file: ZetaTails/Main.lean
+    - comparator_config: comparator/Erdos677.json
+      declaration: Erdos677.erdos677_k2
+      file: Erdos677/Basic.lean
+    - comparator_config: comparator/Erdos677.json
+      declaration: Erdos677.erdos677_k4_iff
+      file: Erdos677/Basic.lean
+    - comparator_config: comparator/Erdos677.json
+      declaration: Erdos677.erdos677_k4_disjoint
+      file: Erdos677/Basic.lean
     - comparator_config: comparator/AttackingKings.json
       declaration: AttackingKings.first_row
       file: AttackingKings/Rows.lean
@@ -315,6 +332,12 @@ status:
     - comparator_config: comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_253
       file: HamiltonSquares/Order253.lean
+    - comparator_config: comparator/Kneser94.json
+      declaration: Kneser94.pebbling_le_131
+      file: Kneser94/Main.lean
+    - comparator_config: comparator/Kneser94.json
+      declaration: Kneser94.number_of_vertices
+      file: Kneser94/Main.lean
     - comparator_config: comparator/DegreesWithLoops.json
       declaration: DegreesWithLoops.move_loop
       file: DegreesWithLoops/Criterion.lean

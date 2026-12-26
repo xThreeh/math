@@ -1,0 +1,228 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Proof that the pebbling number of the Kneser graph K(9,4) is at most 131},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Proof that the pebbling number of the Kneser\\ graph $K(9,4)$ is at most $131$}
+\author{Franco Ceballos Rastello}
+\place{Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+A pebbling move on a graph takes two pebbles from a vertex and places one of them on a neighbor. The pebbling number $\pi(G)$ is the least $m$ such that, wherever $m$ pebbles are placed on $G$, moves can bring a pebble to any chosen vertex. The vertices of the Kneser graph $K(9,4)$ are the $126$ subsets of four elements of a set of nine, and two of them are adjacent when they are disjoint. Hurlbert conjectured that its pebbling number is $126$, the number of vertices. The upper bounds proved so far are $141$, $139$ and $132$. I prove that $\pi(K(9,4))\le131$, with a single weight function whose support has $81$ vertices and contains cycles.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A \emph{configuration} $C$ on a connected graph $G$ places $C(v)\ge0$ pebbles on each vertex $v$, and $|C|$ is the total number of pebbles. A \emph{move} takes two pebbles from a vertex and places one of them on a neighbor. For a fixed vertex $r$, the \emph{root}, $C$ is \emph{solvable} if some sequence of moves brings a pebble to $r$. The pebbling number $\pi(G)$ is the least $m$ such that every configuration of $m$ pebbles is solvable for every root. One pebble on each vertex other than $r$ is not solvable, so $\pi(G)$ is at least the number of vertices, and $G$ is of \emph{Class 0} if equality holds.
+
+The vertices of $K(n,t)$ are the subsets of $t$ elements of a set of $n$ elements, and two are adjacent when they are disjoint. \citet{AY26} state a conjecture of Hurlbert, that $K(2t+1,t)$ is of Class~0 for $t\ge3$, and prove it for $K(7,3)$. For $K(9,4)$, which has $126$ vertices, the upper bounds are $141$, by \citet{Ada24}, $139$, by \citet{AY26}, and $132$, by \citet{Jun26}. All of them come from weight functions, a method of Hurlbert \cite{Hur17}.
+
+\begin{theorem}\label{thm:main}
+$126\le\pi(K(9,4))\le131$.
+\end{theorem}
+
+The weight function of Section~2 has a central part of $23$ vertices, on which the inequality is proved directly in Section~3. The rest is added one vertex at a time in Section~4.
+
+\section{The weight function}
+The elements are $0,1,\dots,8$, and a vertex is written as the list of its elements. By symmetry the root can be $r=0123$. In what follows $i$ is an element of $\{0,1,2,3\}$, $P$ is a pair of elements of $\{0,1,2,3\}$, $Q$ is a pair of elements of $\{5,6,7,8\}$, and $x$ is an element of $\{5,6,7,8\}$. Let
+\[ u=5678,\qquad b_i=\{0,1,2,3,4\}\setminus\{i\}, \]
+\[ c_{i,x}=\{i\}\cup\{5,6,7,8\}\setminus\{x\}, \]
+\[ a_{P,x}=P\cup\{4,x\},\qquad d_{P,Q}=P\cup Q. \]
+Let $\mu(P)$ be $5$ if $P$ is $01$ or $23$, $6$ if $P$ is $02$ or $13$, and $7$ if $P$ is $03$ or $12$. Thus a pair and its complement in $\{0,1,2,3\}$ have the same value. The weight $w$ is given in Table~\ref{tab:weights}. It is $0$ on every other vertex.
+
+The total weight is
+\[ 80+160+320+84+180+126+90=1040. \]
+The adjacencies used below are those of $r$ with $u$, of $u$ with $b_i$, of $b_i$ with $c_{i,x}$, of $c_{i,x}$ with $a_{P,x}$ for $i\notin P$, and of $a_{P,x}$ with $d_{P',Q}$ when $P'$ is the complement of $P$ and $x\notin Q$. In each case the two sets are disjoint.
+
+\begin{table}[H]\centering
+\caption{The weight function $w$}\label{tab:weights}
+\begin{tabular}{@{}lccc@{}}
+\head{\text{vertices}}&\head{\text{distance}}&\head{\text{number}}&\head{w}\\
+$u$&$1$&$1$&$80$\\
+$b_i$&$2$&$4$&$40$\\
+$c_{i,x}$&$3$&$16$&$20$\\
+$a_{P,x}$, $x=\mu(P)$&$4$&$6$&$14$\\
+$a_{P,x}$, $x\ne\mu(P)$&$4$&$18$&$10$\\
+$d_{P,Q}$, $\mu(P)\notin Q$&$4$&$18$&$7$\\
+$d_{P,Q}$, $\mu(P)\in Q$&$4$&$18$&$5$
+\end{tabular}
+\end{table}
+
+\section{The core}
+The \emph{core} consists of $u$, the four vertices $b_i$, the twelve vertices $c_{i,x}$ with $x\le7$, and the six vertices $a_{P,x}$ with $x=\mu(P)$, which are written $a_P$. They are drawn in Figure~\ref{fig:core}. Each $a_P$ is adjacent to two vertices $c_{i,x}$, so the core has cycles. The three vertices $a_P$ with $i\notin P$ have different values of $\mu(P)$, and each of them is adjacent to one of the three vertices $c_{i,x}$. Let $w_0$ be equal to $w$ on the core and to $0$ on the other vertices, and let $w_0(C)=\sum_vw_0(v)C(v)$.
+
+\begin{together}\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.665cm,y=1.25cm]
+\foreach \i in {0,...,3}{
+  \draw (5.5,0)--(3*\i+1,-1);
+  \foreach \j in {0,1,2} \draw (3*\i+1,-1)--(3*\i+\j,-2);}
+\foreach \p/\k/\l in {0/0/3,1/1/7,2/2/11,3/5/8,4/4/10,5/6/9}{
+  \draw (2*\p+.5,-3.3)--(\k,-2);
+  \draw (2*\p+.5,-3.3)--(\l,-2);}
+\foreach \x/\y/\t in {5.5/0/5678,1/-1/1234,4/-1/0234,7/-1/0134,10/-1/0124,
+  0/-2/0678,1/-2/0578,2/-2/0568,3/-2/1678,4/-2/1578,5/-2/1568,6/-2/2678,7/-2/2578,8/-2/2568,9/-2/3678,10/-2/3578,11/-2/3568,
+  .5/-3.3/2345,2.5/-3.3/1346,4.5/-3.3/1247,6.5/-3.3/0347,8.5/-3.3/0246,10.5/-3.3/0145}
+  \node[fill=white,inner sep=1.5pt] at (\x,\y) {\scriptsize $\t$};
+\end{tikzpicture}
+\caption{The core. The rows are $u$, the vertices $b_i$, the vertices $c_{i,x}$ with $x\le7$, and the vertices $a_P$. Their weights are $80$, $40$, $20$ and $14$.}\label{fig:core}
+\end{figure}\end{together}
+
+\begin{lemma}\label{lem:core}
+If $C$ is not solvable, then $w_0(C)\le564$.
+\end{lemma}
+
+\begin{proof}
+In this proof all moves go up along the edges of Figure~\ref{fig:core}, or from $u$ to $r$. Let
+\[ h=\sum_P\Bigl\lfloor\frac{C(a_P)}2\Bigr\rfloor, \]
+and let $W$ be the part of $w_0(C)$ that comes from $u$, the $b_i$ and the $c_{i,x}$. Since $C(a_P)\le2\lfloor C(a_P)/2\rfloor+1$, we have $w_0(C)\le W+28h+84$, and it is enough to prove that
+\begin{equation}\label{eq:core} 28h+W\le480. \end{equation}
+
+A move from $c_{i,x}$ to $b_i$, or from $b_i$ to $u$, does not change $W$ or $h$, and it leaves a configuration that is not solvable. We make such moves while possible. So we can assume that there is at most one pebble on each $b_i$ and on each $c_{i,x}$. There is at most one on $u$, since two would bring one to $r$. Let
+\[ q_i=\sum_{P\not\ni i}\Bigl\lfloor\frac{C(a_P)}2\Bigr\rfloor, \]
+\[ B_i=40C(b_i)+20\sum_{x\le7}C(c_{i,x}). \]
+Each $P$ omits two values of $i$. Therefore
+\begin{equation}\label{eq:sums} \sum_iq_i=2h,\qquad q_i\le h,\qquad W=80C(u)+\sum_iB_i. \end{equation}
+
+\emph{One branch.} Suppose that $q_i\ge j$, and that no pebble can be brought to $u$ with at most $j$ moves from vertices $a_P$. Then
+\begin{equation}\label{eq:branch} 20j+B_i\le100. \end{equation}
+To see this, make $j$ moves from the vertices $a_P$ with $i\notin P$ to the $c_{i,x}$, and let $p_x$ be the number of them that go to $c_{i,x}$. Then $\lfloor(p_x+C(c_{i,x}))/2\rfloor$ pebbles can go from $c_{i,x}$ to $b_i$. There is at most one pebble on $b_i$ after this, so
+\[ C(b_i)+\sum_{x\le7}\Bigl\lfloor\frac{p_x+C(c_{i,x})}2\Bigr\rfloor\le1. \]
+Since $n\le2\lfloor n/2\rfloor+1$ for every integer $n$, we obtain
+\[ j+\sum_{x\le7}C(c_{i,x})\le2(1-C(b_i))+3, \]
+which is \eqref{eq:branch}.
+
+\emph{No pebble can be brought to $u$.} Then \eqref{eq:branch} holds with $j=q_i$ for every $i$. The sum over $i$, with \eqref{eq:sums}, gives
+\begin{equation}\label{eq:none} 40h+W\le400+80C(u). \end{equation}
+This proves \eqref{eq:core} in this case. The case includes every $C$ with $C(u)=1$, because a second pebble on $u$ would solve $C$.
+
+\emph{A pebble can be brought to $u$.} Then $C(u)=0$. Let $k$ be the least number of moves from vertices $a_P$ with which this can be done. Since there is at most one pebble on each $b_i$ and $c_{i,x}$, we have $k\ge1$. A pebble on $u$ needs two on some $b_i$, and each of these needs at most two moves from the $a_P$, so $k\le4$. Also $k\le h$. Let $D$ be the configuration after these moves. It is not solvable, and $D(u)=1$. Each move from an $a_P$ adds $20$ to $W$ and takes $1$ from $h$, and the other moves change neither. If $D$ has two pebbles on some $c_{i,x}$, we move them to $b_i$, and this changes neither $W$ nor $h$. No other pebble can be brought to $u$. We apply \eqref{eq:none} to $D$, with $h-k$ and $W+20k$ in place of $h$ and $W$, and obtain
+\begin{equation}\label{eq:one} 40h+W\le480+20k. \end{equation}
+If $3h\ge5k$, this proves \eqref{eq:core}. Otherwise $h$ is at most $1$, $3$, $4$, $6$ for $k=1,2,3,4$. By the choice of $k$, no pebble can be brought to $u$ with at most $k-1$ moves from the $a_P$, so \eqref{eq:branch} holds with $j=\min(q_i,k-1)$ for every $i$. We also have
+\begin{equation}\label{eq:min} \sum_i\min(q_i,k-1)\ge2(k-1). \end{equation}
+This is clear if $q_i\ge k-1$ for two values of $i$. If it holds for one value only, the sum is $k-1+2h-q_i\ge k-1+h$, and if it holds for none, the sum is $2h$. In both cases \eqref{eq:min} follows from $h\ge k$. The sum of \eqref{eq:branch} over $i$, with \eqref{eq:min}, gives $W\le400-40(k-1)=440-40k$. Hence $28h+W$ is at most $428$, $444$, $432$, $448$ for $k=1,2,3,4$, and \eqref{eq:core} holds.
+\end{proof}
+
+\section{The other vertices}
+\begin{lemma}\label{lem:hang}
+Let $w'$ be a weight function such that $w'(C)\le M$ for every $C$ that is not solvable. Let $v$ and $p$ be adjacent vertices with $w'(v)=0$, and let $0\le2t\le w'(p)$. If the weight of $v$ is changed to $t$, the new weight of every $C$ that is not solvable is at most $M+t$.
+\end{lemma}
+
+\begin{proof}
+Let $m=\lfloor C(v)/2\rfloor$, and let $C'$ be the configuration after $m$ moves from $v$ to $p$. It is not solvable, and $w'(C')=w'(C)+mw'(p)\ge w'(C)+2tm$. Since $C(v)\le2m+1$, the new weight of $C$ is
+\[ w'(C)+tC(v)\le w'(C')+t\le M+t. \qedhere \]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We start from $w_0$ and apply Lemma~\ref{lem:hang} to the $58$ vertices of the support that are not in the core. The vertices $c_{i,8}$, of weight $20$, are added next to $b_i$. Each $a_{P,x}$ with $x\ne\mu(P)$, of weight $10$, is added next to a vertex $c_{i,x}$ with $i\notin P$. For $d_{P,Q}$, let $P'$ be the complement of $P$, so that $\mu(P')=\mu(P)$. If $\mu(P)\notin Q$, the vertex $d_{P,Q}$, of weight $7$, is added next to $a_{P'}$. If $\mu(P)\in Q$, it has weight $5$ and is added next to $a_{P',x}$ for some $x\notin Q$. In each case the weight added is half the weight of the neighbor. By Lemma~\ref{lem:core}, if $C$ is not solvable, then
+\[ w(C)\le564+80+180+126+90=1040. \]
+
+The permutations of $\{0,\dots,8\}$ that preserve $\{0,1,2,3\}$ act on the graph and fix $r$. They take any vertex to any other at the same distance from $r$. There are $5$, $20$, $40$ and $60$ vertices at distances $1$, $2$, $3$ and $4$, and by Table~\ref{tab:weights} their total weights are $80$, $160$, $320$ and $480$. So the mean of $w$ over these permutations is the function
+\[ \overline w(v)=\begin{cases}16&\text{at distance }1,\\8&\text{at distances }2,3,4.\end{cases} \]
+The bound $1040$ holds for every image of $w$, and therefore for $\overline w$. If $C$ is not solvable, then $C(r)=0$ and $8|C|\le\overline w(C)\le1040$. Hence $|C|\le130$, and every configuration of $131$ pebbles is solvable. This proves the upper bound, and the lower bound is proved in Section~1.
+\end{proof}
+
+The bounds $564$ and $1040$ are attained by the configuration with one pebble on each vertex other than $r$. The mean weights of \citet{Ada24} at distances $1$, $2$, $3$, $4$ are $16$, $8$, $8$, $7$, with total $980$, and those of \citet{Jun26} are $16$, $7$, $7$, $7$, with total $920$. In each case the bound for $|C|$ is the quotient of the total by the least mean weight. Since $980/7=140$ and $131<920/7<132$, they give $141$ and $132$. Here the total is larger, but the least mean weight is $8$, and $1040/8=130$. A smaller bound needs another inequality.
+
+\section{Checks}
+The upper bound of Theorem~\ref{thm:main} is also proved in Lean~4, and that proof accompanies the paper. The statement there uses the definitions of Section~1 and holds for every root.
+
+The program that accompanies the paper builds the graph and the weight function, and checks the adjacencies and weights used in Section~4 and the mean $\overline w$. It also checks Lemma~\ref{lem:core} in a second way. It goes through all configurations of the core with $C(u)=0$, at most one pebble on each $b_i$ and $c_{i,x}$, and an even number of pebbles on each $a_P$, up to the symmetries of the core. Those from which two pebbles cannot be brought to $u$ are finite in number, and they have $28h+W\le476$. The value $476$ is attained with $14$ pebbles on $a_{23}$, one on each of $b_2$, $b_3$, $c_{0,6}$, $c_{0,7}$, $c_{1,6}$ and $c_{1,7}$, and one on each $c_{2,x}$ and $c_{3,x}$ with $x\le7$.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Adauto et~al.(2024)]{Ada24} \by{Adauto, M., Bardenova, V., da Cruz, M., de Figueiredo, C., Hurlbert, G. and Sasaki, D.}{2024} Pebbling in Kneser graphs. \emph{LATIN 2024: Theoretical Informatics}, Lecture Notes in Computer Science 14579, 46--60.\newline \href{https://doi.org/10.1007/978-3-031-55601-2_4}{doi:10.1007/978-3-031-55601-2\_4}
+\bibitem[Akdogan and Yerger(2026)]{AY26} \by{Akdogan, S.~D. and Yerger, C.}{2026} Advances on Class 0 pebbling properties in Kneser graphs. arXiv:2612.37687.\newline \href{https://doi.org/10.48550/arXiv.2612.37687}{doi:10.48550/arXiv.2612.37687}
+\bibitem[Hurlbert(2017)]{Hur17} \by{Hurlbert, G.}{2017} The Weight Function Lemma for graph pebbling. \emph{Journal of Combinatorial Optimization} 34, 343--361.\newline \href{https://doi.org/10.1007/s10878-016-9993-z}{doi:10.1007/s10878-016-9993-z}
+\bibitem[Jung(2026)]{Jun26} \by{Jung, H.~C.}{2026} Linear pebbling upper bounds for odd Kneser graphs $K(2t+1,t)$. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25627205}{doi:10.5281/zenodo.25627205}
+\end{thebibliography}
+\end{document}

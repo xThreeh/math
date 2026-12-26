@@ -71,6 +71,23 @@ The build prints the axioms of the final theorems, which are the three standard 
 
 `Basic.lean` has the definitions and the formula, and `Main.lean` the recurrences.
 
+## `Erdos677`
+
+Proof for [Proof that two disjoint blocks of four consecutive integers have different least common multiples](../preprints/blocks-of-four-consecutive-integers/README.md).
+
+The build prints the axioms of the final theorems, which are at most the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis, and the library does not use
+Mathlib.
+
+`lcm2 n` and `lcm4 n` are the least common multiples of the two and of the four integers that follow `n`. The library also
+proves quadratic reciprocity for the Jacobi symbol, which the proof uses.
+
+| Theorem | Statement |
+|---|---|
+| `erdos677_k4_iff` | For `n < m`, `lcm4 n = lcm4 m` exactly when `n = 1` and `m = 2` |
+| `erdos677_k4_disjoint` | If `m ≥ n + 4`, then `lcm4 n ≠ lcm4 m` |
+| `erdos677_k2` | If `n < m`, then `lcm2 n ≠ lcm2 m` |
+
 ## `AttackingKings`
 
 Proof for [Kings with up to 4 attacking pairs on boards up to 16×16](../preprints/kings-with-up-to-4-attacking-pairs/README.md).
@@ -210,6 +227,24 @@ once Mathlib is there. `lake build HamiltonSquares.Results` checks the first two
 
 The proof does not cover the primes solved by Parczyk, Rathke and Szabó, which the paper cites, nor the count of solved
 orders up to 2000.
+
+## `Kneser94`
+
+Proof for [Proof that the pebbling number of the Kneser graph K(9,4) is at most 131](../preprints/pebbling-number-of-the-kneser-graph/README.md).
+
+The build prints the axioms of the final theorems, which are at most the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis, and the library does not use
+Mathlib.
+
+A vertex is a number below 512 whose binary digits mark the four elements of the set. `Solvable r C` says that some
+sequence of moves brings a pebble from the configuration `C` to the vertex `r`, and `size C` is the number of pebbles.
+
+| Theorem | Statement |
+|---|---|
+| `pebbling_le_131` | If `size C ≥ 131`, then `Solvable r C`, for every vertex `r` |
+| `number_of_vertices` | The graph has 126 vertices |
+
+The lower bound 126 of the paper is not in Lean.
 
 ## `DegreesWithLoops`
 

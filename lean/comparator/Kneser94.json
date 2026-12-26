@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.Kneser94",
+  "solution_module": "Kneser94",
+  "theorem_names": [
+    "Kneser94.pebbling_le_131",
+    "Kneser94.number_of_vertices"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

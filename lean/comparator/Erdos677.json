@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.Erdos677",
+  "solution_module": "Erdos677",
+  "theorem_names": [
+    "Erdos677.erdos677_k2",
+    "Erdos677.erdos677_k4_iff",
+    "Erdos677.erdos677_k4_disjoint"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

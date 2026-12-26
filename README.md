@@ -6,7 +6,7 @@ I prepared this work with the help of AI tools and reviewed it myself.
 
 ## Navigating the collection
 
-The current catalogue contains 27 manuscripts in ten subjects. All of them are published at Zenodo, each with its own DOI.
+The current catalogue contains 29 manuscripts in ten subjects. All of them are published at Zenodo, each with its own DOI.
 
 - Start with the [overview](overview.pdf) for a description of each result.
 - Use the [manuscript map](CONTENTS.md) to find individual papers and their supporting materials.
@@ -20,15 +20,15 @@ If you only have a few minutes, these are the nine that I would read first:
 
 | Manuscript | Subject |
 |:---:|---|
-| [018](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) | [Wang's conjecture on forcibly connected graphical partitions](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf) |
-| [022](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md) | [A gravitational lens with ten bright images](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf) |
-| [011](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/README.md) | [Squares of Hamilton cycles: infinitely many new cases](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf) |
-| [027](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md) | [Pendant edges in the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf) |
-| [012](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md) | [The least number of convex pentagons for 17 and 18 points](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf) |
-| [015](preprints/connected-graphical-partitions-and-68-corrected-values/README.md) | [Graphical partitions and 68 corrected values of a published table](preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf) |
-| [006](preprints/binary-matrices-whose-square-has-no-zero-entry/README.md) | [The 7×7 binary matrices whose square has no zero entry](preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf) |
-| [016](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md) | [Degree sequences of connected graphs with loops](preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf) |
-| [005](preprints/right-triangles-in-lattice-grids/README.md) | [Right triangles in lattice grids](preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf) |
+| [020](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) | [Wang's conjecture on forcibly connected graphical partitions](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf) |
+| [024](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md) | [A gravitational lens with ten bright images](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf) |
+| [012](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/README.md) | [Squares of Hamilton cycles: infinitely many new cases](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf) |
+| [029](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md) | [Pendant edges in the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf) |
+| [014](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md) | [The least number of convex pentagons for 17 and 18 points](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf) |
+| [017](preprints/connected-graphical-partitions-and-68-corrected-values/README.md) | [Graphical partitions and 68 corrected values of a published table](preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf) |
+| [007](preprints/binary-matrices-whose-square-has-no-zero-entry/README.md) | [The 7×7 binary matrices whose square has no zero entry](preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf) |
+| [018](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md) | [Degree sequences of connected graphs with loops](preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf) |
+| [006](preprints/right-triangles-in-lattice-grids/README.md) | [Right triangles in lattice grids](preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf) |
 
 ## How the results are checked
 

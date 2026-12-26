@@ -42,6 +42,8 @@ The same day all 27 libraries were accepted with `--paranoid`, in the sandbox an
 `EntanglementAssistedCodesN30`, because the 49 codes together take hours. Each code was accepted on its own, and for each
 one a copy with an altered statement was rejected.
 
+`Kneser94` and `Erdos677` were accepted the same day, and for each one a copy with an altered statement was rejected.
+
 These results of the papers are outside the Lean proofs, besides the computed values and the theorems quoted from
 others:
 
