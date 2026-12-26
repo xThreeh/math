@@ -49,6 +49,8 @@ one a copy with an altered statement was rejected.
 `LensShearBound` was accepted the same day with Lean 4.33.1, and a copy with an altered statement was rejected. Four of
 its files were adapted to 4.37.1, with the same statement.
 
+`BanLinial`, `EighteenLines` and `FixFree9` were accepted the same day, and for each one a copy with an altered statement was rejected.
+
 These results of the papers are outside the Lean proofs, besides the computed values and the theorems quoted from
 others:
 

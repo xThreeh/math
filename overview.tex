@@ -109,7 +109,7 @@
 \place{Santiago, Chile}
 \date{December 26, 2026}
 \begin{document}
-\begin{abstract}This collection has 31 manuscripts in ten subjects, all of them published at Zenodo. For each one I give the title, what is proved or computed, and the kind of result. The programs, the proofs in Lean 4 and the citation of each manuscript are in the repository \url{https://github.com/xThreeh/math}.\end{abstract}
+\begin{abstract}This collection has 34 manuscripts in eleven subjects, all of them published at Zenodo. For each one I give the title, what is proved or computed, and the kind of result. The programs, the proofs in Lean 4 and the citation of each manuscript are in the repository \url{https://github.com/xThreeh/math}.\end{abstract}
 \maketitle
 \begin{subject}{Number theory}
 \result{1}{Sun's conjecture on perfect powers among the first hundred thousand derangement numbers}{The fourth derangement number, $9$, is the only perfect power in the range, by two methods.}{Verification of a conjecture in a finite range}
@@ -128,38 +128,43 @@
 \result{10}{Labeled digraphs without a Hamiltonian path on up to 7 vertices}{The values for $5\le n\le 7$, by complementation and by adding one vertex at a time.}{New terms of a sequence}
 \result{11}{Labeled graphs with exactly one triangle on up to 14 vertices}{The values for $11\le n\le 14$, from the graphs without isolated vertices.}{New terms of a sequence}
 \result{12}{A multiplication theorem for squares of Hamilton cycles}{A partition for $K_n$ with $n\ge 9$ gives one for $K_{13n}$, and for $K_{17n}$ and $K_{29n}$ if $17$ and $29$ do not divide $n$. There are also seven infinite families and sixteen single orders.}{Infinitely many cases of a conjecture}
-\result{13}{Proof that the pebbling number of the Kneser graph $K(9,4)$ is at most $131$}{Hurlbert conjectured that the number is $126$, the number of vertices. The bound known before was $132$.}{Improved bound}
+\result{13}{Failure of the Ban--Linial conjecture on $q$-internal partitions of regular graphs in all even degrees and in degrees $4$ to $26$}{Ban and Linial conjectured in 2016 that every large $d$-regular graph has a $q$-internal partition when $qd$ is an integer. It is false for every even $d$ with $q\ne 1/2$, and for $4\le d\le 26$ unless $qd$ is one of the integers nearest to $d/2$. The case $d=7$, $q=2/7$ was an open question.}{Counterexample to a conjecture}
+\result{14}{Proof that the pebbling number of the Kneser graph $K(9,4)$ is at most $131$}{Hurlbert conjectured that the number is $126$, the number of vertices. The bound known before was $132$.}{Improved bound}
 \end{subject}
 \begin{subject}{Discrete geometry}
-\result{14}{Seventeen points in general position determine at least 182 convex pentagons}{The minimum is $182$ for $17$ points and $252$ for $18$ points, as Subercaseaux, Mackey, Heule and Martins conjectured in 2024. They proved it for $n\le 16$.}{Proof by computer search of two cases of a conjecture}
+\result{15}{Seventeen points in general position determine at least 182 convex pentagons}{The minimum is $182$ for $17$ points and $252$ for $18$ points, as Subercaseaux, Mackey, Heule and Martins conjectured in 2024. They proved it for $n\le 16$.}{Proof by computer search of two cases of a conjecture}
+\result{16}{Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third}{The squared length of the projection is greater than $2500/7499$, and an example shows that the constant cannot exceed $85/178$.}{Theorem}
 \end{subject}
 \begin{subject}{Degree sequences}
-\result{15}{Partitions of $2n$ that are not degree sequences of graphs with loops, $n\le 36$}{The values for $26\le n\le 36$, by two methods.}{New terms of a sequence}
-\result{16}{Connected graphical partitions of $2n$ for $n\le 36$}{The values for $9\le n\le 36$, published in the OEIS.}{New terms of a sequence}
-\result{17}{A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions}{All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected.}{Formula, new terms and correction of a table}
-\result{18}{Partitions of $2n$ that are degree sequences of connected graphs with loops, for $n\le 36$}{A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4.}{Theorem, formula and new sequence}
-\result{19}{Forcibly connected partitions of $2n$ for $n\le 40$}{The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$.}{New sequence}
-\result{20}{Almost no graphical partition is forcibly connected}{The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis.}{Proof of a conjecture}
-\result{21}{An exact formula for the number of forcibly connected graphical partitions}{$F(n)=A(n)-A(n-1)-N(n)$ for $n\ge 2$, where $A(n)$ counts the graphical partitions of $2n$ and $N(n)$ a small part of them.}{Formula and new terms}
-\result{22}{The proportion of forcibly connected graphical partitions is of order $1/\sqrt n$}{The proportion of forcibly connected partitions among the graphical partitions of $2n$ is of exact order $1/\sqrt n$.}{Theorem}
-\result{23}{The proportion of forcibly biconnected graphical partitions is not monotone}{Wang conjectured in 2019 that the proportion of forcibly biconnected partitions among the forcibly connected ones decreases for $n\ge 5$. It does not.}{Counterexample to a conjecture}
+\result{17}{Partitions of $2n$ that are not degree sequences of graphs with loops, $n\le 36$}{The values for $26\le n\le 36$, by two methods.}{New terms of a sequence}
+\result{18}{Connected graphical partitions of $2n$ for $n\le 36$}{The values for $9\le n\le 36$, published in the OEIS.}{New terms of a sequence}
+\result{19}{A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions}{All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected.}{Formula, new terms and correction of a table}
+\result{20}{Partitions of $2n$ that are degree sequences of connected graphs with loops, for $n\le 36$}{A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4.}{Theorem, formula and new sequence}
+\result{21}{Forcibly connected partitions of $2n$ for $n\le 40$}{The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$.}{New sequence}
+\result{22}{Almost no graphical partition is forcibly connected}{The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis.}{Proof of a conjecture}
+\result{23}{An exact formula for the number of forcibly connected graphical partitions}{$F(n)=A(n)-A(n-1)-N(n)$ for $n\ge 2$, where $A(n)$ counts the graphical partitions of $2n$ and $N(n)$ a small part of them.}{Formula and new terms}
+\result{24}{The proportion of forcibly connected graphical partitions is of order $1/\sqrt n$}{The proportion of forcibly connected partitions among the graphical partitions of $2n$ is of exact order $1/\sqrt n$.}{Theorem}
+\result{25}{The proportion of forcibly biconnected graphical partitions is not monotone}{Wang conjectured in 2019 that the proportion of forcibly biconnected partitions among the forcibly connected ones decreases for $n\ge 5$. It does not.}{Counterexample to a conjecture}
 \end{subject}
 \begin{subject}{Gravitational lensing}
-\result{24}{An isothermal elliptical galaxy with shear can have ten bright images}{Khavinson and Lundberg conjectured in 2010 that there are at most eight. The example has ten, so the conjecture is false.}{Counterexample to a conjecture}
-\result{25}{An isothermal elliptical galaxy with shear has at most 56 bright images}{The bound holds for every position of the source and every shear of modulus less than $1$. An example with ten is known.}{Upper bound}
+\result{26}{An isothermal elliptical galaxy with shear can have ten bright images}{Khavinson and Lundberg conjectured in 2010 that there are at most eight. The example has ten, so the conjecture is false.}{Counterexample to a conjecture}
+\result{27}{An isothermal elliptical galaxy with shear has at most 56 bright images}{The bound holds for every position of the source and every shear of modulus less than $1$. An example with ten is known.}{Upper bound}
 \end{subject}
 \begin{subject}{Integer sequences}
-\result{26}{Reversing 40 piles in Winkler's sorting problem takes 1054 moves}{The value is equal to the lower bound. It was the smallest open case after the results of Vaid.}{New term of a sequence}
-\result{27}{How many numbers can be left out of Kimberling's Hard Count}{After $t$ steps at most $t$ positive integers below the largest count are unwritten.}{Partial answer to an open question}
+\result{28}{Reversing 40 piles in Winkler's sorting problem takes 1054 moves}{The value is equal to the lower bound. It was the smallest open case after the results of Vaid.}{New term of a sequence}
+\result{29}{How many numbers can be left out of Kimberling's Hard Count}{After $t$ steps at most $t$ positive integers below the largest count are unwritten.}{Partial answer to an open question}
 \end{subject}
 \begin{subject}{Quantum codes}
-\result{28}{49 entanglement-assisted qubit codes that raise the known minimum distance}{There are $49$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum distance than the known ones.}{New codes}
+\result{30}{49 entanglement-assisted qubit codes that raise the known minimum distance}{There are $49$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum distance than the known ones.}{New codes}
 \end{subject}
 \begin{subject}{Mathematical physics}
-\result{29}{Ignatowsky's theorem in dimension $n+1$ with a proof in Lean}{The principle of relativity leads to the Lorentz transformations in a space of any dimension, from seven hypotheses.}{Theorem with a proof in Lean}
+\result{31}{Ignatowsky's theorem in dimension $n+1$ with a proof in Lean}{The principle of relativity leads to the Lorentz transformations in a space of any dimension, from seven hypotheses.}{Theorem with a proof in Lean}
 \end{subject}
 \begin{subject}{Probability}
-\result{30}{Proof that constant words give the most unfair bets in Litt's game}{Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet.}{Proof of a conjecture}
-\result{31}{A stronger pendant edge slows the Glauber dynamics of the Ising model}{The spectral gap does not increase with the coupling of a pendant edge whose leaf has no field. This answers a question of Peres for those edges.}{Case of an open question}
+\result{32}{Proof that constant words give the most unfair bets in Litt's game}{Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet.}{Proof of a conjecture}
+\result{33}{A stronger pendant edge slows the Glauber dynamics of the Ising model}{The spectral gap does not increase with the coupling of a pendant edge whose leaf has no field. This answers a question of Peres for those edges.}{Case of an open question}
+\end{subject}
+\begin{subject}{Coding theory}
+\result{34}{The 3/4 conjecture holds for fix-free codes of length at most 9}{Ahlswede, Balkenhol and Khachatrian conjectured in 1996 that a fix-free code exists when the sum of $2^{-\ell}$ over its lengths $\ell$ is at most $3/4$. It was known for lengths up to $8$, and is open from $10$ on.}{Case of a conjecture}
 \end{subject}
 \end{document}

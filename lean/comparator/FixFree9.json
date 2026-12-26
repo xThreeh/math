@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.FixFree9",
+  "solution_module": "FixFree9",
+  "theorem_names": [
+    "FixFree9.threeQuarters_nine"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

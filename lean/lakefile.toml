@@ -1,6 +1,6 @@
 name = "math"
 version = "0.1.0"
-defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "Erdos677", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "Kneser94", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "LensShearBound", "A013927", "KimberlingHardCount", "EntanglementAssistedCodes", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "ConvexPentagons"]
+defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "Erdos677", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "BanLinial", "Kneser94", "EighteenLines", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "LensShearBound", "A013927", "KimberlingHardCount", "EntanglementAssistedCodes", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "FixFree9", "ConvexPentagons"]
 
 [leanOptions]
 autoImplicit = false
@@ -60,8 +60,16 @@ name = "HamiltonSquares"
 globs = ["HamiltonSquares.+"]
 
 [[lean_lib]]
+name = "BanLinial"
+globs = ["BanLinial.+"]
+
+[[lean_lib]]
 name = "Kneser94"
 globs = ["Kneser94", "Kneser94.+"]
+
+[[lean_lib]]
+name = "EighteenLines"
+globs = ["EighteenLines", "EighteenLines.+"]
 
 [[lean_lib]]
 name = "DegreesWithLoops"
@@ -138,6 +146,10 @@ globs = ["ConvexPentagons.+"]
 [[lean_exe]]
 name = "pentagons"
 root = "ConvexPentagons.Main"
+
+[[lean_lib]]
+name = "FixFree9"
+globs = ["FixFree9", "FixFree9.+"]
 
 [[lean_lib]]
 name = "Challenge"

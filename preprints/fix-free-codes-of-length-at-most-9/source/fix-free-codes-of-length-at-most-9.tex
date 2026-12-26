@@ -1,0 +1,185 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={The 3/4 conjecture holds for fix-free codes of length at most 9},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{The 3/4 conjecture holds for fix-free codes\\ of length at most 9}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+In a fix-free code no word is a prefix or a suffix of another word. Ahlswede, Balkenhol and Khachatrian conjectured that a binary fix-free code with word lengths $\ell_1,\dots,\ell_N$ exists whenever $\sum2^{-\ell_i}\le3/4$. Computations of Ye and Yeung and of Yekhanin had verified it when no length is greater than~$8$. I prove it when no length is greater than~$9$. A reduction leaves $5893790$ cases, in which the sum is exactly $3/4$. One search shared by all of them solves every case except~$62$, and each of these has its own code. The whole proof, with the computation, is verified in Lean~4. The conjecture remains open when some length is $10$ or more.
+\end{abstract}
+\maketitle
+
+\section{The problem and the result}
+All words here are finite binary words with at least one letter. A finite set of words is a \emph{fix-free code} if no word of the set is a prefix or a suffix of another one. A message written with such a code can be decoded from left to right and from right to left, in both cases word by word.
+
+If the words of a prefix code have lengths $\ell_1,\dots,\ell_N$, then $\sum_i2^{-\ell_i}\le1$ by the inequality of Kraft, and this condition is also sufficient for prefix codes. It is not sufficient for fix-free codes. \citet{ABK96} proved that $\sum_i2^{-\ell_i}\le1/2$ is sufficient, and made the following conjecture.
+
+\begin{conjecture}\label{con:abk}
+Let $\ell_1,\dots,\ell_N$ be positive integers. If $\sum_i2^{-\ell_i}\le3/4$, there is a binary fix-free code whose words have these lengths.
+\end{conjecture}
+
+The number $3/4$ cannot be replaced by a greater one. Take one length $1$ and $2^{L-2}+1$ lengths $L$, so that the sum is $3/4+2^{-L}$. If the word of length $1$ is~$0$, every other word begins and ends with~$1$, and there are only $2^{L-2}$ such words of length~$L$.
+
+\citet{Yek04} proved that $\sum_i2^{-\ell_i}\le5/8$ is sufficient. For sums up to $3/4$ the conjecture is known under additional conditions. In particular, \citet{CZ23} proved it when there are at most three different lengths. \citet{AK13} studied how many cases these conditions include. The survey of \citet{Sch07} describes many of these results. It also says, in Proposition~63, that the conjecture was verified by computer for lengths up to $7$ by \citet{YY01} and for lengths up to $8$ by \citet{Yek01}. Here I take the next step.
+
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{con:abk} is true when none of the integers $\ell_1,\dots,\ell_N$ is greater than~$9$.
+\end{theorem}
+
+There is no condition on the number of words or on the number of different lengths. The proof is by computer, and Lean~4 verifies all of it.
+
+\section{Reduction to sums equal to 3/4}
+A case is given by the number $n_l$ of words of each length~$l$. I write it as $(n_1,\dots,n_9)$. The condition on the sum, multiplied by~$2^9$, is
+\[
+\sum_{l=1}^{9}2^{9-l}n_l\le384.
+\]
+
+\begin{lemma}\label{lem:pad}
+If there is a fix-free code for every case with equality, there is one for every case with $\le$.
+\end{lemma}
+\begin{proof}
+Let $r$ be the difference between the two sides. The case with $n_9+r$ words of length $9$ in place of $n_9$ has equality, so it has a fix-free code. Remove $r$ words of length~$9$ from it. A subset of a fix-free code is a fix-free code, and it has the required lengths.
+\end{proof}
+
+There are $5893790$ solutions with equality. For lengths up to $8$ there are $169396$.
+
+\section{One search for all the cases}
+Say that a word $x$ \emph{blocks} the longer words that begin or end with~$x$. A word is \emph{free}, for a given fix-free code, if it is not in the code, no word of the code blocks it, and it blocks no word of the code. If the words are added in order of length, the last condition always holds.
+
+\begin{lemma}\label{lem:nine}
+Let $P$ be a fix-free code whose words have length at most~$8$, and let $c$ be the number of words of length $9$ that $P$ blocks. If $c+r\le512$, any $r$ of the free words of length $9$ can be added to $P$, and the result is a fix-free code.
+\end{lemma}
+\begin{proof}
+There are $512-c\ge r$ free words of length~$9$. None of them begins or ends with a word of~$P$, and two different words of the same length are never a prefix or a suffix of each other.
+\end{proof}
+
+So only the words of length at most $8$ have to be chosen, in such a way that they block few words of length~$9$. I add them one at a time, first all those of length~$1$, then those of length~$2$, and so on. Each time I choose, among the free words of the required length, the word that blocks the smallest number of longer words, of lengths up to~$9$, that were not blocked before. In a tie I choose the first word in lexicographic order.
+
+This choice depends only on the words that are already in the code, and not on how many longer words are still needed. Therefore the code obtained for $(n_1,\dots,n_8)$ is contained in the one for $(n_1,\dots,n_7,n_8+1)$, and the cases with the same $n_1,\dots,n_7$ need only one sequence of words of length~$8$. The same holds for the shorter lengths. All the cases together form a tree, and each step of the tree adds one word. At the end of each branch it is enough to compare $c+n_9$ with~$512$.
+
+The search solves all the cases except~$62$. For example, for $(0,0,0,8,0,0,2,0,120)$ it chooses the words
+\begin{center}
+\small\ttfamily 0000 0010 0100 0001 1000 0110 0011 1100 1001001 0101001
+\end{center}
+which block $393$ words of length~$9$. This leaves $119$ free words, one less than the $120$ that are needed. Another choice of the ten words does work:
+\begin{center}
+\small\ttfamily 0000 0010 0100 0110 0001 1000 0011 1010 1001100 1011100
+\end{center}
+These block $386$ words of length~$9$, and any $120$ of the others complete the code. In two of the $62$ cases the search is one word short in this way. In the other $60$ no free word of some length up to $8$ is left.
+
+The $62$ cases need separate codes. I found them with a similar search that knows in advance which lengths the case does not use and, when this was not enough, with a program that solves problems of propositional logic. The codes are included with the paper, and a direct comparison of the words shows that each one is fix-free and has the required lengths. Together with Lemmas~\ref{lem:pad} and~\ref{lem:nine} this proves Theorem~\ref{thm:main}.
+
+\section{The proof in Lean}
+Theorem~\ref{thm:main} is stated in Lean for a list of lengths, with the words as lists of letters. The proof divides the cases by the numbers $n_1,\dots,n_5$, for which there are $692$ choices. For each choice the files contain the words of lengths $1$ to~$5$ and the words that the search adds for each $n_6$, $n_7$ and~$n_8$. Lean verifies that these words are free when they are added and that $c+n_9\le512$ in each case, unless the case is one of the~$62$. It also verifies the $62$ codes, proves that the $692$ choices are all that the condition on the sum allows, and proves Lemma~\ref{lem:pad}.
+
+The words were produced by a separate program, but the proof does not depend on that program. If a word were wrong, the verification in Lean would fail.
+
+\section{Checks}
+A program that shares no code with the one that produced the words for Lean repeats the search. It finds $5893790$ cases, the number of solutions of the equation counted in another way, and the same $62$ cases without a code. It compares the words of the $62$ codes one by one, and does the same with one of every $20000$ codes of the search.
+
+The conjecture remains open for greater lengths, where there are many more cases.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Aghajan and Khosravifard(2013)]{AK13} \by{Aghajan, A. and Khosravifard, M.}{2013} 93\% of the 3/4-conjecture is already verified. \emph{IEEE Transactions on Information Theory} 59, 8182--8194.\newline \href{https://doi.org/10.1109/TIT.2013.2280211}{doi:10.1109/TIT.2013.2280211}
+\bibitem[Ahlswede et~al.(1996)]{ABK96} \by{Ahlswede, R., Balkenhol, B. and Khachatrian, L.}{1996} Some properties of fix-free codes. \emph{Proceedings of the 1st INTAS International Seminar on Coding Theory and Combinatorics}, Thahkadzor, Armenia, 20--33.\newline \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/118.pdf}{www.math.uni-bielefeld.de/ahlswede/homepage/public/118.pdf}
+\bibitem[Congero and Zeger(2023)]{CZ23} \by{Congero, S. and Zeger, K.}{2023} The 3/4 conjecture for fix-free codes with at most three distinct codeword lengths. \emph{IEEE Transactions on Information Theory} 69, 1452--1485.\newline \href{https://doi.org/10.1109/TIT.2022.3218212}{doi:10.1109/TIT.2022.3218212}
+\bibitem[Schnettler(2007)]{Sch07} \by{Schnettler, H.}{2007} On the 3/4-conjecture for fix-free codes: a survey. arXiv:0709.2598.\newline \href{https://doi.org/10.48550/arXiv.0709.2598}{doi:10.48550/arXiv.0709.2598}
+\bibitem[Ye and Yeung(2001)]{YY01} \by{Ye, C. and Yeung, R. W.}{2001} Some basic properties of fix-free codes. \emph{IEEE Transactions on Information Theory} 47, 72--87.\newline \href{https://doi.org/10.1109/18.904513}{doi:10.1109/18.904513}
+\bibitem[Yekhanin(2001)]{Yek01} \by{Yekhanin, S.}{2001} Sufficient conditions of existence of fix-free codes. \emph{Proceedings of the IEEE International Symposium on Information Theory}, Washington, DC, 284.\newline \href{https://doi.org/10.1109/ISIT.2001.936147}{doi:10.1109/ISIT.2001.936147}
+\bibitem[Yekhanin(2004)]{Yek04} \by{Yekhanin, S.}{2004} Improved upper bound for the redundancy of fix-free codes. \emph{IEEE Transactions on Information Theory} 50, 2815--2818.\newline \href{https://doi.org/10.1109/TIT.2004.836703}{doi:10.1109/TIT.2004.836703}
+\end{thebibliography}
+\end{document}

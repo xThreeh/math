@@ -228,6 +228,31 @@ once Mathlib is there. `lake build HamiltonSquares.Results` checks the first two
 The proof does not cover the primes solved by Parczyk, Rathke and Szabó, which the paper cites, nor the count of solved
 orders up to 2000.
 
+## `BanLinial`
+
+Proof for [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 26](../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/README.md).
+
+The build prints the axioms of the final theorems, which are at most the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis, and the library does not use
+Mathlib.
+
+`G.Internal d s p` says that the vertices with `p` and those without it are an `s`-partition of the `d`-regular graph `G`:
+both classes are non-empty, each vertex of the first has at least `s` neighbors in it, and each vertex of the second has
+at least `d - s` neighbors in the second. Each theorem gives, for every `N`, a connected `d`-regular graph with at least
+`N` vertices and no such partition.
+
+| Theorem | Statement |
+|---|---|
+| `no_internal_partition` | `d + 1 = t (2k + 1)`, with `s < t k` or `d - s < t k` |
+| `multiples_of_four` | `d + 1 = t m` with `m` one of 8, 12, 16, 20 and 24, and `s` or `d - s` below `t (m/2 - 1)` |
+| `even_degree` | `d = 2k` and `s ≠ k` |
+| `degree_one_mod_four` | `d = 4k + 1`, with `s ≠ 2k` and `s ≠ 2k + 1` |
+| `small_degrees` | `d ≤ 26` and `0 < s < d`, for every `s` that is not one of the integers nearest to `d/2` |
+| `five_twelfths` | `d ≥ 10`, with `s` or `d - s` below `5 (d + 1)/12` |
+
+The finite computation for each `m` is evaluated by the kernel. For `m = 24` the search keeps few large numbers, so that
+the library is checked with less memory than the one in the package. The values of `s` nearest to `d/2` are not covered.
+
 ## `Kneser94`
 
 Proof for [Proof that the pebbling number of the Kneser graph K(9,4) is at most 131](../preprints/pebbling-number-of-the-kneser-graph/README.md).
@@ -245,6 +270,22 @@ sequence of moves brings a pebble from the configuration `C` to the vertex `r`, 
 | `number_of_vertices` | The graph has 126 vertices |
 
 The lower bound 126 of the paper is not in Lean.
+
+## `EighteenLines`
+
+Proof for [Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third](../preprints/eighteen-lines-at-angles-of-at-least-60-degrees/README.md).
+
+The two theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| Statement of the paper | In Lean |
+|---|---|
+| Theorem 1 | `eighteen_lines_plane` |
+| Proposition 2 | `constant_le` |
+
+- `Scalar.lean`: the inequality for the eighteen squared lengths.
+- `Energy.lean`: the lift to dimension 14 and the lower bound for the energy.
+- `Main.lean`: the three vectors of the plane, the upper bound and Theorem 1.
+- `Example.lean`: the example, taken from the root system D5.
 
 ## `DegreesWithLoops`
 
@@ -594,3 +635,22 @@ The two theorems use only the axioms `propext`, `Classical.choice` and `Quot.sou
 
 The proof does not cover the numerical example of the introduction. The gap in Lean is the minimum of formula (1) of the
 paper, and its equality with the least positive eigenvalue of the generator is not part of the library.
+
+## `FixFree9`
+
+Proof for [The 3/4 conjecture holds for fix-free codes of length at most 9](../preprints/fix-free-codes-of-length-at-most-9/README.md).
+
+The build prints the axioms of the final theorems, which are at most the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+`FixFree.IsFixFree C` says that the words of `C` are different and that none is a prefix or a suffix of another.
+
+| Theorem | Statement |
+|---|---|
+| `threeQuarters_nine` | Every list of lengths from 1 to 9 with sum of `2^(-l)` at most 3/4 is the list of the lengths of a fix-free code |
+
+- `Basic.lean`: the definition, and the reduction to the 5893790 cases with sum exactly 3/4.
+- `Check.lean`, `Sound.lean`: the check of a group of cases and the proof that it is enough.
+- `Words.lean`, `Main.lean`: the words as lists of letters, and the proof that the 692 groups cover every case.
+- `Starts.lean`, `Part00.lean` to `Part47.lean`, `Exceptions.lean`: the words of the codes. A separate program wrote them, and the
+  kernel of Lean checks them with `decide +kernel`, so the proof does not depend on that program.

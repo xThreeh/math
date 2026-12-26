@@ -1,0 +1,308 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Failure of the Ban-Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degree 7},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Failure of the Ban--Linial conjecture on $q$-internal\\ partitions of regular graphs in all even degrees\\ and in degrees $4$ to $26$}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+A partition $(A,B)$ of the vertices of a $d$-regular graph is $q$-internal if every vertex of $A$ has at least $qd$ neighbors in $A$ and every vertex of $B$ has at least $(1-q)d$ neighbors in $B$. Ban and Linial conjectured that, for fixed $d$ and $q$ with $qd$ an integer, every sufficiently large $d$-regular graph has such a partition. Counterexamples were known for $q$ up to about $2/5$, and the case $d=7$, $q=2/7$ was left as an open question. I prove that the conjecture is false in that case. It is also false for every even $d$ with $q\ne1/2$, and for every $d\equiv1\pmod4$ and every odd $d\le25$ with $qd\ne(d\pm1)/2$. So for $4\le d\le26$ the conjecture can only hold when $qd$ is one of the integers nearest to $d/2$. For every $d\ge10$ it is false when $qd<5(d+1)/12$.
+\end{abstract}
+\maketitle
+
+\section{The problem and the result}
+Let $G$ be a $d$-regular graph and let $1\le s\le d-1$. An \emph{$s$-partition} of $G$ is a partition of its vertices into two non-empty classes $A$ and $B$ such that every vertex of $A$ has at least $s$ neighbors in $A$ and every vertex of $B$ has at least $d-s$ neighbors in $B$. This is a $q$-internal partition with $q=s/d$. If we exchange the classes, an $s$-partition becomes a $(d-s)$-partition.
+
+\citet{BL16} conjectured that if $qd$ is an integer, then every $d$-regular graph with sufficiently many vertices has a $q$-internal partition. \citet{Sha26} proved that this is false for every $d\ge4$ if $s=1$, for every even $d\ge6$ if $s=2$, and for every $s$ up to a bound close to $2d/5$. They observe that when $s$ is an integer nearest to $d/2$ the statement follows from the conjecture of Ban and Linial on $q=1/2$, and they ask whether every sufficiently large $7$-regular graph has a $2/7$-internal partition. The answer is no.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge4$, let $2^a$ be the largest power of two that divides $d+1$, and let $1\le s\le d-1$ with
+\[\min(s,d-s)<\frac{d+1-2^a}2.\]
+Then there are infinitely many connected $d$-regular graphs without an $s$-partition.
+\end{theorem}
+
+\begin{theorem}\label{thm:four}
+Let $m$ be $8$, $12$, $16$, $20$ or $24$, let $d+1=mt$ with $t\ge1$, and let $1\le s\le d-1$ with
+\[\min(s,d-s)<\Bigl(\frac m2-1\Bigr)t.\]
+Then there are infinitely many connected $d$-regular graphs without an $s$-partition.
+\end{theorem}
+
+If $d$ is even, then $a=0$ and Theorem~\ref{thm:main} covers every $s\ne d/2$. If $d\equiv1\pmod4$, then $a=1$ and it covers every $s$ except $(d-1)/2$ and $(d+1)/2$. If $d$ is $7$, $11$, $15$, $19$ or $23$, then Theorem~\ref{thm:four} with $t=1$ covers every $s$ except the same two.
+
+\begin{corollary}\label{cor:small}
+Let $4\le d\le26$ and $1\le s\le d-1$. If $|2s-d|\ge2$, then there are infinitely many connected $d$-regular graphs without an $s$-partition.
+\end{corollary}
+
+\begin{corollary}\label{cor:all}
+Let $d\ge10$ and $1\le s\le d-1$. If $\min(s,d-s)<5(d+1)/12$, then there are infinitely many connected $d$-regular graphs without an $s$-partition.
+\end{corollary}
+
+The values with $|2s-d|\le1$ remain open in general. The other values that are not covered here have $d\equiv3\pmod4$ and $d\ge27$. For $d\le31$ they are $s=12$ and $s=15$ with $d=27$, and $s=14$ and $s=17$ with $d=31$.
+
+\section{From graphs to words}
+Let $N[x]$ be the set formed by $x$ and its neighbors. In an $s$-partition, a vertex $x$ of $A$ has at least $s+1$ elements of $A$ in $N[x]$. A vertex $x$ of $B$ has at most $s$ neighbors in $A$, so it has at most $s$ elements of $A$ in $N[x]$. Therefore
+\begin{equation}\label{eq:rule}
+x\in A\iff |N[x]\cap A|\ge s+1.
+\end{equation}
+So two vertices with the same set $N[x]$ are always in the same class.
+
+Let $t,k\ge1$ and $n\ge2k+1$. Take $n$ cliques $Q_0,\dots,Q_{n-1}$ of $t$ vertices around a cycle, and join two vertices of different cliques when the distance between the cliques on the cycle is at most $k$. This graph is connected and $d$-regular with $d+1=t(2k+1)$, and for a vertex $x$ of $Q_i$ the set $N[x]$ is the union of $Q_{i-k},\dots,Q_{i+k}$. So each clique lies in one class. Put $b_i=1$ if $Q_i\subseteq A$ and $b_i=0$ if $Q_i\subseteq B$, for every integer $i$, with the indices of the cliques modulo $n$. Then \eqref{eq:rule} says that
+\begin{equation}\label{eq:word}
+b_i=1\iff S_i\ge\theta,\qquad S_i=\sum_{j=i-k}^{i+k}b_j,
+\end{equation}
+where $\theta=\lfloor s/t\rfloor+1$. If $s<tk$, then $1\le\theta\le k$.
+
+\begin{proposition}\label{prop:period}
+Let $1\le\theta\le k$ and let $b$ be a periodic word on the integers that satisfies \eqref{eq:word}. Then $b$ has a period $D$ with $1\le D\le k(k+1)$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $t=2^a$ and $2k+1=(d+1)/2^a$. The hypothesis gives $k\ge1$ and $\min(s,d-s)<tk$. Exchanging the classes, we can assume that $s<tk$. Let $n>2k+1$ have no prime factor smaller than or equal to $k(k+1)$, for example a large prime. An $s$-partition gives a word $b$ with period $n$ that satisfies \eqref{eq:word}. By Proposition~\ref{prop:period} it also has a period $D\le k(k+1)$, which has no common factor with $n$. So $b$ has period $1$ and one of the classes is empty, a contradiction.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:period}}
+A constant word has period $1$. Otherwise the ones of $b$ form infinitely many maximal blocks in both directions. Let $[u_j,v_j]$ be these blocks from left to right, so that $u_{j+1}\ge v_j+2$.
+
+\emph{Ends of the blocks.} Let $u=u_j$. Then $S_{u-1}<\theta\le S_u$, and $S_u-S_{u-1}=b_{u+k}-b_{u-k-1}$. So
+\begin{equation}\label{eq:up}
+b_{u+k}=1,\quad b_{u-k-1}=0,\quad S_u=\theta.
+\end{equation}
+In the same way, for $v=v_j$,
+\begin{equation}\label{eq:down}
+b_{v+k+1}=0,\quad b_{v-k}=1,\quad S_v=\theta.
+\end{equation}
+
+\emph{A shift by $k$.} There is an integer $m\ge1$ such that, for every $j$,
+\begin{equation}\label{eq:shift}
+u_{j+m}\le u_j+k\le v_{j+m}\le v_j+k<u_{j+m+1}-1.
+\end{equation}
+By \eqref{eq:up}, $u_j+k$ lies in some block $[u_i,v_i]$. By \eqref{eq:down}, $v_j+k+1$ lies in no block, so $v_i\le v_j+k$. If $u_{i+1}\le v_j+k+1$, then $u_{i+1}\le v_j+k$, and $u_{i+1}-k-1$ is in $[u_j,v_j]$, against \eqref{eq:up}. So $u_{i+1}>v_j+k+1$, and this is \eqref{eq:shift} with $j+m$ replaced by $i$. Now $u_{j+1}+k$ lies in a block after $[u_i,v_i]$, so $u_{i+1}\le u_{j+1}+k$. If $v_{i+1}<u_{j+1}+k$, then $v_{i+1}-k$ is strictly between $v_j$ and $u_{j+1}$, against \eqref{eq:down}. So $u_{j+1}+k$ lies in the block $i+1$. Hence $m=i-j$ does not depend on $j$, and clearly $m\ge0$. If $m=0$, then $u_j,\dots,u_j+k$ are all ones and $S_{u_j}\ge k+1>\theta$, against \eqref{eq:up}. So $m\ge1$.
+
+\emph{Counting ones.} Choose integers $c_j$ such that $c_{j+1}-c_j=v_j-u_j+1$. Then $c_i-c_j$ is the number of ones from $u_j$ to $u_i-1$ when $i>j$. By \eqref{eq:shift}, the interval from $u_{j+m}-k$ to $u_{j+m}+k$ starts after the block $j-1$ and at $u_j$ or before it, and ends in the block $j+2m$. The interval from $v_{j+m}-k$ to $v_{j+m}+k$ starts in the block $j$ and ends after the block $j+2m$ and before the next one. Since both contain $\theta$ ones,
+\begin{align}
+\theta&=c_{j+2m}-c_j+u_{j+m}+k-u_{j+2m}+1,\label{eq:U}\\
+\theta&=c_{j+2m+1}-c_j-v_{j+m}+k+u_j.\label{eq:V}
+\end{align}
+Subtract \eqref{eq:U} from \eqref{eq:V} with $j+m$ in place of $j$. Since $v_{j+2m}-u_{j+2m}+1=c_{j+2m+1}-c_{j+2m}$, this gives
+\begin{equation}\label{eq:per}
+c_{j+3m+1}-c_{j+2m+1}=c_{j+m}-c_j.
+\end{equation}
+Put $p=2m+1$. By \eqref{eq:per}, $c_{j+m}-c_j$ is a function of $j$ with period $p$. By \eqref{eq:U}, $u_{j+2m}-u_{j+m}$ is the sum of $c_{j+2m}-c_{j+m}$, $c_{j+m}-c_j$ and a constant, so $u_{j+m}-u_j$ also has period $p$.
+
+\emph{The period.} Let $x_j$ be $c_j$ or $u_j$. Then
+\[x_{j+pm}-x_j=\sum_{i=0}^{p-1}\bigl(x_{j+im+m}-x_{j+im}\bigr).\]
+Since $m$ and $p$ have no common factor, the indices $j+im$ take each value modulo $p$ once. So the sum does not depend on $j$. Let $D$ be its value for $u$. Then $u_{j+pm}=u_j+D$ for every $j$. The lengths $c_{j+1}-c_j$ of the blocks have period $pm$ in $j$, so $v_{j+pm}=v_j+D$ too, and $b$ has period $D\ge1$. By \eqref{eq:shift} each of the $p$ terms of the sum for $u$ is at most $k$. Also $2m\le u_{j+m}-u_j\le k$. Therefore $D\le pk\le k(k+1)$.\hfill\mbox{}
+
+\section{Degrees with $d+1$ divisible by four}
+If $d+1$ is a power of two, the graphs of Section~2 are complete. We use another family. Let $m$ be a number of Table~\ref{tab:arcs}, let $c_0,\dots,c_{m-1}$ be the digits next to it, and let $f$ be the function on the integers with period $m$ and
+\[f(i)=\frac m2-1+c_i\qquad(0\le i<m).\]
+Let $J_i$ be the interval of the $m$ integers from $i-f(i)$ to $i-f(i)+m-1$.
+
+\begin{table}[H]\centering
+\caption{The digits $c_0,\dots,c_{m-1}$}\label{tab:arcs}
+\begin{tabular}{@{}cl@{}}
+\head{m}&\head{c}\\
+$8$&$10100101$\\
+$12$&$101010010101$\\
+$16$&$1011011101001000$\\
+$20$&$10110110110100100100$\\
+$24$&$110110100111001001011000$
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:sym}
+$J_i$ contains $i-1$, $i$ and $i+1$, and $j\in J_i$ if and only if $i\in J_j$.
+\end{lemma}
+\begin{proof}
+The first part holds because $1\le f(i)\le m-2$. For $1\le e\le m-1$, we have $i+e\in J_i$ if and only if $e\le m-1-f(i)$, and $i\in J_{i+e}$ if and only if $e\le f(i+e)$. For each residue of $i$ modulo $m$ and each $e$, the values of $f$ show that both conditions hold or both fail. If $|i-j|\ge m$, neither interval contains the other number.
+\end{proof}
+
+\begin{together}\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.42cm,y=.36cm]
+\foreach \a/\f in {0/4,1/3,2/4,3/3,4/3,5/4,6/3,7/4}{
+  \draw (\a-\f,-\a)--(\a-\f+7,-\a);
+  \foreach \e in {0,...,7} \fill[white,draw=black] (\a-\f+\e,-\a) circle (1.5pt);
+  \fill (\a,-\a) circle (2.4pt);
+  \node[left] at (-4.6,-\a) {\small $\a$};}
+\end{tikzpicture}
+\caption{The intervals $J_i$ for $m=8$ and $i=0,\dots,7$. The black point is $i$.}\label{fig:arcs}
+\end{figure}\end{together}
+
+Let $t\ge1$ and let $N\ge2m$ be a multiple of $m$. Take $N$ cliques $Q_0,\dots,Q_{N-1}$ of $t$ vertices around a cycle, with the indices modulo $N$, and join every vertex of $Q_i$ with every vertex of $Q_j$ when $j\ne i$ and $j$ is in $J_i$ modulo $N$. By Lemma~\ref{lem:sym} this defines a connected graph $G_{N,t}$, and for a vertex $x$ of $Q_i$ the set $N[x]$ is the union of the $m$ cliques $Q_j$ with $j\in J_i$. So $G_{N,t}$ is $d$-regular with $d+1=mt$. As in Section~2, by \eqref{eq:rule} an $s$-partition of $G_{N,t}$ is a word $b$ on the integers, with period $N$ and not constant, such that
+\begin{equation}\label{eq:arcword}
+b_i=1\iff\sum_{j\in J_i}b_j\ge\theta,\qquad\theta=\lfloor s/t\rfloor+1.
+\end{equation}
+The rule at $i$ only depends on $m$ consecutive letters and on $i$ modulo $m$. So it also makes sense for a finite word written from a given place, at each $i$ whose interval lies in the word.
+
+\begin{lemma}\label{lem:search}
+Let $m$, $\theta$ and $L$ be the numbers of one row of Table~\ref{tab:search}.
+\begin{enumerate}
+\item Every word of $L$ letters that starts at a multiple of $m$ and satisfies \eqref{eq:arcword} has $m$ equal consecutive letters.
+\item No word, of any length and from any place, satisfies \eqref{eq:arcword}, starts with $m$ equal letters followed by a different one, and has $m$ equal consecutive letters again after that.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+This is a finite computation with sets of windows, that is, of words of $m$ letters with the residue modulo $m$ of the place where they start. A window determines whether the rule holds at each $i$ whose interval is the window. If it holds, the window is followed by at most two windows, one place forward.
+
+For~(i), start with all the windows at the place $0$. At each step, remove the constant windows and those where the rule fails, and pass to the windows that follow. After $L-m$ steps no window that is not constant remains. For~(ii), start with the windows of $m-1$ equal letters and a last letter that is different, at every residue. Add the windows that follow until there are no new ones. No constant window appears.
+\end{proof}
+
+\begin{table}[H]\centering
+\caption{The finite search}\label{tab:search}
+\begin{tabular}{@{}ccc@{}}
+\head{m}&\head{\theta}&\head{L}\\
+$8$&$1$&$15$\\
+$8$&$2$&$18$\\
+$8$&$3$&$18$\\
+$12$&$5$&$47$\\
+$16$&$1$&$32$\\
+$16$&$2$&$34$\\
+$16$&$3$&$46$\\
+$16$&$4$&$50$\\
+$16$&$5$&$69$\\
+$16$&$6$&$87$\\
+$16$&$7$&$85$\\
+$20$&$9$&$119$\\
+$24$&$9$&$211$\\
+$24$&$10$&$299$\\
+$24$&$11$&$287$
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Exchanging the classes, we can assume that $s<(m/2-1)t$. Then $1\le\theta\le m/2-1$. If $m$ and $\theta$ are not in Table~\ref{tab:search}, then $m$ is $12$, $20$ or $24$ and $\theta\le4$, $8$ or $8$, respectively, so $s<4t$, $s<8t$ or $s<8t$. The power $2^a$ of Theorem~\ref{thm:main} is at most $4t$, $4t$ or $8t$, so $(d+1-2^a)/2$ is at least $4t$, $8t$ or $8t$, and that theorem applies.
+
+In the other cases, suppose that $G_{N,t}$ has an $s$-partition and let $b$ be its word. By Lemma~\ref{lem:search}(i), $b$ has $m$ equal consecutive letters. Since $b$ is periodic and not constant, the block of equal letters that contains them ends, and the last $m$ letters of the block appear again $N$ places after that. This contradicts Lemma~\ref{lem:search}(ii). This proves the theorem, since $N$ can be any multiple of $m$ from $2m$ on.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:small}]
+Exchanging the classes, we can assume that $s\le(d-2)/2$. If $d$ is even or $d\equiv1\pmod4$, Theorem~\ref{thm:main} applies. Otherwise $d+1$ is one of the five values of $m$ and $s\le(d-3)/2=m/2-2$, so Theorem~\ref{thm:four} applies with $t=1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all}]
+If $d+1$ is a multiple of $12$, $16$ or $20$, Theorem~\ref{thm:four} covers $\min(s,d-s)<\lambda(d+1)$ with $\lambda$ equal to $5/12$, $7/16$ or $9/20$. Otherwise write $d+1=2^ar$ with $r$ odd. Then $a\le3$, and if $a\ge2$, then $r$ is not divisible by $3$ or equal to $5$, and $r\ne1$ because $d+1\ge11$. If $a\le1$, then $r\ge(d+1)/2>5$. So $r\ge7$, and the bound of Theorem~\ref{thm:main} is $(d+1)(r-1)/(2r)\ge3(d+1)/7>5(d+1)/12$.
+\end{proof}
+
+\section{Checks}
+Theorems~\ref{thm:main} and~\ref{thm:four} and both corollaries, with the computation of Lemma~\ref{lem:search}, are also proved in Lean~4, and that proof accompanies the paper.
+
+The program that accompanies the paper builds small graphs of both families and tests every subset of the vertices with the definition of an $s$-partition. It finds none for $G_{16,1}$ and $G_{24,1}$ with $d=7$ and $s=1,2$, for $G_{24,1}$ with $d=11$ and $s=4$, and for nine graphs of Section~2. It finds $32$ such partitions for $G_{16,1}$ with $d=7$ and $s=3$. It also repeats the computation of Lemma~\ref{lem:search}.
+
+For $k\le6$ the program also finds every periodic word that satisfies \eqref{eq:word}. The rule at $i$ depends on $2k+1$ consecutive letters, so these words are the closed walks of a finite graph whose vertices are the words of $2k$ letters. For $1\le\theta\le k$, once the vertices that lie on no closed walk are removed, every vertex has one successor, and the graph is a union of disjoint cycles. Table~\ref{tab:periods} gives the lengths $D$ of the cycles of words that are not constant. There are none for $\theta\le2$. All the lengths are smaller than $k(k+1)$, as Proposition~\ref{prop:period} says.
+
+\begin{table}[H]\centering
+\caption{Least periods $D$ for $k\le6$}\label{tab:periods}
+\begin{tabular}{@{}cccl@{}}
+\head{k}&\head{\theta}&\head{k(k+1)}&\head{D}\\
+$3$&$3$&$12$&$3$\\
+$4$&$3$&$20$&$4$\\
+$4$&$4$&$20$&$11$\\
+$5$&$3$&$30$&$5$\\
+$5$&$4$&$30$&$14$\\
+$5$&$5$&$30$&$5,13$\\
+$6$&$3$&$42$&$6$\\
+$6$&$4$&$42$&$17$\\
+$6$&$5$&$42$&$3,6,16$\\
+$6$&$6$&$42$&$5,15,17,29$
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Ban and Linial(2016)]{BL16} \by{Ban, A. and Linial, N.}{2016} Internal partitions of regular graphs. \emph{Journal of Graph Theory} 83, 5--18.\newline \href{https://doi.org/10.1002/jgt.21909}{doi:10.1002/jgt.21909}
+\bibitem[Shapko et~al.(2026)]{Sha26} \by{Shapko, D., Yurov, E., Iarochkin, D., Mamleev, A. and Solganik, A.}{2026} Regular graphs without internal partitions or external bisections. arXiv:2612.27709.\newline \href{https://doi.org/10.48550/arXiv.2612.27709}{doi:10.48550/arXiv.2612.27709}
+\end{thebibliography}
+\end{document}

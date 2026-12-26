@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.EighteenLines",
+  "solution_module": "EighteenLines",
+  "theorem_names": [
+    "EighteenLines.eighteen_lines_plane",
+    "EighteenLines.constant_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -56,9 +56,17 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf
     type: article
+  - title: "Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 26"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf
+    type: article
   - title: "Proof that the pebbling number of the Kneser graph K(9,4) is at most 131"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/pebbling-number-of-the-kneser-graph/pebbling-number-of-the-kneser-graph.pdf
+    type: article
+  - title: "Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/eighteen-lines-at-angles-of-at-least-60-degrees/eighteen-lines-at-angles-of-at-least-60-degrees.pdf
     type: article
   - title: "Partitions of 2n that are not degree sequences of graphs with loops, n ≤ 36"
     authors: ["Franco Ceballos Rastello"]
@@ -127,6 +135,10 @@ sources:
   - title: "A stronger pendant edge slows the Glauber dynamics of the Ising model"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf
+    type: article
+  - title: "The 3/4 conjecture holds for fix-free codes of length at most 9"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf
     type: article
   - title: "Seventeen points in general position determine at least 182 convex pentagons"
     authors: ["Franco Ceballos Rastello"]
@@ -340,12 +352,36 @@ status:
     - comparator_config: comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_253
       file: HamiltonSquares/Order253.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.no_internal_partition
+      file: BanLinial/Main.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.even_degree
+      file: BanLinial/Main.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.degree_one_mod_four
+      file: BanLinial/Main.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.multiples_of_four
+      file: BanLinial/Degrees.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.small_degrees
+      file: BanLinial/Degrees.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.five_twelfths
+      file: BanLinial/Degrees.lean
     - comparator_config: comparator/Kneser94.json
       declaration: Kneser94.pebbling_le_131
       file: Kneser94/Main.lean
     - comparator_config: comparator/Kneser94.json
       declaration: Kneser94.number_of_vertices
       file: Kneser94/Main.lean
+    - comparator_config: comparator/EighteenLines.json
+      declaration: EighteenLines.eighteen_lines_plane
+      file: EighteenLines/Main.lean
+    - comparator_config: comparator/EighteenLines.json
+      declaration: EighteenLines.constant_le
+      file: EighteenLines/Example.lean
     - comparator_config: comparator/DegreesWithLoops.json
       declaration: DegreesWithLoops.move_loop
       file: DegreesWithLoops/Criterion.lean
@@ -1267,6 +1303,9 @@ status:
     - comparator_config: comparator/IsingLeafMonotonicity.json
       declaration: IsingLeafMonotonicity.spectralGap_star_antitone
       file: IsingLeafMonotonicity/Gap.lean
+    - comparator_config: comparator/FixFree9.json
+      declaration: FixFree9.threeQuarters_nine
+      file: FixFree9/Main.lean
     - comparator_config: comparator/ConvexPentagons.json
       declaration: ConvexPentagons.seventeen
       file: ConvexPentagons/Final.lean

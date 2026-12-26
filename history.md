@@ -7,7 +7,9 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 **New manuscripts**
 
 - [Proof that two disjoint blocks of four consecutive integers have different least common multiples](preprints/blocks-of-four-consecutive-integers/blocks-of-four-consecutive-integers.pdf)
+- [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 26](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf)
 - [Proof that the pebbling number of the Kneser graph K(9,4) is at most 131](preprints/pebbling-number-of-the-kneser-graph/pebbling-number-of-the-kneser-graph.pdf)
+- [Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third](preprints/eighteen-lines-at-angles-of-at-least-60-degrees/eighteen-lines-at-angles-of-at-least-60-degrees.pdf)
 - [An exact formula for the number of forcibly connected graphical partitions](preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions.pdf)
 - [The proportion of forcibly connected graphical partitions is of order 1/√*n*](preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/proportion-of-forcibly-connected-graphical-partitions-is-of-order.pdf)
 - [The proportion of forcibly biconnected graphical partitions is not monotone](preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone.pdf)
@@ -17,6 +19,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 - [49 entanglement-assisted qubit codes that raise the known minimum distance](preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf)
 - [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
 - [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
+- [The 3/4 conjecture holds for fix-free codes of length at most 9](preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf)
 
 **Programs**
 

@@ -1,0 +1,157 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Proof that among eighteen lines at angles of at least\\ 60 degrees in five dimensions one projects\\ on a given plane above one third}
+\author{Franco Ceballos Rastello}
+\place{Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $x_1,\dots,x_{18}$ be unit vectors in $\mathbb R^5$ with $|\langle x_i,x_j\rangle|\le1/2$ for $i\ne j$, so that the lines they span meet at angles of at least $60$ degrees. I prove that for every plane $L$ some $x_i$ has a projection on $L$ of squared length greater than $2500/7499$, which is larger than $1/3$. The proof adds to the family three unit vectors of $L$ at $60$ degrees from each other and compares two bounds for a quartic energy of the $21$ vectors, one of them obtained by lifting the vectors to traceless symmetric matrices. An example from the root system $D_5$ shows that the constant cannot be raised above $85/178$. Both statements are checked in Lean~4 with Mathlib. The result does not by itself improve the upper bound for the kissing number in dimension five.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A family of unit vectors $x_1,\dots,x_N$ in $\mathbb R^5$ with $|\langle x_i,x_j\rangle|\le1/2$ for $i\ne j$ spans $N$ lines that meet at angles of at least $60$ degrees. The vectors $\pm x_i$ then form an antipodal kissing configuration of $2N$ points, and the twenty lines spanned by the roots of $D_5$ show that $N=20$ is possible. The kissing number in dimension five, the largest number of points on the unit sphere at angles of at least $60$ degrees, is known to lie between $40$ and $44$ \cite{MV10}.
+
+This paper is about the position of such lines with respect to a plane. For unit vectors $e_1,e_2$ with $\langle e_1,e_2\rangle=0$, the squared length of the projection of $x$ on the plane $L$ they span is $\langle x,e_1\rangle^2+\langle x,e_2\rangle^2$.
+
+\begin{theorem}\label{thm:main}
+Let $x_1,\dots,x_{18}$ be unit vectors in $\mathbb R^5$ with $|\langle x_i,x_j\rangle|\le1/2$ for $i\ne j$, and let $e_1,e_2$ be orthonormal. Then some $i$ satisfies $\langle x_i,e_1\rangle^2+\langle x_i,e_2\rangle^2>2500/7499$.
+\end{theorem}
+
+In terms of angles, some $x_i$ makes an angle of less than $54.733$ degrees with $L$. The theorem does not by itself improve the bound for the kissing number. The next proposition shows how far the constant can go.
+
+\begin{proposition}\label{prop:example}
+There are eighteen unit vectors with $|\langle x_i,x_j\rangle|\le1/2$ for $i\ne j$ and a plane on which every projection has squared length at most $85/178$.
+\end{proposition}
+
+So the best constant in Theorem~\ref{thm:main} lies between $2500/7499$ and $85/178$. The energy and the lift to traceless matrices used in Section~2 are those that \citet{Nis26} uses to rule out kissing configurations of $41$ points with eighteen antipodal pairs. The plane, the three added vectors and the theorem are not in that work.
+
+\section{Proof of the theorem}
+Let $p_i=\langle x_i,e_1\rangle^2+\langle x_i,e_2\rangle^2$ and $s=p_1+\dots+p_{18}$. Add to the family the three unit vectors $n_0=e_1$, $n_1=(e_1+\sqrt3\,e_2)/2$ and $n_2=(-e_1+\sqrt3\,e_2)/2$, whose inner products are $\pm1/2$, and call $v_1,\dots,v_{21}$ the $21$ vectors. Let $f(t)=t^4-t^2/4$ and
+\[ E=\sum_{a=1}^{21}\sum_{b=1}^{21}f(\langle v_a,v_b\rangle). \]
+The function $f$ is at most $0$ on $[-1/2,1/2]$ and $f(1)=3/4$.
+
+\emph{Upper bound.} The diagonal terms give $21\cdot3/4$, the other terms among the $x_i$ are at most $0$, and those among the $n_k$ are $f(\pm1/2)=0$. For a unit vector $x$ with $\langle x,e_1\rangle=\alpha$, $\langle x,e_2\rangle=\beta$ and $p=\alpha^2+\beta^2$, a direct computation gives $\sum_k\langle x,n_k\rangle^2=3p/2$ and $\sum_k\langle x,n_k\rangle^4=9p^2/8$. Each $x_i$ appears in two ordered pairs with each $n_k$, so
+\[ E\le\frac{63}{4}+\frac34\sum_{i=1}^{18}(3p_i^2-p_i). \]
+
+\emph{Lower bound.} For a unit vector $v$ let $A_v=vv^{\mathsf T}-I/5$, a traceless symmetric matrix. With the trace inner product, $\langle A_u,A_v\rangle=\langle u,v\rangle^2-1/5$, and with $a=t^2-1/5$,
+\[ f(t)=a^2+\frac{3}{20}a-\frac1{100}. \]
+Let $H$ be the sum of the $21$ matrices $A_{v_a}$. The traceless symmetric matrices form a space of dimension $14$, so the sum of the squares of the entries of a Gram matrix of $21$ of them is at least the square of its trace divided by $14$. The trace is $21\cdot4/5$, and therefore
+\[ E\ge\frac{63}{4}+\frac{3}{20}\|H\|^2. \]
+
+\emph{The plane.} Let $B=e_1e_1^{\mathsf T}+e_2e_2^{\mathsf T}-2I/5$. Then $\langle A_x,B\rangle=p-2/5$ for every unit $x$, so each $n_k$ gives $3/5$, while $\langle H,B\rangle=s-27/5$ and $\|B\|^2=6/5$. The two bounds for $E$ together with the Cauchy--Schwarz inequality give
+\[ (s-27/5)^2\le6\sum_{i=1}^{18}(3p_i^2-p_i). \]
+
+\emph{End of the proof.} Suppose that $0\le p_i\le c$ for every $i$, with $c=2500/7499$. The difference between the two sides, as a function of one $p_i$ with the others fixed, is a quadratic with leading coefficient $1-18=-17$, hence concave, so its minimum on the box $[0,c]^{18}$ is attained at a vertex. At a vertex with $k$ coordinates equal to $c$ it equals
+\[ g_k=(kc-27/5)^2-6k(3c^2-c), \]
+and $g_k>0$ for $0\le k\le18$, the smallest value being $g_{16}=115729/1405875025$. This contradicts the inequality above, so some $p_i>c$.
+
+The constant $1/3$ alone needs no computation. If every $p_i\le1/3$, then every term $3p_i^2-p_i$ is at most $0$, so $s=27/5$ and every $p_i$ is $0$ or $1/3$. Then $3s$ is an integer, while $81/5$ is not. The vertex $k=16$ shows that the argument cannot pass the positive root of $800c^2+1920c-729$, which exceeds $2500/7499$ by less than $10^{-6}$.
+
+\section{The example}
+Take the eighteen lines of $D_5$ other than those spanned by $(1,0,1,0,0)$ and $(0,1,0,-1,0)$, with the vectors $x_i$ of the form $(\pm e_a\pm e_b)/\sqrt2$, and the plane spanned by $e_1=(0,1,0,-1,0)/\sqrt2$ and $e_2=(9,0,9,0,4)/\sqrt{178}$. Inner products between different roots of $D_5$ are $0$ or $\pm1/2$ after normalization, and $e_1,e_2$ are orthonormal. For a root $r$ with integer entries the squared length of the projection of $r/\sqrt2$ is $(89\langle r,u\rangle^2+\langle r,w\rangle^2)/356$ with $u=(0,1,0,-1,0)$ and $w=(9,0,9,0,4)$, and over the eighteen roots the numerator is at most $170$. This proves Proposition~\ref{prop:example}.
+
+\section{Checks}
+Theorem~\ref{thm:main} and Proposition~\ref{prop:example} are proved in Lean~4 with Mathlib, for vectors of $\mathbb R^5$ given by their coordinates and the standard inner product. The Lean files contain the lift to dimension $14$, the bound for Gram matrices, the two bounds for $E$ and the computation at the vertices. They use only the standard axioms.
+
+The program that accompanies the paper checks with exact rational arithmetic the identity for $f$, the values of $g_k$, the root of $800c^2+1920c-729$, the sums over the three vectors $n_k$ and the example, and evaluates the two bounds for $E$ at random vectors.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Mittelmann and Vallentin(2010)]{MV10} \by{Mittelmann, H.~D. and Vallentin, F.}{2010} High-accuracy semidefinite programming bounds for kissing numbers. \emph{Experimental Mathematics} 19, 175--179.\newline \href{https://doi.org/10.1080/10586458.2010.10129070}{doi:10.1080/10586458.2010.10129070}
+\bibitem[Nishiwaki(2026)]{Nis26} \by{Nishiwaki, T.}{2026} Eighteen antipodal pairs in a 41-point kissing configuration: Lean 4 proof and cover data. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.24638988}{doi:10.5281/zenodo.24638988}
+\end{thebibliography}
+\end{document}
