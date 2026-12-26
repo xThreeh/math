@@ -386,6 +386,8 @@ Build it with Lean 4.37.1 and Mathlib 4.37.1 by `lake build`. The two theorems u
 `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the file, and three altered
 copies are rejected: a wrong center, a wrong shear and a count of eleven.
 
+The [blueprint](LensShearTen/BLUEPRINT.md) connects each step of this proof with the paper.
+
 ## `KimberlingHardCount`
 
 Proof for [How many numbers can be left out of Kimberling's Hard Count](../preprints/how-many-numbers-can-be-left-out/README.md).

@@ -11,11 +11,12 @@ in the folder `lean`:
 
 ```sh
 lake exe cache get
-lake comparator --config comparator/ZetaTails.json
+lake comparator --paranoid --config comparator/ZetaTails.json
 ```
 
 It accepts only with exit code 0 and the message "Your solution is okay!". It warns that the statements use `sorry`,
-because they have no proofs. With `--paranoid` it also checks the proof with two more kernels, written independently.
+because they have no proofs. With `--paranoid` the proof is checked by the kernel of Lean, by its stricter mode and by four
+other kernels that come with Lean: lean4lean, nanoda, con-leche and con-ron. All of them have to accept it.
 
 [Every change](https://github.com/xThreeh/math/actions/workflows/lean.yml) runs this check for the libraries that it
 touches, and all of them are checked once a month.
