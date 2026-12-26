@@ -53,23 +53,28 @@ section
 
 namespace BanLinial
 
-/-- **Second theorem.** Let `d + 1 = t m` with `m` one of 8, 12, 16, 20 and 24. For every `s ≤ d` with
+/-- **Second theorem.** Let `d + 1 = t m` with `m` one of 8, 12, 16, 20, 24, 28 and 32. For every `s ≤ d` with
 `s < t (m / 2 - 1)` or `d - s < t (m / 2 - 1)` there are arbitrarily large connected `d`-regular graphs without
 an `(s/d)`-internal partition. -/
-theorem multiples_of_four (m t s d N : Nat) (hm : m = 8 ∨ m = 12 ∨ m = 16 ∨ m = 20 ∨ m = 24) (ht : 1 ≤ t)
+theorem multiples_of_four (m t s d N : Nat) (hm : m = 8 ∨ m = 12 ∨ m = 16 ∨ m = 20 ∨ m = 24 ∨ m = 28 ∨ m = 32) (ht : 1 ≤ t)
     (hd : d + 1 = t * m) (hsd : s ≤ d) (hs : s < t * (m / 2 - 1) ∨ d - s < t * (m / 2 - 1)) :
     ∃ n, N ≤ n ∧ ∃ G : Graph n, G.Regular d ∧ G.Connected ∧ ¬ ∃ p, G.Internal d s p := by
   sorry
 
-/-- Degree at most 26: only the central thresholds are left out, `d/2` for even `d` and `(d - 1)/2`, `(d + 1)/2`
+/-- Degree at most 34: only the central thresholds are left out, `d/2` for even `d` and `(d - 1)/2`, `(d + 1)/2`
 for odd `d`. -/
-theorem small_degrees (d s N : Nat) (hd : d ≤ 26) (h1 : 1 ≤ s) (h2 : s < d) (h3 : 2 * s ≠ d) (h4 : 2 * s + 1 ≠ d)
+theorem small_degrees (d s N : Nat) (hd : d ≤ 34) (h1 : 1 ≤ s) (h2 : s < d) (h3 : 2 * s ≠ d) (h4 : 2 * s + 1 ≠ d)
     (h5 : 2 * s ≠ d + 1) :
     ∃ n, N ≤ n ∧ ∃ G : Graph n, G.Regular d ∧ G.Connected ∧ ¬ ∃ p, G.Internal d s p := by
   sorry
 
 /-- Every degree `d ≥ 10` and every threshold below `5 (d + 1) / 12`. -/
 theorem five_twelfths (d s N : Nat) (hd : 10 ≤ d) (hsd : s ≤ d) (hs : 12 * s < 5 * (d + 1) ∨ 12 * (d - s) < 5 * (d + 1)) :
+    ∃ n, N ≤ n ∧ ∃ G : Graph n, G.Regular d ∧ G.Connected ∧ ¬ ∃ p, G.Internal d s p := by
+  sorry
+
+/-- Every degree `d ≥ 16` and every threshold below `4 (d + 1) / 9`. -/
+theorem four_ninths (d s N : Nat) (hd : 16 ≤ d) (hsd : s ≤ d) (hs : 9 * s < 4 * (d + 1) ∨ 9 * (d - s) < 4 * (d + 1)) :
     ∃ n, N ≤ n ∧ ∃ G : Graph n, G.Regular d ∧ G.Connected ∧ ¬ ∃ p, G.Internal d s p := by
   sorry
 

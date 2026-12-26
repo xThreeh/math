@@ -7,7 +7,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 **New manuscripts**
 
 - [Proof that two disjoint blocks of four consecutive integers have different least common multiples](preprints/blocks-of-four-consecutive-integers/blocks-of-four-consecutive-integers.pdf)
-- [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 26](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf)
+- [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 34](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf)
 - [Proof that the pebbling number of the Kneser graph K(9,4) is at most 131](preprints/pebbling-number-of-the-kneser-graph/pebbling-number-of-the-kneser-graph.pdf)
 - [Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third](preprints/eighteen-lines-at-angles-of-at-least-60-degrees/eighteen-lines-at-angles-of-at-least-60-degrees.pdf)
 - [An exact formula for the number of forcibly connected graphical partitions](preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions.pdf)
