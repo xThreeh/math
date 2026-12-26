@@ -15,8 +15,8 @@ permissions:
   actions: read
 
 jobs:
-  list:
-    runs-on: ubuntu-latest
+  list:  # it also prepares, once for all the machines, what does not depend on the library
+    runs-on: ubuntu-24.04
     outputs:
       libraries: ${{ steps.find.outputs.libraries }}
     steps:
@@ -32,6 +32,40 @@ jobs:
             base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lean.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
           fi
           echo "libraries=$(python3 lean/comparator/affected.py "$base")" | tee -a "$GITHUB_OUTPUT"
+      - name: Lean, Comparator, its sandbox and the packages, if they were prepared before
+        id: tools
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.elan
+            ${{ runner.temp }}/comparator
+            ${{ runner.temp }}/bin
+            lean/.lake/packages
+          key: all-v4.33.0-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          lookup-only: true
+      - name: Prepare them
+        if: steps.find.outputs.libraries != '[]' && steps.tools.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          curl --retry 8 --retry-all-errors -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          git clone -q --depth 1 --branch v4.33.0 https://github.com/leanprover/comparator "$RUNNER_TEMP/comparator"
+          cp lean/lean-toolchain "$RUNNER_TEMP/comparator/"  # it reads the compiled files, so it needs the same Lean
+          (cd "$RUNNER_TEMP/comparator" && lake build comparator lean4export)
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/zouuup/landrun/cmd/landrun@latest
+          cd lean
+          bash comparator/packages.sh  # without their history
+          lake build @mathlib/cache  # the program that downloads Mathlib
+      - name: Keep them for the next machines, before Mathlib is there
+        if: steps.find.outputs.libraries != '[]' && steps.tools.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.elan
+            ${{ runner.temp }}/comparator
+            ${{ runner.temp }}/bin
+            lean/.lake/packages
+          key: ${{ steps.tools.outputs.cache-primary-key }}
 
   check:
     needs: list
@@ -45,28 +79,17 @@ jobs:
     name: ${{ matrix.library }}
     steps:
       - uses: actions/checkout@v5
-      - name: Lean, Comparator and its sandbox, if they were prepared before
-        id: tools
-        uses: actions/cache@v4
+      - name: Lean, Comparator, its sandbox and the packages
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/.elan
             ${{ runner.temp }}/comparator
             ${{ runner.temp }}/bin
-          key: tools-v4.33.0-${{ hashFiles('lean/lean-toolchain') }}
+            lean/.lake/packages
+          key: all-v4.33.0-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          fail-on-cache-miss: true
       - run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Prepare them
-        if: steps.tools.outputs.cache-hit != 'true'
-        run: |
-          set -o pipefail
-          curl --retry 8 --retry-all-errors -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          git clone -q --depth 1 --branch v4.33.0 https://github.com/leanprover/comparator "$RUNNER_TEMP/comparator"
-          cp lean/lean-toolchain "$RUNNER_TEMP/comparator/"  # it reads the compiled files, so it needs the same Lean
-          (cd "$RUNNER_TEMP/comparator" && lake build comparator lean4export)
-          GOBIN="$RUNNER_TEMP/bin" go install github.com/zouuup/landrun/cmd/landrun@latest
-      - name: Get the packages without their history
-        working-directory: lean
-        run: bash comparator/packages.sh
       - name: Get the part of Mathlib that it imports
         working-directory: lean
         run: lake exe cache get $(python3 comparator/affected.py --mathlib "${{ matrix.library }}")
