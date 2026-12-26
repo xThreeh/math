@@ -228,6 +228,28 @@ once Mathlib is there. `lake build HamiltonSquares.Results` checks the first two
 The proof does not cover the primes solved by Parczyk, Rathke and Szabó, which the paper cites, nor the count of solved
 orders up to 2000.
 
+## `BanLinial`
+
+Proof for [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 26](../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/README.md).
+
+The build prints the axioms of the final theorems, which are at most the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis, and the library does not use
+Mathlib.
+
+`G.Internal d s p` says that the vertices with `p` and those without it are an `s`-partition of the `d`-regular graph `G`:
+both classes are non-empty, each vertex of the first has at least `s` neighbors in it, and each vertex of the second has
+at least `d - s` neighbors in the second. Each theorem gives, for every `N`, a connected `d`-regular graph with at least
+`N` vertices and no such partition.
+
+| Theorem | Degrees and thresholds |
+|---|---|
+| `no_internal_partition` | `d + 1 = t (2k + 1)`, with `s < t k` or `d - s < t k` |
+| `multiples_of_four` | `d + 1 = t m` with `m` one of 8, 12, 16, 20 and 24, and `s` or `d - s` below `t (m/2 - 1)` |
+| `even_degree` | `d = 2k` and `s ≠ k` |
+| `degree_one_mod_four` | `d = 4k + 1`, with `s ≠ 2k` and `s ≠ 2k + 1` |
+| `small_degrees` | `d ≤ 26`, for every `s` that is not one of the integers nearest to `d/2` |
+| `five_twelfths` | `d ≥ 10`, with `s` or `d - s` below `5 (d + 1)/12` |
+
 ## `Kneser94`
 
 Proof for [Proof that the pebbling number of the Kneser graph K(9,4) is at most 131](../preprints/pebbling-number-of-the-kneser-graph/README.md).

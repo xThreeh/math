@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.BanLinial",
+  "solution_module": "BanLinial",
+  "theorem_names": [
+    "BanLinial.no_internal_partition",
+    "BanLinial.even_degree",
+    "BanLinial.degree_one_mod_four",
+    "BanLinial.multiples_of_four",
+    "BanLinial.small_degrees",
+    "BanLinial.five_twelfths"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

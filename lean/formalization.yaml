@@ -56,6 +56,10 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf
     type: article
+  - title: "Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 26"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf
+    type: article
   - title: "Proof that the pebbling number of the Kneser graph K(9,4) is at most 131"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/pebbling-number-of-the-kneser-graph/pebbling-number-of-the-kneser-graph.pdf
@@ -336,6 +340,24 @@ status:
     - comparator_config: comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_253
       file: HamiltonSquares/Order253.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.no_internal_partition
+      file: BanLinial/Main.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.even_degree
+      file: BanLinial/Main.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.degree_one_mod_four
+      file: BanLinial/Main.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.multiples_of_four
+      file: BanLinial/Degrees.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.small_degrees
+      file: BanLinial/Degrees.lean
+    - comparator_config: comparator/BanLinial.json
+      declaration: BanLinial.five_twelfths
+      file: BanLinial/Degrees.lean
     - comparator_config: comparator/Kneser94.json
       declaration: Kneser94.pebbling_le_131
       file: Kneser94/Main.lean
