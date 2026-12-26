@@ -21,7 +21,7 @@ jobs:
     outputs:
       libraries: ${{ steps.find.outputs.libraries }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: find
         run: echo "libraries=$(ls lean/comparator/*.json | xargs -n1 basename -s .json | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
 
@@ -35,7 +35,7 @@ jobs:
         library: ${{ fromJson(needs.list.outputs.libraries) }}
     name: ${{ matrix.library }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Lean
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -43,7 +43,8 @@ jobs:
       - name: Build Comparator and its sandbox
         run: |
           git clone -q --depth 1 --branch v4.33.0 https://github.com/leanprover/comparator "$RUNNER_TEMP/comparator"
-          cd "$RUNNER_TEMP/comparator" && lake build comparator lean4export
+          cp lean/lean-toolchain "$RUNNER_TEMP/comparator/"  # it reads the compiled files, so it needs the same Lean
+          (cd "$RUNNER_TEMP/comparator" && lake build comparator lean4export)
           GOBIN="$RUNNER_TEMP/bin" go install github.com/zouuup/landrun/cmd/landrun@latest
       - name: Get Mathlib
         working-directory: lean
