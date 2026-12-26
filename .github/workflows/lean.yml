@@ -15,10 +15,12 @@ permissions:
   actions: read
 
 jobs:
-  list:  # it also prepares, once for all the machines, what does not depend on the library
+  list:  # it also prepares, once for all the machines, what does not depend on the library, and checks when it is only one
+    timeout-minutes: 350
     runs-on: ubuntu-24.04
     outputs:
       libraries: ${{ steps.find.outputs.libraries }}
+      one: ${{ steps.find.outputs.one }}
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
@@ -31,7 +33,9 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = push ] || [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lean.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
           fi
-          echo "libraries=$(python3 lean/comparator/affected.py "$base")" | tee -a "$GITHUB_OUTPUT"
+          libraries=$(python3 lean/comparator/affected.py "$base")
+          echo "libraries=$libraries" | tee -a "$GITHUB_OUTPUT"
+          echo "one=$(jq -r 'if length == 1 then .[0] else "" end' <<< "$libraries")" | tee -a "$GITHUB_OUTPUT"
       - name: Lean, Comparator, its sandbox and the packages, if they were prepared before
         id: tools
         uses: actions/cache/restore@v4
@@ -42,7 +46,7 @@ jobs:
             ${{ runner.temp }}/bin
             lean/.lake/packages
           key: all-v4.33.0-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
-          lookup-only: true
+          lookup-only: ${{ !steps.find.outputs.one }}
       - name: Prepare them
         if: steps.find.outputs.libraries != '[]' && steps.tools.outputs.cache-hit != 'true'
         run: |
@@ -66,10 +70,13 @@ jobs:
             ${{ runner.temp }}/bin
             lean/.lake/packages
           key: ${{ steps.tools.outputs.cache-primary-key }}
+      - name: Check the only library that changed
+        if: steps.find.outputs.one
+        run: bash lean/comparator/check.sh "${{ steps.find.outputs.one }}"
 
   check:
     needs: list
-    if: needs.list.outputs.libraries != '[]'
+    if: needs.list.outputs.libraries != '[]' && !needs.list.outputs.one
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -89,17 +96,4 @@ jobs:
             lean/.lake/packages
           key: all-v4.33.0-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
           fail-on-cache-miss: true
-      - run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Get the part of Mathlib that it imports
-        working-directory: lean
-        run: lake exe cache get $(python3 comparator/affected.py --mathlib "${{ matrix.library }}")
-      - name: Comparator, which builds the statement and the proof in its sandbox
-        working-directory: lean
-        env:
-          COMPARATOR_LANDRUN: ${{ runner.temp }}/bin/landrun
-          COMPARATOR_LEAN4EXPORT: ${{ runner.temp }}/comparator/.lake/packages/lean4export/.lake/build/bin/lean4export
-        run: |
-          start=$(date +%s)
-          lake env "$RUNNER_TEMP/comparator/.lake/build/bin/comparator" "comparator/${{ matrix.library }}.json" | tee out.txt
-          grep -q "Your solution is okay!" out.txt
-          echo "COMPARATOR_SECONDS=$(( $(date +%s) - start ))"
+      - run: bash lean/comparator/check.sh "${{ matrix.library }}"
