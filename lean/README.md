@@ -405,6 +405,24 @@ The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 `run_from_one_exists`, `run_exists` and `wave_run_exists` show that the runs exist, so the statements are not empty.
 The figures for 3000 steps are a computation, outside the proof.
 
+## `EntanglementAssistedCodes`
+
+Proof for [49 entanglement-assisted qubit codes that raise the known minimum distance](../preprints/49-entanglement-assisted-qubit-codes/README.md).
+
+The file of [[30,8,14;18]] takes most of the time, more than half an hour. The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| Statement | In each file |
+|---|---|
+| The 2r operators commute on the n + c qubits | `commute` |
+| They are independent | `independent` |
+| The group needs c pairs | `ebits` |
+| Every error on fewer than d qubits is detected | `distance` |
+| Some error on d qubits is not detected | `distance_attained` |
+
+`Basic.lean` has the operators, as pairs of bit masks, and the search that all the files use. The passage from these
+operators to a quantum code is the theorem of Brun, Devetak and Hsieh (Science 314, 2006) and is not proved here. The
+comparison with the known codes is not part of the proof.
+
 ## `IgnatowskyN1`
 
 Proof for [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](../preprints/dimension-n-1-with-a-proof-in-lean/README.md).

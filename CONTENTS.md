@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**26 manuscripts in 9 subjects.**
+**27 manuscripts in 10 subjects.**
 
 ## Number theory
 
@@ -154,9 +154,17 @@ After $t$ steps at most $t$ positive integers below the largest count are unwrit
 
 *Partial answer to an open question.* Whole theorem in Lean 4. [Details and verification](preprints/how-many-numbers-can-be-left-out/README.md)
 
+## Quantum codes
+
+### 024. [49 entanglement-assisted qubit codes that raise the known minimum distance](preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf)
+
+There are $49$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum distance than the known ones.
+
+*New codes.* Whole theorem in Lean 4. [Details and verification](preprints/49-entanglement-assisted-qubit-codes/README.md)
+
 ## Mathematical physics
 
-### 024. [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
+### 025. [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
 
 The principle of relativity leads to the Lorentz transformations in a space of any dimension, from seven hypotheses.
 
@@ -164,13 +172,13 @@ The principle of relativity leads to the Lorentz transformations in a space of a
 
 ## Probability
 
-### 025. [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
+### 026. [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
 
 Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet.
 
 *Proof of a conjecture.* Whole theorem in Lean 4. [Details and verification](preprints/constant-words-give-the-most-unfair-bets/README.md)
 
-### 026. [A stronger pendant edge slows the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf)
+### 027. [A stronger pendant edge slows the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf)
 
 The spectral gap does not increase with the coupling of a pendant edge whose leaf has no field. This answers a question of Peres for those edges.
 

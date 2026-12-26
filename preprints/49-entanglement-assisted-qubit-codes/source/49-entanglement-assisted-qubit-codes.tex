@@ -1,0 +1,214 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={49 entanglement-assisted qubit codes that raise the known minimum distance},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{49 entanglement-assisted qubit codes that raise\\ the known minimum distance}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+An entanglement-assisted quantum code uses pairs of entangled qubits that the sender and the receiver share before the transmission. I give 49 such codes, of lengths from 9 to 30 qubits, whose minimum distance is larger than that of the known codes with the same length, dimension and number of pairs. The comparison uses the table of codetables.de and the recent papers. The distance of each code is exact and is verified in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The codes}
+An $[[n,k,d;c]]$ code sends $k$ qubits in $n$ qubits with the help of $c$ entangled pairs, and detects every error on fewer than $d$ of the $n$ qubits. Brun, Devetak and Hsieh~\citeyearpar{BDH06} showed that any set of Pauli operators gives a code of this kind, also when some of them do not commute. The bounds for these codes are in the table of Grassl~\citeyearpar{Gra25}, which starts from the work of Luo and others~\citeyearpar{LEGL23}.
+
+We use codes that are linear over the field $\mathbb F_4=\{0,1,\omega,\omega^2\}$. Let $H$ be an $r\times n$ matrix over $\mathbb F_4$ of rank $r$, and let $H^\dagger$ be its conjugate transpose, with $\overline x=x^2$. The rows of $H$ and of $\omega H$ give $2r$ Pauli operators on $n$ qubits. They define a code with parameters $[[n,k,d;c]]$, where
+\begin{equation}\label{eq:param}
+c=\operatorname{rank}(HH^\dagger),\qquad k=n-2r+c
+\end{equation}
+\citep{BDH06,WB08}. The distance $d$ is the least weight of a nonzero vector $x\in\mathbb F_4^n$ with $Hx^\dagger=0$, provided that some vector of this weight is not in the row space of $H$.
+
+\begin{theorem}\label{thm:main}
+For each row of Tables~\ref{tab:codes} and~\ref{tab:long} there is an entanglement-assisted qubit code $[[n,k,d;c]]$, and its minimum distance is exactly $d$.
+\end{theorem}
+\begin{proof}
+The file \texttt{codes.txt} that accompanies the paper has a matrix $H$ for each row. By~\eqref{eq:param} it is enough to compute the rank of $HH^\dagger$ and the least weight of the nonzero solutions of $Hx^\dagger=0$, and to find a solution of this weight outside the row space of $H$. Both are finite computations, which are also verified in Lean~4.
+\end{proof}
+
+The smallest matrix, for $[[9,3,4;2]]$, is
+\[
+H=\begin{pmatrix}
+1&0&0&0&\omega^2&0&\omega&\omega^2&1\\
+0&1&0&0&1&1&1&0&1\\
+0&0&1&0&0&\omega&\omega&\omega&\omega\\
+0&0&0&1&\omega&1&0&\omega&\omega^2
+\end{pmatrix}.
+\]
+
+\section{Comparison with the known codes}
+The last column of the tables, $d_0$, is the best distance known before for the same $n$, $k$ and $c$. It takes into account the table of Grassl in its version of July 10, 2025, which is the current one, and the codes in more than 150 papers, up to December 2026. Among them, those of Li and others~\citeyearpar{LELLS26} and of Zhang, Li and Xing~\citeyearpar{ZLX26} improve many entries. It also takes into account the codes that follow from all these by the usual rules, such as lowering $k$, raising $c$, puncturing and shortening. Papers that are not freely available may contain some of the 49 codes.
+
+
+\begin{table}[H]\centering\small
+\caption{The codes $[[n,k,d;c]]$ with $n\le21$. The best distance known before is $d_0$.}
+\label{tab:codes}
+\begin{tabular}{r@{\gap}r@{\gap}r@{\gap}r@{\gap}r}
+\head{n} & \head{k} & \head{d} & \head{c} & \head{d_0}\\
+9 & 3 & 4 & 2 & 3\\
+10 & 3 & 5 & 3 & 4\\
+12 & 5 & 4 & 1 & 3\\
+13 & 3 & 7 & 6 & 6\\
+13 & 4 & 7 & 7 & 6\\
+13 & 7 & 4 & 2 & 3\\
+14 & 3 & 6 & 3 & 5\\
+14 & 5 & 7 & 7 & 6\\
+16 & 3 & 6 & 1 & 5\\
+16 & 5 & 8 & 9 & 7\\
+16 & 6 & 6 & 4 & 5\\
+16 & 7 & 6 & 5 & 5\\
+16 & 9 & 5 & 5 & 4\\
+18 & 6 & 7 & 6 & 6\\
+18 & 7 & 7 & 7 & 6\\
+18 & 8 & 7 & 8 & 6\\
+18 & 9 & 5 & 3 & 4\\
+19 & 7 & 6 & 4 & 5\\
+20 & 4 & 9 & 8 & 8\\
+20 & 5 & 9 & 9 & 8\\
+20 & 5 & 10 & 11 & 9\\
+20 & 5 & 11 & 13 & 10\\
+20 & 6 & 7 & 6 & 6\\
+20 & 6 & 9 & 10 & 8\\
+20 & 6 & 10 & 12 & 9\\
+20 & 8 & 8 & 8 & 7\\
+20 & 10 & 7 & 8 & 6\\
+21 & 3 & 7 & 2 & 6\\
+21 & 6 & 7 & 5 & 6\\
+21 & 6 & 11 & 13 & 10\\
+21 & 7 & 8 & 8 & 7\\
+\end{tabular}
+\end{table}
+
+\section{Search and verification}
+The codes were found by a computer search over quasi-cyclic codes and by simulated annealing. The search is random and does not show that larger distances are impossible.
+
+The distances were computed by two programs. The one that accompanies the paper goes over all the vectors $x$ with $Hx^\dagger=0$. In Lean~4 there is a proof for each code that its $2r$ operators, extended to the $n+c$ qubits, commute and are independent, that $c$ pairs are needed, that every error on fewer than $d$ qubits that is not the identity is detected, and that some error on $d$ qubits is not. So all the codes are nondegenerate, since no error on fewer than $d$ qubits, other than the identity, commutes with the $2r$ operators. The passage from the operators to the code is the theorem of Brun, Devetak and Hsieh, which is not part of the Lean proof. The comparison with the known codes is not part of it either.
+
+\begin{table}[H]\centering\small
+\caption{The codes $[[n,k,d;c]]$ with $n>21$.}
+\label{tab:long}
+\begin{tabular}{r@{\gap}r@{\gap}r@{\gap}r@{\gap}r}
+\head{n} & \head{k} & \head{d} & \head{c} & \head{d_0}\\
+22 & 6 & 10 & 12 & 9\\
+22 & 10 & 8 & 10 & 7\\
+24 & 6 & 12 & 14 & 11\\
+24 & 7 & 12 & 15 & 11\\
+24 & 8 & 11 & 14 & 10\\
+25 & 6 & 9 & 9 & 8\\
+25 & 6 & 10 & 11 & 9\\
+25 & 7 & 9 & 10 & 8\\
+25 & 7 & 10 & 12 & 9\\
+25 & 8 & 9 & 11 & 8\\
+27 & 6 & 13 & 15 & 12\\
+27 & 7 & 12 & 14 & 11\\
+27 & 7 & 13 & 16 & 12\\
+27 & 8 & 11 & 13 & 10\\
+27 & 8 & 12 & 15 & 11\\
+27 & 8 & 13 & 17 & 12\\
+27 & 9 & 12 & 16 & 11\\
+30 & 8 & 14 & 18 & 13\\
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Brun et~al.(2006)]{BDH06} \by{Brun, T., Devetak, I. and Hsieh, M.-H.}{2006} Correcting quantum errors with entanglement. \emph{Science} 314, 436--439.\newline \url{https://doi.org/10.1126/science.1131563}
+\bibitem[Grassl(2025)]{Gra25} \by{Grassl, M.}{2025} Bounds on the minimum distance of entanglement-assisted quantum codes.\newline \url{https://codetables.de/EAQECC/}
+\bibitem[Li et~al.(2026)]{LELLS26} \by{Li, Y., Ezerman, M. F., Li, S., Ling, S. and Sun, Z.}{2026} Generalized extended codes with applications in entanglement-assisted qubit and qutrit codes.\newline \url{https://arxiv.org/abs/2607.02170}
+\bibitem[Luo et~al.(2023)]{LEGL23} \by{Luo, G., Ezerman, M. F., Grassl, M. and Ling, S.}{2023} Constructing quantum error-correcting codes that require a variable amount of entanglement. \emph{Quantum Information Processing} 23, 4.\newline \url{https://doi.org/10.1007/s11128-023-04211-x}
+\bibitem[Wilde and Brun(2008)]{WB08} \by{Wilde, M. M. and Brun, T. A.}{2008} Optimal entanglement formulas for entanglement-assisted quantum coding. \emph{Physical Review A} 77, 064302.\newline \url{https://doi.org/10.1103/PhysRevA.77.064302}
+\bibitem[Zhang et~al.(2026)]{ZLX26} \by{Zhang, Z.-H., Li, Z. and Xing, L.-J.}{2026} New entanglement-assistant and asymmetric quantum codes from quasi-cyclic codes of index two. \emph{Chinese Physics B}, in press.\newline \url{https://doi.org/10.1088/1674-1056/aeab5b}
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 name = "math"
 version = "0.1.0"
-defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "KimberlingHardCount", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "ConvexPentagons"]
+defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "KimberlingHardCount", "EntanglementAssistedCodes", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "ConvexPentagons"]
 
 [leanOptions]
 autoImplicit = false
@@ -98,6 +98,10 @@ globs = ["LensShearTen.+"]
 [[lean_lib]]
 name = "KimberlingHardCount"
 globs = ["KimberlingHardCount.+"]
+
+[[lean_lib]]
+name = "EntanglementAssistedCodes"
+globs = ["EntanglementAssistedCodes.+"]
 
 [[lean_lib]]
 name = "IgnatowskyN1"

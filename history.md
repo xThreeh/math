@@ -10,6 +10,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 - [The proportion of forcibly connected graphical partitions is of order 1/√*n*](preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/proportion-of-forcibly-connected-graphical-partitions-is-of-order.pdf)
 - [The proportion of forcibly biconnected graphical partitions is not monotone](preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone.pdf)
 - [How many numbers can be left out of Kimberling's Hard Count](preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf)
+- [49 entanglement-assisted qubit codes that raise the known minimum distance](preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf)
 - [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
 - [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
 

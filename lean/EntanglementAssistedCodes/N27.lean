@@ -1,0 +1,7 @@
+import EntanglementAssistedCodes.C27_6_13_15
+import EntanglementAssistedCodes.C27_7_12_14
+import EntanglementAssistedCodes.C27_7_13_16
+import EntanglementAssistedCodes.C27_8_11_13
+import EntanglementAssistedCodes.C27_8_12_15
+import EntanglementAssistedCodes.C27_8_13_17
+import EntanglementAssistedCodes.C27_9_12_16

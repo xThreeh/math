@@ -38,6 +38,10 @@ copy with an altered statement was rejected.
 The same day all 27 libraries were accepted with `--paranoid`, in the sandbox and
 [on GitHub](https://github.com/xThreeh/math/actions/runs/51948401623).
 
+`EntanglementAssistedCodes` has one statement file for each length, from `EntanglementAssistedCodesN09` to
+`EntanglementAssistedCodesN30`, because the 49 codes together take hours. Each code was accepted on its own, and for each
+one a copy with an altered statement was rejected.
+
 These results of the papers are outside the Lean proofs, besides the computed values and the theorems quoted from
 others:
 
@@ -53,6 +57,7 @@ others:
 | `ForciblyConnectedOrder` | The ten common values of Theorem 4 |
 | `ForciblyBiconnected` | The counts for `n` other than 8 and 9 |
 | `KimberlingHardCount` | The figures for 3000 steps |
+| `EntanglementAssistedCodes` | The theorem of Brun, Devetak and Hsieh and the comparison with the known codes |
 | `ZeilbergerUnfairBet` | The asymptotic formula of Janson, Nica and Segert |
 | `ZetaTails` | The recurrence for ζ(5) |
 | `RightTriangles` | The lemma on the extent as a separate statement, and the expressions of `b_k` and `c_k` |

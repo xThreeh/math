@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.EntanglementAssistedCodesN10",
+  "solution_module": "EntanglementAssistedCodes.N10",
+  "theorem_names": [
+    "EaCodes.C10_3_5_3.commute",
+    "EaCodes.C10_3_5_3.independent",
+    "EaCodes.C10_3_5_3.ebits",
+    "EaCodes.C10_3_5_3.distance",
+    "EaCodes.C10_3_5_3.distance_attained"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

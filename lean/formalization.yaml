@@ -96,6 +96,10 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf
     type: article
+  - title: "49 entanglement-assisted qubit codes that raise the known minimum distance"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf
+    type: article
   - title: "Ignatowsky's theorem in dimension n+1 with a proof in Lean"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf
@@ -449,6 +453,741 @@ status:
     - comparator_config: comparator/KimberlingHardCount.json
       declaration: HardCount.wave_run_exists
       file: KimberlingHardCount/EvenStart.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      declaration: EaCodes.C9_3_4_2.commute
+      file: EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      declaration: EaCodes.C9_3_4_2.independent
+      file: EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      declaration: EaCodes.C9_3_4_2.ebits
+      file: EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      declaration: EaCodes.C9_3_4_2.distance
+      file: EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      declaration: EaCodes.C9_3_4_2.distance_attained
+      file: EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      declaration: EaCodes.C10_3_5_3.commute
+      file: EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      declaration: EaCodes.C10_3_5_3.independent
+      file: EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      declaration: EaCodes.C10_3_5_3.ebits
+      file: EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      declaration: EaCodes.C10_3_5_3.distance
+      file: EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      declaration: EaCodes.C10_3_5_3.distance_attained
+      file: EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      declaration: EaCodes.C12_5_4_1.commute
+      file: EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      declaration: EaCodes.C12_5_4_1.independent
+      file: EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      declaration: EaCodes.C12_5_4_1.ebits
+      file: EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      declaration: EaCodes.C12_5_4_1.distance
+      file: EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      declaration: EaCodes.C12_5_4_1.distance_attained
+      file: EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_3_7_6.commute
+      file: EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_3_7_6.independent
+      file: EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_3_7_6.ebits
+      file: EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_3_7_6.distance
+      file: EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_3_7_6.distance_attained
+      file: EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_4_7_7.commute
+      file: EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_4_7_7.independent
+      file: EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_4_7_7.ebits
+      file: EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_4_7_7.distance
+      file: EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_4_7_7.distance_attained
+      file: EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_7_4_2.commute
+      file: EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_7_4_2.independent
+      file: EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_7_4_2.ebits
+      file: EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_7_4_2.distance
+      file: EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      declaration: EaCodes.C13_7_4_2.distance_attained
+      file: EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_3_6_3.commute
+      file: EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_3_6_3.independent
+      file: EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_3_6_3.ebits
+      file: EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_3_6_3.distance
+      file: EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_3_6_3.distance_attained
+      file: EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_5_7_7.commute
+      file: EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_5_7_7.independent
+      file: EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_5_7_7.ebits
+      file: EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_5_7_7.distance
+      file: EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      declaration: EaCodes.C14_5_7_7.distance_attained
+      file: EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_3_6_1.commute
+      file: EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_3_6_1.independent
+      file: EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_3_6_1.ebits
+      file: EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_3_6_1.distance
+      file: EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_3_6_1.distance_attained
+      file: EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_5_8_9.commute
+      file: EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_5_8_9.independent
+      file: EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_5_8_9.ebits
+      file: EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_5_8_9.distance
+      file: EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_5_8_9.distance_attained
+      file: EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_6_6_4.commute
+      file: EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_6_6_4.independent
+      file: EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_6_6_4.ebits
+      file: EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_6_6_4.distance
+      file: EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_6_6_4.distance_attained
+      file: EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_7_6_5.commute
+      file: EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_7_6_5.independent
+      file: EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_7_6_5.ebits
+      file: EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_7_6_5.distance
+      file: EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_7_6_5.distance_attained
+      file: EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_9_5_5.commute
+      file: EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_9_5_5.independent
+      file: EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_9_5_5.ebits
+      file: EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_9_5_5.distance
+      file: EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      declaration: EaCodes.C16_9_5_5.distance_attained
+      file: EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_6_7_6.commute
+      file: EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_6_7_6.independent
+      file: EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_6_7_6.ebits
+      file: EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_6_7_6.distance
+      file: EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_6_7_6.distance_attained
+      file: EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_7_7_7.commute
+      file: EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_7_7_7.independent
+      file: EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_7_7_7.ebits
+      file: EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_7_7_7.distance
+      file: EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_7_7_7.distance_attained
+      file: EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_8_7_8.commute
+      file: EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_8_7_8.independent
+      file: EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_8_7_8.ebits
+      file: EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_8_7_8.distance
+      file: EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_8_7_8.distance_attained
+      file: EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_9_5_3.commute
+      file: EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_9_5_3.independent
+      file: EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_9_5_3.ebits
+      file: EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_9_5_3.distance
+      file: EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      declaration: EaCodes.C18_9_5_3.distance_attained
+      file: EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      declaration: EaCodes.C19_7_6_4.commute
+      file: EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      declaration: EaCodes.C19_7_6_4.independent
+      file: EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      declaration: EaCodes.C19_7_6_4.ebits
+      file: EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      declaration: EaCodes.C19_7_6_4.distance
+      file: EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      declaration: EaCodes.C19_7_6_4.distance_attained
+      file: EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_4_9_8.commute
+      file: EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_4_9_8.independent
+      file: EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_4_9_8.ebits
+      file: EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_4_9_8.distance
+      file: EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_4_9_8.distance_attained
+      file: EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_9_9.commute
+      file: EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_9_9.independent
+      file: EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_9_9.ebits
+      file: EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_9_9.distance
+      file: EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_9_9.distance_attained
+      file: EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_10_11.commute
+      file: EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_10_11.independent
+      file: EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_10_11.ebits
+      file: EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_10_11.distance
+      file: EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_10_11.distance_attained
+      file: EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_11_13.commute
+      file: EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_11_13.independent
+      file: EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_11_13.ebits
+      file: EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_11_13.distance
+      file: EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_5_11_13.distance_attained
+      file: EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_7_6.commute
+      file: EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_7_6.independent
+      file: EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_7_6.ebits
+      file: EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_7_6.distance
+      file: EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_7_6.distance_attained
+      file: EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_9_10.commute
+      file: EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_9_10.independent
+      file: EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_9_10.ebits
+      file: EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_9_10.distance
+      file: EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_9_10.distance_attained
+      file: EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_10_12.commute
+      file: EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_10_12.independent
+      file: EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_10_12.ebits
+      file: EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_10_12.distance
+      file: EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_6_10_12.distance_attained
+      file: EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_8_8_8.commute
+      file: EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_8_8_8.independent
+      file: EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_8_8_8.ebits
+      file: EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_8_8_8.distance
+      file: EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_8_8_8.distance_attained
+      file: EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_10_7_8.commute
+      file: EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_10_7_8.independent
+      file: EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_10_7_8.ebits
+      file: EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_10_7_8.distance
+      file: EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      declaration: EaCodes.C20_10_7_8.distance_attained
+      file: EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_3_7_2.commute
+      file: EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_3_7_2.independent
+      file: EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_3_7_2.ebits
+      file: EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_3_7_2.distance
+      file: EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_3_7_2.distance_attained
+      file: EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_7_5.commute
+      file: EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_7_5.independent
+      file: EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_7_5.ebits
+      file: EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_7_5.distance
+      file: EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_7_5.distance_attained
+      file: EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_11_13.commute
+      file: EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_11_13.independent
+      file: EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_11_13.ebits
+      file: EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_11_13.distance
+      file: EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_6_11_13.distance_attained
+      file: EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_7_8_8.commute
+      file: EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_7_8_8.independent
+      file: EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_7_8_8.ebits
+      file: EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_7_8_8.distance
+      file: EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      declaration: EaCodes.C21_7_8_8.distance_attained
+      file: EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_6_10_12.commute
+      file: EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_6_10_12.independent
+      file: EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_6_10_12.ebits
+      file: EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_6_10_12.distance
+      file: EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_6_10_12.distance_attained
+      file: EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_10_8_10.commute
+      file: EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_10_8_10.independent
+      file: EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_10_8_10.ebits
+      file: EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_10_8_10.distance
+      file: EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      declaration: EaCodes.C22_10_8_10.distance_attained
+      file: EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_6_12_14.commute
+      file: EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_6_12_14.independent
+      file: EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_6_12_14.ebits
+      file: EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_6_12_14.distance
+      file: EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_6_12_14.distance_attained
+      file: EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_7_12_15.commute
+      file: EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_7_12_15.independent
+      file: EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_7_12_15.ebits
+      file: EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_7_12_15.distance
+      file: EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_7_12_15.distance_attained
+      file: EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_8_11_14.commute
+      file: EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_8_11_14.independent
+      file: EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_8_11_14.ebits
+      file: EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_8_11_14.distance
+      file: EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      declaration: EaCodes.C24_8_11_14.distance_attained
+      file: EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_9_9.commute
+      file: EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_9_9.independent
+      file: EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_9_9.ebits
+      file: EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_9_9.distance
+      file: EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_9_9.distance_attained
+      file: EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_10_11.commute
+      file: EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_10_11.independent
+      file: EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_10_11.ebits
+      file: EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_10_11.distance
+      file: EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_6_10_11.distance_attained
+      file: EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_9_10.commute
+      file: EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_9_10.independent
+      file: EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_9_10.ebits
+      file: EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_9_10.distance
+      file: EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_9_10.distance_attained
+      file: EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_10_12.commute
+      file: EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_10_12.independent
+      file: EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_10_12.ebits
+      file: EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_10_12.distance
+      file: EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_7_10_12.distance_attained
+      file: EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_8_9_11.commute
+      file: EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_8_9_11.independent
+      file: EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_8_9_11.ebits
+      file: EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_8_9_11.distance
+      file: EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      declaration: EaCodes.C25_8_9_11.distance_attained
+      file: EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_6_13_15.commute
+      file: EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_6_13_15.independent
+      file: EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_6_13_15.ebits
+      file: EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_6_13_15.distance
+      file: EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_6_13_15.distance_attained
+      file: EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_12_14.commute
+      file: EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_12_14.independent
+      file: EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_12_14.ebits
+      file: EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_12_14.distance
+      file: EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_12_14.distance_attained
+      file: EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_13_16.commute
+      file: EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_13_16.independent
+      file: EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_13_16.ebits
+      file: EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_13_16.distance
+      file: EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_7_13_16.distance_attained
+      file: EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_11_13.commute
+      file: EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_11_13.independent
+      file: EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_11_13.ebits
+      file: EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_11_13.distance
+      file: EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_11_13.distance_attained
+      file: EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_12_15.commute
+      file: EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_12_15.independent
+      file: EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_12_15.ebits
+      file: EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_12_15.distance
+      file: EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_12_15.distance_attained
+      file: EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_13_17.commute
+      file: EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_13_17.independent
+      file: EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_13_17.ebits
+      file: EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_13_17.distance
+      file: EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_8_13_17.distance_attained
+      file: EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_9_12_16.commute
+      file: EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_9_12_16.independent
+      file: EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_9_12_16.ebits
+      file: EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_9_12_16.distance
+      file: EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      declaration: EaCodes.C27_9_12_16.distance_attained
+      file: EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      declaration: EaCodes.C30_8_14_18.commute
+      file: EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      declaration: EaCodes.C30_8_14_18.independent
+      file: EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      declaration: EaCodes.C30_8_14_18.ebits
+      file: EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      declaration: EaCodes.C30_8_14_18.distance
+      file: EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      declaration: EaCodes.C30_8_14_18.distance_attained
+      file: EntanglementAssistedCodes/C30_8_14_18.lean
     - comparator_config: comparator/IgnatowskyN1.json
       declaration: IgnatowskyN1.ignatowsky
       file: IgnatowskyN1/Basic.lean

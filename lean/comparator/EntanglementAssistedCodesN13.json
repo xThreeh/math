@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge.EntanglementAssistedCodesN13",
+  "solution_module": "EntanglementAssistedCodes.N13",
+  "theorem_names": [
+    "EaCodes.C13_3_7_6.commute",
+    "EaCodes.C13_3_7_6.independent",
+    "EaCodes.C13_3_7_6.ebits",
+    "EaCodes.C13_3_7_6.distance",
+    "EaCodes.C13_3_7_6.distance_attained",
+    "EaCodes.C13_4_7_7.commute",
+    "EaCodes.C13_4_7_7.independent",
+    "EaCodes.C13_4_7_7.ebits",
+    "EaCodes.C13_4_7_7.distance",
+    "EaCodes.C13_4_7_7.distance_attained",
+    "EaCodes.C13_7_4_2.commute",
+    "EaCodes.C13_7_4_2.independent",
+    "EaCodes.C13_7_4_2.ebits",
+    "EaCodes.C13_7_4_2.distance",
+    "EaCodes.C13_7_4_2.distance_attained"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
