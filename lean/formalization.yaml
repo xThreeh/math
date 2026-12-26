@@ -84,6 +84,10 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf
     type: article
+  - title: "Seventeen points in general position determine at least 182 convex pentagons"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf
+    type: article
 
 status:
   scope: "The front page says which papers are proved whole."
@@ -343,3 +347,18 @@ status:
     - comparator_config: comparator/IsingLeafMonotonicity.json
       declaration: IsingLeafMonotonicity.spectralGap_star_antitone
       file: IsingLeafMonotonicity/Gap.lean
+    - comparator_config: comparator/ConvexPentagons.json
+      declaration: ConvexPentagons.seventeen
+      file: ConvexPentagons/Final.lean
+    - comparator_config: comparator/ConvexPentagons.json
+      declaration: ConvexPentagons.eighteen
+      file: ConvexPentagons/Final.lean
+    - comparator_config: comparator/ConvexPentagons.json
+      declaration: ConvexPentagons.value_seventeen
+      file: ConvexPentagons/Values.lean
+    - comparator_config: comparator/ConvexPentagons.json
+      declaration: ConvexPentagons.value_eighteen
+      file: ConvexPentagons/Values.lean
+    - comparator_config: comparator/ConvexPentagons.json
+      declaration: ConvexPentagons.nineteen
+      file: ConvexPentagons/Values.lean

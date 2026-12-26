@@ -24,7 +24,14 @@ g++ -O3 -march=native -fopenmp -o extiende tools/pentagonos/extiende.cpp
 ./extiende depth 17 181 11 level11.bin run.txt 8 100
 ```
 
-The two runs of the search are `data/run-1.txt` and `data/run-2.txt`, and the tests of Section 4 are in `data/controls.txt`. The proof is a computer search and has not been checked with a proof assistant.
+The two runs of the search are `data/run-1.txt` and `data/run-2.txt`, and the tests of Section 4 are in `data/controls.txt`. The proof in the paper is this computer search.
+
+After the publication, the reduction to the search was proved in Lean 4, in [`ConvexPentagons`](../../lean/ConvexPentagons/), with the search written again as a Lean program. Lean proves that if every part of that program returns `true`, the minimum is 182 for 17 points and 252 for 18 points. The program is still running: on December 26, 2026, 9285 of its 40876 parts had returned `true` and none had returned `false`. The [Lean page](../../lean/README.md) explains how to run any part. To check the proof, from [`lean/`](../../lean/):
+
+```sh
+lake exe cache get
+lake build ConvexPentagons
+```
 
 The source of the paper is [`points-in-general-position-determine-at-least-182-convex-pentagons.tex`](source/points-in-general-position-determine-at-least-182-convex-pentagons.tex).
 

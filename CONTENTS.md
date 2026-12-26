@@ -32,7 +32,7 @@
 
 ## Discrete geometry
 
-**012. [Seventeen points in general position determine at least 182 convex pentagons](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf).** The minimum is $182$ for $17$ points and $252$ for $18$ points, as Subercaseaux, Mackey, Heule and Martins conjectured in 2024. They proved it for $n\le 16$. *Proof by computer search of two cases of a conjecture.* Computation. ([details and verification](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md))
+**012. [Seventeen points in general position determine at least 182 convex pentagons](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf).** The minimum is $182$ for $17$ points and $252$ for $18$ points, as Subercaseaux, Mackey, Heule and Martins conjectured in 2024. They proved it for $n\le 16$. *Proof by computer search of two cases of a conjecture.* Computation, with the reduction to the search in Lean 4. ([details and verification](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md))
 
 ## Degree sequences
 

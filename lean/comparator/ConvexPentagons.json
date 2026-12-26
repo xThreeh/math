@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.ConvexPentagons",
+  "solution_module": "ConvexPentagons.Values",
+  "theorem_names": [
+    "ConvexPentagons.seventeen",
+    "ConvexPentagons.eighteen",
+    "ConvexPentagons.value_seventeen",
+    "ConvexPentagons.value_eighteen",
+    "ConvexPentagons.nineteen"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -28,6 +28,8 @@ statements: only the proofs of `ForciblyConnected` had to be adapted to 4.37.1, 
 The 16 libraries were accepted. For each one, a copy with an altered statement was rejected. These runs were made on
 Windows without the isolation of the sandbox.
 
+On December 26, 2026, `ConvexPentagons` was accepted with Lean 4.37.1, and a copy with 183 in place of 182 was rejected.
+
 These results of the papers are outside the Lean proofs, besides the computed values and the theorems quoted from
 others:
 
@@ -38,6 +40,7 @@ others:
 | `SquareWithoutZeros` | The main theorem, the computed value a(7), and the three conditions on the rows, used by two of the programs |
 | `HamiltonianLoops` | The formula for `h(n)` as a sum over the graphs on `n - 1` vertices |
 | `OneTriangle` | The formula over the graphs without triangles on `n - 3` vertices |
+| `ConvexPentagons` | The result of the search, which is a hypothesis of the five theorems |
 | `ZetaTails` | The recurrence for ζ(5) |
 | `RightTriangles` | The lemma on the extent as a separate statement, and the expressions of `b_k` and `c_k` |
 | `GraphicalPartitionsFormula` | The bound for the proportion of exceptions |

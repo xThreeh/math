@@ -2,6 +2,12 @@
 
 Corrected manuscripts keep their earlier versions, linked from this page. A withdrawn manuscript keeps its directory, with a README that explains the gap.
 
+## December 26, 2026
+
+**Lean**
+
+- [`ConvexPentagons`](lean/ConvexPentagons/) proves that the values 182 and 252 for 17 and 18 points follow from a search written in Lean. The search is still running.
+
 ## December 25, 2026
 
 **New manuscripts**

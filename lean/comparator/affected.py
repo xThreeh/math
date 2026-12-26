@@ -40,8 +40,8 @@ def mathlib(library):
 
 
 def settings(text):
-    """What lakefile.toml says for every library: all but the list of libraries."""
-    return re.sub(r"^defaultTargets.*\n|^\[\[lean_lib\]\]\n(?:(?!\[).*\n?)*", "", text, flags=re.M).split()
+    """What lakefile.toml says for every library: all but the list of libraries and programs."""
+    return re.sub(r"^defaultTargets.*\n|^\[\[lean_(?:lib|exe)\]\]\n(?:(?!\[).*\n?)*", "", text, flags=re.M).split()
 
 
 def affected(changed):

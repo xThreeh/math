@@ -337,6 +337,44 @@ Build it with Lean 4.37.1 and Mathlib 4.37.1 by `lake build`. The two theorems u
 `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the file, and three altered
 copies are rejected: a wrong center, a wrong shear and a count of eleven.
 
+## `ConvexPentagons`
+
+Proof for [Seventeen points in general position determine at least 182 convex pentagons](../preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md).
+
+The paper proves its theorem with a computer search. Here the search is a program written in Lean, and Lean proves what
+follows if the program finds nothing. The theorems have one hypothesis: every part of the search, `part 181 17 k m i`
+for `i < m`, returns `true`. They use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| If every part returns `true` | In Lean |
+|---|---|
+| 17 points in general position have at least 182 convex pentagons | `seventeen` |
+| 18 points in general position have at least 252 convex pentagons | `eighteen` |
+| The minimum with 17 points is 182 | `value_seventeen` |
+| The minimum with 18 points is 252 | `value_eighteen` |
+| 19 points in general position have at least 342 convex pentagons | `nineteen` |
+
+- `Program.lean`: the search. It has no proofs, and it is the program that runs.
+- `Geometry.lean`: points in the plane, their orientations, and convex pentagons in terms of them.
+- `Final.lean`: the search misses no set of points.
+- `Values.lean`: the sets that attain 182 and 252, and the bounds for 18 and 19 points.
+- `Main.lean`: runs the parts of the search.
+
+The search is too long for the kernel of Lean, so its result is not part of this proof. It is being run as a compiled
+program in 40876 parts. On December 26, 2026, 9285 parts had returned `true` and none had returned `false`. The parts
+that are missing are not proved in any way by this library. Once all of them are finished, the result will rest on
+these theorems and also on the compiler of Lean and the computers that ran the program.
+
+To run parts `0` to `9` with 4 threads:
+
+```sh
+lake exe pentagons 181 17 8 40876 0 10 4
+```
+
+The program first builds the configurations with 11 points, which takes some minutes, and then prints one line for each
+part. A small case that ends at once is `lake exe pentagons 0 9 3 4 0 4 2`: no set of 9 points has 0 convex
+pentagons, and the four parts return `true`. With `1` in place of `0` they return `false`, because there are 9 points with
+only one.
+
 ## `IsingLeafMonotonicity`
 
 Proof for [A stronger pendant edge slows the Glauber dynamics of the Ising model](../preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md).
