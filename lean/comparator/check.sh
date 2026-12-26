@@ -18,5 +18,17 @@ if [ "$2" = altered ]; then
   exit 0
 fi
 start=$(date +%s)
-lake comparator --paranoid --config "comparator/$1.json"  # also with the independent kernels that come with Lean
+if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+  lake comparator --paranoid --config "comparator/$1.json"  # once a month or by hand: the six checkers that come with Lean
+else  # for a change: the kernel of Lean and the two that share the least with it, both written in Rust
+  bin="$(lake env lean --print-prefix)/bin"
+  python3 - "comparator/$1.json" "$bin" > check.json << 'EOF'
+import json, sys
+c = json.load(open(sys.argv[1], encoding="utf-8"))
+c["external_kernels"] = {"nanoda": [sys.argv[2] + "/nanoda_bin"], "con-ron": [sys.argv[2] + "/con-ron"]}
+print(json.dumps(c))
+EOF
+  lake comparator --config check.json 2>&1 | tee check.txt
+  for k in "nanoda kernel" "con-ron kernel" "Lean default kernel"; do grep "^$k accepts the solution" check.txt; done
+fi
 echo "COMPARATOR_SECONDS=$(( $(date +%s) - start ))"
