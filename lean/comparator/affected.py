@@ -2,6 +2,7 @@
 
 A library is checked when one of the files that its statement or its proof imports, directly or not, changed since
 BASE. Without BASE, or if the Lean version, Mathlib or the check itself changed, all of them are checked.
+With --mathlib LIBRARY it prints the modules of Mathlib that the library imports, to download only those.
 """
 import json
 import re
@@ -27,6 +28,14 @@ def closure(modules):
     return {"lean/" + p.relative_to(LEAN).as_posix() for p in files}
 
 
+def mathlib(library):
+    """The modules of Mathlib that the statement and the proof of a library import."""
+    c = json.loads((LEAN / "comparator" / f"{library}.json").read_text(encoding="utf-8"))
+    files = [LEAN.parent / f for f in closure([c["challenge_module"], c["solution_module"]])]
+    return sorted({m for f in files if f.exists() for m in
+                   re.findall(r"^(?:public |meta )*import (?:all )?(Mathlib(?:\.[\w.«»]+)?)\s*$", f.read_text(encoding="utf-8"), re.M)})
+
+
 def affected(changed):
     chosen = []
     for config in sorted((LEAN / "comparator").glob("*.json")):
@@ -38,6 +47,9 @@ def affected(changed):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--mathlib"]:
+        print(*mathlib(sys.argv[2]))
+        raise SystemExit
     changed = None
     if len(sys.argv) > 1 and sys.argv[1]:
         p = subprocess.run(["git", "diff", "--no-renames", "--name-only", sys.argv[1], "HEAD"], cwd=LEAN.parent, capture_output=True, text=True)

@@ -49,15 +49,24 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Comparator and its sandbox, if they were built before
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/comparator
+            ${{ runner.temp }}/bin
+          key: comparator-v4.33.0-${{ hashFiles('lean/lean-toolchain') }}
       - name: Build Comparator and its sandbox
+        if: steps.tools.outputs.cache-hit != 'true'
         run: |
           git clone -q --depth 1 --branch v4.33.0 https://github.com/leanprover/comparator "$RUNNER_TEMP/comparator"
           cp lean/lean-toolchain "$RUNNER_TEMP/comparator/"  # it reads the compiled files, so it needs the same Lean
           (cd "$RUNNER_TEMP/comparator" && lake build comparator lean4export)
           GOBIN="$RUNNER_TEMP/bin" go install github.com/zouuup/landrun/cmd/landrun@latest
-      - name: Get Mathlib
+      - name: Get the part of Mathlib that it imports
         working-directory: lean
-        run: lake exe cache get
+        run: lake exe cache get $(python3 comparator/affected.py --mathlib "${{ matrix.library }}")
       - name: Statement
         working-directory: lean
         run: lake build "Challenge.${{ matrix.library }}"
