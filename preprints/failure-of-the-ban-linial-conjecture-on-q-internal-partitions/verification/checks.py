@@ -207,6 +207,90 @@ def searches():
         return dict(zip(rows, pool.map(lambda row: longest(*row), rows)))
 
 
+def weights(k):
+    """The numbers w_i of Section 5 for i from 0 to 2k."""
+    return [1] + [2] * (k - 1) + [1] + [2] * k
+
+
+def two_sizes(k, h, t):
+    """The graph of Section 5: cliques of w_i t vertices around a cycle."""
+    n = (2 * k + 1) * h
+    cliques = [i for i in range(n) for _ in range(weights(k)[i % (2 * k + 1)] * t)]
+    return [{b for b, j in enumerate(cliques) if min((i - j) % n, (j - i) % n) <= k} for i in cliques]
+
+
+def third_graphs():
+    """The graphs of Section 5."""
+    for k in range(2, 9):
+        for h in (2, 3):
+            for t in (1, 2):
+                graph(two_sizes(k, h, t), 4 * k * t - 1)
+    small = two_sizes(2, 3, 1)
+    for i in range(20):  # the rule of Section 5 against the definition, on random words
+        word = np.random.default_rng(i).integers(0, 2, 15)
+        part = [word[j] for j in range(15) for _ in range(weights(2)[j % 5])]
+        place = [j for j in range(15) for _ in range(weights(2)[j % 5])]
+        for x, near in enumerate(small):
+            total = sum(weights(2)[j % 5] * word[j % 15] for j in range(place[x] - 2, place[x] + 3))
+            assert sum(part[y] for y in near) == total
+    return partitions(small, 7, 2) == partitions(two_sizes(3, 2, 1), 11, 4) == 0
+
+
+def step(codes, x, k):
+    """The windows of 2k+1 letters at x + 1 after those at x that follow the rule of Section 5 with threshold 2k-1. The
+    bits of a code above the first 2k+1 do not change."""
+    size, w = 2 * k + 1, weights(k)
+    total = sum((codes >> e & 1) * w[(x + e) % size] for e in range(size))
+    codes = codes[(total >= 2 * k - 1) == (codes >> k & 1 == 1)]
+    half = (codes & (1 << size) - 1) >> 1 | codes >> size << size
+    return np.unique(np.concatenate([half, half | 1 << size - 1]))
+
+
+def moving(codes, k):
+    """The windows that are not constant."""
+    low = codes & (1 << 2 * k + 1) - 1
+    return codes[(low != 0) & (low != (1 << 2 * k + 1) - 1)]
+
+
+def weighted_search():
+    """Lemma of Section 5: the length for k = 8, and the number of windows left for k = 7 after checking the two sets."""
+    for k in (7, 8):  # part (iii)
+        size, full = 2 * k + 1, (1 << 2 * k + 1) - 1
+        known = [np.zeros(0, dtype=np.int64)] * size
+        new = [np.array([1 << size - 1, full >> 1], dtype=np.int64)] * size
+        while any(map(len, new)):
+            known = [np.union1d(a, b) for a, b in zip(known, new)]
+            after = [step(new[x - 1], (x - 1) % size, k) for x in range(size)]
+            assert all(len(moving(c, k)) == len(c) for c in after)
+            new = [np.setdiff1d(c, a) for a, c in zip(known, after)]
+    codes, length = np.arange(1, (1 << 17) - 1, dtype=np.int64), 17
+    while len(codes):
+        codes, length = moving(step(codes, length - 17, 8), 8), length + 1
+    left = np.arange(1, (1 << 15) - 1, dtype=np.int64)
+    for x in range(75):
+        left = moving(step(left, x, 7), 7)
+    pairs = left | left << 15  # each window with the one where it started
+    for x in range(15):
+        pairs = moving(step(pairs, x, 7), 7)
+    edges = [(int(c >> 15), int(c & (1 << 15) - 1)) for c in pairs]
+    near = {int(c): [] for c in left}
+    for a, b in edges:
+        near[a].append(b)  # a KeyError here would be a window outside the ones that are left
+        near[b].append(a)
+    side = {}
+    for first in near:
+        todo = [] if first in side else [first]
+        side.setdefault(first, 0)
+        while todo:
+            a = todo.pop()
+            for b in near[a]:
+                if b not in side:
+                    side[b] = 1 - side[a]
+                    todo.append(b)
+    assert all(side[a] != side[b] for a, b in edges) and edges
+    return length, len(left)
+
+
 def covered(d, s):
     power = (d + 1) & -(d + 1)
     return 2 * min(s, d - s) < d + 1 - power
@@ -214,7 +298,7 @@ def covered(d, s):
 
 def second(d, s):
     """The second theorem."""
-    return any((d + 1) % m == 0 and min(s, d - s) < (m // 2 - 1) * (d + 1) // m for m in PATTERNS)
+    return any((d + 1) % m == 0 and min(s, d - s) < (m // 2 - 1) * (d + 1) // m for m in (*PATTERNS, 28, 32))
 
 
 def values():
@@ -225,20 +309,24 @@ def values():
                 assert covered(d, s) == (2 * s != d)
             if d % 4 == 1:
                 assert covered(d, s) == (abs(2 * s - d) != 1)
-            if d <= 26:
+            if d <= 34:
                 assert (abs(2 * s - d) >= 2) == (covered(d, s) or second(d, s))
-            if d >= 10 and 12 * s < 5 * (d + 1):
+            if d >= 16 and 9 * s < 4 * (d + 1):
                 assert covered(d, s) or second(d, s)
     for m in PATTERNS:
         for t in range(1, 40):
             for s in range(1, (m // 2 - 1) * t):
                 assert s // t + 1 in THRESHOLDS[m] or covered(m * t - 1, s)
-    left = [(d, s) for d in range(4, 32) for s in range(1, d // 2 + 1) if d - 2 * s >= 2 and not covered(d, s) and not second(d, s)]
-    return left == [(27, 12), (31, 14)]
+    for t in range(1, 40):
+        assert all(covered(28 * t - 1, s) for s in range(1, 12 * t))
+        assert all(s // t + 1 == 13 for s in range(12 * t, 13 * t)) and all(s // t + 1 == 15 for s in range(14 * t, 15 * t))
+    left = [(d, s) for d in range(4, 39) for s in range(1, d // 2 + 1) if d - 2 * s >= 2 and not covered(d, s) and not second(d, s)]
+    return left == [(35, 16)]
 
 
 def check(F):
     three, one, two = section_3() > 0, first_graphs() and values(), second_graphs()
+    last = third_graphs() and weighted_search() == (232, 522)
     F.exactly(r"<\frac{d+1-2^a}2", r"\min(s,d-s)<\frac{d+1-2^a}2.", one)
     F.exactly(r"x\in A", r"x\in A\iff |N[x]\cap A|\ge s+1.", one)
     F.exactly(r"\iff S_i", r"b_i=1\iff S_i\ge\theta,", one)
@@ -255,6 +343,7 @@ def check(F):
     F.exactly(r"(0\le i<m)", r"(0\le i<m).", two)
     F.exactly(r"\sum_{j\in J_i}", r"b_i=1\iff\sum_{j\in J_i}b_j\ge\theta,", two)
     F.exactly(r"\lfloor s/t", r"\theta=\lfloor s/t\rfloor+1.", two)
+    F.exactly(r"\sum_{j=i-k}^{i+k}w_jb_j", r"b_i=1\iff\sum_{j=i-k}^{i+k}w_jb_j\ge\theta.", last)
     F.table(1, "c", lambda f: PATTERNS[int(f["m"])] == str(f["c"]))
     found = searches()
     F.table(2, r"\theta", lambda f: int(f[r"\theta"]) in THRESHOLDS[int(f["m"])])
@@ -265,18 +354,22 @@ def check(F):
     F.table(3, r"\theta", lambda f: 3 <= f[r"\theta"] <= f["k"])
     F.table(3, "k(k+1)", lambda f: f["k(k+1)"] == f["k"] * (f["k"] + 1))
     F.table(3, "D", lambda f: str(f["D"]) == ",".join(map(str, lengths[f["k"], f[r"\theta"]])))
-    F.limit(26)
+    F.limit(34)
     for value in (16, 24, 32, 17):
-        F.number(value, "the small graphs and words of Section 5")
+        F.number(value, "the small graphs and words of Section 6")
+    if last:
+        for value in (215, 232, 75, 522, 90, 30):
+            F.number(value, "the search of Section 5")
 
 
 def main():
     print("words of Section 3 checked:", section_3())
-    assert first_graphs() and values() and second_graphs()
+    assert first_graphs() and values() and second_graphs() and third_graphs()
     for k in range(3, 7):
         print("k =", k, "periods", {theta: cycles(k, theta) for theta in range(3, k + 1)})
     for (m, theta), length in searches().items():
         print("m =", m, "theta =", theta, "L =", length)
+    print("Section 5: L = %d for k = 8, and %d windows in two sets for k = 7" % weighted_search())
     print("all checks passed")
 
 

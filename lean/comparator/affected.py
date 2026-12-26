@@ -1,10 +1,13 @@
-"""The libraries that a change can touch, as a JSON list: affected.py [BASE].
+"""The libraries that a change can touch, as a JSON list for GitHub: affected.py [BASE [ACCEPTED]].
 
 A library is checked when one of the files that its statement or its proof imports, directly or not, changed since
-BASE. Without BASE, or if the Lean version or Mathlib changed, all of them are checked. If the check itself changed,
-one library tries it: the earlier verdicts are still good, and all of them are checked once a month.
+BASE. Without BASE, or if the Lean version or Mathlib changed, all of them are checked. Each library has a version,
+made from all those files: the file ACCEPTED has the names of the jobs that GitHub accepted, and the same version is not
+checked twice. If the check itself changed, one library tries it: the earlier verdicts are still good, and all of them
+are checked once a month. Every check includes an altered copy of a statement, which has to be rejected.
 With --mathlib LIBRARY it prints the modules of Mathlib that the library imports, to download only those.
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -13,7 +16,7 @@ from pathlib import Path
 
 LEAN = Path(__file__).resolve().parents[1]
 FOR_ALL = {"lean/lake-manifest.json", "lean/lean-toolchain"}
-CHECK = {"lean/comparator/affected.py", "lean/comparator/check.sh", "lean/comparator/prepare.sh",
+CHECK = {"lean/comparator/affected.py", "lean/comparator/check.sh", "lean/comparator/prepare.sh", "lean/comparator/accepted.sh",
          ".github/workflows/lean.yml"}
 SAMPLE = "HamiltonianPaths"  # the fastest one
 
@@ -44,14 +47,30 @@ def settings(text):
     return re.sub(r"^defaultTargets.*\n|^\[\[lean_(?:lib|exe)\]\]\n(?:(?!\[).*\n?)*", "", text, flags=re.M).split()
 
 
-def affected(changed):
+def files_of(name):
+    """The files that decide the verdict of a library, besides the versions of Lean and Mathlib."""
+    c = json.loads((LEAN / "comparator" / f"{name}.json").read_text(encoding="utf-8"))
+    return closure([c["challenge_module"], c["solution_module"]]) | {f"lean/comparator/{name}.json"}
+
+
+def version(name):
+    """The same version means the same files, the same settings of lakefile.toml and the same Lean and Mathlib."""
+    h = hashlib.sha256(" ".join(settings((LEAN / "lakefile.toml").read_text(encoding="utf-8"))).encode())
+    for f in sorted(files_of(name) | FOR_ALL):
+        path = LEAN.parent / f
+        h.update(f.encode() + b"\0" + (hashlib.sha256(path.read_bytes()).digest() if path.exists() else b"missing"))
+    return h.hexdigest()[:16]
+
+
+def affected(changed, accepted=frozenset()):
     chosen = []
-    for config in sorted((LEAN / "comparator").glob("*.json")):
-        c = json.loads(config.read_text(encoding="utf-8"))
-        files = closure([c["challenge_module"], c["solution_module"]]) | {f"lean/comparator/{config.name}"}
-        if changed is None or changed & FOR_ALL or changed & files:
-            chosen.append(config.stem)
-    return chosen or ([SAMPLE] if changed & CHECK else [])
+    for name in sorted(p.stem for p in (LEAN / "comparator").glob("*.json")):
+        if changed is None or changed & FOR_ALL or changed & files_of(name):
+            chosen.append({"library": name, "version": version(name)})
+    chosen = [c for c in chosen if f"{c['library']} {c['version']}" not in accepted]
+    if not chosen and changed is not None and changed & CHECK:
+        chosen = [{"library": SAMPLE, "version": version(SAMPLE)}]
+    return chosen + [{"library": SAMPLE, "version": "altered"}] if chosen else []
 
 
 if __name__ == "__main__":
@@ -66,4 +85,5 @@ if __name__ == "__main__":
             old = subprocess.run(["git", "show", f"{sys.argv[1]}:lean/lakefile.toml"], cwd=LEAN.parent, capture_output=True, text=True)
             if old.returncode or settings(old.stdout) != settings((LEAN / "lakefile.toml").read_text(encoding="utf-8")):
                 changed = None
-    print(json.dumps(affected(changed)))
+    done = set(Path(sys.argv[2]).read_text(encoding="utf-8").splitlines()[1:]) if changed is not None and len(sys.argv) > 2 else set()
+    print(json.dumps(affected(changed, done)))

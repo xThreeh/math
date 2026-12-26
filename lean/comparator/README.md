@@ -19,7 +19,9 @@ because they have no proofs. With `--paranoid` the proof is checked by the kerne
 other kernels that come with Lean: lean4lean, nanoda, con-leche and con-ron. All of them have to accept it.
 
 [Every change](https://github.com/xThreeh/math/actions/workflows/lean.yml) runs this check for the libraries that it
-touches, and all of them are checked once a month.
+touches, with the kernel of Lean, nanoda and con-ron. The last two are written in Rust and share the least code with it. The
+same files are not checked twice, and each run includes an altered statement that has to be rejected. Once a month all the
+libraries are checked with `--paranoid`.
 
 The papers name the version of Lean of the day they were published. The files here follow newer versions, with the same
 statements: only proofs of `ForciblyConnected`, `ForciblyConnectedOrder` and `ForciblyBiconnected` had to be adapted to

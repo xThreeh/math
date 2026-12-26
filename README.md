@@ -1,8 +1,6 @@
-# Math
+# Maths
 
-Math by Franco Ceballos Rastello, with Lean 4 + Mathlib + Comparator + Python + C++ to check the results.
-
-I prepared this work with the help of AI tools and reviewed it myself.
+Maths by Franco Ceballos Rastello, with Lean 4 + Mathlib + Comparator to check the results.
 
 ## Navigating the collection
 
@@ -32,7 +30,7 @@ If you only have a few minutes, these are the nine that I would read first:
 
 ## How the results are checked
 
-Each manuscript directory states how to reproduce its numbers.
+Most of these results began with a question that somebody left open and a program to look at small cases. I use AI tools along the way, for the code, the searches, the proofs and the writing, and that is one more reason to have everything checked by something that does not take my word for it. Each manuscript directory states how to reproduce its numbers.
 
 The [Lean page](lean/README.md) states which theorems are checked and which published results they assume.
 

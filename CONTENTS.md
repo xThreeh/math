@@ -80,9 +80,9 @@ A partition for $K_n$ with $n\ge 9$ gives one for $K_{13n}$, and for $K_{17n}$ a
 
 *Infinitely many cases of a conjecture.* Whole theorem in Lean 4. [Details and verification](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/README.md)
 
-### 013. [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 26](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf)
+### 013. [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 34](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf)
 
-Ban and Linial conjectured in 2016 that every large $d$-regular graph has a $q$-internal partition when $qd$ is an integer. It is false for every even $d$ with $q\ne 1/2$, and for $4\le d\le 26$ unless $qd$ is one of the integers nearest to $d/2$. The case $d=7$, $q=2/7$ was an open question.
+Ban and Linial conjectured in 2016 that every large $d$-regular graph has a $q$-internal partition when $qd$ is an integer. It is false for every even $d$ with $q\ne 1/2$, and for $4\le d\le 34$ unless $qd$ is one of the integers nearest to $d/2$. The case $d=7$, $q=2/7$ was an open question.
 
 *Counterexample to a conjecture.* Whole theorem in Lean 4. [Details and verification](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/README.md)
 

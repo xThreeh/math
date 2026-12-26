@@ -230,7 +230,7 @@ orders up to 2000.
 
 ## `BanLinial`
 
-Proof for [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 26](../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/README.md).
+Proof for [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 34](../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/README.md).
 
 The build prints the axioms of the final theorems, which are at most the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis, and the library does not use
@@ -244,14 +244,17 @@ at least `d - s` neighbors in the second. Each theorem gives, for every `N`, a c
 | Theorem | Statement |
 |---|---|
 | `no_internal_partition` | `d + 1 = t (2k + 1)`, with `s < t k` or `d - s < t k` |
-| `multiples_of_four` | `d + 1 = t m` with `m` one of 8, 12, 16, 20 and 24, and `s` or `d - s` below `t (m/2 - 1)` |
+| `multiples_of_four` | `d + 1 = t m` with `m` one of 8, 12, 16, 20, 24, 28 and 32, and `s` or `d - s` below `t (m/2 - 1)` |
 | `even_degree` | `d = 2k` and `s ≠ k` |
 | `degree_one_mod_four` | `d = 4k + 1`, with `s ≠ 2k` and `s ≠ 2k + 1` |
-| `small_degrees` | `d ≤ 26` and `0 < s < d`, for every `s` that is not one of the integers nearest to `d/2` |
+| `small_degrees` | `d ≤ 34` and `0 < s < d`, for every `s` that is not one of the integers nearest to `d/2` |
 | `five_twelfths` | `d ≥ 10`, with `s` or `d - s` below `5 (d + 1)/12` |
+| `four_ninths` | `d ≥ 16`, with `s` or `d - s` below `4 (d + 1)/9` |
 
 The finite computation for each `m` is evaluated by the kernel. For `m = 24` the search keeps few large numbers, so that
-the library is checked with less memory than the one in the package. The values of `s` nearest to `d/2` are not covered.
+the library is checked with less memory than the arc-window version. For `m = 28` and `m = 32` (`d = 27, 31`), the proof
+uses weighted cycle powers of period `2k + 1` (`W = 15, 17`), whose bitmasks fit in 4 KB and 16 KB. The values of `s`
+nearest to `d/2` are not covered.
 
 ## `Kneser94`
 

@@ -8,3 +8,4 @@ import BanLinial.Degrees
 #print axioms BanLinial.multiples_of_four
 #print axioms BanLinial.small_degrees
 #print axioms BanLinial.five_twelfths
+#print axioms BanLinial.four_ninths

@@ -92,14 +92,14 @@
 \setlength{\bibsep}{1pt}
 \newcommand{\by}[2]{\textsc{#1} (#2).}
 
-\title{Failure of the Ban--Linial conjecture on $q$-internal\\ partitions of regular graphs in all even degrees\\ and in degrees $4$ to $26$}
+\title{Failure of the Ban--Linial conjecture on $q$-internal\\ partitions of regular graphs in all even degrees\\ and in degrees $4$ to $34$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
 
 \begin{document}
 \begin{abstract}
-A partition $(A,B)$ of the vertices of a $d$-regular graph is $q$-internal if every vertex of $A$ has at least $qd$ neighbors in $A$ and every vertex of $B$ has at least $(1-q)d$ neighbors in $B$. Ban and Linial conjectured that, for fixed $d$ and $q$ with $qd$ an integer, every sufficiently large $d$-regular graph has such a partition. Counterexamples were known for $q$ up to about $2/5$, and the case $d=7$, $q=2/7$ was left as an open question. I prove that the conjecture is false in that case. It is also false for every even $d$ with $q\ne1/2$, and for every $d\equiv1\pmod4$ and every odd $d\le25$ with $qd\ne(d\pm1)/2$. So for $4\le d\le26$ the conjecture can only hold when $qd$ is one of the integers nearest to $d/2$. For every $d\ge10$ it is false when $qd<5(d+1)/12$.
+A partition $(A,B)$ of the vertices of a $d$-regular graph is $q$-internal if every vertex of $A$ has at least $qd$ neighbors in $A$ and every vertex of $B$ has at least $(1-q)d$ neighbors in $B$. Ban and Linial conjectured that, for fixed $d$ and $q$ with $qd$ an integer, every sufficiently large $d$-regular graph has such a partition. Counterexamples were known for $q$ up to about $2/5$, and the case $d=7$, $q=2/7$ was left as an open question. I prove that the conjecture is false in that case. It is also false for every even $d$ with $q\ne1/2$, and for every $d\equiv1\pmod4$ and every odd $d\le33$ with $qd\ne(d\pm1)/2$. So for $4\le d\le34$ the conjecture can only hold when $qd$ is one of the integers nearest to $d/2$. For every $d\ge16$ it is false when $qd<4(d+1)/9$.
 \end{abstract}
 \maketitle
 
@@ -115,22 +115,22 @@ Then there are infinitely many connected $d$-regular graphs without an $s$-parti
 \end{theorem}
 
 \begin{theorem}\label{thm:four}
-Let $m$ be $8$, $12$, $16$, $20$ or $24$, let $d+1=mt$ with $t\ge1$, and let $1\le s\le d-1$ with
+Let $m$ be one of the numbers $8$, $12$, $16$, $20$, $24$, $28$ and $32$, let $d+1=mt$ with $t\ge1$, and let $1\le s\le d-1$ with
 \[\min(s,d-s)<\Bigl(\frac m2-1\Bigr)t.\]
 Then there are infinitely many connected $d$-regular graphs without an $s$-partition.
 \end{theorem}
 
-If $d$ is even, then $a=0$ and Theorem~\ref{thm:main} covers every $s\ne d/2$. If $d\equiv1\pmod4$, then $a=1$ and it covers every $s$ except $(d-1)/2$ and $(d+1)/2$. If $d$ is $7$, $11$, $15$, $19$ or $23$, then Theorem~\ref{thm:four} with $t=1$ covers every $s$ except the same two.
+If $d$ is even, then $a=0$ and Theorem~\ref{thm:main} covers every $s\ne d/2$. If $d\equiv1\pmod4$, then $a=1$ and it covers every $s$ except $(d-1)/2$ and $(d+1)/2$. If $d$ is $7$, $11$, $15$, $19$, $23$, $27$ or $31$, then Theorem~\ref{thm:four} with $t=1$ covers every $s$ except the same two.
 
 \begin{corollary}\label{cor:small}
-Let $4\le d\le26$ and $1\le s\le d-1$. If $|2s-d|\ge2$, then there are infinitely many connected $d$-regular graphs without an $s$-partition.
+Let $4\le d\le34$ and $1\le s\le d-1$. If $|2s-d|\ge2$, then there are infinitely many connected $d$-regular graphs without an $s$-partition.
 \end{corollary}
 
 \begin{corollary}\label{cor:all}
-Let $d\ge10$ and $1\le s\le d-1$. If $\min(s,d-s)<5(d+1)/12$, then there are infinitely many connected $d$-regular graphs without an $s$-partition.
+Let $d\ge16$ and $1\le s\le d-1$. If $\min(s,d-s)<4(d+1)/9$, then there are infinitely many connected $d$-regular graphs without an $s$-partition.
 \end{corollary}
 
-The values with $|2s-d|\le1$ remain open in general. The other values that are not covered here have $d\equiv3\pmod4$ and $d\ge27$. For $d\le31$ they are $s=12$ and $s=15$ with $d=27$, and $s=14$ and $s=17$ with $d=31$.
+The values with $|2s-d|\le1$ remain open in general. The other values that are not covered here have $d\equiv3\pmod4$ and $d\ge35$. For $d=35$ they are $s=16$ and $s=19$.
 
 \section{From graphs to words}
 Let $N[x]$ be the set formed by $x$ and its neighbors. In an $s$-partition, a vertex $x$ of $A$ has at least $s+1$ elements of $A$ in $N[x]$. A vertex $x$ of $B$ has at most $s$ neighbors in $A$, so it has at most $s$ elements of $A$ in $N[x]$. Therefore
@@ -187,7 +187,7 @@ Put $p=2m+1$. By \eqref{eq:per}, $c_{j+m}-c_j$ is a function of $j$ with period 
 Since $m$ and $p$ have no common factor, the indices $j+im$ take each value modulo $p$ once. So the sum does not depend on $j$. Let $D$ be its value for $u$. Then $u_{j+pm}=u_j+D$ for every $j$. The lengths $c_{j+1}-c_j$ of the blocks have period $pm$ in $j$, so $v_{j+pm}=v_j+D$ too, and $b$ has period $D\ge1$. By \eqref{eq:shift} each of the $p$ terms of the sum for $u$ is at most $k$. Also $2m\le u_{j+m}-u_j\le k$. Therefore $D\le pk\le k(k+1)$.\hfill\mbox{}
 
 \section{Degrees with $d+1$ divisible by four}
-If $d+1$ is a power of two, the graphs of Section~2 are complete. We use another family. Let $m$ be a number of Table~\ref{tab:arcs}, let $c_0,\dots,c_{m-1}$ be the digits next to it, and let $f$ be the function on the integers with period $m$ and
+If $d+1$ is a power of two, the graphs of Section~2 are complete. We use two other families, one in this section and one in the next. Let $m$ be a number of Table~\ref{tab:arcs}, let $c_0,\dots,c_{m-1}$ be the digits next to it, and let $f$ be the function on the integers with period $m$ and
 \[f(i)=\frac m2-1+c_i\qquad(0\le i<m).\]
 Let $J_i$ be the interval of the $m$ integers from $i-f(i)$ to $i-f(i)+m-1$.
 
@@ -263,24 +263,52 @@ $24$&$11$&$287$
 \end{tabular}
 \end{table}
 
-\begin{proof}[Proof of Theorem~\ref{thm:four}]
-Exchanging the classes, we can assume that $s<(m/2-1)t$. Then $1\le\theta\le m/2-1$. If $m$ and $\theta$ are not in Table~\ref{tab:search}, then $m$ is $12$, $20$ or $24$ and $\theta\le4$, $8$ or $8$, respectively, so $s<4t$, $s<8t$ or $s<8t$. The power $2^a$ of Theorem~\ref{thm:main} is at most $4t$, $4t$ or $8t$, so $(d+1-2^a)/2$ is at least $4t$, $8t$ or $8t$, and that theorem applies.
+\section{Cliques of two sizes}
+For $m=28$ and $m=32$ we change the sizes of the cliques of Section~2. Let $k\ge2$. For every integer $i$ put $w_i=1$ if $i$ is congruent to $0$ or to $k$ modulo $2k+1$, and $w_i=2$ otherwise. The sum of $2k+1$ consecutive numbers $w_i$ is $4k$.
 
-In the other cases, suppose that $G_{N,t}$ has an $s$-partition and let $b$ be its word. By Lemma~\ref{lem:search}(i), $b$ has $m$ equal consecutive letters. Since $b$ is periodic and not constant, the block of equal letters that contains them ends, and the last $m$ letters of the block appear again $N$ places after that. This contradicts Lemma~\ref{lem:search}(ii). This proves the theorem, since $N$ can be any multiple of $m$ from $2m$ on.
+Let $t\ge1$ and $h\ge2$. Take $n=(2k+1)h$ cliques $Q_0,\dots,Q_{n-1}$ around a cycle, where $Q_i$ has $w_it$ vertices, and join two vertices of different cliques when the distance between the cliques on the cycle is at most $k$. This defines a connected graph $H_{k,h,t}$, and for a vertex $x$ of $Q_i$ the set $N[x]$ is the union of $Q_{i-k},\dots,Q_{i+k}$. So $H_{k,h,t}$ is $d$-regular with $d+1=4kt$. Put again $\theta=\lfloor s/t\rfloor+1$. By \eqref{eq:rule}, an $s$-partition of $H_{k,h,t}$ is a word $b$ on the integers, with period $n$ and not constant, such that
+\begin{equation}\label{eq:wword}
+b_i=1\iff\sum_{j=i-k}^{i+k}w_jb_j\ge\theta.
+\end{equation}
+The rule at $i$ only depends on $2k+1$ consecutive letters and on $i$ modulo $2k+1$, so it also makes sense for a finite word written from a given place.
+
+\begin{lemma}\label{lem:weighted}
+Let $k$ be $7$ or $8$ and let $\theta=2k-1$.
+\begin{enumerate}
+\item If $k=8$, every word of $232$ letters that starts at a multiple of $17$ and satisfies \eqref{eq:wword} has $17$ equal consecutive letters.
+\item If $k=7$, there are two disjoint sets $V_0$ and $V_1$ of words of $15$ letters with the following property. Let a word start at a multiple of $15$, satisfy \eqref{eq:wword} and not have $15$ equal consecutive letters. If it has $90$ letters, its last $15$ letters form a word of $V_0$ or $V_1$. If it has $30$ letters and the first $15$ form a word of one of the two sets, the last $15$ form a word of the other set.
+\item Lemma~\ref{lem:search}(ii) also holds with \eqref{eq:wword} and $2k+1$ in place of \eqref{eq:arcword} and $m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+This is the computation of Lemma~\ref{lem:search} with windows of $2k+1$ letters. For $k=8$ no window that is not constant remains after $215$ steps, and $17+215=232$. For $k=7$, after $75$ steps there remain $522$ windows that are not constant, all at multiples of $15$. We join two of them when one follows the other after $15$ more steps without a constant window in between. Every window that follows one of the $522$ in this way is again one of them, and the graph that we obtain is bipartite. The sets $V_0$ and $V_1$ are its two sides. For~(iii), as before, no constant window appears.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Exchanging the classes, we can assume that $s<(m/2-1)t$, so $1\le\theta\le m/2-1$.
+
+Let $m\le24$. If $m$ and $\theta$ are not in Table~\ref{tab:search}, then $m$ is $12$, $20$ or $24$ and $\theta\le4$, $8$ or $8$, respectively, so $s<4t$, $s<8t$ or $s<8t$. The power $2^a$ of Theorem~\ref{thm:main} is at most $4t$, $4t$ or $8t$, so $(d+1-2^a)/2$ is at least $4t$, $8t$ or $8t$, and that theorem applies.
+
+In the other cases, suppose that $G_{N,t}$ has an $s$-partition and let $b$ be its word. By Lemma~\ref{lem:search}(i), $b$ has $m$ equal consecutive letters. Since $b$ is periodic and not constant, the block of equal letters that contains them ends, and the last $m$ letters of the block appear again $N$ places after that. This contradicts Lemma~\ref{lem:search}(ii). This proves the theorem for $m\le24$, since $N$ can be any multiple of $m$ from $2m$ on.
+
+Let $m=28$ and $s<12t$. The power $2^a$ is at most $4t$, so $(d+1-2^a)/2\ge12t$ and Theorem~\ref{thm:main} applies. Let $m=32$ and $s<14t$. Then $d+1=16\cdot2t$ and $s<7\cdot2t$, which is the case $m=16$ for $2t$.
+
+There remain $m=28$ with $\theta=13$ and $m=32$ with $\theta=15$. Put $k=m/4$, so that $\theta=2k-1$, and let $h\ge3$ be odd. Suppose that $H_{k,h,t}$ has an $s$-partition and let $b$ be its word. As before, Lemma~\ref{lem:weighted}(iii) shows that $b$ does not have $2k+1$ equal consecutive letters. This contradicts Lemma~\ref{lem:weighted}(i) if $k=8$. If $k=7$, the $15$ letters of $b$ from the place $15j$ on form a word of $V_0$ or $V_1$ for every $j\ge5$, and the set changes when $j$ increases by one. Since $h$ is odd, the words for $j$ and $j+h$ are in different sets. But they are equal, because $b$ has period $15h$, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:small}]
-Exchanging the classes, we can assume that $s\le(d-2)/2$. If $d$ is even or $d\equiv1\pmod4$, Theorem~\ref{thm:main} applies. Otherwise $d+1$ is one of the five values of $m$ and $s\le(d-3)/2=m/2-2$, so Theorem~\ref{thm:four} applies with $t=1$.
+Exchanging the classes, we can assume that $s\le(d-2)/2$. If $d$ is even or $d\equiv1\pmod4$, Theorem~\ref{thm:main} applies. Otherwise $d+1$ is one of the seven values of $m$ and $s\le(d-3)/2=m/2-2$, so Theorem~\ref{thm:four} applies with $t=1$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:all}]
-If $d+1$ is a multiple of $12$, $16$ or $20$, Theorem~\ref{thm:four} covers $\min(s,d-s)<\lambda(d+1)$ with $\lambda$ equal to $5/12$, $7/16$ or $9/20$. Otherwise write $d+1=2^ar$ with $r$ odd. Then $a\le3$, and if $a\ge2$, then $r$ is not divisible by $3$ or equal to $5$, and $r\ne1$ because $d+1\ge11$. If $a\le1$, then $r\ge(d+1)/2>5$. So $r\ge7$, and the bound of Theorem~\ref{thm:main} is $(d+1)(r-1)/(2r)\ge3(d+1)/7>5(d+1)/12$.
+If $d+1$ is a multiple of $20$, $24$, $28$ or $32$, Theorem~\ref{thm:four} covers $\min(s,d-s)<\lambda(d+1)$ with $\lambda$ equal to $9/20$, $11/24$, $13/28$ or $15/32$, and all these numbers are greater than $4/9$. Otherwise write $d+1=2^ar$ with $r$ odd. Then $a\le4$, and $r\ne1$ because $d+1\ge17$. If $a\ge2$, then $r$ is not $5$ or $7$, and $r\ne3$ because $d+1$ is not $12$ or a multiple of $24$. If $a\le1$, then $r\ge(d+1)/2>8$. So $r\ge9$. Theorem~\ref{thm:main} covers $\min(s,d-s)<(d+1)(r-1)/(2r)$, and this bound is at least $4(d+1)/9$.
 \end{proof}
 
 \section{Checks}
-Theorems~\ref{thm:main} and~\ref{thm:four} and both corollaries, with the computation of Lemma~\ref{lem:search}, are also proved in Lean~4, and that proof accompanies the paper.
+Theorems~\ref{thm:main} and~\ref{thm:four} and both corollaries, with the computations of Lemmas~\ref{lem:search} and~\ref{lem:weighted}, are also proved in Lean~4, and that proof accompanies the paper.
 
-The program that accompanies the paper builds small graphs of both families and tests every subset of the vertices with the definition of an $s$-partition. It finds none for $G_{16,1}$ and $G_{24,1}$ with $d=7$ and $s=1,2$, for $G_{24,1}$ with $d=11$ and $s=4$, and for nine graphs of Section~2. It finds $32$ such partitions for $G_{16,1}$ with $d=7$ and $s=3$. It also repeats the computation of Lemma~\ref{lem:search}.
+The program that accompanies the paper builds small graphs of the three families and tests every subset of the vertices with the definition of an $s$-partition. It finds none for $G_{16,1}$ and $G_{24,1}$ with $d=7$ and $s=1,2$, for $G_{24,1}$ with $d=11$ and $s=4$, for $H_{2,3,1}$ with $d=7$ and $s=2$, for $H_{3,2,1}$ with $d=11$ and $s=4$, and for nine graphs of Section~2. It finds $32$ such partitions for $G_{16,1}$ with $d=7$ and $s=3$. It also repeats the computations of Lemmas~\ref{lem:search} and~\ref{lem:weighted}.
 
 For $k\le6$ the program also finds every periodic word that satisfies \eqref{eq:word}. The rule at $i$ depends on $2k+1$ consecutive letters, so these words are the closed walks of a finite graph whose vertices are the words of $2k$ letters. For $1\le\theta\le k$, once the vertices that lie on no closed walk are removed, every vertex has one successor, and the graph is a union of disjoint cycles. Table~\ref{tab:periods} gives the lengths $D$ of the cycles of words that are not constant. There are none for $\theta\le2$. All the lengths are smaller than $k(k+1)$, as Proposition~\ref{prop:period} says.
 
