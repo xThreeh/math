@@ -25,7 +25,7 @@ globs = ["ZetaTails.+"]
 
 [[lean_lib]]
 name = "Erdos677"
-globs = ["Erdos677.+"]
+globs = ["Erdos677", "Erdos677.+"]
 
 [[lean_lib]]
 name = "AttackingKings"
@@ -61,7 +61,7 @@ globs = ["HamiltonSquares.+"]
 
 [[lean_lib]]
 name = "Kneser94"
-globs = ["Kneser94.+"]
+globs = ["Kneser94", "Kneser94.+"]
 
 [[lean_lib]]
 name = "DegreesWithLoops"
@@ -105,7 +105,7 @@ globs = ["LensShearTen.+"]
 
 [[lean_lib]]
 name = "A013927"
-globs = ["A013927.+"]
+globs = ["A013927", "A013927.+"]
 
 [[lean_lib]]
 name = "KimberlingHardCount"
