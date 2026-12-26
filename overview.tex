@@ -63,7 +63,7 @@
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
   \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
-  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
   \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
@@ -72,7 +72,7 @@
     \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
     \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
   \fi}
-\AtEndDocument{\end{multicols}}
+
 \makeatother
 \titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
 \titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
@@ -91,19 +91,12 @@
 \setlength{\bibhang}{1.2em}
 \setlength{\bibsep}{1pt}
 \newcommand{\by}[2]{\textsc{#1} (#2).}
-\newdimen\evenwidth \newdimen\trywidth \newcount\evenlines \newcount\trylines \newbox\evenbox \newbox\subjectbox
-\newcommand{\tryeven}[1]{\setbox\evenbox\vtop{\hsize=\trywidth\leftskip=0pt\rightskip=0pt plus 1fil\parfillskip=0pt\parindent=0pt
-  \hyphenpenalty=10000\exhyphenpenalty=10000\noindent\strut#1\unskip\strut\par\global\trylines=\prevgraf}}
-\newcommand{\even}[1]{\trywidth=\dimexpr\columnwidth-1.9em\relax \tryeven{#1}\evenlines=\trylines
-  \ifnum\evenlines>1 \loop \evenwidth=\trywidth \advance\trywidth by -2pt \tryeven{#1}\ifnum\trylines=\evenlines \repeat
-  \trywidth=\evenwidth \tryeven{#1}\fi \box\evenbox}
-\newcommand{\result}[4]{\par\addvspace{9pt}\begingroup\parindent=0pt
-\noindent\hbox to 1.9em{\bfseries#1.\hfil}\even{\bfseries\boldmath#2}\par\nobreak
-{\interlinepenalty=10000 \leftskip=1.9em \rightskip=0pt plus 3.5em \parfillskip=0pt plus .55\columnwidth
-\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999 \noindent\strut#3\unskip\strut\par}\nobreak
-\noindent\hskip1.9em\even{\itshape#4.}\par\endgroup}
-\newenvironment{subject}[1]{\par\setbox\subjectbox\vbox\bgroup\hsize=\columnwidth\begin{center}\bfseries\boldmath#1\end{center}\nobreak\vspace{-3pt}}
-  {\par\egroup\ifdim\ht\subjectbox>.9\textheight\vskip 0pt plus .4\textheight\penalty-500\vskip 0pt plus -.4\textheight\unvbox\subjectbox\else\noindent\box\subjectbox\fi\par\vspace{14pt plus 4pt}}
+\geometry{hmargin=3.1cm,top=2.1cm,bottom=2.2cm}
+\newcommand{\result}[4]{\par\addvspace{8pt plus 2pt minus 1pt}\noindent\begin{minipage}{\textwidth}\parindent=0pt
+\leftskip=1.9em \rightskip=0pt plus 3em \hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999
+\noindent\hskip-1.9em\hbox to 1.9em{\small#1\hfil}{\bfseries\boldmath#2}\par
+\rightskip=0pt \hyphenpenalty=200 \tolerance=1500 \noindent#3 {\itshape#4.}\par\end{minipage}\par}
+\newenvironment{subject}[1]{\par\addvspace{17pt plus 4pt minus 2pt}\pagebreak[2]\noindent{\bfseries\boldmath#1}\par\nobreak\vskip 3pt}{\par}
 \title{Mathematics manuscript collection}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
