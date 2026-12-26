@@ -423,6 +423,31 @@ copies are rejected: a wrong center, a wrong shear and a count of eleven.
 
 The [blueprint](LensShearTen/BLUEPRINT.md) connects each step of this proof with the paper.
 
+## `LensShearBound`
+
+Proof for [An isothermal elliptical galaxy with shear has at most 56 bright images](../preprints/galaxy-with-shear-has-at-most-56-bright-images/README.md).
+
+`LensShearBound/Main.lean` proves that for every real `k > 0`, every complex shear `|α| < 1` and
+every source `ω`, the equation `ζ = arcsin (k / conj ζ) + ω + α conj ζ` with the principal arcsine
+has at most 56 solutions `ζ ≠ 0` (`encard_bright_le`). Khavinson and Lundberg (arXiv:0908.3310)
+obtained a bound without shear and none with shear.
+
+- `Count.lean`: zeros of a function between zeros of its derivative, and the polynomial of degree 24.
+- `Branch.lean`: the two solutions of `|g'| = 1` for each angle.
+- `Path.lean`: the level lines on which the solutions lie.
+- `Crit.lean`: at most 54 critical points on a level line, and the choice of the direction.
+- `Exit.lean`: at most two solutions without a critical point after them, and the bound of 56 in the
+  strip `|Re u| < π / 2`.
+
+The condition `ζ ≠ 0` is needed because Lean defines `k / 0` as `0`. The arcsine is taken in the open
+strip. The values left out, with `k / conj ζ` real and of modulus at least 1, have `ζ` on the segment
+between the foci, inside the galaxy. The proof does not cover the astrophysical model that leads to the
+equation, the case `|α| ≥ 1`, or whether 56 is attained.
+
+Build it with Lean 4.37.1 and Mathlib 4.37.1 by `lake build`. The theorem uses only the axioms
+`propext`, `Classical.choice` and `Quot.sound`. The package at Zenodo has the same proof for Lean 4.33.1:
+there `leanchecker` accepts the six files, and six altered copies are rejected.
+
 ## `A013927`
 
 Proof for [Reversing 40 piles in Winkler's sorting problem takes 1054 moves](../preprints/reversing-40-piles/README.md).
