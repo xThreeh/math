@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.ForcedFormula",
+  "solution_module": "ForcedFormula.Formula",
+  "theorem_names": [
+    "Forcibly.F_formula",
+    "Forcibly.finite_card"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

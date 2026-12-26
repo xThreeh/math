@@ -1,6 +1,6 @@
 name = "math"
 version = "0.1.0"
-defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "LensShearTen", "IsingLeafMonotonicity", "ConvexPentagons"]
+defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "LensShearTen", "IsingLeafMonotonicity", "ConvexPentagons", "ForcedFormula"]
 
 [leanOptions]
 autoImplicit = false
@@ -94,6 +94,10 @@ globs = ["ConvexPentagons.+"]
 [[lean_exe]]
 name = "pentagons"
 root = "ConvexPentagons.Main"
+
+[[lean_lib]]
+name = "ForcedFormula"
+globs = ["ForcedFormula.+"]
 
 [[lean_lib]]
 name = "Challenge"

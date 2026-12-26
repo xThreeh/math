@@ -362,3 +362,9 @@ status:
     - comparator_config: comparator/ConvexPentagons.json
       declaration: ConvexPentagons.nineteen
       file: ConvexPentagons/Values.lean
+    - comparator_config: comparator/ForcedFormula.json
+      declaration: Forcibly.F_formula
+      file: ForcedFormula/Formula.lean
+    - comparator_config: comparator/ForcedFormula.json
+      declaration: Forcibly.finite_card
+      file: ForcedFormula/Basic.lean

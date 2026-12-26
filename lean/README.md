@@ -337,6 +337,26 @@ Build it with Lean 4.37.1 and Mathlib 4.37.1 by `lake build`. The two theorems u
 `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the file, and three altered
 copies are rejected: a wrong center, a wrong shear and a count of eleven.
 
+## `ForcedFormula`
+
+An exact formula for the number of forcibly connected graphical partitions. It has no manuscript yet. It goes with
+[Almost no graphical partition is forcibly connected](../preprints/almost-no-graphical-partition-is-forcibly-connected/README.md),
+where the inequality `F(n) + A(n-1) ≤ A(n)` is proved: the formula says what the difference is.
+
+The build prints the axioms of the final theorem, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
+
+For the partitions of `2n`, `A n` counts the graphical ones, `F n` the forcibly connected ones, and `N n` the graphical
+ones with at most one part equal to 1 that are not forcibly connected.
+
+| Theorem | Statement |
+|---|---|
+| `F_formula` | `F n + A (n - 1) + N n = A n` for every `n ≥ 2` |
+| `remove_leaves` | A graph that is not connected and has no isolated vertex can lose two leaves while every other vertex keeps its degree |
+
+The values of `A`, `F` and `N` are computed by programs and are not part of this proof. The formula does not give a closed
+expression for `N n`.
+
 ## `ConvexPentagons`
 
 Proof for [Seventeen points in general position determine at least 182 convex pentagons](../preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md).
