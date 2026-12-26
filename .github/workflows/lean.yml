@@ -45,39 +45,32 @@ jobs:
     name: ${{ matrix.library }}
     steps:
       - uses: actions/checkout@v5
-      - name: Install Lean
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Comparator and its sandbox, if they were built before
+      - name: Lean, Comparator and its sandbox, if they were prepared before
         id: tools
         uses: actions/cache@v4
         with:
           path: |
+            ~/.elan
             ${{ runner.temp }}/comparator
             ${{ runner.temp }}/bin
-          key: comparator-v4.33.0-${{ hashFiles('lean/lean-toolchain') }}
-      - name: Build Comparator and its sandbox
+          key: tools-v4.33.0-${{ hashFiles('lean/lean-toolchain') }}
+      - run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare them
         if: steps.tools.outputs.cache-hit != 'true'
         run: |
+          set -o pipefail
+          curl --retry 8 --retry-all-errors -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           git clone -q --depth 1 --branch v4.33.0 https://github.com/leanprover/comparator "$RUNNER_TEMP/comparator"
           cp lean/lean-toolchain "$RUNNER_TEMP/comparator/"  # it reads the compiled files, so it needs the same Lean
           (cd "$RUNNER_TEMP/comparator" && lake build comparator lean4export)
           GOBIN="$RUNNER_TEMP/bin" go install github.com/zouuup/landrun/cmd/landrun@latest
+      - name: Get the packages without their history
+        working-directory: lean
+        run: bash comparator/packages.sh
       - name: Get the part of Mathlib that it imports
         working-directory: lean
         run: lake exe cache get $(python3 comparator/affected.py --mathlib "${{ matrix.library }}")
-      - name: Statement
-        working-directory: lean
-        run: lake build "Challenge.${{ matrix.library }}"
-      - name: Build the proof
-        working-directory: lean
-        run: |
-          start=$(date +%s)
-          lake build "$(jq -r .solution_module comparator/${{ matrix.library }}.json)"
-          echo "| ${{ matrix.library }} | build | $(( $(date +%s) - start )) s |" >> "$GITHUB_STEP_SUMMARY"
-          echo "BUILD_SECONDS=$(( $(date +%s) - start ))"
-      - name: Comparator
+      - name: Comparator, which builds the statement and the proof in its sandbox
         working-directory: lean
         env:
           COMPARATOR_LANDRUN: ${{ runner.temp }}/bin/landrun
