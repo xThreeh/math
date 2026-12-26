@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge.IgnatowskyN1",
-  "solution_module": "IgnatowskyN1",
+  "solution_module": "IgnatowskyN1.Sign",
   "theorem_names": [
     "IgnatowskyN1.ignatowsky",
     "IgnatowskyN1.ignatowsky_nonneg",
