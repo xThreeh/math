@@ -45,21 +45,11 @@ jobs:
             ${{ runner.temp }}/comparator
             ${{ runner.temp }}/bin
             lean/.lake/packages
-          key: all-v4.33.0-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          key: all-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/p*.sh') }}
           lookup-only: ${{ !steps.find.outputs.one }}
       - name: Prepare them
         if: steps.find.outputs.libraries != '[]' && steps.tools.outputs.cache-hit != 'true'
-        run: |
-          set -o pipefail
-          export PATH="$HOME/.elan/bin:$PATH"
-          curl --retry 8 --retry-all-errors -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          git clone -q --depth 1 --branch v4.33.0 https://github.com/leanprover/comparator "$RUNNER_TEMP/comparator"
-          cp lean/lean-toolchain "$RUNNER_TEMP/comparator/"  # it reads the compiled files, so it needs the same Lean
-          (cd "$RUNNER_TEMP/comparator" && lake build comparator lean4export)
-          GOBIN="$RUNNER_TEMP/bin" go install github.com/zouuup/landrun/cmd/landrun@latest
-          cd lean
-          bash comparator/packages.sh  # without their history
-          lake build @mathlib/cache  # the program that downloads Mathlib
+        run: bash lean/comparator/prepare.sh
       - name: Keep them for the next machines, before Mathlib is there
         if: steps.find.outputs.libraries != '[]' && steps.tools.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -94,6 +84,6 @@ jobs:
             ${{ runner.temp }}/comparator
             ${{ runner.temp }}/bin
             lean/.lake/packages
-          key: all-v4.33.0-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          key: all-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/p*.sh') }}
           fail-on-cache-miss: true
       - run: bash lean/comparator/check.sh "${{ matrix.library }}"

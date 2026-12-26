@@ -13,7 +13,7 @@ from pathlib import Path
 
 LEAN = Path(__file__).resolve().parents[1]
 FOR_ALL = {"lean/lake-manifest.json", "lean/lean-toolchain"}
-CHECK = {"lean/comparator/affected.py", "lean/comparator/packages.sh", "lean/comparator/check.sh",
+CHECK = {"lean/comparator/affected.py", "lean/comparator/packages.sh", "lean/comparator/check.sh", "lean/comparator/prepare.sh",
          ".github/workflows/lean.yml"}
 SAMPLE = "HamiltonianPaths"  # the fastest one
 
