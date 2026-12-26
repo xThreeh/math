@@ -14,37 +14,40 @@ permissions:
   contents: read
   actions: read
 
+concurrency:  # a new version of a pull request stops the check of the earlier one; main is never stopped
+  group: lean-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
-  list:  # it also prepares, once for all the machines, what does not depend on the library, and checks when it is only one
-    timeout-minutes: 350
+  list:  # it also prepares, once for all the machines, what does not depend on the library
+    timeout-minutes: 30
     runs-on: ubuntu-24.04
     outputs:
       libraries: ${{ steps.find.outputs.libraries }}
-      one: ${{ steps.find.outputs.one }}
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
       - id: find
-        name: Choose the libraries that changed since the last good check
+        name: Choose the libraries that changed and were not accepted before
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           base=""
           if [ "$GITHUB_EVENT_NAME" = push ] || [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lean.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
+            bash lean/comparator/accepted.sh > accepted.txt
+            base=$(head -n 1 accepted.txt)
           fi
-          libraries=$(python3 lean/comparator/affected.py "$base")
-          echo "libraries=$libraries" | tee -a "$GITHUB_OUTPUT"
-          echo "one=$(jq -r 'if length == 1 then .[0] else "" end' <<< "$libraries")" | tee -a "$GITHUB_OUTPUT"
+          echo "libraries=$(python3 lean/comparator/affected.py "$base" accepted.txt)" | tee -a "$GITHUB_OUTPUT"
       - name: Lean and the packages, if they were prepared before
         id: tools
+        if: steps.find.outputs.libraries != '[]'
         uses: actions/cache/restore@v4
         with:
           path: |
             ~/.elan
             lean/.lake/packages
           key: lean-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/prepare.sh') }}
-          lookup-only: ${{ !steps.find.outputs.one }}
+          lookup-only: true
       - name: Prepare them
         if: steps.find.outputs.libraries != '[]' && steps.tools.outputs.cache-hit != 'true'
         run: bash lean/comparator/prepare.sh
@@ -56,20 +59,17 @@ jobs:
             ~/.elan
             lean/.lake/packages
           key: ${{ steps.tools.outputs.cache-primary-key }}
-      - name: Check the only library that changed
-        if: steps.find.outputs.one
-        run: bash lean/comparator/check.sh "${{ steps.find.outputs.one }}"
 
   check:
     needs: list
-    if: needs.list.outputs.libraries != '[]' && !needs.list.outputs.one
+    if: needs.list.outputs.libraries != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        library: ${{ fromJson(needs.list.outputs.libraries) }}
-    name: ${{ matrix.library }}
+        include: ${{ fromJson(needs.list.outputs.libraries) }}
+    name: ${{ matrix.library }} ${{ matrix.version }}  # accepted.sh reads this name: the version is made from the files
     steps:
       - uses: actions/checkout@v5
       - name: Lean and the packages
@@ -80,4 +80,4 @@ jobs:
             lean/.lake/packages
           key: lean-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/prepare.sh') }}
           fail-on-cache-miss: true
-      - run: bash lean/comparator/check.sh "${{ matrix.library }}"
+      - run: bash lean/comparator/check.sh "${{ matrix.library }}" "${{ matrix.version }}"

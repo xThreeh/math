@@ -1,6 +1,6 @@
-# Math
+# Maths
 
-Math by Franco Ceballos Rastello, with Lean 4 + Mathlib + Comparator + Python + C++ to check the results.
+Maths by Franco Ceballos Rastello, with Lean 4 + Mathlib + Comparator to check the results.
 
 I prepared this work with the help of AI tools and reviewed it myself.
 
