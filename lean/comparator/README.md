@@ -44,6 +44,8 @@ one a copy with an altered statement was rejected.
 
 `Kneser94` and `Erdos677` were accepted the same day, and for each one a copy with an altered statement was rejected.
 
+`A013927` was accepted the same day, and a copy with an altered statement was rejected.
+
 These results of the papers are outside the Lean proofs, besides the computed values and the theorems quoted from
 others:
 

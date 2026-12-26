@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.A013927",
+  "solution_module": "A013927",
+  "theorem_names": [
+    "A013927.winkler_lower_bound",
+    "A013927.exact_a_24",
+    "A013927.exact_a_26",
+    "A013927.exact_a_40"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

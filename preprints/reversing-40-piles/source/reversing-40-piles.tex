@@ -1,0 +1,194 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[hidelinks,pdftitle={Reversing 40 piles in Winkler's sorting problem takes 1054 moves},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\renewcommand{\qed}{}
+\raggedbottom
+\raggedcolumns
+\urlstyle{same}
+\emergencystretch=1.5em
+\frenchspacing
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\newenvironment{together}{\par\noindent\begin{minipage}{\columnwidth}\setlength{\parindent}{1em}}{\end{minipage}\par}
+\makeatletter
+\DeclareMathSizes{10.5}{10.5}{7.6}{5.6}
+\DeclareMathSizes{9.5}{9.5}{7}{5.2}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{11}\abovedisplayskip 7pt plus 2pt minus 3pt \belowdisplayskip\abovedisplayskip \abovedisplayshortskip 2pt plus 2pt \belowdisplayshortskip 5pt plus 2pt minus 2pt}
+\renewcommand{\small}{\@setfontsize\small{9.5}{10}}
+\makeatother
+\SetTracking{encoding=T1,family=lmr}{0}
+\microtypesetup{tracking=true}
+\UseMicrotypeSet[tracking]{alltext}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\ink}{.24}
+\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
+\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
+
+\DeclareMathVersion{title}
+\DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
+\SetSymbolFont{operators}{title}{T1}{qcs}{m}{n}
+\SetSymbolFont{textit}{title}{T1}{qcs}{m}{it}
+\SetSymbolFont{letters}{title}{OML}{cmm}{b}{it}
+\SetTracking{encoding=T1,family=qcs}{14}
+\SetTracking{encoding=T1,family=lmr,size=12.3}{45}
+\SetTracking{encoding=T1,family=lmr,size=9.8}{12}
+\makeatletter
+\newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
+\makeatother
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
+\newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
+\newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\setauthor}[1]{{\authorface\spaceskip=.52em\bolder{.32}{\lsstyle\MakeUppercase{#1}}\par}}
+\newcommand{\dateface}{\normalfont\fontfamily{lmr}\fontsize{9.8}{12}\selectfont}
+
+\makeatletter
+\newcommand{\place}[1]{\gdef\@place{#1}}
+\let\abstract\relax\let\endabstract\relax
+\NewEnviron{abstract}{\global\let\@abstract\BODY}
+\renewcommand{\maketitle}{%
+  \begin{center}\settitle{\@title}\vspace{13pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
+\newdimen\abswidth \newdimen\abslast \newcount\absstep
+\newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
+  \setbox0\hbox{\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\unskip$$\global\abslast=\dimexpr\predisplaysize-2\fontdimen6\font\relax$$\end{minipage}}}
+\newcommand{\@fitabstract}{\absstep=0 \@tryabstract{\absstep}\@fitnext}
+\newcommand{\@fitnext}{\ifdim\abslast<.88\abswidth
+    \ifnum\absstep>0 \absstep=-\absstep\else\absstep=\numexpr1-\absstep\relax\ifnum\absstep>20 \absstep=-\absstep\fi\fi
+    \ifnum\absstep>-43 \@tryabstract{\absstep}\expandafter\expandafter\expandafter\@fitnext\else\@tryabstract{0}\fi
+  \fi}
+\AtEndDocument{\end{multicols}}
+\makeatother
+\titleformat{\section}{\normalfont\bfseries\boldmath\centering}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{7pt}
+
+\renewcommand{\figurename}{Fig.}
+\captionsetup{labelsep=period,labelfont=rm,font=small}
+\captionsetup[table]{textfont=it,position=top,skip=6pt,justification=centering}
+\newcommand{\head}[1]{\rule[-6pt]{0pt}{0pt}$#1$}
+\newcommand{\gap}{\hspace{1.4em}}
+
+\let\cite\citeyearpar
+\makeatletter
+\renewcommand{\bibsection}{\begin{center}\@endparpenalty\@M\textbf{References}\end{center}\@beginparpenalty\@M}
+\makeatother
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1.2em}
+\setlength{\bibsep}{1pt}
+\newcommand{\by}[2]{\textsc{#1} (#2).}
+
+\title{Reversing 40 piles in Winkler's sorting\\ problem takes 1054 moves}
+\author{Franco Ceballos Rastello}
+\place{Santiago, Chile}
+\date{December 26, 2026}
+
+\begin{document}
+\begin{abstract}
+There are $n$ piles of two cards, and pile $i$ has two cards with the number $i$. A move exchanges a card of one pile with a card of the next one. Winkler asked how many moves are needed to reverse the order of the piles. With the results of Vaid, the answer was known for every $n\le39$, and $n=40$ was the smallest open case. I give a solution for $n=40$ with $1054$ moves, the least number that the known lower bound allows, so the answer is $1054$. The value and the lower bound are proved in Lean~4. With a theorem of Vaid, the answer is now known for every $n\le41$ and for every odd $n\le81$. The smallest open case is $n=42$.
+\end{abstract}
+\maketitle
+
+\section{The problem and the result}
+There are $n\ge2$ piles in a row, with two cards each. At the start the two cards of pile $i$ have the number $i$. A \emph{move} takes a card $x$ of pile $i$ and a card $y\ne x$ of pile $i+1$ and exchanges them. Let $a(n)$ be the least number of moves after which the order of the piles is reversed, so that the two cards of pile $i$ have the number $n+1-i$. This is the problem of sorting pairs in bins of \citet{Win04}, and $a(n)$ is sequence A013927 of the OEIS \citep{OEIS}.
+
+The lower bound
+\begin{equation}\label{eq:bound}
+a(n)\ge B(n)=\Bigl\lceil\frac{n(2n-1)}3\Bigr\rceil
+\end{equation}
+is due to Winkler \citep{Wes08}. \citet{ITY12} proved that there is equality for $n=2^m+1$, and stated that a computer search attains it for every $n\le20$ except $n=6$, where $a(6)=23$ and $B(6)=22$. They conjectured that $6$ is the only exception. \citet{Str26} gave solutions for $9\le n\le23$, $n=25$ and $n=27$. \citet{Vai26} gave solutions for every even $n$ from $24$ to $38$, among others, and proved that
+\begin{equation}\label{eq:lift}
+a(2m-1)\le a(m)+(2m-1)(m-1)
+\end{equation}
+for every $m\ge2$. With them he obtained $a(n)=B(n)$ for every $n\ne6$ such that the largest odd divisor of $n-1$ is at most $37$. This gives all the values for $n\le39$, and he stated that $n=40$ was the first size not covered.
+
+\begin{theorem}\label{thm:main}
+$a(40)=1054$.
+\end{theorem}
+
+Here $n(2n-1)/3=1053+\frac13$, so $B(40)=1054$. The right side of~\eqref{eq:lift} is $B(2m-1)$ when $a(m)=B(m)$. So the equality passes from $40$ piles to $79$, $157$ and so on.
+
+\begin{corollary}\label{cor:all}
+If $n\ne6$ and the largest odd divisor of $n-1$ is at most $39$, then $a(n)=B(n)$. In particular, this holds for every $n\le41$ except $6$, and for every odd $n\le81$.
+\end{corollary}
+
+The new sizes are $n=39\cdot2^j+1$ for $j\ge0$. The smallest open case is now $n=42$, where the bound is~$1162$. By~\eqref{eq:lift}, the conjecture for every $n$ would follow from the even sizes.
+
+\section{The lower bound}
+We include a proof of~\eqref{eq:bound}, which follows the one of \citet{Str26}, because the solution for $n=40$ was found with the conditions for equality. From now on each card has the number of the pile where it must end. The start is then $\{n,n\},\dots,\{1,1\}$ and the end is $\{1,1\},\dots,\{n,n\}$.
+
+Let $\Psi$ be half the sum of $\operatorname{sgn}(u-v)$ over all the pairs of cards $u$, $v$ in different piles, with $u$ in the pile on the left. At the start $\Psi=n(n-1)$, and at the end $\Psi=-n(n-1)$. Consider a move that exchanges $x$ and $y$, and let $z$ be the other card of the left pile and $w$ the other card of the right one. Only the pairs with $x$ or $y$ inside these two piles change, and
+\[
+\begin{split}
+\Delta\Psi={}&\operatorname{sgn}(y-x)+\tfrac12\bigl(\operatorname{sgn}(z-x)-\operatorname{sgn}(z-y)\bigr)\\
+&+\tfrac12\bigl(\operatorname{sgn}(y-w)-\operatorname{sgn}(x-w)\bigr).
+\end{split}
+\]
+We say that the move \emph{opens} a pile if its two cards were equal before the move, and that it \emph{closes} a pile if they are equal after it. A move cannot do both to the same pile, because $x\ne y$. Let $e\le2$ be the number of piles that the move opens or closes.
+
+If $x>y$, each of the last two terms of $\Delta\Psi$ is at least $-1$, and it is at least $-\frac12$ if its pile is opened or closed, because then $z$ or $w$ is $x$ or $y$. So $\Delta\Psi\ge-3+\frac e2$. If $x<y$, those terms are not negative, and $\Delta\Psi\ge1>-3+\frac e2$.
+
+Each pile must be opened and closed at least once. This is clear if its cards change. Only the central pile, when $n$ is odd, has the same cards at the start and at the end, and other cards must go through it. If there are $a$ moves, the sum over all of them gives
+\[
+-2n(n-1)\ge-3a+\tfrac12\cdot2n,
+\]
+so $3a\ge n(2n-1)$, which is~\eqref{eq:bound}.
+
+The difference between the two sides is $3a-n(2n-1)$. It is zero if and only if each pile is opened once and closed once, every move has $x>y$, and in every move $y<z<x$ and $y<w<x$, except that $z$ or $w$ is equal to $x$ or $y$ in the piles that the move opens or closes. For $n=40$ and $a=1054$ the difference is~$2$, so these conditions can fail very few times.
+
+\section{The solution for 40 piles}
+In the solution, $x$ is always the largest card of its pile and $y$ the smallest of the next one, so a move is given by the place $i$ where it is made. As in \citet{Str26}, moves are grouped in waves: $R(a,b)$ means one move at each of the places $a,a+1,\dots,b-1$, in this order, and $W(a,b)$ means one move at each of the places $b-1,b-2,\dots,a$. Thus $R$ takes a large card to the right and $W$ a small card to the left, and both have $b-a$ moves. The solution has $139$ waves, in three parts.
+
+The first $454$ moves are
+
+\smallskip
+{\small\raggedright\noindent R(1,40), W(1,3), R(5,39), R(6,38), R(7,37), R(8,36), R(9,35), R(10,34), R(11,33), R(12,32), R(13,31), R(14,30), R(15,29), R(16,28), R(17,27), R(18,26), R(19,25), R(20,24), R(21,23), W(3,11), W(2,21), R(5,22), R(6,21), R(7,20), R(8,19), R(9,18), R(10,17), R(11,16), R(12,15).\par}
+\smallskip
+
+The next $150$ moves are
+
+\smallskip
+{\small\raggedright\noindent R(4,13), W(6,12), R(7,10), W(4,6), W(8,11), R(6,8), R(3,4), R(5,7), R(4,6), W(6,8), R(8,9), R(4,6), R(11,12), R(9,11), R(7,12), W(12,14), R(13,18), R(14,16), R(11,13), R(18,19), R(8,9), R(6,7), R(16,17), R(19,20), R(17,18), W(9,11), R(7,9), R(13,14), R(20,21), R(5,7), R(18,19), R(10,11), R(14,15), R(7,8), R(15,17), R(11,12), R(9,10), R(12,13), R(10,11), R(13,15), R(11,12), R(6,7), R(12,14), R(8,10), R(15,16), R(12,13), R(17,18), W(13,15), R(16,17), R(11,12), W(18,20), R(15,16), W(9,11), R(14,15), R(11,13), R(10,11), R(13,14), R(7,8), W(11,13), W(14,18), R(10,11), R(13,14), R(8,10), W(10,13), R(11,12), R(8,9), R(5,6), R(7,8), R(4,7), W(8,10), W(20,22), R(7,8), W(8,11), R(9,10), W(18,20), W(12,14), R(17,18), R(6,7), R(3,4), W(15,17), R(10,11), R(2,3), R(7,8), R(5,6), R(11,12), R(1,2), W(13,15).\par}
+\smallskip
+
+The last $450$ moves are
+
+\smallskip
+{\small\raggedright\noindent R(22,40), W(21,23), W(20,24), W(19,25), W(18,26), W(17,27), W(16,28), W(15,29), W(14,30), W(13,31), W(12,32), W(11,33), W(10,34), W(9,35), W(8,36), W(7,37), W(6,38), W(1,39), R(5,22), R(4,21), R(3,39), R(21,38), R(2,37).\par}
+\smallskip
+
+Together with~\eqref{eq:bound} this proves Theorem~\ref{thm:main}. In this solution each pile is opened once and closed once, and the other conditions for equality hold in all the moves except two, the moves $532$ and~$587$. In each of them $\Delta\Psi$ is $-2$ instead of~$-3$, and this accounts for the difference of~$2$.
+
+The first and the last part were fixed before the search. They come from the solution of \citet{Vai26} for $n=32$, whose first $284$ and last $294$ moves have this same form, up to the order of consecutive moves with no pile in common. I extended that form to $n=40$. The $150$ moves in the middle were found by computer. The search adds one move at a time and discards every position in which the conditions of the previous section fail too many times. After each move it keeps only the positions to which a small neural network, trained on previous searches, gives the best score. This finds one solution, but it does not say how many there are.
+
+\section{Two earlier values}
+The first version of this paper gave solutions for $n=24$ and $n=26$, with $376$ and $442$ moves, as new values. \citet{Vai26} had published both values one day before, on December 25, 2026. My solutions were found separately, with a random search that adds one wave at a time. They are included with the programs of this paper and in the Lean proof.
+
+\section{Checks}
+A separate program follows the solutions for $24$, $26$ and $40$ piles using only the definition of a move, and the piles end in the required order. No move of the solution for $40$ piles can be left out: the other $1053$ moves never give the required order. The program also builds the solutions for $79$ and $157$ piles that~\eqref{eq:lift} gives from the one for $40$, and follows them. They have $4135$ and $16381$ moves, equal to the bound. The same program finds $a(n)$ for $n\le6$ by a complete search of the positions, and obtains $2$, $5$, $10$, $15$ and $23$, as in the OEIS.
+
+The lower bound for every $n\ge2$, Theorem~\ref{thm:main} and the values for $24$ and $26$ piles are also proved in Lean~4, and that proof accompanies the paper. It does not include~\eqref{eq:lift}, so Corollary~\ref{cor:all} depends on the proof of \citet{Vai26}.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[Ito et~al.(2012)]{ITY12} \by{Ito, H., Teruyama, J. and Yoshida, Y.}{2012} An almost optimal algorithm for Winkler's sorting pairs in bins. \emph{Progress in Informatics} 9, 3--7.\newline \href{https://doi.org/10.2201/NiiPi.2012.9.2}{doi:10.2201/NiiPi.2012.9.2}
+\bibitem[OEIS(2026)]{OEIS} \by{OEIS Foundation Inc.}{2026} Sequence A013927. \emph{The On-Line Encyclopedia of Integer Sequences}.\newline \url{https://oeis.org/A013927}
+\bibitem[Strehler(2026)]{Str26} \by{Strehler, M.}{2026} Reversing piles of two cards by adjacent transpositions: values of OEIS A013927 up to $n=27$. arXiv:2612.11309.\newline \href{https://doi.org/10.48550/arXiv.2612.11309}{doi:10.48550/arXiv.2612.11309}
+\bibitem[Vaid(2026)]{Vai26} \by{Vaid, K.}{2026} Sorting pairs in bins: exact values through 39 and a recurrence for odd sizes. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25618126}{doi:10.5281/zenodo.25618126}
+\bibitem[West(2008)]{Wes08} \by{West, D. B.}{2008} Sorting pairs in bins. Open problems, REGS, University of Illinois.\newline \url{https://dwest.web.illinois.edu/regs/sortpair.html}
+\bibitem[Winkler(2004)]{Win04} \by{Winkler, P.}{2004} \emph{Mathematical Puzzles: A Connoisseur's Collection}. A~K~Peters, Natick, MA.\newline \href{https://doi.org/10.1201/b16493}{doi:10.1201/b16493}
+\end{thebibliography}
+\end{document}

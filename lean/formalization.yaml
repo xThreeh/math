@@ -100,6 +100,10 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf
     type: article
+  - title: "Reversing 40 piles in Winkler's sorting problem takes 1054 moves"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/reversing-40-piles/reversing-40-piles.pdf
+    type: article
   - title: "How many numbers can be left out of Kimberling's Hard Count"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf
@@ -443,6 +447,18 @@ status:
     - comparator_config: comparator/LensShearTen.json
       declaration: LensShearTen.not_at_most_eight
       file: LensShearTen/Main.lean
+    - comparator_config: comparator/A013927.json
+      declaration: A013927.winkler_lower_bound
+      file: A013927/LowerBound.lean
+    - comparator_config: comparator/A013927.json
+      declaration: A013927.exact_a_24
+      file: A013927/Witnesses.lean
+    - comparator_config: comparator/A013927.json
+      declaration: A013927.exact_a_26
+      file: A013927/Witnesses.lean
+    - comparator_config: comparator/A013927.json
+      declaration: A013927.exact_a_40
+      file: A013927/Witness40.lean
     - comparator_config: comparator/KimberlingHardCount.json
       declaration: HardCount.card_missing_le
       file: KimberlingHardCount/Missing.lean

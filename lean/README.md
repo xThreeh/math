@@ -423,6 +423,26 @@ copies are rejected: a wrong center, a wrong shear and a count of eleven.
 
 The [blueprint](LensShearTen/BLUEPRINT.md) connects each step of this proof with the paper.
 
+## `A013927`
+
+Proof for [Reversing 40 piles in Winkler's sorting problem takes 1054 moves](../preprints/reversing-40-piles/README.md).
+
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
+(`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis, and the library does not use
+Mathlib.
+
+A state is the list of the piles, each with its two cards. `ReachesGoal n seq` says that the moves `seq` are legal and
+reverse the order of `n` piles.
+
+| Theorem | Statement |
+|---|---|
+| `winkler_lower_bound` | If `n ≥ 2` and `ReachesGoal n seq`, then `2 * n * n ≤ 3 * seq.length + n` |
+| `exact_a_40` | 40 piles need exactly 1054 moves |
+| `exact_a_24` | 24 piles need exactly 376 moves |
+| `exact_a_26` | 26 piles need exactly 442 moves |
+
+Vaid published the values for 24 and 26 piles before.
+
 ## `KimberlingHardCount`
 
 Proof for [How many numbers can be left out of Kimberling's Hard Count](../preprints/how-many-numbers-can-be-left-out/README.md).

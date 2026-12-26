@@ -1,0 +1,145 @@
+REVERSING 40 PILES IN WINKLER’S SORTING
+            PROBLEM TAKES 1054 MOVES
+
+                           FRANCO CEBALLOS RASTELLO
+
+                                          Santiago, Chile, December 26, 2026
+
+   There are n piles of two cards, and pile i has two cards with the number i. A move exchanges a card of
+one pile with a card of the next one. Winkler asked how many moves are needed to reverse the order of the
+piles. With the results of Vaid, the answer was known for every n ≤ 39, and n = 40 was the smallest open
+case. I give a solution for n = 40 with 1054 moves, the least number that the known lower bound allows,
+so the answer is 1054. The value and the lower bound are proved in Lean 4. With a theorem of Vaid, the
+answer is now known for every n ≤ 41 and for every odd n ≤ 81. The smallest open case is n = 42.
+
+1. The problem and the result                               on each card has the number of the pile where it
+                                                            must end. The start is then {n, n}, . . . , {1, 1} and
+There are n ≥ 2 piles in a row, with two cards each.        the end is {1, 1}, . . . , {n, n}.
+
+At the start the two cards of pile i have the number          Let Ψ be half the sum of sgn(u − v) over all the
+                                                            pairs of cards u, v in different piles, with u in the pile
+i. A move takes a card x of pile i and a card y̸ = x        on the left. At the start Ψ = n(n − 1), and at the
+                                                            end Ψ = −n(n−1). Consider a move that exchanges
+of pile i + 1 and exchanges them. Let a(n) be the           x and y, and let z be the other card of the left pile
+                                                            and w the other card of the right one. Only the pairs
+least number of moves after which the order of the          with x or y inside these two piles change, and
+                                                             ∆Ψ = sgn(y − x) + 21 (︁sgn(z − x) − sgn(z − y))︁
+piles is reversed, so that the two cards of pile i have
+                                                                       + 21 (︁sgn(y − w) − sgn(x − w))︁.
+the number n + 1 − i. This is the problem of sorting
+
+pairs in bins of Winkler (2004), and a(n) is sequence
+
+A013927 of the OEIS (OEIS, 2026).
+
+The lower bound
+
+a(n) ≥ B(n) =    ⌈︂ n(2n − 1) ⌉︂   (1)
+
+                          3                                 We say that the move opens a pile if its two cards
+                                                            were equal before the move, and that it closes a pile
+is due to Winkler (West, 2008). Ito et al. (2012)           if they are equal after it. A move cannot do both
+proved that there is equality for n = 2m + 1,               to the same pile, because x̸ = y. Let e ≤ 2 be the
+and stated that a computer search attains it for            number of piles that the move opens or closes.
+every n ≤ 20 except n = 6, where a(6) = 23
+and B(6) = 22. They conjectured that 6 is the                  If x > y, each of the last two terms of ∆Ψ is
+only exception. Strehler (2026) gave solutions for          at least −1, and it is at least − 12 if its pile is
+9 ≤ n ≤ 23, n = 25 and n = 27. Vaid (2026) gave             opened or closed, because then z or w is x or y.
+solutions for every even n from 24 to 38, among             So ∆Ψ ≥ −3 + e2 . If x < y, those terms are not
+others, and proved that                                     negative, and ∆Ψ ≥ 1 > −3 + e2 .
+
+a(2m − 1) ≤ a(m) + (2m − 1)(m − 1) (2)                         Each pile must be opened and closed at least once.
+                                                            This is clear if its cards change. Only the central
+for every m ≥ 2. With them he obtained a(n) =               pile, when n is odd, has the same cards at the start
+B(n) for every n̸ = 6 such that the largest odd             and at the end, and other cards must go through it.
+divisor of n − 1 is at most 37. This gives all the          If there are a moves, the sum over all of them gives
+values for n ≤ 39, and he stated that n = 40 was
+the first size not covered.                                 −2n(n  −  1)  ≥  −3a  +  1  ·  2n,
+                                                                                     2
+
+Theorem 1. a(40) = 1054.                                    so 3a ≥ n(2n − 1), which is (1).
+                                                               The difference between the two sides is 3a−n(2n−
+   Here n(2n − 1)/3 = 1053 + 13 , so B(40) = 1054.
+The right side of (2) is B(2m − 1) when a(m) =              1). It is zero if and only if each pile is opened once
+                                                            and closed once, every move has x > y, and in every
+B(m). So the equality passes from 40 piles to 79,           move y < z < x and y < w < x, except that z or w
+                                                            is equal to x or y in the piles that the move opens
+157 and so on.                                              or closes. For n = 40 and a = 1054 the difference
+                                                            is 2, so these conditions can fail very few times.
+Corollary 2. If n̸ = 6 and the largest odd divisor of
+n−1 is at most 39, then a(n) = B(n). In particular,                      3. The solution for 40 piles
+this holds for every n ≤ 41 except 6, and for every
+odd n ≤ 81.                                                 In the solution, x is always the largest card of its
+                                                            pile and y the smallest of the next one, so a move is
+  The new sizes are n = 39 · 2j + 1 for j ≥ 0. The          given by the place i where it is made. As in Strehler
+smallest open case is now n = 42, where the bound           (2026), moves are grouped in waves: R(a, b) means
+is 1162. By (2), the conjecture for every n would           one move at each of the places a, a + 1, . . . , b − 1, in
+follow from the even sizes.                                 this order, and W (a, b) means one move at each of
+                                                            the places b − 1, b − 2, . . . , a. Thus R takes a large
+                  2. The lower bound                        card to the right and W a small card to the left,
+                                                            and both have b − a moves. The solution has 139
+We include a proof of (1), which follows the one of         waves, in three parts.
+Strehler (2026), because the solution for n = 40 was
+found with the conditions for equality. From now               The first 454 moves are
+
+                                                         1
+R(1,40), W(1,3), R(5,39), R(6,38), R(7,37), R(8,36),                           4. Two earlier values
+R(9,35), R(10,34), R(11,33), R(12,32), R(13,31),
+R(14,30), R(15,29), R(16,28), R(17,27), R(18,26),             The first version of this paper gave solutions for
+R(19,25), R(20,24), R(21,23), W(3,11), W(2,21), R(5,22),      n = 24 and n = 26, with 376 and 442 moves, as
+R(6,21), R(7,20), R(8,19), R(9,18), R(10,17), R(11,16),       new values. Vaid (2026) had published both values
+R(12,15).                                                     one day before, on December 25, 2026. My solutions
+                                                              were found separately, with a random search that
+   The next 150 moves are                                     adds one wave at a time. They are included with
+                                                              the programs of this paper and in the Lean proof.
+R(4,13), W(6,12), R(7,10), W(4,6), W(8,11), R(6,8),
+R(3,4), R(5,7), R(4,6), W(6,8), R(8,9), R(4,6), R(11,12),                               5. Checks
+R(9,11), R(7,12), W(12,14), R(13,18), R(14,16),
+R(11,13), R(18,19), R(8,9), R(6,7), R(16,17), R(19,20),       A separate program follows the solutions for 24, 26
+R(17,18), W(9,11), R(7,9), R(13,14), R(20,21), R(5,7),        and 40 piles using only the definition of a move, and
+R(18,19), R(10,11), R(14,15), R(7,8), R(15,17), R(11,12),     the piles end in the required order. No move of the
+R(9,10), R(12,13), R(10,11), R(13,15), R(11,12), R(6,7),      solution for 40 piles can be left out: the other 1053
+R(12,14), R(8,10), R(15,16), R(12,13), R(17,18),              moves never give the required order. The program
+W(13,15), R(16,17), R(11,12), W(18,20), R(15,16),             also builds the solutions for 79 and 157 piles that (2)
+W(9,11), R(14,15), R(11,13), R(10,11), R(13,14), R(7,8),      gives from the one for 40, and follows them. They
+W(11,13), W(14,18), R(10,11), R(13,14), R(8,10),              have 4135 and 16381 moves, equal to the bound.
+W(10,13), R(11,12), R(8,9), R(5,6), R(7,8), R(4,7),           The same program finds a(n) for n ≤ 6 by a com-
+W(8,10), W(20,22), R(7,8), W(8,11), R(9,10), W(18,20),        plete search of the positions, and obtains 2, 5, 10,
+W(12,14), R(17,18), R(6,7), R(3,4), W(15,17), R(10,11),       15 and 23, as in the OEIS.
+R(2,3), R(7,8), R(5,6), R(11,12), R(1,2), W(13,15).
+                                                                 The lower bound for every n ≥ 2, Theorem 1 and
+   The last 450 moves are                                     the values for 24 and 26 piles are also proved in
+                                                              Lean 4, and that proof accompanies the paper. It
+R(22,40), W(21,23), W(20,24), W(19,25), W(18,26),             does not include (2), so Corollary 2 depends on the
+W(17,27), W(16,28), W(15,29), W(14,30), W(13,31),             proof of Vaid (2026).
+W(12,32), W(11,33), W(10,34), W(9,35), W(8,36),
+W(7,37), W(6,38), W(1,39), R(5,22), R(4,21), R(3,39),                                  References
+R(21,38), R(2,37).
+                                                              Ito, H., Teruyama, J. and Yoshida, Y. (2012). An
+   Together with (1) this proves Theorem 1. In this              almost optimal algorithm for Winkler’s sorting pairs
+solution each pile is opened once and closed once,               in bins. Progress in Informatics 9, 3–7.
+and the other conditions for equality hold in all the            doi:10.2201/NiiPi.2012.9.2
+moves except two, the moves 532 and 587. In each
+of them ∆Ψ is −2 instead of −3, and this accounts             OEIS Foundation Inc. (2026). Sequence A013927. The
+for the difference of 2.                                         On-Line Encyclopedia of Integer Sequences.
+                                                                 https://oeis.org/A013927
+   The first and the last part were fixed before the
+search. They come from the solution of Vaid (2026)            Strehler, M. (2026). Reversing piles of two cards by
+for n = 32, whose first 284 and last 294 moves have              adjacent transpositions: values of OEIS A013927 up
+this same form, up to the order of consecutive moves             to n = 27. arXiv:2612.11309.
+with no pile in common. I extended that form to                  doi:10.48550/arXiv.2612.11309
+n = 40. The 150 moves in the middle were found
+by computer. The search adds one move at a time               Vaid, K. (2026). Sorting pairs in bins: exact values
+and discards every position in which the conditions              through 39 and a recurrence for odd sizes. Zenodo.
+of the previous section fail too many times. After               doi:10.5281/zenodo.25618126
+each move it keeps only the positions to which a
+small neural network, trained on previous searches,           West, D. B. (2008). Sorting pairs in bins. Open
+gives the best score. This finds one solution, but it            problems, REGS, University of Illinois.
+does not say how many there are.                                 https://dwest.web.illinois.edu/regs/sortpair.html
+
+                                                              Winkler, P. (2004). Mathematical Puzzles: A
+                                                                 Connoisseur’s Collection. A K Peters, Natick, MA.
+                                                                 doi:10.1201/b16493
+
+                                                           2
+

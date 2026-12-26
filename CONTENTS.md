@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**29 manuscripts in 10 subjects.**
+**30 manuscripts in 10 subjects.**
 
 ## Number theory
 
@@ -160,7 +160,13 @@ Khavinson and Lundberg conjectured in 2010 that there are at most eight. The exa
 
 ## Integer sequences
 
-### 025. [How many numbers can be left out of Kimberling's Hard Count](preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf)
+### 025. [Reversing 40 piles in Winkler's sorting problem takes 1054 moves](preprints/reversing-40-piles/reversing-40-piles.pdf)
+
+The value is equal to the lower bound. It was the smallest open case after the results of Vaid.
+
+*New term of a sequence.* Whole theorem in Lean 4. [Details and verification](preprints/reversing-40-piles/README.md)
+
+### 026. [How many numbers can be left out of Kimberling's Hard Count](preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf)
 
 After $t$ steps at most $t$ positive integers below the largest count are unwritten.
 
@@ -168,7 +174,7 @@ After $t$ steps at most $t$ positive integers below the largest count are unwrit
 
 ## Quantum codes
 
-### 026. [49 entanglement-assisted qubit codes that raise the known minimum distance](preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf)
+### 027. [49 entanglement-assisted qubit codes that raise the known minimum distance](preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf)
 
 There are $49$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum distance than the known ones.
 
@@ -176,7 +182,7 @@ There are $49$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum 
 
 ## Mathematical physics
 
-### 027. [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
+### 028. [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
 
 The principle of relativity leads to the Lorentz transformations in a space of any dimension, from seven hypotheses.
 
@@ -184,13 +190,13 @@ The principle of relativity leads to the Lorentz transformations in a space of a
 
 ## Probability
 
-### 028. [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
+### 029. [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
 
 Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet.
 
 *Proof of a conjecture.* Whole theorem in Lean 4. [Details and verification](preprints/constant-words-give-the-most-unfair-bets/README.md)
 
-### 029. [A stronger pendant edge slows the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf)
+### 030. [A stronger pendant edge slows the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf)
 
 The spectral gap does not increase with the coupling of a pendant edge whose leaf has no field. This answers a question of Peres for those edges.
 
