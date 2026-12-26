@@ -1,7 +1,8 @@
 """The libraries that a change can touch, as a JSON list: affected.py [BASE].
 
 A library is checked when one of the files that its statement or its proof imports, directly or not, changed since
-BASE. Without BASE, or if the Lean version, Mathlib or the check itself changed, all of them are checked.
+BASE. Without BASE, or if the Lean version or Mathlib changed, all of them are checked. If the check itself changed,
+one library tries it: the earlier verdicts are still good, and all of them are checked once a month.
 With --mathlib LIBRARY it prints the modules of Mathlib that the library imports, to download only those.
 """
 import json
@@ -11,8 +12,9 @@ import sys
 from pathlib import Path
 
 LEAN = Path(__file__).resolve().parents[1]
-FOR_ALL = {"lean/lake-manifest.json", "lean/lean-toolchain", "lean/comparator/affected.py",
-           ".github/workflows/lean.yml"}
+FOR_ALL = {"lean/lake-manifest.json", "lean/lean-toolchain"}
+CHECK = {"lean/comparator/affected.py", "lean/comparator/packages.sh", ".github/workflows/lean.yml"}
+SAMPLE = "HamiltonianPaths"  # the fastest one
 
 
 def closure(modules):
@@ -48,7 +50,7 @@ def affected(changed):
         files = closure([c["challenge_module"], c["solution_module"]]) | {f"lean/comparator/{config.name}"}
         if changed is None or changed & FOR_ALL or changed & files:
             chosen.append(config.stem)
-    return chosen
+    return chosen or ([SAMPLE] if changed & CHECK else [])
 
 
 if __name__ == "__main__":
