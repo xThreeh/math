@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 LEAN = Path(__file__).resolve().parents[1]
-FOR_ALL = {"lean/lakefile.toml", "lean/lake-manifest.json", "lean/lean-toolchain", "lean/comparator/affected.py",
+FOR_ALL = {"lean/lake-manifest.json", "lean/lean-toolchain", "lean/comparator/affected.py",
            ".github/workflows/lean.yml"}
 
 
@@ -36,6 +36,11 @@ def mathlib(library):
                    re.findall(r"^(?:public |meta )*import (?:all )?(Mathlib(?:\.[\w.«»]+)?)\s*$", f.read_text(encoding="utf-8"), re.M)})
 
 
+def settings(text):
+    """What lakefile.toml says for every library: all but the list of libraries."""
+    return re.sub(r"^defaultTargets.*\n|^\[\[lean_lib\]\]\n(?:(?!\[).*\n?)*", "", text, flags=re.M).split()
+
+
 def affected(changed):
     chosen = []
     for config in sorted((LEAN / "comparator").glob("*.json")):
@@ -54,4 +59,8 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1]:
         p = subprocess.run(["git", "diff", "--no-renames", "--name-only", sys.argv[1], "HEAD"], cwd=LEAN.parent, capture_output=True, text=True)
         changed = set(p.stdout.split()) if p.returncode == 0 else None
+        if changed and "lean/lakefile.toml" in changed:
+            old = subprocess.run(["git", "show", f"{sys.argv[1]}:lean/lakefile.toml"], cwd=LEAN.parent, capture_output=True, text=True)
+            if old.returncode or settings(old.stdout) != settings((LEAN / "lakefile.toml").read_text(encoding="utf-8")):
+                changed = None
     print(json.dumps(affected(changed)))
