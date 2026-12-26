@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.LensShearBound",
+  "solution_module": "LensShearBound.Main",
+  "theorem_names": [
+    "LensShearBound.encard_bright_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

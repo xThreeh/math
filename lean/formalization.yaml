@@ -100,6 +100,10 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf
     type: article
+  - title: "An isothermal elliptical galaxy with shear has at most 56 bright images"
+    authors: ["Franco Ceballos Rastello"]
+    id: ../preprints/galaxy-with-shear-has-at-most-56-bright-images/galaxy-with-shear-has-at-most-56-bright-images.pdf
+    type: article
   - title: "Reversing 40 piles in Winkler's sorting problem takes 1054 moves"
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/reversing-40-piles/reversing-40-piles.pdf
@@ -447,6 +451,9 @@ status:
     - comparator_config: comparator/LensShearTen.json
       declaration: LensShearTen.not_at_most_eight
       file: LensShearTen/Main.lean
+    - comparator_config: comparator/LensShearBound.json
+      declaration: LensShearBound.encard_bright_le
+      file: LensShearBound/Main.lean
     - comparator_config: comparator/A013927.json
       declaration: A013927.winkler_lower_bound
       file: A013927/LowerBound.lean
