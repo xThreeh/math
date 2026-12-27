@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.NumberTheory.ZetaValues
 import GraphicalPartitionsFormula.Growth
 
 /-! # The induction -/
