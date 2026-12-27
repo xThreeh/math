@@ -95,13 +95,14 @@
 \title{Composite solutions of three congruences of Detlefs\\ for Franel numbers and binomial coefficients\\ up to ten million}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \begin{abstract}
 Detlefs conjectured in 2013 that $f(n)\equiv 2$, $\binom{3n}{n}\equiv 3$ and $\binom{4n}{n}\equiv 4\pmod{n^3}$ hold, up to
 trivial cases, exactly when $n$ is prime, where $f(n)=\sum_k\binom nk^3$ is the Franel number. That primes satisfy these
-congruences is classical. We show by computation that no composite $n<10^7$ satisfies any of the three.
+congruences is classical. We show by computation that no composite $n<10^7$ satisfies any of the three. The search is also
+written in Lean, which proves that the answer of the program implies the theorem.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -169,6 +170,34 @@ The second one uses integers of any size and the full modulus. It computes $\bin
 factorization into primes, and $f(n)$ modulo each $p^{3v}$ from half of the sum, since the terms of $k$ and $n-k$ are equal.
 Again no candidate is a solution, which proves Theorem~\ref{main}.
 
+\section{A proof in Lean}
+
+The argument is also written in Lean~4 with Mathlib. A program in plain Lean goes through every $n$ with $2\le n<10^7$. It skips
+$n$ when the least divisor of $n$ greater than $1$ is $n$ itself, that is, when $n$ is prime. For a composite $n$ and each of the
+three functions it looks for a prime $p$ dividing $n$ with $F(n/p)\not\equiv c\pmod p$, computed from the digits of $n/p$ in base
+$p$ as in Lemma~\ref{luc}. If there is none, it computes $F(n)$ modulo $p^{3v}$. Each binomial coefficient is kept as $p^e w$ with
+$p\nmid w$, and two running products $U$ and $V$ of the parts prime to $p$ of the numerators and of the denominators satisfy
+$wV\equiv U$. So no inverse is needed, and the program checks $p^eU\not\equiv cV$, or for $f(n)$ the same comparison for the sum
+of the cubes.
+
+\begin{lemma}\label{inv}
+Let $p$ be a prime, $q$ a power of $p$, and $Xb=Ya$ with $a,b\ge 1$. Write $a=p^\alpha s$ and $b=p^\beta t$ with $p\nmid st$.
+If $Y=p^ew$ with $p\nmid w$ and $wV\equiv U\pmod q$, then $X=p^{e+\alpha-\beta}w'$ with $p\nmid w'$ and
+$w'Vt\equiv Us\pmod q$.
+\end{lemma}
+\begin{proof}
+The powers of $p$ on both sides of $p^\beta tX=p^{e+\alpha}ws$ are equal, so $X=p^{e+\alpha-\beta}w'$ with $w't=ws$. Then
+$w'Vt=wVs\equiv Us$.
+\end{proof}
+
+The program applies Lemma~\ref{inv} to $\binom{A+i+1}{i+1}(i+1)=\binom{A+i}{i}(A+i+1)$ and to
+$\binom{n}{k+1}(k+1)=\binom nk(n-k)$. As a control, its test of one number answers false for every prime $p<2000$, which satisfies the three congruences, except for $\binom{3n}n$ at $p=2$, which is not a solution.
+
+Lean~4 proves that if the program answers true, Theorem~\ref{main} holds, with only the three standard axioms. The program was
+compiled and run in $100$ parts, and it answered true for each part. Lean's kernel
+does not repeat this run, so beyond Lean the proof trusts the compiler and the computer that ran it. Comparator accepted the
+statement and rejected a copy with $10^7+1$ in place of $10^7$.
+
 \section{A direct check}
 
 We also evaluated the three functions from their definitions, without the sieve and with the primes included, for $2\le n\le 2500$
@@ -176,7 +205,7 @@ in cases (ii) and (iii) and for $2\le n\le 1200$ in case (i). There the solution
 
 The computation covers only $n<10^7$. It does not prove the conjecture.
 
-This deposit includes the programs and the data.
+This deposit includes the programs, the data, the Lean files and the output of the search.
 
 \begin{thebibliography}{9}
 \bibitem[Left to Solve(2026a)]{ltsb} \by{Left to Solve}{2026a} OEIS A005809, status of the conjecture. \href{https://lefttosolve.com/p/oeis-a005809}{lefttosolve.com/p/oeis-a005809}.
