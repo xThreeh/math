@@ -1,10 +1,21 @@
 {
   "challenge_module": "Challenge.RightTriangles",
-  "solution_module": "RightTriangles.Main",
+  "solution_module": "RightTriangles.Table",
   "theorem_names": [
+    "RightTriangles.extent_le",
+    "RightTriangles.four_of_largest_extent",
+    "RightTriangles.two_of_largest_extent",
+    "RightTriangles.D_eq",
+    "RightTriangles.E_eq",
+    "RightTriangles.T_formula",
+    "RightTriangles.coefficients",
+    "RightTriangles.excess",
     "RightTriangles.quadratic",
     "RightTriangles.recurrence",
-    "RightTriangles.recurrence_fails"
+    "RightTriangles.recurrence_fails",
+    "RightTriangles.table_correct",
+    "RightTriangles.failures_three",
+    "RightTriangles.failures_four"
   ],
   "permitted_axioms": [
     "propext",

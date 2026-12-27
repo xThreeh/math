@@ -224,6 +224,30 @@ status:
       declaration: AttackingKings.last_row
       file: AttackingKings/Rows.lean
     - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.extent_le
+      file: RightTriangles/Formula.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.four_of_largest_extent
+      file: RightTriangles/Formula.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.two_of_largest_extent
+      file: RightTriangles/Table.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.D_eq
+      file: RightTriangles/Formula.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.E_eq
+      file: RightTriangles/Formula.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.T_formula
+      file: RightTriangles/Formula.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.coefficients
+      file: RightTriangles/Formula.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.excess
+      file: RightTriangles/Formula.lean
+    - comparator_config: comparator/RightTriangles.json
       declaration: RightTriangles.quadratic
       file: RightTriangles/Main.lean
     - comparator_config: comparator/RightTriangles.json
@@ -232,6 +256,15 @@ status:
     - comparator_config: comparator/RightTriangles.json
       declaration: RightTriangles.recurrence_fails
       file: RightTriangles/Main.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.table_correct
+      file: RightTriangles/Table.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.failures_three
+      file: RightTriangles/Table.lean
+    - comparator_config: comparator/RightTriangles.json
+      declaration: RightTriangles.failures_four
+      file: RightTriangles/Table.lean
     - comparator_config: comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.square_ne_zero
       file: SquareWithoutZeros/Extension.lean

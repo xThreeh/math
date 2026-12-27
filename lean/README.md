@@ -118,17 +118,26 @@ Proof for [Recurrence for right triangles in lattice grids of fixed width](../pr
 The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
-`T k n` is the number of right triangles with vertices in the grid `{0..n} × {0..k}`.
+`T k n` is the number of right triangles with vertices in the grid `{0..n} × {0..k}`. `obliques k` is the set of right
+triangles in the rows `0..k` with no leg parallel to an axis, one for each class up to horizontal translation, `extent` is the
+difference between the largest and the smallest abscissa, `D k` the number of these triangles and `E k` the sum of their extents.
 
-| Theorem | Statement, for every `k ≥ 2` |
+| Theorem | Statement |
 |---|---|
-| `quadratic` | There are integers `b`, `c` with `T k n = k(k+1)n² + bn + c` for all `n ≥ k²`, and `T k n` is greater by 4 at `n = k² - 1` |
-| `recurrence` | `T k n = 3 T k (n-1) - 3 T k (n-2) + T k (n-3)` for all `n > k² + 2` |
-| `recurrence_fails` | At `n = k² + 2` the right-hand side is greater than the left-hand side by 4 |
+| `extent_le`, `four_of_largest_extent`, `two_of_largest_extent` | The extent is at most `k² + 1`. Exactly four triangles reach it for `k ≥ 2`, and two for `k = 1` |
+| `D_eq`, `E_eq` | `D k` and `E k` as sums over the divisors of the products `i * j` |
+| `T_formula` | `T k n` for all `k` and `n`, as a sum over divisors |
+| `coefficients` | `T k n = k(k+1)n² + (k(k+1) + D k)n + D k - E k` for all `n ≥ k²` |
+| `excess` | For `k ≥ 2`, `T k n` is greater than this polynomial by 4 at `n = k² - 1` |
+| `recurrence` | For `k ≥ 2`, `T k n = 3 T k (n-1) - 3 T k (n-2) + T k (n-3)` for all `n > k² + 2` |
+| `recurrence_fails` | For `k ≥ 2`, at `n = k² + 2` the right-hand side is greater than the left-hand side by 4 |
+| `failures_three`, `failures_four` | For `k = 3` and `n > 8` the recurrence fails only at 10 and 11, and for `k = 4` and `n > 11` only at 13, 14, 17 and 18 |
+| `table_correct` | The coefficients of the polynomial for `k = 1..20` |
 
-`Basic.lean` and `Step.lean` have the definitions and the second difference of `T k`, `Oblique.lean`, `Axis.lean` and `Full.lean` the triangles that
-touch both vertical sides of the grid, and `Main.lean` the final theorems. The values of `b` and `c` for each `k` are not
-part of this proof.
+`Basic.lean` and `Step.lean` have the definitions and the second difference of `T k`, `Oblique.lean`, `Axis.lean` and
+`Full.lean` the triangles that touch both vertical sides of the grid, `Main.lean` the recurrence, `Extent.lean` and
+`Count.lean` the triangles up to translation and their count with divisors, `Formula.lean` the coefficients, and
+`Table.lean` the values.
 
 ## `SquareWithoutZeros`
 

@@ -20,8 +20,8 @@ other kernels that come with Lean: lean4lean, nanoda, con-leche and con-ron. All
 
 [Every change](https://github.com/xThreeh/math/actions/workflows/lean.yml) runs this check for the libraries that it
 touches, with the kernel of Lean, nanoda and con-ron. The last two are written in Rust and share the least code with it. The
-same files are not checked twice, and each run includes an altered statement that has to be rejected. Once a month all the
-libraries are checked with `--paranoid`.
+same files are not checked twice. Next to each library, the same run checks a copy with an altered statement, from
+[`altered.tsv`](altered.tsv), which has to be rejected. Once a month all the libraries are checked with `--paranoid`.
 
 The papers name the version of Lean of the day they were published. The files here follow newer versions, with the same
 statements: only proofs of `ForciblyConnected`, `ForciblyConnectedOrder` and `ForciblyBiconnected` had to be adapted to
@@ -72,7 +72,6 @@ others:
 | `KimberlingHardCount` | The figures for 3000 steps |
 | `EntanglementAssistedCodes` | The theorem of Brun, Devetak and Hsieh and the comparison with the known codes |
 | `ZeilbergerUnfairBet` | The asymptotic formula of Janson, Nica and Segert |
-| `RightTriangles` | The lemma on the extent as a separate statement, and the expressions of `b_k` and `c_k` |
 | `GraphicalPartitionsFormula` | The bound for the proportion of exceptions |
 | `ForcedSplits` | The bound for the number of parts of `B` |
 | `ConnectedGraphicalPartitions` | The corollary with the Erdős–Gallai inequalities |
