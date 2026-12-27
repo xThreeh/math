@@ -2,6 +2,19 @@
 
 Corrected manuscripts keep their earlier versions, linked from this page. A withdrawn manuscript keeps its directory, with a README that explains the gap.
 
+## December 27, 2026
+
+**Corrected manuscripts**
+
+- [Kings with up to 4 attacking pairs on boards up to 16×16](https://github.com/xThreeh/math/blob/4bae31b/preprints/kings-with-up-to-4-attacking-pairs/kings-with-up-to-4-attacking-pairs.pdf), first version ([doi:10.5281/zenodo.25511429](https://doi.org/10.5281/zenodo.25511429)), replaced by version 2, which proves in Lean the correctness of a program that confirmed the table
+- [Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices](https://github.com/xThreeh/math/blob/4bae31b/preprints/graphs-with-loops-on-up-to-11-vertices/graphs-with-loops-on-up-to-11-vertices.pdf), first version ([doi:10.5281/zenodo.25511443](https://doi.org/10.5281/zenodo.25511443)), replaced by version 2, which proves the table in Lean from the published values of A326208
+- [Labeled digraphs without a Hamiltonian path on up to 7 vertices](https://github.com/xThreeh/math/blob/4bae31b/preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices.pdf), first version ([doi:10.5281/zenodo.25511441](https://doi.org/10.5281/zenodo.25511441)), replaced by version 2, which proves the table in Lean from the published values of A326217
+- [Labeled graphs with exactly one triangle on up to 14 vertices](https://github.com/xThreeh/math/blob/4bae31b/preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/graphs-with-exactly-one-triangle-on-up-to-14-vertices.pdf), first version ([doi:10.5281/zenodo.25511467](https://doi.org/10.5281/zenodo.25511467)), replaced by version 2, which proves the table in Lean from the published values of A372171
+
+**Lean**
+
+- [`AttackingKings`](lean/AttackingKings/) has a program written in Lean with the proof that it counts the placements, and the output of its run. [`HamiltonianLoops`](lean/HamiltonianLoops/), [`HamiltonianPaths`](lean/HamiltonianPaths/) and [`OneTriangle`](lean/OneTriangle/) prove the tables of their papers from the published values that they name.
+
 ## December 26, 2026
 
 **New manuscripts**

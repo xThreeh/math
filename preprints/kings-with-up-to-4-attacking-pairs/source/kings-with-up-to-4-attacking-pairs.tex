@@ -181,7 +181,10 @@ and $a_4(n)$ known before, and for $n\le 4$ they agree with the enumeration of a
 $e_0(n)$ gives the term $n+1$ of A063443, and $e_0(n)+e_1(n)$ the term $n$ of A143870, for all $n\le 16$. This last check covers all
 the new sizes.
 
-This deposit includes the programs and the data.
+The proof assistant Lean~4 with Mathlib verifies Proposition~\ref{row}. It also verifies that a program written in Lean,
+which adds one square at a time, computes $e_j(n)$ for $n\ge 3$ and $j\le 4$. This program ran compiled and confirmed
+Table~\ref{new}, so the table also rests on the compiler of Lean and on the computer that ran it.
+This deposit includes the programs, the data and the Lean files.
 
 \begin{thebibliography}{9}
 \bibitem[Hardin(2008)]{har} \by{Hardin, R. H.}{2008} Sequences \href{https://oeis.org/A143870}{A143870},
