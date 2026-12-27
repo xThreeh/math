@@ -2,11 +2,11 @@
 
 **Author:** Franco Ceballos Rastello
 
-**Date:** December 23, 2026
+**Date:** December 27, 2026
 
 A partition of $2n$ is graphical if its parts are the vertex degrees of a simple graph, and connected graphical if the graph can be chosen connected. We show that for $n\ge2$ there are exactly $p(0)+p(1)+\dots+p(n-2)$ graphical partitions of $2n$ that are not connected graphical, where $p$ is the partition function. This gives the number of connected graphical partitions of $2n$ for $n\le860$ and a bound for the proportion of exceptions. We also correct $68$ published values of the number of graphical partitions, those with $517\le n\le585$, $n\ne547$, in the table of the OEIS.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25561793](https://doi.org/10.5281/zenodo.25561793).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25690871](https://doi.org/10.5281/zenodo.25690871).
 
 ## Verification
 
@@ -40,8 +40,8 @@ The source of the paper is [`connected-graphical-partitions-and-68-corrected-val
 @misc{Ceballos:connected-graphical-partitions-and-68-corrected-values,
   author = {Ceballos Rastello, Franco},
   title = {{A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions}},
-  doi = {10.5281/zenodo.25561793},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25561793}},
+  doi = {10.5281/zenodo.25690871},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25690871}},
   year = {2026}
 }
 ```

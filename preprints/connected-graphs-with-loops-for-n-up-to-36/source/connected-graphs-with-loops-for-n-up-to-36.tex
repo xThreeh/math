@@ -95,7 +95,7 @@
 \title{Partitions of $2n$ that are degree sequences\\ of connected graphs with loops, for $n\le 36$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \begin{abstract}
@@ -215,8 +215,12 @@ $9$ & $184$ & $18$ & $8\,712$ & $27$ & $186\,497$ & $36$ & $2\,571\,019$ \\
 \end{tabular}
 \end{table}
 
-Theorem~\ref{main} and Corollary~\ref{c} were also verified with the proof assistant Lean~4 and its library Mathlib. The formal
-proof does not cover the inequality of Cairns and Mendan or the computed values.
+Theorems~\ref{simple} and~\ref{main}, Corollary~\ref{c}, the theorem of Cairns and Mendan~\cite{cm} and Table~\ref{t} were also
+verified with the proof assistant Lean~4 and its library Mathlib. For the table, a program written in Lean counts the partitions of $2n$ into at most $n+1$
+parts, other than $2+2$, that satisfy the inequalities of Cairns and Mendan, and it is proved in Lean that if the program returns the values of Table~\ref{t},
+they are the numbers of connected loop-graphical partitions. The compiled program returned them. These values therefore rest on Lean
+and also on its compiler and on the computer that ran the program. The first
+version of this paper did not have the formal proof of the values.
 
 This deposit includes the programs, the values and the Lean files.
 

@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**34 manuscripts in 11 subjects.**
+**35 manuscripts in 12 subjects.**
 
 ## Number theory
 
@@ -112,31 +112,31 @@ The squared length of the projection is greater than $2500/7499$, and an example
 
 The values for $26\le n\le 36$, by two methods.
 
-*New terms of a sequence.* Part in Lean 4. [Details and verification](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md)
+*New terms of a sequence.* Whole theorem in Lean 4, with a verified program. [Details and verification](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md)
 
 ### 018. [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf)
 
 The values for $9\le n\le 36$, published in the OEIS.
 
-*New terms of a sequence.* Part in Lean 4. [Details and verification](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md)
+*New terms of a sequence.* Whole theorem in Lean 4, with a verified program. [Details and verification](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md)
 
 ### 019. [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf)
 
 All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected.
 
-*Formula, new terms and correction of a table.* Part in Lean 4. [Details and verification](preprints/connected-graphical-partitions-and-68-corrected-values/README.md)
+*Formula, new terms and correction of a table.* Whole theorem in Lean 4, with a verified program. [Details and verification](preprints/connected-graphical-partitions-and-68-corrected-values/README.md)
 
 ### 020. [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf)
 
 A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4.
 
-*Theorem, formula and new sequence.* Part in Lean 4. [Details and verification](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md)
+*Theorem, formula and new sequence.* Whole theorem in Lean 4, with a verified program. [Details and verification](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md)
 
 ### 021. [Forcibly connected partitions of 2*n* for *n* ≤ 40](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf)
 
 The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$.
 
-*New sequence.* Part in Lean 4. [Details and verification](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md)
+*New sequence.* Whole theorem in Lean 4, with a verified program. [Details and verification](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md)
 
 ### 022. [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf)
 
@@ -198,9 +198,17 @@ There are $42$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum 
 
 *New codes.* Whole theorem in Lean 4. [Details and verification](preprints/entanglement-assisted-qubit-codes/README.md)
 
+## Cellular automata
+
+### 031. [An eventual period of the center column of Rule 30 needs T + P > 262144](preprints/an-eventual-period-of-the-center-column-of-rule-30/an-eventual-period-of-the-center-column-of-rule-30.pdf)
+
+The first Rule $30$ prize problem asks for a proof that the center column is not eventually periodic. The bound proved before was $T+P\ge 16\thinspace 359$.
+
+*Improved bound.* Whole theorem in Lean 4. [Details and verification](preprints/an-eventual-period-of-the-center-column-of-rule-30/README.md)
+
 ## Mathematical physics
 
-### 031. [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
+### 032. [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
 
 The principle of relativity leads to the Lorentz transformations in a space of any dimension, from seven hypotheses.
 
@@ -208,13 +216,13 @@ The principle of relativity leads to the Lorentz transformations in a space of a
 
 ## Probability
 
-### 032. [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
+### 033. [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
 
 Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet.
 
 *Proof of a conjecture.* Whole theorem in Lean 4. [Details and verification](preprints/constant-words-give-the-most-unfair-bets/README.md)
 
-### 033. [A stronger pendant edge slows the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf)
+### 034. [A stronger pendant edge slows the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf)
 
 The spectral gap does not increase with the coupling of a pendant edge whose leaf has no field. This answers a question of Peres for those edges.
 
@@ -222,7 +230,7 @@ The spectral gap does not increase with the coupling of a pendant edge whose lea
 
 ## Coding theory
 
-### 034. [The 3/4 conjecture holds for fix-free codes of length at most 9](preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf)
+### 035. [The 3/4 conjecture holds for fix-free codes of length at most 9](preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf)
 
 Ahlswede, Balkenhol and Khachatrian conjectured in 1996 that a fix-free code exists when the sum of $2^{-\ell}$ over its lengths $\ell$ is at most $3/4$. It was known for lengths up to $8$, and is open from $10$ on.
 

@@ -95,7 +95,7 @@
 \title{A formula for connected graphical partitions\\ and 68 corrected values of the number\\ of graphical partitions}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 27, 2026}
 \begin{document}
 \begin{abstract}
 A partition of $2n$ is graphical if its parts are the vertex degrees of a simple graph, and connected graphical if the
@@ -212,9 +212,12 @@ $400$ & $1\,884\,120\,829\,550\,719\,632\,424\,496\,453$ & $5.2\cdot10^{-8}$ \\
 
 \section{Formal verification}
 
-Theorems~\ref{main} and~\ref{hak} and Lemma~\ref{forest} were also verified, for $n\ge1$, with the proof assistant Lean~4 and
-its library Mathlib. The formal proof takes no result from the literature as a hypothesis. It does not cover
-Corollary~\ref{rate} or the computed values.
+Theorems~\ref{main} and~\ref{hak}, Lemma~\ref{forest}, Corollary~\ref{rate} and the values of $g(n)$ for $1\le n\le860$
+were also verified with the proof assistant Lean~4 and its library Mathlib. The formal proof takes no result from the
+literature as a hypothesis. For the values, a program written in Lean follows the method of Kohnert modulo $29$ primes,
+and it is proved in Lean that if the program returns the values of $g(n)$ modulo each of them, these values are right.
+The compiled program returned them. These values therefore rest on Lean and also on its compiler and on the computer that
+ran the program. The values of $a(n)$ also use those of $p(n)$, which are not computed in Lean.
 
 This deposit includes the programs, the data and the Lean files.
 
