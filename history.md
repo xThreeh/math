@@ -6,6 +6,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **New versions**
 
+- [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md): [version 2](https://doi.org/10.5281/zenodo.25684497) has the whole theorem in Lean 4, with a certificate for each n checked by the kernel.
 - [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](preprints/three-congruences-of-detlefs/README.md): [version 2](https://doi.org/10.5281/zenodo.25686324) has the whole theorem in Lean 4, with a search program whose answer Lean proves to imply the theorem.
 
 ## December 26, 2026
