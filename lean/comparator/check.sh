@@ -14,7 +14,7 @@ if [[ "$2" = altered* ]]; then
   python3 comparator/affected.py --alter "$1"
   if git diff --quiet -- "Challenge/$1.lean"; then echo "The copy is not altered."; exit 1; fi
   if lake comparator --config "comparator/$1.json" 2>&1 | tee altered.txt; then echo "The altered copy was accepted."; exit 1; fi
-  grep "do not match" altered.txt  # rejected, and for this reason
+  grep -E "do(es)? not match" altered.txt  # rejected because the statement or a definition in it is not the same
   exit 0
 fi
 start=$(date +%s)

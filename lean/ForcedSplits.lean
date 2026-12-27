@@ -1,2 +1,2 @@
-import ForcedSplits.Splits
+import ForcedSplits.Small
 import ForcedSplits.Axioms
