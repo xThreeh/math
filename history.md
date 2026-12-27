@@ -16,10 +16,14 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 - [An isothermal elliptical galaxy with shear has at most 56 bright images](preprints/galaxy-with-shear-has-at-most-56-bright-images/galaxy-with-shear-has-at-most-56-bright-images.pdf)
 - [Reversing 40 piles in Winkler's sorting problem takes 1054 moves](preprints/reversing-40-piles/reversing-40-piles.pdf)
 - [How many numbers can be left out of Kimberling's Hard Count](preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf)
-- [49 entanglement-assisted qubit codes that raise the known minimum distance](preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf)
+- [42 entanglement-assisted qubit codes that raise the known minimum distance](preprints/entanglement-assisted-qubit-codes/entanglement-assisted-qubit-codes.pdf)
 - [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf)
 - [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
 - [The 3/4 conjecture holds for fix-free codes of length at most 9](preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf)
+
+**Corrected manuscripts**
+
+- [42 entanglement-assisted qubit codes that raise the known minimum distance](preprints/entanglement-assisted-qubit-codes/README.md): the [first version](https://doi.org/10.5281/zenodo.25649725) said 49. Two of those codes were in a [deposit of November 2026](https://doi.org/10.5281/zenodo.24397092), and five more follow from it. The 49 distances and their proofs are correct.
 
 **Programs**
 

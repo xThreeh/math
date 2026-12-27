@@ -5,7 +5,7 @@
 \usepackage{lmodern}
 \usepackage{tikz,float,multicol,microtype,graphicx,caption,environ,titlesec,url}
 \usepackage[round,authoryear,sort]{natbib}
-\usepackage[hidelinks,pdftitle={49 entanglement-assisted qubit codes that raise the known minimum distance},pdfauthor={Franco Ceballos Rastello}]{hyperref}
+\usepackage[hidelinks,pdftitle={42 entanglement-assisted qubit codes that raise the known minimum distance},pdfauthor={Franco Ceballos Rastello}]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -92,14 +92,14 @@
 \setlength{\bibsep}{1pt}
 \newcommand{\by}[2]{\textsc{#1} (#2).}
 
-\title{49 entanglement-assisted qubit codes that raise\\ the known minimum distance}
+\title{42 entanglement-assisted qubit codes that raise\\ the known minimum distance}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
 
 \begin{document}
 \begin{abstract}
-An entanglement-assisted quantum code uses pairs of entangled qubits that the sender and the receiver share before the transmission. I give 49 such codes, of lengths from 9 to 30 qubits, whose minimum distance is larger than that of the known codes with the same length, dimension and number of pairs. The comparison uses the table of codetables.de and the recent papers. The distance of each code is exact and is verified in Lean~4.
+An entanglement-assisted quantum code uses pairs of entangled qubits that the sender and the receiver share before the transmission. I give 49 such codes, of lengths from 9 to 30 qubits. The minimum distance of 42 of them is larger than that of the known codes with the same length, dimension and number of pairs. The comparison uses the table of codetables.de and the recent papers. The other 7 have the best distance known. The distance of each code is exact and is verified in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -130,7 +130,9 @@ H=\begin{pmatrix}
 \]
 
 \section{Comparison with the known codes}
-The last column of the tables, $d_0$, is the best distance known before for the same $n$, $k$ and $c$. It takes into account the table of Grassl in its version of July 10, 2025, which is the current one, and the codes in more than 150 papers, up to December 2026. Among them, those of Li and others~\citeyearpar{LELLS26} and of Zhang, Li and Xing~\citeyearpar{ZLX26} improve many entries. It also takes into account the codes that follow from all these by the usual rules, such as lowering $k$, raising $c$, puncturing and shortening. Papers that are not freely available may contain some of the 49 codes.
+The last column of the tables, $d_0$, is the best distance known before for the same $n$, $k$ and $c$. It takes into account the table of Grassl in its version of July 10, 2025, which is the current one, and the codes in more than 150 papers, up to December 2026. Among them, those of Li and others~\citeyearpar{LELLS26}, of Zhang, Li and Xing~\citeyearpar{ZLX26} and of a deposit of November 2026~\citep{Ano26} improve many entries. It also takes into account the codes that follow from all these by the usual rules, such as adding a qubit, lowering $k$, raising $c$, puncturing and shortening. Papers that are not freely available may contain some of the codes.
+
+There are 42 codes with $d>d_0$ and 7 with $d=d_0$. These 7 are in that deposit, with 89 codes of lengths from 19 to 47, or follow from it. The codes $[[20,5,9;9]]$ and $[[25,6,10;11]]$ are in the deposit itself. The codes $[[25,6,9;9]]$, $[[25,7,9;10]]$ and $[[25,8,9;11]]$ follow from its $[[24,9,9;9]]$, the code $[[25,7,10;12]]$ from its $[[24,7,10;11]]$, and $[[22,10,8;10]]$ from its $[[23,10,8;9]]$. The first version of this paper left that deposit out.
 
 
 \begin{table}[H]\centering\small
@@ -157,7 +159,7 @@ The last column of the tables, $d_0$, is the best distance known before for the 
 18 & 9 & 5 & 3 & 4\\
 19 & 7 & 6 & 4 & 5\\
 20 & 4 & 9 & 8 & 8\\
-20 & 5 & 9 & 9 & 8\\
+20 & 5 & 9 & 9 & 9\\
 20 & 5 & 10 & 11 & 9\\
 20 & 5 & 11 & 13 & 10\\
 20 & 6 & 7 & 6 & 6\\
@@ -183,15 +185,15 @@ The distances were computed by two programs. The one that accompanies the paper 
 \begin{tabular}{r@{\gap}r@{\gap}r@{\gap}r@{\gap}r}
 \head{n} & \head{k} & \head{d} & \head{c} & \head{d_0}\\
 22 & 6 & 10 & 12 & 9\\
-22 & 10 & 8 & 10 & 7\\
+22 & 10 & 8 & 10 & 8\\
 24 & 6 & 12 & 14 & 11\\
 24 & 7 & 12 & 15 & 11\\
 24 & 8 & 11 & 14 & 10\\
-25 & 6 & 9 & 9 & 8\\
-25 & 6 & 10 & 11 & 9\\
-25 & 7 & 9 & 10 & 8\\
-25 & 7 & 10 & 12 & 9\\
-25 & 8 & 9 & 11 & 8\\
+25 & 6 & 9 & 9 & 9\\
+25 & 6 & 10 & 11 & 10\\
+25 & 7 & 9 & 10 & 9\\
+25 & 7 & 10 & 12 & 10\\
+25 & 8 & 9 & 11 & 9\\
 27 & 6 & 13 & 15 & 12\\
 27 & 7 & 12 & 14 & 11\\
 27 & 7 & 13 & 16 & 12\\
@@ -204,6 +206,7 @@ The distances were computed by two programs. The one that accompanies the paper 
 \end{table}
 
 \begin{thebibliography}{99}\raggedright
+\bibitem[Anonymous(2026)]{Ano26} \by{Anonymous}{2026} Entanglement-assisted qubit codes with certified distance gains. Zenodo.\newline \url{https://doi.org/10.5281/zenodo.24397092}
 \bibitem[Brun et~al.(2006)]{BDH06} \by{Brun, T., Devetak, I. and Hsieh, M.-H.}{2006} Correcting quantum errors with entanglement. \emph{Science} 314, 436--439.\newline \url{https://doi.org/10.1126/science.1131563}
 \bibitem[Grassl(2025)]{Gra25} \by{Grassl, M.}{2025} Bounds on the minimum distance of entanglement-assisted quantum codes.\newline \url{https://codetables.de/EAQECC/}
 \bibitem[Li et~al.(2026)]{LELLS26} \by{Li, Y., Ezerman, M. F., Li, S., Ling, S. and Sun, Z.}{2026} Generalized extended codes with applications in entanglement-assisted qubit and qutrit codes.\newline \url{https://arxiv.org/abs/2607.02170}

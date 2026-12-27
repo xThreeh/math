@@ -192,11 +192,11 @@ After $t$ steps at most $t$ positive integers below the largest count are unwrit
 
 ## Quantum codes
 
-### 030. [49 entanglement-assisted qubit codes that raise the known minimum distance](preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf)
+### 030. [42 entanglement-assisted qubit codes that raise the known minimum distance](preprints/entanglement-assisted-qubit-codes/entanglement-assisted-qubit-codes.pdf)
 
-There are $49$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum distance than the known ones.
+There are $42$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum distance than the known ones.
 
-*New codes.* Whole theorem in Lean 4. [Details and verification](preprints/49-entanglement-assisted-qubit-codes/README.md)
+*New codes.* Whole theorem in Lean 4. [Details and verification](preprints/entanglement-assisted-qubit-codes/README.md)
 
 ## Mathematical physics
 

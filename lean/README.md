@@ -531,7 +531,7 @@ The figures for 3000 steps are a computation, outside the proof.
 
 ## `EntanglementAssistedCodes`
 
-Proof for [49 entanglement-assisted qubit codes that raise the known minimum distance](../preprints/49-entanglement-assisted-qubit-codes/README.md).
+Proof for [42 entanglement-assisted qubit codes that raise the known minimum distance](../preprints/entanglement-assisted-qubit-codes/README.md).
 
 The file of [[30,8,14;18]] takes most of the time, more than half an hour. The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
