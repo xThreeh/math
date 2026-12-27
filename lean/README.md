@@ -321,15 +321,18 @@ The table of values is a computation of the programs and is not part of this pro
 
 Proof for [Connected graphical partitions of 2*n* for *n* ≤ 36](../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md).
 
-The build prints the axioms of the final theorem, which are the three standard ones of Lean
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
 | Theorem | Statement |
 |---|---|
 | `connGraphical_iff` | For `n ≥ 1`, a graphical partition of `2n` is connected graphical if and only if it has at most `n + 1` parts |
+| `graphical_iff_erdosGallai` | The theorem of Erdős and Gallai: a partition of an even number is graphical if and only if its parts satisfy the inequalities |
+| `connGraphical_iff_erdosGallai` | For `n ≥ 1`, a partition of `2n` is connected graphical if and only if it has at most `n + 1` parts and satisfies the inequalities |
+| `card_connGraphical` | The number of connected graphical partitions of `2n` is the number of partitions with these two properties |
 
-`Criterion.lean` has the definitions and the proof. The Erdős–Gallai criterion and the computed values
-are not part of it.
+`Criterion.lean` has the definitions and the first theorem, `Diagrams.lean` and `ErdosGallai.lean` the theorem of
+Erdős and Gallai for Young diagrams, and `Inequalities.lean` the others. The computed values are not part of the proof.
 
 ## `GraphicalPartitionsFormula`
 

@@ -424,6 +424,15 @@ status:
     - comparator_config: comparator/ConnectedGraphicalPartitions.json
       declaration: ConnectedGraphicalPartitions.connGraphical_iff
       file: ConnectedGraphicalPartitions/Criterion.lean
+    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      declaration: ConnectedGraphicalPartitions.graphical_iff_erdosGallai
+      file: ConnectedGraphicalPartitions/Inequalities.lean
+    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      declaration: ConnectedGraphicalPartitions.connGraphical_iff_erdosGallai
+      file: ConnectedGraphicalPartitions/Inequalities.lean
+    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      declaration: ConnectedGraphicalPartitions.card_connGraphical
+      file: ConnectedGraphicalPartitions/Inequalities.lean
     - comparator_config: comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.card_many_parts
       file: GraphicalPartitionsFormula/Basic.lean

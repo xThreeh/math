@@ -1,5 +1,8 @@
-import ConnectedGraphicalPartitions.Criterion
+import ConnectedGraphicalPartitions.Inequalities
 
-/-! The theorem may use only `propext`, `Classical.choice` and `Quot.sound`. -/
+/-! The theorems may use only `propext`, `Classical.choice` and `Quot.sound`. -/
 
 #print axioms ConnectedGraphicalPartitions.connGraphical_iff
+#print axioms ConnectedGraphicalPartitions.graphical_iff_erdosGallai
+#print axioms ConnectedGraphicalPartitions.connGraphical_iff_erdosGallai
+#print axioms ConnectedGraphicalPartitions.card_connGraphical

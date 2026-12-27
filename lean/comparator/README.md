@@ -72,6 +72,5 @@ others:
 | `ZeilbergerUnfairBet` | The asymptotic formula of Janson, Nica and Segert |
 | `RightTriangles` | The lemma on the extent as a separate statement, and the expressions of `b_k` and `c_k` |
 | `GraphicalPartitionsFormula` | The bound for the proportion of exceptions |
-| `ConnectedGraphicalPartitions` | The corollary with the Erdős–Gallai inequalities |
 
 Comparator does not say whether the definitions mean what the paper says, only that both files have the same ones.
