@@ -186,6 +186,11 @@ theorem sum_Ico_getD (l : List ℕ) (k : ℕ) (f : ℕ → ℕ) :
   congr 1
   simp only [List.getD_eq_getElem?_getD, List.getElem?_drop]
 
+theorem total_eq (l : List ℕ) : total l = l.sum := by
+  induction l with
+  | nil => rfl
+  | cons x l ih => rw [total, ih, List.sum_cons]
+
 /-- The test `ineqs` says that the inequalities hold for each index from `1` to the number of parts. -/
 theorem ineqs_iff (c : ℕ) (l : List ℕ) : ineqs c l = true ↔ ∀ k, 1 ≤ k → k ≤ l.length →
     ∑ i ∈ range k, l.getD i 0 ≤ k * (k - 1 + c) + ∑ i ∈ Ico k l.length, min (l.getD i 0) k := by
@@ -193,12 +198,12 @@ theorem ineqs_iff (c : ℕ) (l : List ℕ) : ineqs c l = true ↔ ∀ k, 1 ≤ k
   constructor
   · intro h k hk1 hk2
     have := h (k - 1) (by simp; omega)
-    rw [ineq, decide_eq_true_iff] at this
+    rw [ineq, decide_eq_true_iff, total_eq, total_eq] at this
     obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
     rw [sum_range_getD l _ hk2, sum_Ico_getD l _ (fun d => min d (j + 1))]
     simpa using this
   · intro h k hk
-    rw [ineq, decide_eq_true_iff]
+    rw [ineq, decide_eq_true_iff, total_eq, total_eq]
     have hk' : k < l.length := by simpa using hk
     have := h (k + 1) (by omega) (by omega)
     rw [sum_range_getD l _ (by omega), sum_Ico_getD l _ (fun d => min d (k + 1))] at this

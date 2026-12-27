@@ -141,7 +141,7 @@ theorem graphical_list (w : List ℕ) (hw : ∀ x ∈ w, 0 < x) :
     graphical w = true ↔ Graphical (w : Multiset ℕ) := by
   let p : Nat.Partition w.sum := ⟨w, fun h => hw _ h, by simp⟩
   have ht : PartitionLists.toList p = w.mergeSort fun x y => decide (x ≥ y) := (mergeSort_eq w).symm
-  rw [graphical, Bool.and_eq_true, beq_iff_eq, ← ht, ← ConnectedGraphicalPartitions.erdosGallai_iff]
+  rw [graphical, PartitionLists.total_eq, Bool.and_eq_true, beq_iff_eq, ← ht, ← ConnectedGraphicalPartitions.erdosGallai_iff]
   change _ ↔ Graphical p.parts
   rw [graphical_iff_part]
   constructor
@@ -158,7 +158,7 @@ theorem graphical_list (w : List ℕ) (hw : ∀ x ∈ w, 0 < x) :
     exact ⟨Nat.even_iff.1 he, (ConnectedGraphicalPartitions.graphical_iff_erdosGallai p he).1 h⟩
 
 theorem graphical_perm {w w' : List ℕ} (h : w.Perm w') : graphical w = graphical w' := by
-  rw [graphical, graphical, mergeSort_eq, mergeSort_eq, h.sum_eq, Multiset.coe_eq_coe.2 h]
+  rw [graphical, graphical, PartitionLists.total_eq, PartitionLists.total_eq, mergeSort_eq, mergeSort_eq, h.sum_eq, Multiset.coe_eq_coe.2 h]
 
 /-! ### Forcibly connected partitions -/
 

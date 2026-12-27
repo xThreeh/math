@@ -4,6 +4,12 @@ import Mathlib
 
 namespace PartitionLists
 
+/-- The sum of a list. It is written out, and not `List.sum`, so that the same instances are used with and without
+Mathlib. -/
+def total : List Nat → Nat
+  | [] => 0
+  | x :: l => x + total l
+
 /-- The sum of `f i` for `i < k`. -/
 def sumBelow (f : Nat → Nat) : Nat → Nat
   | 0 => 0
@@ -25,7 +31,7 @@ def count (P : List Nat → Bool) (m : Nat) : Nat := cnt P [] m m
 sum of `min (d, k + 1)` over the other parts `d`. For `c = 0` these are the inequalities of Erdős and Gallai, and for
 `c = 2` those of Cairns and Mendan for graphs with loops. -/
 def ineq (c : Nat) (l : List Nat) (k : Nat) : Bool :=
-  decide ((l.take (k + 1)).sum ≤ (k + 1) * (k + c) + ((l.drop (k + 1)).map (fun d => min d (k + 1))).sum)
+  decide (total (l.take (k + 1)) ≤ (k + 1) * (k + c) + total ((l.drop (k + 1)).map (fun d => min d (k + 1))))
 
 /-- All the inequalities with index `1, …, l.length`. -/
 def ineqs (c : Nat) (l : List Nat) : Bool := (List.range l.length).all (ineq c l)
@@ -83,7 +89,7 @@ def search (test : List Nat → List Nat → Bool) (t : Nat) : Nat → List Nat 
 
 /-- The test of Erdős and Gallai: the sum is even and the inequalities hold for the numbers, largest first. -/
 def graphical (w : List Nat) : Bool :=
-  w.sum % 2 == 0 && PartitionLists.ineqs 0 (w.mergeSort fun x y => decide (x ≥ y))
+  PartitionLists.total w % 2 == 0 && PartitionLists.ineqs 0 (w.mergeSort fun x y => decide (x ≥ y))
 
 /-- The partition `l`, largest first, is graphical and is not the union of two graphical lists `a` and `b`, with at
 least two elements in `a` and room for a vertex of largest degree and its neighbors in `b`. -/

@@ -16,6 +16,12 @@ import Mathlib.Tactic.Linarith
 
 namespace PartitionLists
 
+/-- The sum of a list. It is written out, and not `List.sum`, so that the same instances are used with and without
+Mathlib. -/
+def total : List Nat → Nat
+  | [] => 0
+  | x :: l => x + total l
+
 /-- The sum of `f i` for `i < k`. -/
 def sumBelow (f : Nat → Nat) : Nat → Nat
   | 0 => 0
@@ -37,7 +43,7 @@ def count (P : List Nat → Bool) (m : Nat) : Nat := cnt P [] m m
 sum of `min (d, k + 1)` over the other parts `d`. For `c = 0` these are the inequalities of Erdős and Gallai, and for
 `c = 2` those of Cairns and Mendan for graphs with loops. -/
 def ineq (c : Nat) (l : List Nat) (k : Nat) : Bool :=
-  decide ((l.take (k + 1)).sum ≤ (k + 1) * (k + c) + ((l.drop (k + 1)).map (fun d => min d (k + 1))).sum)
+  decide (total (l.take (k + 1)) ≤ (k + 1) * (k + c) + total ((l.drop (k + 1)).map (fun d => min d (k + 1))))
 
 /-- All the inequalities with index `1, …, l.length`. -/
 def ineqs (c : Nat) (l : List Nat) : Bool := (List.range l.length).all (ineq c l)

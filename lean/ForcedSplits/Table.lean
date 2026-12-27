@@ -22,7 +22,7 @@ def search (test : List Nat → List Nat → Bool) (t : Nat) : Nat → List Nat 
 
 /-- The test of Erdős and Gallai: the sum is even and the inequalities hold for the numbers, largest first. -/
 def graphical (w : List Nat) : Bool :=
-  w.sum % 2 == 0 && PartitionLists.ineqs 0 (w.mergeSort fun x y => decide (x ≥ y))
+  PartitionLists.total w % 2 == 0 && PartitionLists.ineqs 0 (w.mergeSort fun x y => decide (x ≥ y))
 
 /-- The partition `l`, largest first, is graphical and is not the union of two graphical lists `a` and `b`, with at
 least two elements in `a` and room for a vertex of largest degree and its neighbors in `b`. -/
