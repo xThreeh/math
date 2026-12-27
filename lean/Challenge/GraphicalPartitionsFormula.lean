@@ -66,3 +66,27 @@ theorem card_graphical (n : ℕ) (hn : 1 ≤ n) :
 end GraphicalPartitionsFormula
 
 end
+
+section
+
+open Finset Real Asymptotics Filter
+
+namespace GraphicalPartitionsFormula
+
+open Classical in
+/-- The number of graphical partitions of `2n`. -/
+noncomputable def g (n : ℕ) : ℕ := (univ.filter fun p : Nat.Partition (2 * n) => Graphical p).card
+
+open Classical in
+/-- The number of connected graphical partitions of `2n`. -/
+noncomputable def a (n : ℕ) : ℕ := (univ.filter fun p : Nat.Partition (2 * n) => ConnGraphical p).card
+
+/-- The proportion of the graphical partitions of `2n` that are not connected graphical is
+`O(n ^ (3/2) exp (-(2 - √2) π √(n/3)))`. -/
+theorem proportion : (fun n : ℕ => ((g n : ℝ) - a n) / g n) =O[atTop]
+    fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ) * exp (-((2 - √2) * π * √(n / 3))) := by
+  sorry
+
+end GraphicalPartitionsFormula
+
+end

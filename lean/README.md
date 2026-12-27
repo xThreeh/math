@@ -352,14 +352,18 @@ The build prints the axioms of the final theorems, which are the three standard 
 
 | Theorem | Statement |
 |---|---|
+| `proportion` | The proportion of the graphical partitions of `2n` that are not connected graphical is `O(n^(3/2) exp(-(2 - √2) π √(n/3)))` |
 | `card_graphical` | For `n ≥ 1`, the graphical partitions of `2n` are the connected graphical ones and `p(0) + ... + p(n-2)` more (A000569, A320921, A000070) |
 | `connGraphical_iff` | For `n ≥ 1`, a graphical partition of `2n` is connected graphical if and only if it has at most `n + 1` parts |
 | `exists_forest` | Positive integers with sum `2n`, at least `n + 1` of them, are the degrees of a forest |
 | `card_many_parts` | The partitions of `2n` with at least `n + 2` parts are `p(0) + ... + p(n-2)` |
 
 `Basic.lean` has the count of partitions and `Connected.lean` the definitions and the part about graphs.
-The asymptotic bound for the proportion of exceptions, the Erdős–Gallai criterion and the tables of
-values are not part of this proof.
+`Proportion.lean` proves the bound for the proportion of exceptions. Instead of the formula of Hardy and Ramanujan it
+uses two elementary bounds proved here: the partitions of the numbers up to `n` are at most `2 √α exp(π √(2n/3))`, with
+`α = π/√(6n)`, and the graphical partitions of `2n` are at least `c exp(π √(4n/3)) / (2n)^(7/4)`. The second one counts
+the partitions without parts equal to 1, by the inequality of Erdős and Richmond, whose proof with the Erdős–Gallai
+criterion is in `ErdosGallai.lean`. The tables of values are not part of this proof.
 
 ## `LoopGraphs`
 
