@@ -2,6 +2,12 @@
 
 Corrected manuscripts keep their earlier versions, linked from this page. A withdrawn manuscript keeps its directory, with a README that explains the gap.
 
+## December 27, 2026
+
+**New versions**
+
+- [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md): [version 2](https://doi.org/10.5281/zenodo.25684497) has the whole theorem in Lean 4, with a certificate for each n checked by the kernel.
+
 ## December 26, 2026
 
 **New manuscripts**

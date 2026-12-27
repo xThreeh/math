@@ -8,7 +8,7 @@
 
 The fourth derangement number, $9$, is the only perfect power in the range, by two methods.
 
-*Verification of a conjecture in a finite range.* Part in Lean 4. [Details and verification](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md)
+*Verification of a conjecture in a finite range.* Whole theorem in Lean 4. [Details and verification](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md)
 
 ### 002. [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](preprints/three-congruences-of-detlefs/three-congruences-of-detlefs.pdf)
 

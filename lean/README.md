@@ -27,13 +27,19 @@ The build prints the axioms of the final theorems, which are the three standard 
 
 | Theorem | Statement |
 |---|---|
+| `derangement_powers` | For `3 ≤ n ≤ 100000`, if `numDerangements n = y ^ k` with `y ≥ 2` and `k ≥ 2`, then `n = 4` |
+| `four` | `D(4) = 3^2` |
 | `recurrence` | `D(n+1) = (n+1) D(n) + (-1)^(n+1)` |
 | `prime_exponent` | A perfect power `N` is `y^q` with `q` prime, `y ≥ 2` and `2^q ≤ N` |
 | `residue` | If `l` is prime, `q` divides `l - 1` and `l` does not divide `y^q`, then `(y^q)^((l-1)/q) ≡ 1` modulo `l` |
 | `not_power` | If every prime `q` with `2^q ≤ N` has a prime `l` for which that congruence fails, `N` is not a perfect power |
-| `four` | `D(4) = 3^2` |
 
-The search up to `n = 100000` is a computation of the programs and is not part of this proof. Sun's conjecture for every `n` is open.
+`Sieve.lean` has the lemmas of the sieve. `Walk.lean` has the checker and the proof that it is right: the kernel walks
+the recurrence `D(m+2) = (m+1)(D(m) + D(m+1))` modulo `bigM` (`Data.lean`) and checks, for each `n`, a prime that divides
+`D(n)` exactly once, or the exact powers of several primes and power residues. `Block00.lean` to `Block19.lean` are the
+twenty parts of the walk, with their certificates, `States.lean` the residues where they meet, `Walked.lean` puts them
+together and `Main.lean` has the theorem of the paper. The whole build takes a few minutes; each part takes about twenty
+seconds.
 
 ## `DetlefsCongruences`
 
