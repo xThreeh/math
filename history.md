@@ -4,16 +4,14 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 ## December 27, 2026
 
-**Corrected manuscripts**
+**New versions**
 
-- [Kings with up to 4 attacking pairs on boards up to 16×16](https://github.com/xThreeh/math/blob/4bae31b/preprints/kings-with-up-to-4-attacking-pairs/kings-with-up-to-4-attacking-pairs.pdf), first version ([doi:10.5281/zenodo.25511429](https://doi.org/10.5281/zenodo.25511429)), replaced by version 2, which proves in Lean the correctness of a program that confirmed the table
-- [Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices](https://github.com/xThreeh/math/blob/4bae31b/preprints/graphs-with-loops-on-up-to-11-vertices/graphs-with-loops-on-up-to-11-vertices.pdf), first version ([doi:10.5281/zenodo.25511443](https://doi.org/10.5281/zenodo.25511443)), replaced by version 2, which proves the table in Lean from the published values of A326208
-- [Labeled digraphs without a Hamiltonian path on up to 7 vertices](https://github.com/xThreeh/math/blob/4bae31b/preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices.pdf), first version ([doi:10.5281/zenodo.25511441](https://doi.org/10.5281/zenodo.25511441)), replaced by version 2, which proves the table in Lean from the published values of A326217
-- [Labeled graphs with exactly one triangle on up to 14 vertices](https://github.com/xThreeh/math/blob/4bae31b/preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/graphs-with-exactly-one-triangle-on-up-to-14-vertices.pdf), first version ([doi:10.5281/zenodo.25511467](https://doi.org/10.5281/zenodo.25511467)), replaced by version 2, which proves the table in Lean from the published values of A372171
-
-**Lean**
-
-- [`AttackingKings`](lean/AttackingKings/) has a program written in Lean with the proof that it counts the placements, and the output of its run. [`HamiltonianLoops`](lean/HamiltonianLoops/), [`HamiltonianPaths`](lean/HamiltonianPaths/) and [`OneTriangle`](lean/OneTriangle/) prove the tables of their papers from the published values that they name.
+- [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md): [version 2](https://doi.org/10.5281/zenodo.25684497) has the whole theorem in Lean 4, with a certificate for each n checked by the kernel.
+- [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](preprints/three-congruences-of-detlefs/README.md): [version 2](https://doi.org/10.5281/zenodo.25686324) has the whole theorem in Lean 4, with a search program whose answer Lean proves to imply the theorem.
+- [Kings with up to 4 attacking pairs on boards up to 16×16](preprints/kings-with-up-to-4-attacking-pairs/README.md): [version 2](https://doi.org/10.5281/zenodo.25685407) has the table in Lean 4, with a counting program whose answer Lean proves to give the table.
+- [Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices](preprints/graphs-with-loops-on-up-to-11-vertices/README.md): [version 2](https://doi.org/10.5281/zenodo.25685136) proves the table in Lean 4 from the published values of A326208.
+- [Labeled digraphs without a Hamiltonian path on up to 7 vertices](preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/README.md): [version 2](https://doi.org/10.5281/zenodo.25685282) proves the table in Lean 4 from the published values of A326217.
+- [Labeled graphs with exactly one triangle on up to 14 vertices](preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/README.md): [version 2](https://doi.org/10.5281/zenodo.25685215) proves the table in Lean 4 from the published values of A372171.
 
 ## December 26, 2026
 
@@ -46,9 +44,9 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **Lean**
 
-- [`ConvexPentagons`](lean/ConvexPentagons/) proves that the values 182 and 252 for 17 and 18 points follow from a search written in Lean. The search is still running.
+- [`ConvexPentagons`](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/) proves that the values 182 and 252 for 17 and 18 points follow from a search written in Lean. The search is still running.
 - GitHub now checks the proofs with four more kernels, besides the kernel of Lean. See the [Comparator page](lean/comparator/README.md).
-- [`LensShearTen`](lean/LensShearTen/) has a [blueprint](lean/LensShearTen/BLUEPRINT.md), which connects each step of the proof with the paper.
+- [`LensShearTen`](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/LensShearTen/) has a [blueprint](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/LensShearTen/BLUEPRINT.md), which connects each step of the proof with the paper.
 
 ## December 25, 2026
 
@@ -84,9 +82,9 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **Lean**
 
-- Each manuscript has its own Lean proof. The library that two manuscripts shared is now [`ConnectedGraphicalPartitions`](lean/ConnectedGraphicalPartitions/) and [`GraphicalPartitionsFormula`](lean/GraphicalPartitionsFormula/).
-- The [statements of the theorems](lean/Challenge/) are there without their proofs, and [Comparator](lean/comparator/README.md) checks that the libraries prove exactly those statements.
-- Nine manuscripts have a Lean proof of their method that was written after their publication at Zenodo: [`DerangementPowers`](lean/DerangementPowers/), [`DetlefsCongruences`](lean/DetlefsCongruences/), [`AttackingKings`](lean/AttackingKings/), [`SquareWithoutZeros`](lean/SquareWithoutZeros/), [`HamiltonianLoops`](lean/HamiltonianLoops/), [`PartialTripleSystems`](lean/PartialTripleSystems/), [`HamiltonianPaths`](lean/HamiltonianPaths/), [`OneTriangle`](lean/OneTriangle/), [`DegreesWithLoops`](lean/DegreesWithLoops/). Each README says what the proof covers.
+- Each manuscript has its own Lean proof. The library that two manuscripts shared is now [`ConnectedGraphicalPartitions`](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/ConnectedGraphicalPartitions/) and [`GraphicalPartitionsFormula`](preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/).
+- The [statements of the theorems](lean/README.md) are there without their proofs, and [Comparator](lean/comparator/README.md) checks that the libraries prove exactly those statements.
+- Nine manuscripts have a Lean proof of their method that was written after their publication at Zenodo: [`DerangementPowers`](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/), [`DetlefsCongruences`](preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/), [`AttackingKings`](preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/), [`SquareWithoutZeros`](preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/), [`HamiltonianLoops`](preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/), [`PartialTripleSystems`](preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/PartialTripleSystems/), [`HamiltonianPaths`](preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/HamiltonianPaths/), [`OneTriangle`](preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/), [`DegreesWithLoops`](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/DegreesWithLoops/). Each README says what the proof covers.
 
 **Programs**
 

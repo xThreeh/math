@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.DegreesWithLoops",
+  "solution_module": "DegreesWithLoops.Values",
+  "theorem_names": [
+    "DegreesWithLoops.move_loop",
+    "DegreesWithLoops.loops_first",
+    "DegreesWithLoops.cairns_mendan",
+    "DegreesWithLoops.values"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

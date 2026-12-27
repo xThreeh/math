@@ -16,7 +16,7 @@ The partitions of the paper, edge by edge, with Python 3, from [`verification/`]
 python checks.py
 ```
 
-The proof in Lean 4 is [`HamiltonSquares`](../../lean/HamiltonSquares/). To check it, from [`lean/`](../../lean/):
+The proof in Lean 4 is in [`lean/HamiltonSquares/`](lean/HamiltonSquares/). The statement of its theorems without the proof is in [`lean/Challenge/`](lean/Challenge/), and the settings that Comparator uses to check that the proof proves exactly that statement are in [`lean/comparator/`](lean/comparator/). The repository is one Lean project with one copy of Mathlib. To check this proof, from the root of the repository:
 
 ```sh
 lake exe cache get

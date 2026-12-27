@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.ForcedSplits",
+  "solution_module": "ForcedSplits.Values",
+  "theorem_names": [
+    "ForcedSplits.forciblyConnected_iff",
+    "ForcedSplits.exists_small_split",
+    "ForcedSplits.forciblyConnected_of_card_le",
+    "ForcedSplits.values"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

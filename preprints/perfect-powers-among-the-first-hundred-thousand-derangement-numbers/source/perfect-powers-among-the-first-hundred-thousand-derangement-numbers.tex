@@ -95,13 +95,15 @@
 \title{Sun's conjecture on perfect powers among the first\\ hundred thousand derangement numbers}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \begin{abstract}
 Let $D(n)$ be the number of permutations of $n$ elements without fixed points. Z.-W. Sun conjectured that $D(4)=3^2$ is
 the only perfect power among the numbers $D(n)$ with $n>2$. We verify the conjecture for $n\le 100\,000$ with two methods that
 share only the recurrence for $D(n)$: a perfect-power test on the exact integers, and a sieve by $q$-th power residues.
+A third check is a proof in Lean~4 of the whole statement, in which the kernel of Lean verifies a short certificate for
+each $n$.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -156,7 +158,34 @@ exact integer root. The only surviving pair is $(4,2)$, and the exact root gives
 Both methods find the known power $D(4)$. For $n\le 300$ we also computed the exact integer roots of $D(n)$ for every prime
 $q\le\log_2 D(n)$, without the sieve, with the same result.
 
-This deposit includes the programs and the data.
+\section{A proof in Lean}
+
+Theorem~\ref{main} is also proved in Lean~4 with its library Mathlib, without the programs above. It
+checks a certificate for each $n$ with $5\le n\le 100\,000$, and the cases $n=3$ and $n=4$ are done by hand.
+
+\begin{lemma}\label{val}
+Let $p$ be a prime and $p^e$ the exact power of $p$ dividing $D(n)$. If $D(n)=y^k$, then $k$ divides $e$.
+\end{lemma}
+\begin{proof}
+The exponent of $p$ in $y^k$ is $k$ times the exponent of $p$ in $y$.
+\end{proof}
+
+For all but $243$ values of $n$, some prime $p<10^5$ divides $D(n)$ exactly once, so $e=1$ and $D(n)$ is not a perfect
+power. For each of the other $243$, the certificate gives primes $p_i$ with the exact powers $p_i^{e_i}$ that divide $D(n)$.
+An exponent $k$ of a power divides the greatest common divisor $g$ of the $e_i$. Then $g=1$ for $113$ values of $n$, and
+$g$ is $2,3,4,5,6$ or $15$ for the others. For each divisor $d\ge 2$ of $g$ the certificate gives a prime
+$\ell\le 61$ with $d\mid \ell-1$, $\ell\nmid D(n)$ and $D(n)^{(\ell-1)/d}\not\equiv 1\pmod\ell$, so that $D(n)$ is not a
+$d$-th power, by the argument of Lemma~\ref{red}.
+
+The kernel of Lean computes $D(n)$ modulo $M$, the least common multiple of the prime powers $p^2$, $p_i^{e_i+1}$ and $\ell$
+of all the certificates, a number of $121\,501$ bits, by the recurrence~\eqref{rec}, and checks each certificate. It also
+checks that the numbers $p$, $p_i$ and $\ell$ are prime: they are below $317^2$, and a number below $317^2$ is prime if it
+is coprime to $316!$, or is one of the primes below $317$. The search is split into $20$ parts of $5000$ values of $n$,
+which take three minutes in all on one computer. The proof uses only the three standard axioms of Lean. Comparator, which
+compares a proof with a statement written apart, accepted the statement of Theorem~\ref{main} and rejected a copy with
+$100\,001$ in place of $100\,000$.
+
+This deposit includes the programs, the data and the Lean files.
 
 \begin{thebibliography}{9}
 \bibitem[Left to Solve(2026)]{lts} \by{Left to Solve}{2026} OEIS A000166, partial results checked in Lean. \href{https://lefttosolve.com/p/oeis-a000166}{lefttosolve.com/p/oeis-a000166}.

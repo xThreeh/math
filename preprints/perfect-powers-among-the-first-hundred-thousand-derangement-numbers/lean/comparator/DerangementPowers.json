@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.DerangementPowers",
+  "solution_module": "DerangementPowers.Main",
+  "theorem_names": [
+    "DerangementPowers.recurrence",
+    "DerangementPowers.prime_exponent",
+    "DerangementPowers.residue",
+    "DerangementPowers.not_power",
+    "DerangementPowers.four",
+    "DerangementPowers.derangement_powers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

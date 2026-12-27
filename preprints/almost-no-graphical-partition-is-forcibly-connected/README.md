@@ -16,7 +16,7 @@ With Python 3, from [`verification/`](verification/) (about 30 seconds):
 python math_wang_check.py 24
 ```
 
-The proof in Lean 4 is [`ForciblyConnected`](../../lean/ForciblyConnected/). To check it, from [`lean/`](../../lean/):
+The proof in Lean 4 is in [`lean/ForciblyConnected/`](lean/ForciblyConnected/). The statement of its theorems without the proof is in [`lean/Challenge/`](lean/Challenge/), and the settings that Comparator uses to check that the proof proves exactly that statement are in [`lean/comparator/`](lean/comparator/). The repository is one Lean project with one copy of Mathlib. To check this proof, from the root of the repository:
 
 ```sh
 lake exe cache get

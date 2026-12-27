@@ -16,7 +16,7 @@ The formulas and numbers of the paper, with Python 3 and numpy, from [`verificat
 python checks.py
 ```
 
-The proof in Lean 4 is [`IsingLeafMonotonicity`](../../lean/IsingLeafMonotonicity/). To check it, from [`lean/`](../../lean/):
+The proof in Lean 4 is in [`lean/IsingLeafMonotonicity/`](lean/IsingLeafMonotonicity/). The statement of its theorems without the proof is in [`lean/Challenge/`](lean/Challenge/), and the settings that Comparator uses to check that the proof proves exactly that statement are in [`lean/comparator/`](lean/comparator/). The repository is one Lean project with one copy of Mathlib. To check this proof, from the root of the repository:
 
 ```sh
 lake exe cache get

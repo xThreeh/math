@@ -8,13 +8,13 @@
 
 The fourth derangement number, $9$, is the only perfect power in the range, by two methods.
 
-*Verification of a conjecture in a finite range.* Part in Lean 4. [Details and verification](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md)
+*Verification of a conjecture in a finite range.* Whole theorem in Lean 4. [Details and verification](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md)
 
 ### 002. [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](preprints/three-congruences-of-detlefs/three-congruences-of-detlefs.pdf)
 
 The converses conjectured by Detlefs have no counterexample below $10^7$.
 
-*Verification of three conjectures in a finite range.* Part in Lean 4. [Details and verification](preprints/three-congruences-of-detlefs/README.md)
+*Verification of three conjectures in a finite range.* Whole theorem in Lean 4, with a verified program. [Details and verification](preprints/three-congruences-of-detlefs/README.md)
 
 ### 003. [Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)](preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf)
 

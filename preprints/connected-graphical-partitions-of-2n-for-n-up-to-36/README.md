@@ -18,14 +18,18 @@ With Python 3, from [`verification/`](verification/):
 python verify.py 36
 ```
 
-The proof in Lean 4 is [`ConnectedGraphicalPartitions`](../../lean/ConnectedGraphicalPartitions/). To check it, from [`lean/`](../../lean/):
+The proof in Lean 4 is in [`lean/ConnectedGraphicalPartitions/`](lean/ConnectedGraphicalPartitions/). The statement of its theorems without the proof is in [`lean/Challenge/`](lean/Challenge/), and the settings that Comparator uses to check that the proof proves exactly that statement are in [`lean/comparator/`](lean/comparator/). The repository is one Lean project with one copy of Mathlib. To check this proof, from the root of the repository:
 
 ```sh
 lake exe cache get
 lake build ConnectedGraphicalPartitions
+lake exe partition_values check connected 36
 ```
 
-The Lean proof covers the criterion and its corollary with the inequalities of Erdős and Gallai. The values are not part of it. The package at Zenodo has an earlier proof.
+The Lean proof covers the criterion and its corollary with the inequalities of Erdős and Gallai, the theorem of Erdős and Gallai and the table: Lean proves that if the program `check 36`, written in Lean, returns `true`,
+the values of the table are right. The program is too long for the kernel of Lean, so it was compiled and run: it
+returned `true` in 243 seconds on December 27, 2026 ([`verification/lean-check.txt`](verification/lean-check.txt)).
+The values therefore rest on Lean and also on its compiler and on the computer that ran the program.
 
 The source of the paper is [`connected-graphical-partitions-of-2n-for-n-up-to-36.tex`](source/connected-graphical-partitions-of-2n-for-n-up-to-36.tex).
 

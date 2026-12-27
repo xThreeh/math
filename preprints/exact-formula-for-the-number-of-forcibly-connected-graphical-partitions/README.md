@@ -18,7 +18,7 @@ python tools/math_graphical_dp.py 180
 python tools/math_deficit_fast.py 2 40
 ```
 
-The proof in Lean 4 is [`ForcedFormula`](../../lean/ForcedFormula/). To check it, from [`lean/`](../../lean/):
+The proof in Lean 4 is in [`lean/ForcedFormula/`](lean/ForcedFormula/). The statement of its theorems without the proof is in [`lean/Challenge/`](lean/Challenge/), and the settings that Comparator uses to check that the proof proves exactly that statement are in [`lean/comparator/`](lean/comparator/). The repository is one Lean project with one copy of Mathlib. To check this proof, from the root of the repository:
 
 ```sh
 lake exe cache get

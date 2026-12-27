@@ -26,7 +26,7 @@ g++ -O3 -march=native -fopenmp -o extiende tools/pentagonos/extiende.cpp
 
 The two runs of the search are `data/run-1.txt` and `data/run-2.txt`, and the tests of Section 4 are in `data/controls.txt`. The proof in the paper is this computer search.
 
-After the publication, the reduction to the search was proved in Lean 4, in [`ConvexPentagons`](../../lean/ConvexPentagons/), with the search written again as a Lean program. Lean proves that if every part of that program returns `true`, the minimum is 182 for 17 points and 252 for 18 points. The program is still running: on December 26, 2026, 9285 of its 40876 parts had returned `true` and none had returned `false`. The [Lean page](../../lean/README.md) explains how to run any part. To check the proof, from [`lean/`](../../lean/):
+After the publication, the reduction to the search was proved in Lean 4, in [`lean/ConvexPentagons/`](lean/ConvexPentagons/), with the search written again as a Lean program. Lean proves that if every part of that program returns `true`, the minimum is 182 for 17 points and 252 for 18 points. The program is still running: on December 26, 2026, 9285 of its 40876 parts had returned `true` and none had returned `false`. The [Lean page](../../lean/README.md) explains how to run any part. Its statement for Comparator is in [`lean/Challenge/`](lean/Challenge/). To check the proof, from the root of the repository:
 
 ```sh
 lake exe cache get

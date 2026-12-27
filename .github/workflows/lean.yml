@@ -3,9 +3,9 @@ name: Lean and Comparator
 on:
   push:
     branches: [main]
-    paths: ["lean/**", ".github/workflows/lean.yml"]
+    paths: ["lean/**", "preprints/*/lean/**", "lakefile.toml", "lean-toolchain", "lake-manifest.json", ".github/workflows/lean.yml"]
   pull_request:
-    paths: ["lean/**", ".github/workflows/lean.yml"]
+    paths: ["lean/**", "preprints/*/lean/**", "lakefile.toml", "lean-toolchain", "lake-manifest.json", ".github/workflows/lean.yml"]
   workflow_dispatch:
   schedule:
     - cron: "17 9 1 * *"  # everything from scratch, once a month
@@ -45,8 +45,8 @@ jobs:
         with:
           path: |
             ~/.elan
-            lean/.lake/packages
-          key: lean-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/prepare.sh') }}
+            .lake/packages
+          key: lean-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lean/comparator/prepare.sh') }}
           lookup-only: true
       - name: Prepare them
         if: steps.find.outputs.libraries != '[]' && steps.tools.outputs.cache-hit != 'true'
@@ -57,7 +57,7 @@ jobs:
         with:
           path: |
             ~/.elan
-            lean/.lake/packages
+            .lake/packages
           key: ${{ steps.tools.outputs.cache-primary-key }}
 
   check:
@@ -77,7 +77,7 @@ jobs:
         with:
           path: |
             ~/.elan
-            lean/.lake/packages
-          key: lean-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/comparator/prepare.sh') }}
+            .lake/packages
+          key: lean-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lean/comparator/prepare.sh') }}
           fail-on-cache-miss: true
       - run: bash lean/comparator/check.sh "${{ matrix.library }}" "${{ matrix.version }}"

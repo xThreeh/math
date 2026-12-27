@@ -18,14 +18,19 @@ python tools/math_graphical_dp.py 1720
 python tools/math_barnes_savage.py 1170 g_mod_p.json
 ```
 
-The proof in Lean 4 is [`GraphicalPartitionsFormula`](../../lean/GraphicalPartitionsFormula/). To check it, from [`lean/`](../../lean/):
+The proof in Lean 4 is in [`lean/GraphicalPartitionsFormula/`](lean/GraphicalPartitionsFormula/). The statement of its theorems without the proof is in [`lean/Challenge/`](lean/Challenge/), and the settings that Comparator uses to check that the proof proves exactly that statement are in [`lean/comparator/`](lean/comparator/). The repository is one Lean project with one copy of Mathlib. To check this proof, from the root of the repository:
 
 ```sh
 lake exe cache get
 lake build GraphicalPartitionsFormula
+for k in $(seq 0 28); do lake exe graphical_values $k; done
 ```
 
-The Lean proof covers the formula and the bound for the proportion of exceptions. The values are not part of it.
+The Lean proof covers the formula, the bound for the proportion of exceptions and the values of the number of graphical partitions of $2n$ for $n\le860$: Lean proves that if the program `check k`, written in Lean, returns `true` for $k=0,\dots,28$,
+the values are right. The program is too long for the kernel of Lean, so it was compiled and run: it
+returned `true` for every $k$ on December 27, 2026 ([`verification/lean-check.txt`](verification/lean-check.txt)).
+The values therefore rest on Lean and also on its compiler and on the computer that ran the program. The values of
+the connected graphical partitions also use those of the partition function, which are not computed in Lean.
 
 The source of the paper is [`connected-graphical-partitions-and-68-corrected-values.tex`](source/connected-graphical-partitions-and-68-corrected-values.tex).
 

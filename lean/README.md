@@ -1,20 +1,26 @@
 # Lean proofs
 
-The proofs of the collection are one project in Lean 4 (v4.37.1) with Mathlib (v4.37.1). To check them all,
-install Lean and run in this folder:
+The proofs of the collection are one project in Lean 4 (v4.37.1) with Mathlib (v4.37.1). Each paper keeps its own proof
+in its folder, in `preprints/<paper>/lean/`: the proof, the statements without proofs (`Challenge/`) and the settings of
+Comparator (`comparator/`). The file [`lakefile.toml`](../lakefile.toml) at the root of the repository joins them in one
+project, so that Mathlib is downloaded once for all of them. To check them all, install Lean and run at the root:
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-Each manuscript with a Lean proof has its own library, and no library imports another.
+Each manuscript with a Lean proof has its own library. The tables of four papers on graphical partitions share
+`PartitionLists`, and `LoopGraphs` and `ForcedSplits` also use theorems of `DegreesWithLoops` and
+`ConnectedGraphicalPartitions`; no other library imports another.
 `lake build` followed by the name of a library checks only that one.
 
-The folder [`Challenge/`](Challenge/) has the statements of the theorems without their proofs, to be read against the
-papers. [Comparator](comparator/README.md) checks that the libraries prove exactly those statements.
+The folder `Challenge/` of each paper has the statements of the theorems without their proofs, to be read against the
+paper. [Comparator](comparator/README.md) checks that the libraries prove exactly those statements. This folder keeps
+what the papers share: the library `PartitionLists`, the programs that GitHub runs and the
+[formalization catalogue](formalization.yaml).
 
-## `DerangementPowers`
+## [`DerangementPowers`](../preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/)
 
 Proof for [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](../preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md).
 
@@ -25,35 +31,54 @@ The build prints the axioms of the final theorems, which are the three standard 
 
 | Theorem | Statement |
 |---|---|
+| `derangement_powers` | For `3 ≤ n ≤ 100000`, if `numDerangements n = y ^ k` with `y ≥ 2` and `k ≥ 2`, then `n = 4` |
+| `four` | `D(4) = 3^2` |
 | `recurrence` | `D(n+1) = (n+1) D(n) + (-1)^(n+1)` |
 | `prime_exponent` | A perfect power `N` is `y^q` with `q` prime, `y ≥ 2` and `2^q ≤ N` |
 | `residue` | If `l` is prime, `q` divides `l - 1` and `l` does not divide `y^q`, then `(y^q)^((l-1)/q) ≡ 1` modulo `l` |
 | `not_power` | If every prime `q` with `2^q ≤ N` has a prime `l` for which that congruence fails, `N` is not a perfect power |
-| `four` | `D(4) = 3^2` |
 
-The search up to `n = 100000` is a computation of the programs and is not part of this proof. Sun's conjecture for every `n` is open.
+`Sieve.lean` has the lemmas of the sieve. `Walk.lean` has the checker and the proof that it is right: the kernel walks
+the recurrence `D(m+2) = (m+1)(D(m) + D(m+1))` modulo `bigM` (`Data.lean`) and checks, for each `n`, a prime that divides
+`D(n)` exactly once, or the exact powers of several primes and power residues. `Block00.lean` to `Block19.lean` are the
+twenty parts of the walk, with their certificates, `States.lean` the residues where they meet, `Walked.lean` puts them
+together and `Main.lean` has the theorem of the paper. The whole build takes a few minutes; each part takes about twenty
+seconds.
 
-## `DetlefsCongruences`
+## [`DetlefsCongruences`](../preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/)
 
 Proof for [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](../preprints/three-congruences-of-detlefs/README.md).
 
-The build prints the axioms of the final theorems, which are the three standard ones of Lean
+The build prints the axioms of the final theorem, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
-`franel n` is the sum of the cubes of the binomial coefficients `C(n, k)`.
+`franel n` is the Franel number `∑ C(n, k) ^ 3`.
 
 | Theorem | Statement |
 |---|---|
-| `franel_reduce` | `franel (p m) ≡ franel m` modulo `p`, for every prime `p` |
-| `choose_reduce` | `C(c p m, p m) ≡ C(c m, m)` modulo `p`, for every prime `p` and every `c` |
-| `franel_sieve` | If `franel n ≡ 2` modulo `n^3` and the prime `p` divides `n`, then `franel (n/p) ≡ 2` modulo `p` |
-| `three_sieve` | The same for `C(3n, n) ≡ 3` |
-| `four_sieve` | The same for `C(4n, n) ≡ 4` |
-| `franel_prime` | Every prime `p` satisfies `franel p ≡ 2` modulo `p^3` |
+| `detlefs_of_check` | If `checkAll 100 = true`, then no `n` with `2 ≤ n < 10^7` that is not prime satisfies `franel n ≡ 2`, `C(3n, n) ≡ 3` or `C(4n, n) ≡ 4` modulo `n^3` |
+| `franel_reduce`, `choose_reduce` | `F(pm) ≡ F(m)` modulo a prime `p` |
+| `franel_sieve`, `three_sieve`, `four_sieve` | A solution `n` satisfies `F(n / p) ≡ c` modulo every prime `p` that divides `n` |
+| `franel_prime` | Every prime `p` satisfies `f(p) ≡ 2` modulo `p^3` |
 
-The search below `10^7` is a computation of the programs and is not part of this proof. The three conjectures are open.
+`Program.lean` is the search, written in Lean without Mathlib: for each `n` below `10^7` that is not prime it looks for a
+prime `p` dividing `n` with `F(n / p) ≢ c` modulo `p`, digit by digit, or else shows `F(n) ≢ c` modulo `p^(3v)`.
+`Lucas.lean` has Lucas' theorem for the Franel numbers, `Walk.lean` the invariant of the walk modulo `p^(3v)`, and
+`Check.lean` proves `detlefs_of_check`.
 
-## `ZetaTails`
+## The run of the program
+
+The kernel of Lean does not evaluate `checkAll 100`. The folder `../search` compiles `Program.lean` to a native program and
+runs it:
+
+    cd ../search
+    ./build.sh
+    ./run.sh 8
+
+`../search/output.txt` is the output of the run used in the paper: each of the 100 parts answered `true`. It was compiled
+with Lean v4.37.1. So, beyond Lean, the theorem of the paper trusts the Lean compiler and the computer that ran it.
+
+## [`ZetaTails`](../preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/)
 
 Proof for [Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)](../preprints/integer-part-of-the-reciprocal-tails/README.md).
 
@@ -76,7 +101,7 @@ with the exponent 5.
 
 `Basic.lean` has the definitions and the formula, `Main.lean` the recurrences, and `Five.lean` the exponent 5.
 
-## `Erdos677`
+## [`Erdos677`](../preprints/blocks-of-four-consecutive-integers/lean/Erdos677/)
 
 Proof for [Proof that two disjoint blocks of four consecutive integers have different least common multiples](../preprints/blocks-of-four-consecutive-integers/README.md).
 
@@ -93,7 +118,7 @@ proves quadratic reciprocity for the Jacobi symbol, which the proof uses.
 | `erdos677_k4_disjoint` | If `m ≥ n + 4`, then `lcm4 n ≠ lcm4 m` |
 | `erdos677_k2` | If `n < m`, then `lcm2 n ≠ lcm2 m` |
 
-## `AttackingKings`
+## [`AttackingKings`](../preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/)
 
 Proof for [Kings with up to 4 attacking pairs on boards up to 16×16](../preprints/kings-with-up-to-4-attacking-pairs/README.md).
 
@@ -123,7 +148,7 @@ On December 27, 2026 it printed `check = true` after 226 seconds on one computer
 [`verification/lean-run.txt`](../preprints/kings-with-up-to-4-attacking-pairs/verification/lean-run.txt). The table
 therefore rests on these theorems and also on the compiler of Lean and the computer that ran the program.
 
-## `RightTriangles`
+## [`RightTriangles`](../preprints/right-triangles-in-lattice-grids/lean/RightTriangles/)
 
 Proof for [Recurrence for right triangles in lattice grids of fixed width](../preprints/right-triangles-in-lattice-grids/README.md).
 
@@ -151,7 +176,7 @@ difference between the largest and the smallest abscissa, `D k` the number of th
 `Count.lean` the triangles up to translation and their count with divisors, `Formula.lean` the coefficients, and
 `Table.lean` the values.
 
-## `SquareWithoutZeros`
+## [`SquareWithoutZeros`](../preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/)
 
 Proof for [The number of 7×7 binary matrices whose square has no zero entry](../preprints/binary-matrices-whose-square-has-no-zero-entry/README.md).
 
@@ -173,7 +198,7 @@ The build prints the axioms of the final theorems, which are the three standard 
 
 The value for `n = 7` is a computation of the programs and is not part of this proof.
 
-## `HamiltonianLoops`
+## [`HamiltonianLoops`](../preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/)
 
 Proof for [Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices](../preprints/graphs-with-loops-on-up-to-11-vertices/README.md).
 
@@ -194,7 +219,7 @@ The theorem `table` takes the values of `h(n)` published by Wiseman and Hüffner
 evaluation of `adding_a_vertex` for `n ≤ 11`, which confirms them, is a computation of the programs and is not part of
 this proof. The row `n = 1` of the table follows the convention of the OEIS and is not part of it either.
 
-## `PartialTripleSystems`
+## [`PartialTripleSystems`](../preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/PartialTripleSystems/)
 
 Proof for [Partial triple systems without isolated points on up to 13 points](../preprints/triple-systems-without-isolated-points-on-up-to-13-points/README.md).
 
@@ -212,7 +237,7 @@ a set of points, and `a` those that cover every point.
 
 The inverse formula, the grouping of isomorphic graphs and the table of values are not part of this proof.
 
-## `HamiltonianPaths`
+## [`HamiltonianPaths`](../preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/HamiltonianPaths/)
 
 Proof for [Labeled digraphs without a Hamiltonian path on up to 7 vertices](../preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/README.md).
 
@@ -232,7 +257,7 @@ The theorem `values` takes the values published by Wiseman and Dobbelaere in A32
 subsets that adds one vertex at a time, which confirms them, is a computation of the programs and is not part of this
 proof. The row `n = 1` of the table follows the convention of the OEIS and is not part of it either.
 
-## `OneTriangle`
+## [`OneTriangle`](../preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/)
 
 Proof for [Labeled graphs with exactly one triangle on up to 14 vertices](../preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/README.md).
 
@@ -252,7 +277,7 @@ The paper is the case `m = 1`. The theorem `values` takes the values of `c 1` pu
 A372171 as its hypothesis. The evaluation of `outside` for `n ≤ 14`, which confirms them, is a computation of the
 programs and is not part of this proof.
 
-## `HamiltonSquares`
+## [`HamiltonSquares`](../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/)
 
 Proof for [A multiplication theorem for squares of Hamilton cycles](../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/README.md).
 
@@ -269,7 +294,7 @@ once Mathlib is there. `lake build HamiltonSquares.Results` checks the first two
 The proof does not cover the primes solved by Parczyk, Rathke and Szabó, which the paper cites, nor the count of solved
 orders up to 2000.
 
-## `BanLinial`
+## [`BanLinial`](../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/BanLinial/)
 
 Proof for [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 34](../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/README.md).
 
@@ -297,7 +322,7 @@ the library is checked with less memory than the arc-window version. For `m = 28
 uses weighted cycle powers of period `2k + 1` (`W = 15, 17`), whose bitmasks fit in 4 KB and 16 KB. The values of `s`
 nearest to `d/2` are not covered.
 
-## `Kneser94`
+## [`Kneser94`](../preprints/pebbling-number-of-the-kneser-graph/lean/Kneser94/)
 
 Proof for [Proof that the pebbling number of the Kneser graph K(9,4) is at most 131](../preprints/pebbling-number-of-the-kneser-graph/README.md).
 
@@ -315,7 +340,7 @@ sequence of moves brings a pebble from the configuration `C` to the vertex `r`, 
 
 The lower bound 126 of the paper is not in Lean.
 
-## `EighteenLines`
+## [`EighteenLines`](../preprints/eighteen-lines-at-angles-of-at-least-60-degrees/lean/EighteenLines/)
 
 Proof for [Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third](../preprints/eighteen-lines-at-angles-of-at-least-60-degrees/README.md).
 
@@ -331,7 +356,7 @@ The two theorems use only the axioms `propext`, `Classical.choice` and `Quot.sou
 - `Main.lean`: the three vectors of the plane, the upper bound and Theorem 1.
 - `Example.lean`: the example, taken from the root system D5.
 
-## `DegreesWithLoops`
+## [`DegreesWithLoops`](../preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/DegreesWithLoops/)
 
 Proof for [Partitions of 2*n* that are not degree sequences of graphs with loops, *n* ≤ 36](../preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md).
 
@@ -345,10 +370,15 @@ The graphs have at most one loop at each vertex, and a loop adds 2 to the degree
 | `move_loop` | A loop can be moved to a vertex of the same or larger degree without changing any degree |
 | `loops_first` | If the degrees do not increase, the loops can be placed on the first `j` vertices, for some `j` |
 | `cairns_mendan` | The theorem of Cairns and Mendan: a partition of an even number into `m` parts is the degree sequence of such a graph if and only if, for `1 ≤ j ≤ m`, the first `j` parts add up to at most `j(j+1)` plus the sum of `min(λ_i, j)` over the other parts |
+| `values` | If `check 37` returns `true`, the number of partitions of `2n` that are not degree sequences of such graphs is the value of the table, for `0 ≤ n ≤ 36` |
 
-The table of values is a computation of the programs and is not part of this proof.
+The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
+`check 37` returns `true`, the values of the table are right (`0 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
+it was compiled and run with `lake exe partition_values check loops 37`: it returned `true` in 312 seconds on
+December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
+ran the program. The counts themselves are made by `PartitionLists`.
 
-## `ConnectedGraphicalPartitions`
+## [`ConnectedGraphicalPartitions`](../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/ConnectedGraphicalPartitions/)
 
 Proof for [Connected graphical partitions of 2*n* for *n* ≤ 36](../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md).
 
@@ -361,11 +391,18 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `graphical_iff_erdosGallai` | The theorem of Erdős and Gallai: a partition of an even number is graphical if and only if its parts satisfy the inequalities |
 | `connGraphical_iff_erdosGallai` | For `n ≥ 1`, a partition of `2n` is connected graphical if and only if it has at most `n + 1` parts and satisfies the inequalities |
 | `card_connGraphical` | The number of connected graphical partitions of `2n` is the number of partitions with these two properties |
+| `values` | If `check 36` returns `true`, the number of connected graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 36` |
 
 `Criterion.lean` has the definitions and the first theorem, `Diagrams.lean` and `ErdosGallai.lean` the theorem of
-Erdős and Gallai for Young diagrams, and `Inequalities.lean` the others. The computed values are not part of the proof.
+Erdős and Gallai for Young diagrams, and `Inequalities.lean` the others.
 
-## `GraphicalPartitionsFormula`
+The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
+`check 36` returns `true`, the values of the table are right (`1 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
+it was compiled and run with `lake exe partition_values check connected 36`: it returned `true` in 243 seconds on
+December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
+ran the program. The counts themselves are made by `PartitionLists`.
+
+## [`GraphicalPartitionsFormula`](../preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/)
 
 Proof for [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](../preprints/connected-graphical-partitions-and-68-corrected-values/README.md).
 
@@ -379,15 +416,27 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `connGraphical_iff` | For `n ≥ 1`, a graphical partition of `2n` is connected graphical if and only if it has at most `n + 1` parts |
 | `exists_forest` | Positive integers with sum `2n`, at least `n + 1` of them, are the degrees of a forest |
 | `card_many_parts` | The partitions of `2n` with at least `n + 2` parts are `p(0) + ... + p(n-2)` |
+| `values` | If `check i` returns `true` for the 29 moduli, the number of graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 860` |
 
 `Basic.lean` has the count of partitions and `Connected.lean` the definitions and the part about graphs.
 `Proportion.lean` proves the bound for the proportion of exceptions. Instead of the formula of Hardy and Ramanujan it
 uses two elementary bounds proved here: the partitions of the numbers up to `n` are at most `2 √α exp(π √(2n/3))`, with
 `α = π/√(6n)`, and the graphical partitions of `2n` are at least `c exp(π √(4n/3)) / (2n)^(7/4)`. The second one counts
 the partitions without parts equal to 1, by the inequality of Erdős and Richmond, whose proof with the Erdős–Gallai
-criterion is in `ErdosGallai.lean`. The tables of values are not part of this proof.
+criterion is in `ErdosGallai.lean`.
 
-## `LoopGraphs`
+The table of the number of graphical partitions of `2n`, `n ≤ 860`, with the 68 corrected values, is proved in
+`Values.lean` from the recurrence of Kohnert. `Rows.lean` writes the theorem of Erdős and Gallai, in the form of
+Nash-Williams, with the list of the parts; `Durfee.lean` and `Decompose.lean` cut a partition at its Durfee square into
+two lists of columns, and `Pairs.lean` counts these pairs by removing the first column of both. The program, in
+`Kohnert.lean` and `Table.lean`, computes the counts modulo each of 29 primes below `2^61`, and `Checker.lean` proves
+what it computes. Lean proves that if `check i` returns `true` for `i < 29`, the values of the table are right
+(`1 ≤ n ≤ 860`): the counts agree modulo the product of the primes, which is larger than `2^1720`, and the counts and
+the values are smaller than `2^1720`. The program is too long for the kernel of Lean, so it was compiled and run with
+`lake exe graphical_values K` for `K = 0, ..., 28`: each check took between 354 and 519 seconds and at most 589 MB of memory, 3.6 hours in all. The values therefore rest on these theorems and also on the
+compiler of Lean and the computer that ran the program.
+
+## [`LoopGraphs`](../preprints/connected-graphs-with-loops-for-n-up-to-36/lean/LoopGraphs/)
 
 Proof for [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](../preprints/connected-graphs-with-loops-for-n-up-to-36/README.md).
 
@@ -398,12 +447,20 @@ The build prints the axioms of the final theorems, which are the three standard 
 |---|---|
 | `connLoopGraphical_iff` | For `n ≥ 1`, a loop-graphical partition of `2n` is connected loop-graphical if and only if it has at most `n + 1` parts and is not `2 + 2` |
 | `card_loopGraphical` | For `n ≥ 3`, the loop-graphical partitions of `2n` are the connected loop-graphical ones and `p(0) + ... + p(n-2)` more |
+| `values` | If `check 36` returns `true`, the number of connected loop-graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 36` |
 
 `Loops.lean` has the definitions and the proofs for graphs with loops. `Basic.lean` and `Connected.lean` have
-the count of partitions and the theorem for simple graphs that they use. The criterion of Cairns and Mendan and
-the table of values are not part of this proof.
+the count of partitions and the theorem for simple graphs that they use. `Values.lean` shows that the graphs with
+loops of this library and those of `DegreesWithLoops` give the same partitions, and uses the theorem of Cairns and
+Mendan proved there.
 
-## `ForcedSplits`
+The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
+`check 36` returns `true`, the values of the table are right (`1 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
+it was compiled and run with `lake exe partition_values check connected-loops 36`: it returned `true` in 293 seconds on
+December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
+ran the program. The counts themselves are made by `PartitionLists`.
+
+## [`ForcedSplits`](../preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/ForcedSplits/)
 
 Proof for [Forcibly connected partitions of 2*n* for *n* ≤ 40](../preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md).
 
@@ -415,12 +472,20 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `forciblyConnected_iff` | A nonempty list of degrees is not the union of two nonempty graphical ones if and only if every graph with those degrees is connected |
 | `exists_small_split` | A list of `k` positive degrees that is not forcibly connected and contains `m` is the union of two nonempty graphical lists, one of them with at least 2 and at most `k - m - 1` elements |
 | `forciblyConnected_of_card_le` | Positive degrees with an element `m` and at most `m + 2` elements are forcibly connected |
+| `values` | If `check 40` returns `true`, the number of forcibly connected graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 40` |
 
 In these statements a list with no graph counts as forcibly connected, so for a graphical partition they are
-those of the paper, with its largest part as `m`. The Erdős–Gallai criterion, which is a known theorem, and the
-table of values are not part of this proof.
+those of the paper, with its largest part as `m`. `Values.lean` uses the theorem of Erdős and Gallai proved in
+`ConnectedGraphicalPartitions`.
 
-## `ForciblyConnected`
+The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
+`check 40` returns `true`, the values of the table are right (`1 ≤ n ≤ 40`). The program is too long for the kernel of Lean, so
+it was compiled and run with `lake exe partition_values check forced 40`: it returned `true` in 5191 seconds on
+December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
+ran the program. The counts themselves are made by `PartitionLists`. The values of `g(n)` and their ratio are not part of
+this proof.
+
+## [`ForciblyConnected`](../preprints/almost-no-graphical-partition-is-forcibly-connected/lean/ForciblyConnected/)
 
 Proof for [Almost no graphical partition is forcibly connected](../preprints/almost-no-graphical-partition-is-forcibly-connected/README.md).
 
@@ -449,7 +514,7 @@ The first inequality, `F(n) + A(n-1) ≤ A(n)` for `n ≥ 2` (`F_add_le`), needs
 Section 4 of the note uses the asymptotic value of `∏ 1/(1 - x^k)`. The Lean proof uses instead
 the bound `∏ 1/(1 - x^k) ≤ exp(π²/(6α))`, which is enough.
 
-## `ForcedFormula`
+## [`ForcedFormula`](../preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/lean/ForcedFormula/)
 
 Proof for [An exact formula for the number of forcibly connected graphical partitions](../preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/README.md).
 
@@ -466,7 +531,7 @@ ones with at most one part equal to 1 that are not forcibly connected.
 
 The values of `A`, `F` and `N` are computed by programs and are not part of this proof.
 
-## `ForciblyConnectedOrder`
+## [`ForciblyConnectedOrder`](../preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/)
 
 Proof for [The proportion of forcibly connected graphical partitions is of order 1/√*n*](../preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/README.md).
 
@@ -483,7 +548,7 @@ The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. N
 The proof in Lean of the large scales (`LargeScale.lean`) and of the bound for rare partitions differs in detail from the
 one in the paper. The list of the ten common values of Theorem 4 is a computation, outside the proof.
 
-## `ForciblyBiconnected`
+## [`ForciblyBiconnected`](../preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/ForciblyBiconnected/)
 
 Proof for [The proportion of forcibly biconnected graphical partitions is not monotone](../preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/README.md).
 
@@ -498,7 +563,7 @@ The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The counts for the other values of `n` and the third program are outside the proof.
 
-## `LensShearTen`
+## [`LensShearTen`](../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/LensShearTen/)
 
 Proof for [An isothermal elliptical galaxy with shear can have ten bright images](../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md).
 
@@ -515,9 +580,9 @@ Build it with Lean 4.37.1 and Mathlib 4.37.1 by `lake build`. The two theorems u
 `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the file, and three altered
 copies are rejected: a wrong center, a wrong shear and a count of eleven.
 
-The [blueprint](LensShearTen/BLUEPRINT.md) connects each step of this proof with the paper.
+The [blueprint](../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/LensShearTen/BLUEPRINT.md) connects each step of this proof with the paper.
 
-## `LensShearBound`
+## [`LensShearBound`](../preprints/galaxy-with-shear-has-at-most-56-bright-images/lean/LensShearBound/)
 
 Proof for [An isothermal elliptical galaxy with shear has at most 56 bright images](../preprints/galaxy-with-shear-has-at-most-56-bright-images/README.md).
 
@@ -542,7 +607,7 @@ Build it with Lean 4.37.1 and Mathlib 4.37.1 by `lake build`. The theorem uses o
 `propext`, `Classical.choice` and `Quot.sound`. The package at Zenodo has the same proof for Lean 4.33.1:
 there `leanchecker` accepts the six files, and six altered copies are rejected.
 
-## `A013927`
+## [`A013927`](../preprints/reversing-40-piles/lean/A013927/)
 
 Proof for [Reversing 40 piles in Winkler's sorting problem takes 1054 moves](../preprints/reversing-40-piles/README.md).
 
@@ -562,7 +627,7 @@ reverse the order of `n` piles.
 
 Vaid published the values for 24 and 26 piles before.
 
-## `KimberlingHardCount`
+## [`KimberlingHardCount`](../preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/)
 
 Proof for [How many numbers can be left out of Kimberling's Hard Count](../preprints/how-many-numbers-can-be-left-out/README.md).
 
@@ -579,7 +644,7 @@ The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 `run_from_one_exists`, `run_exists` and `wave_run_exists` show that the runs exist, so the statements are not empty.
 The figures for 3000 steps are a computation, outside the proof.
 
-## `EntanglementAssistedCodes`
+## [`EntanglementAssistedCodes`](../preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/)
 
 Proof for [42 entanglement-assisted qubit codes that raise the known minimum distance](../preprints/entanglement-assisted-qubit-codes/README.md).
 
@@ -597,7 +662,7 @@ The file of [[30,8,14;18]] takes most of the time, more than half an hour. The b
 operators to a quantum code is the theorem of Brun, Devetak and Hsieh (Science 314, 2006) and is not proved here. The
 comparison with the known codes is not part of the proof.
 
-## `IgnatowskyN1`
+## [`IgnatowskyN1`](../preprints/dimension-n-1-with-a-proof-in-lean/lean/IgnatowskyN1/)
 
 Proof for [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](../preprints/dimension-n-1-with-a-proof-in-lean/README.md).
 
@@ -611,7 +676,7 @@ The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 | The invariant quadratic form | `boost_quadratic` in `Basic.lean` |
 | The hypotheses are consistent | `galilei_family` in `Basic.lean` |
 
-## `ZeilbergerUnfairBet`
+## [`ZeilbergerUnfairBet`](../preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/)
 
 Proof for [Proof that constant words give the most unfair bets in Litt's game](../preprints/constant-words-give-the-most-unfair-bets/README.md).
 
@@ -633,7 +698,7 @@ Words are functions `Fin l → Fin q`. `corr q l U V` is `C(U,V)` of the paper, 
 The asymptotic formula of Janson, Nica and Segert, which relates these numbers to the probabilities of winning, is not
 part of this proof.
 
-## `ConvexPentagons`
+## [`ConvexPentagons`](../preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/)
 
 Proof for [Seventeen points in general position determine at least 182 convex pentagons](../preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md).
 
@@ -671,7 +736,7 @@ part. A small case that ends at once is `lake exe pentagons 0 9 3 4 0 4 2`: no s
 pentagons, and the four parts return `true`. With `1` in place of `0` they return `false`, because there are 9 points with
 only one.
 
-## `IsingLeafMonotonicity`
+## [`IsingLeafMonotonicity`](../preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean/IsingLeafMonotonicity/)
 
 Proof for [A stronger pendant edge slows the Glauber dynamics of the Ising model](../preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md).
 
@@ -689,7 +754,7 @@ The two theorems use only the axioms `propext`, `Classical.choice` and `Quot.sou
 The proof does not cover the numerical example of the introduction. The gap in Lean is the minimum of formula (1) of the
 paper, and its equality with the least positive eigenvalue of the generator is not part of the library.
 
-## `FixFree9`
+## [`FixFree9`](../preprints/fix-free-codes-of-length-at-most-9/lean/FixFree9/)
 
 Proof for [The 3/4 conjecture holds for fix-free codes of length at most 9](../preprints/fix-free-codes-of-length-at-most-9/README.md).
 
@@ -707,3 +772,19 @@ The build prints the axioms of the final theorems, which are at most the three s
 - `Words.lean`, `Main.lean`: the words as lists of letters, and the proof that the 692 groups cover every case.
 - `Starts.lean`, `Part00.lean` to `Part47.lean`, `Exceptions.lean`: the words of the codes. A separate program wrote them, and the
   kernel of Lean checks them with `decide +kernel`, so the proof does not depend on that program.
+
+## `PartitionLists`
+
+The programs that count partitions, and their proofs, for `ConnectedGraphicalPartitions`, `DegreesWithLoops`,
+`LoopGraphs` and `ForcedSplits`.
+
+| Theorem | Statement |
+|---|---|
+| `mem_gen`, `nodup_gen` | `gen m t` lists each partition of `m` with parts at most `t` once, largest part first |
+| `cnt_eq` | The program `cnt` counts the members of `gen` that a test accepts, without keeping them |
+| `card_filter` | The number of partitions of `N` with a property is `count Q N` for a test `Q` of that property on lists |
+| `ineqs_iff` | The test `ineqs c` checks the inequalities of Erdős and Gallai (`c = 0`) or of Cairns and Mendan (`c = 2`) |
+
+`Program.lean` has the programs and no proofs, and imports nothing; `Main.lean` runs them:
+`lake exe partition_values check NAME K` runs `check K` of the table `NAME` (`connected`, `loops`, `connected-loops`,
+`forced`), and `lake exe partition_values count NAME N` prints the counts up to `N`.

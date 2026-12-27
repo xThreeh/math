@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.LoopGraphs",
+  "solution_module": "LoopGraphs.Values",
+  "theorem_names": [
+    "LoopGraphs.connLoopGraphical_iff",
+    "LoopGraphs.card_loopGraphical",
+    "LoopGraphs.values"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
