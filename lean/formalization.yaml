@@ -328,6 +328,9 @@ status:
     - comparator_config: comparator/HamiltonianPaths.json
       declaration: HamiltonianPaths.card_no_path
       file: HamiltonianPaths/Extension.lean
+    - comparator_config: comparator/HamiltonianPaths.json
+      declaration: HamiltonianPaths.values
+      file: HamiltonianPaths/Values.lean
     - comparator_config: comparator/OneTriangle.json
       declaration: OneTriangle.binomial
       file: OneTriangle/Isolated.lean

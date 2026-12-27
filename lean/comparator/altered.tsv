@@ -32,7 +32,7 @@ ForciblyConnected	μ.card = N	μ.card ≤ N
 ForciblyConnectedOrder	3 * (j + 1) ≤ n	3 * j ≤ n
 GraphicalPartitionsFormula	∧ G.Connected	∧ G.Preconnected
 HamiltonianLoops	| 11 => 64851135920484515840	| 11 => 64851135920484515841
-HamiltonianPaths	X ≠ univ ∧ u ∈ E D X	u ∈ E D X
+HamiltonianPaths	| 7 => 92474402434	| 7 => 92474402435
 HamiltonSquares	(h17 : ¬ 17 ∣ n)	(h17 : ¬ 19 ∣ n)
 HamiltonSquaresOrders	SqDec 253	SqDec 257
 IgnatowskyN1	0 ≤ K ∧	0 < K ∧

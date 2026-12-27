@@ -226,8 +226,11 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `no_path_iff` | The condition for a digraph with one more vertex to have no Hamiltonian path |
 | `card_avoid` | The number of sets that avoid a given set of vertices is a power of 2 |
 | `card_no_path` | The digraphs without a Hamiltonian path are `2^(n(n-1))` minus those that have one |
+| `values` | For `2 ≤ n ≤ 7`, if the digraphs with a Hamiltonian path are `published n`, the values of OEIS A326217, those without one are `table n`, the table of the paper |
 
-The table of values and the computation of `E` and `S` by subsets are not part of this proof.
+The theorem `values` takes the values published by Wiseman and Dobbelaere in A326217 as its hypothesis. The count by
+subsets that adds one vertex at a time, which confirms them, is a computation of the programs and is not part of this
+proof. The row `n = 1` of the table follows the convention of the OEIS and is not part of it either.
 
 ## `OneTriangle`
 
