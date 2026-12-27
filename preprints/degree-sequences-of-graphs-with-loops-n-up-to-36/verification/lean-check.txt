@@ -1,0 +1,5 @@
+Command:  lake exe partition_values check loops 37   (in lean/, math commit 453d9b3)
+Date:     2026-12-27
+Machine:  x86_64, 12 threads, Ubuntu under WSL, Lean 4 v4.37.1
+Output:   loops: check 37 = true, 311994 ms
+Time:     312.02 s, 9132 KB peak memory (wall clock, /usr/bin/time)
