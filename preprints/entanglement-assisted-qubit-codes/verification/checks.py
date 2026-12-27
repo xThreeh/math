@@ -115,14 +115,20 @@ def check(F):
     for table in (1, 2):
         for column in "nkdc":
             F.table(table, column, lambda row: key(row) in good)
-        F.table(table, "d_0", lambda row: before.get(key(row)) == int(row["d_0"]) < int(row["d"]))
+        F.table(table, "d_0", lambda row: before.get(key(row)) == int(row["d_0"]) <= int(row["d"]))
     F.number(49, "the codes in codes.txt")
+    assert sum(h[2] > h[4] for h, _ in listed) == 42 and sum(h[2] == h[4] for h, _ in listed) == 7
+    F.number(42, "the codes in codes.txt with d > d_0")
+    F.number(7, "the codes in codes.txt with d = d_0")
+    F.number(89, "the codes of the deposit of November 2026")
+    F.number(19, "the least length in that deposit")
+    F.number(47, "the greatest length in that deposit")
     F.number(30, "the greatest length")
 
 
 def main():
     good = results()
-    assert len(good) == 49 and all(d > before for *_, d, _, before in good)
+    assert len(good) == 49 and all(d >= before for *_, d, _, before in good) and sum(d > before for *_, d, _, before in good) == 42
     print(len(good), "codes have the parameters given in codes.txt, with the exact distance")
 
 

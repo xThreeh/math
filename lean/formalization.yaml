@@ -120,9 +120,9 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: ../preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf
     type: article
-  - title: "49 entanglement-assisted qubit codes that raise the known minimum distance"
+  - title: "42 entanglement-assisted qubit codes that raise the known minimum distance"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/49-entanglement-assisted-qubit-codes/49-entanglement-assisted-qubit-codes.pdf
+    id: ../preprints/entanglement-assisted-qubit-codes/entanglement-assisted-qubit-codes.pdf
     type: article
   - title: "Ignatowsky's theorem in dimension n+1 with a proof in Lean"
     authors: ["Franco Ceballos Rastello"]
