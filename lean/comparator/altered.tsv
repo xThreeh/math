@@ -2,7 +2,7 @@ library	statement	altered
 A013927	2 * n * n ≤	3 * n * n ≤
 AttackingKings	q.1 ≤ p.1 + 1 ∧ p.2 ≤ q.2 + 1 ∧ q.2 ≤ p.2 + 1	q.1 ≤ p.1 + 1 ∧ p.2 ≤ q.2 + 1 ∧ q.2 ≤ p.2 + 2
 BanLinial	(ht : 1 ≤ t)	(ht : 0 ≤ t)
-ConnectedGraphicalPartitions	p.parts.card ≤ n + 1	p.parts.card ≤ n
+ConnectedGraphicalPartitions	hN : Even N	hN : 0 < N
 ConvexPentagons	182 ≤ pentagons S	183 ≤ pentagons S
 DegreesWithLoops	j * (j + 1) +	j * (j - 1) +
 DerangementPowers	numDerangements 4 = 3 ^ 2	numDerangements 4 = 3 ^ 3
