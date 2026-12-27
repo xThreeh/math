@@ -39,21 +39,34 @@ The search up to `n = 100000` is a computation of the programs and is not part o
 
 Proof for [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](../preprints/three-congruences-of-detlefs/README.md).
 
-The build prints the axioms of the final theorems, which are the three standard ones of Lean
+The build prints the axioms of the final theorem, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
-`franel n` is the sum of the cubes of the binomial coefficients `C(n, k)`.
+`franel n` is the Franel number `∑ C(n, k) ^ 3`.
 
 | Theorem | Statement |
 |---|---|
-| `franel_reduce` | `franel (p m) ≡ franel m` modulo `p`, for every prime `p` |
-| `choose_reduce` | `C(c p m, p m) ≡ C(c m, m)` modulo `p`, for every prime `p` and every `c` |
-| `franel_sieve` | If `franel n ≡ 2` modulo `n^3` and the prime `p` divides `n`, then `franel (n/p) ≡ 2` modulo `p` |
-| `three_sieve` | The same for `C(3n, n) ≡ 3` |
-| `four_sieve` | The same for `C(4n, n) ≡ 4` |
-| `franel_prime` | Every prime `p` satisfies `franel p ≡ 2` modulo `p^3` |
+| `detlefs_of_check` | If `checkAll 100 = true`, then no `n` with `2 ≤ n < 10^7` that is not prime satisfies `franel n ≡ 2`, `C(3n, n) ≡ 3` or `C(4n, n) ≡ 4` modulo `n^3` |
+| `franel_reduce`, `choose_reduce` | `F(pm) ≡ F(m)` modulo a prime `p` |
+| `franel_sieve`, `three_sieve`, `four_sieve` | A solution `n` satisfies `F(n / p) ≡ c` modulo every prime `p` that divides `n` |
+| `franel_prime` | Every prime `p` satisfies `f(p) ≡ 2` modulo `p^3` |
 
-The search below `10^7` is a computation of the programs and is not part of this proof. The three conjectures are open.
+`Program.lean` is the search, written in Lean without Mathlib: for each `n` below `10^7` that is not prime it looks for a
+prime `p` dividing `n` with `F(n / p) ≢ c` modulo `p`, digit by digit, or else shows `F(n) ≢ c` modulo `p^(3v)`.
+`Lucas.lean` has Lucas' theorem for the Franel numbers, `Walk.lean` the invariant of the walk modulo `p^(3v)`, and
+`Check.lean` proves `detlefs_of_check`.
+
+## The run of the program
+
+The kernel of Lean does not evaluate `checkAll 100`. The folder `../search` compiles `Program.lean` to a native program and
+runs it:
+
+    cd ../search
+    ./build.sh
+    ./run.sh 8
+
+`../search/output.txt` is the output of the run used in the paper: each of the 100 parts answered `true`. It was compiled
+with Lean v4.37.1. So, beyond Lean, the theorem of the paper trusts the Lean compiler and the computer that ran it.
 
 ## `ZetaTails`
 

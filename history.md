@@ -2,6 +2,12 @@
 
 Corrected manuscripts keep their earlier versions, linked from this page. A withdrawn manuscript keeps its directory, with a README that explains the gap.
 
+## December 27, 2026
+
+**New versions**
+
+- [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](preprints/three-congruences-of-detlefs/README.md): [version 2](https://doi.org/10.5281/zenodo.25686324) has the whole theorem in Lean 4, with a search program whose answer Lean proves to imply the theorem.
+
 ## December 26, 2026
 
 **New manuscripts**
