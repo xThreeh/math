@@ -1,0 +1,33 @@
+Command:  for k in $(seq 0 28); do lake exe graphical_values $k; done   (in lean/, math commit 0f7c005)
+Date:     2026-12-27
+Machine:  x86_64, 12 threads, Ubuntu under WSL, Lean 4 v4.37.1, five checks at a time
+Output and time of each check (wall clock and peak memory, /usr/bin/time):
+check 0 = true   358.43 s, 588184 KB
+check 1 = true   512.77 s, 583356 KB
+check 2 = true   450.65 s, 587700 KB
+check 3 = true   513.93 s, 587468 KB
+check 4 = true   472.98 s, 587068 KB
+check 5 = true   419.68 s, 588596 KB
+check 6 = true   359.57 s, 588520 KB
+check 7 = true   509.57 s, 582860 KB
+check 8 = true   425.04 s, 588984 KB
+check 9 = true   490.39 s, 586976 KB
+check 10 = true   456.59 s, 586920 KB
+check 11 = true   437.11 s, 588632 KB
+check 12 = true   354.35 s, 588920 KB
+check 13 = true   510.79 s, 583444 KB
+check 14 = true   444.84 s, 587296 KB
+check 15 = true   492.57 s, 586752 KB
+check 16 = true   477.01 s, 587900 KB
+check 17 = true   432.19 s, 588420 KB
+check 18 = true   358.38 s, 586456 KB
+check 19 = true   515.37 s, 585396 KB
+check 20 = true   427.30 s, 587948 KB
+check 21 = true   514.92 s, 588004 KB
+check 22 = true   481.16 s, 586800 KB
+check 23 = true   417.82 s, 587492 KB
+check 24 = true   361.18 s, 586360 KB
+check 25 = true   519.10 s, 584336 KB
+check 26 = true   438.82 s, 587152 KB
+check 27 = true   477.20 s, 587048 KB
+check 28 = true   477.16 s, 587732 KB

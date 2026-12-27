@@ -371,13 +371,25 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `connGraphical_iff` | For `n ≥ 1`, a graphical partition of `2n` is connected graphical if and only if it has at most `n + 1` parts |
 | `exists_forest` | Positive integers with sum `2n`, at least `n + 1` of them, are the degrees of a forest |
 | `card_many_parts` | The partitions of `2n` with at least `n + 2` parts are `p(0) + ... + p(n-2)` |
+| `values` | If `check i` returns `true` for the 29 moduli, the number of graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 860` |
 
 `Basic.lean` has the count of partitions and `Connected.lean` the definitions and the part about graphs.
 `Proportion.lean` proves the bound for the proportion of exceptions. Instead of the formula of Hardy and Ramanujan it
 uses two elementary bounds proved here: the partitions of the numbers up to `n` are at most `2 √α exp(π √(2n/3))`, with
 `α = π/√(6n)`, and the graphical partitions of `2n` are at least `c exp(π √(4n/3)) / (2n)^(7/4)`. The second one counts
 the partitions without parts equal to 1, by the inequality of Erdős and Richmond, whose proof with the Erdős–Gallai
-criterion is in `ErdosGallai.lean`. The tables of values are not part of this proof.
+criterion is in `ErdosGallai.lean`.
+
+The table of the number of graphical partitions of `2n`, `n ≤ 860`, with the 68 corrected values, is proved in
+`Values.lean` from the recurrence of Kohnert. `Rows.lean` writes the theorem of Erdős and Gallai, in the form of
+Nash-Williams, with the list of the parts; `Durfee.lean` and `Decompose.lean` cut a partition at its Durfee square into
+two lists of columns, and `Pairs.lean` counts these pairs by removing the first column of both. The program, in
+`Kohnert.lean` and `Table.lean`, computes the counts modulo each of 29 primes below `2^61`, and `Checker.lean` proves
+what it computes. Lean proves that if `check i` returns `true` for `i < 29`, the values of the table are right
+(`1 ≤ n ≤ 860`): the counts agree modulo the product of the primes, which is larger than `2^1720`, and the counts and
+the values are smaller than `2^1720`. The program is too long for the kernel of Lean, so it was compiled and run with
+`lake exe graphical_values K` for `K = 0, ..., 28`: each check took between 354 and 519 seconds and at most 589 MB of memory, 3.6 hours in all. The values therefore rest on these theorems and also on the
+compiler of Lean and the computer that ran the program.
 
 ## `LoopGraphs`
 
