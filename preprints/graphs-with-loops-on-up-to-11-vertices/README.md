@@ -26,7 +26,7 @@ lake exe cache get
 lake build HamiltonianLoops
 ```
 
-The Lean proof covers both formulas. The values of $h(n)$ are not part of it. This Lean proof was written after the publication, and the package at Zenodo does not have it.
+The Lean proof covers the relations with the simple graphs and the formula over the graphs on $n-1$ vertices. The values of $h(n)$ are not part of it. This Lean proof was written after the publication, and the package at Zenodo does not have it.
 
 The source of the paper is [`graphs-with-loops-on-up-to-11-vertices.tex`](source/graphs-with-loops-on-up-to-11-vertices.tex).
 

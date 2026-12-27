@@ -20,8 +20,8 @@ other kernels that come with Lean: lean4lean, nanoda, con-leche and con-ron. All
 
 [Every change](https://github.com/xThreeh/math/actions/workflows/lean.yml) runs this check for the libraries that it
 touches, with the kernel of Lean, nanoda and con-ron. The last two are written in Rust and share the least code with it. The
-same files are not checked twice, and each run includes an altered statement that has to be rejected. Once a month all the
-libraries are checked with `--paranoid`.
+same files are not checked twice. Next to each library, the same run checks a copy with an altered statement, from
+[`altered.tsv`](altered.tsv), which has to be rejected. Once a month all the libraries are checked with `--paranoid`.
 
 The papers name the version of Lean of the day they were published. The files here follow newer versions, with the same
 statements: only proofs of `ForciblyConnected`, `ForciblyConnectedOrder` and `ForciblyBiconnected` had to be adapted to
@@ -63,8 +63,6 @@ others:
 | `DerangementPowers` | The main theorem, a computation up to 100000: Lean proves the sieve |
 | `DetlefsCongruences` | The main theorem, a computation up to 10^7: Lean proves the sieve |
 | `SquareWithoutZeros` | The main theorem, the computed value a(7), and the three conditions on the rows, used by two of the programs |
-| `HamiltonianLoops` | The formula for `h(n)` as a sum over the graphs on `n - 1` vertices |
-| `OneTriangle` | The formula over the graphs without triangles on `n - 3` vertices |
 | `ConvexPentagons` | The result of the search, which is a hypothesis of the five theorems |
 | `ForcedFormula` | The values of `A`, `F` and `N` |
 | `ForciblyConnectedOrder` | The ten common values of Theorem 4 |

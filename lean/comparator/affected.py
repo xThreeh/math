@@ -4,7 +4,9 @@ A library is checked when one of the files that its statement or its proof impor
 BASE. Without BASE, or if the Lean version or Mathlib changed, all of them are checked. Each library has a version,
 made from all those files: the file ACCEPTED has the names of the jobs that GitHub accepted, and the same version is not
 checked twice. If the check itself changed, one library tries it: the earlier verdicts are still good, and all of them
-are checked once a month. Every check includes an altered copy of a statement, which has to be rejected.
+are checked once a month. Every library that changed is checked next to an altered copy of its statement, from
+altered.tsv, which has to be rejected. When all of them are checked, one altered copy is enough.
+With --alter LIBRARY it writes that copy in the place of the statement.
 With --mathlib LIBRARY it prints the modules of Mathlib that the library imports, to download only those.
 """
 import hashlib
@@ -62,20 +64,40 @@ def version(name):
     return h.hexdigest()[:16]
 
 
+def change(name):
+    """The text of the statement that changes in the altered copy, and what it becomes."""
+    rows = [r.split("\t") for r in (LEAN / "comparator" / "altered.tsv").read_text(encoding="utf-8").splitlines()]
+    return next((old, new) for library, old, new in rows if library == name)
+
+
+def altered(name):
+    return "altered-" + hashlib.sha256("\t".join((version(name), *change(name))).encode()).hexdigest()[:16]
+
+
 def affected(changed, accepted=frozenset()):
     chosen = []
     for name in sorted(p.stem for p in (LEAN / "comparator").glob("*.json")):
         if changed is None or changed & FOR_ALL or changed & files_of(name):
             chosen.append({"library": name, "version": version(name)})
+    everything = changed is None or bool(changed & FOR_ALL)  # then one altered copy is enough: the statements are the same
+    chosen += [{"library": c["library"], "version": altered(c["library"])} for c in chosen
+               if c["library"] == SAMPLE or not everything or changed and changed & files_of(c["library"])]
     chosen = [c for c in chosen if f"{c['library']} {c['version']}" not in accepted]
     if not chosen and changed is not None and changed & CHECK:
-        chosen = [{"library": SAMPLE, "version": version(SAMPLE)}]
-    return chosen + [{"library": SAMPLE, "version": "altered"}] if chosen else []
+        chosen = [{"library": SAMPLE, "version": version(SAMPLE)}, {"library": SAMPLE, "version": altered(SAMPLE)}]
+    return chosen
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--mathlib"]:
         print(*mathlib(sys.argv[2]))
+        raise SystemExit
+    if sys.argv[1:2] == ["--alter"]:
+        (old, new), path = change(sys.argv[2]), LEAN / "Challenge" / f"{sys.argv[2]}.lean"
+        text = path.read_text(encoding="utf-8")
+        if old not in text or old == new:
+            raise SystemExit(f"altered.tsv: the statement of {sys.argv[2]} does not have that text")
+        path.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
         raise SystemExit
     changed = None
     if len(sys.argv) > 1 and sys.argv[1]:

@@ -163,6 +163,7 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `card_hamiltonian` | The Hamiltonian graphs with loops allowed are `2^n h(n)` |
 | `card_simple` | There are `2^C(n,2)` simple graphs |
 | `card_not_hamiltonian` | The graphs with loops allowed that are not Hamiltonian are `2^n (2^C(n,2) - h(n))` |
+| `adding_a_vertex` | For `n ≥ 3`, `h(n)` is the sum of `2^(n-1) - i(E(G))` over the graphs `G` on `n - 1` vertices, where `i` counts the independent sets and `E(G)` joins the ends of the Hamiltonian paths of `G` |
 
 The values of `h(n)` are not part of this proof.
 
@@ -213,8 +214,9 @@ The build prints the axioms of the final theorems, which are the three standard 
 | Theorem | Statement |
 |---|---|
 | `binomial` | `a m` for `n` vertices is the sum of `C(n, k)` times `c m` for `k` vertices, for every `m` |
+| `outside` | For `n ≥ 3`, `a 1` is `C(n, 3)` times the sum, over the graphs `K` without triangles on `n - 3` vertices, of the ordered triples of pairwise disjoint independent sets of `K` |
 
-The paper is the case `m = 1`. The values of `c` and the second formula, over the graphs without triangles on `n - 3` vertices, are not part of this proof.
+The paper is the case `m = 1`. The values of `c` are not part of this proof.
 
 ## `HamiltonSquares`
 
