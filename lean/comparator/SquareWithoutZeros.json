@@ -1,12 +1,15 @@
 {
   "challenge_module": "Challenge.SquareWithoutZeros",
-  "solution_module": "SquareWithoutZeros.Extension",
+  "solution_module": "SquareWithoutZeros.Rows",
   "theorem_names": [
     "SquareWithoutZeros.square_ne_zero",
     "SquareWithoutZeros.good_extend",
     "SquareWithoutZeros.card_extensions",
     "SquareWithoutZeros.card_good",
-    "SquareWithoutZeros.symmetry"
+    "SquareWithoutZeros.symmetry",
+    "SquareWithoutZeros.good_rows",
+    "SquareWithoutZeros.card_rows",
+    "SquareWithoutZeros.card_first_row"
   ],
   "permitted_axioms": [
     "propext",

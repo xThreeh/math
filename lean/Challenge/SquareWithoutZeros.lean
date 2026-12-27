@@ -83,4 +83,37 @@ theorem symmetry [Fintype V] [DecidableEq V] [Nontrivial V] :
       Nat.card (MulAction.fixedBy {M : V → V → Prop // Good M} σ) := by
   sorry
 
+/-- The three conditions on the rows, where `z` is the last vertex. -/
+theorem good_rows (M : V → V → Prop) (z : V) :
+    Good M ↔
+      (∀ i, i ≠ z → ¬ M i z → ∀ j, ∃ k, M i k ∧ M k j) ∧
+      (∀ i, i ≠ z → M i z → ∀ j, (¬ ∃ k, k ≠ z ∧ M i k ∧ M k j) → M z j) ∧
+      (∀ j, (∃ k, k ≠ z ∧ M z k ∧ M k j) ∨ (M z z ∧ M z j)) := by
+  sorry
+
+/-- The condition on the first rows, which does not depend on the last one. -/
+def FirstRows (A : V → Option V → Prop) : Prop :=
+  ∀ i, ¬ A i none → ∀ j, ∃ k, A i (some k) ∧ A k j
+
+/-- The two conditions on the last row. -/
+def LastRow (A : V → Option V → Prop) (b : Option V → Prop) : Prop :=
+  (∀ i, A i none → ∀ j, (¬ ∃ k, A i (some k) ∧ A k j) → b j) ∧
+    ∀ j, (∃ k, b (some k) ∧ A k j) ∨ (b none ∧ b j)
+
+open Classical in
+/-- The sum that gives `a(n)` from the choices of the first `n - 1` rows. -/
+theorem card_rows [Fintype V] :
+    (univ.filter fun M : Option V → Option V → Prop => Good M).card =
+      ∑ A ∈ univ.filter fun A : V → Option V → Prop => FirstRows A,
+        (univ.filter fun b => LastRow A b).card := by
+  sorry
+
+open Classical in
+/-- The number of matrices with a given row `v` depends only on the size of that row and on its loop. -/
+theorem card_first_row [Fintype V] (v : V) (N N' : Finset V) (hv : v ∈ N ↔ v ∈ N')
+    (hc : N.card = N'.card) :
+    (univ.filter fun M : V → V → Prop => Good M ∧ ∀ j, M v j ↔ j ∈ N).card =
+      (univ.filter fun M : V → V → Prop => Good M ∧ ∀ j, M v j ↔ j ∈ N').card := by
+  sorry
+
 end SquareWithoutZeros

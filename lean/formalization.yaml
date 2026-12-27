@@ -247,6 +247,15 @@ status:
     - comparator_config: comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.symmetry
       file: SquareWithoutZeros/Extension.lean
+    - comparator_config: comparator/SquareWithoutZeros.json
+      declaration: SquareWithoutZeros.good_rows
+      file: SquareWithoutZeros/Rows.lean
+    - comparator_config: comparator/SquareWithoutZeros.json
+      declaration: SquareWithoutZeros.card_rows
+      file: SquareWithoutZeros/Rows.lean
+    - comparator_config: comparator/SquareWithoutZeros.json
+      declaration: SquareWithoutZeros.card_first_row
+      file: SquareWithoutZeros/Rows.lean
     - comparator_config: comparator/HamiltonianLoops.json
       declaration: HamiltonianLoops.card_hamiltonian
       file: HamiltonianLoops/Count.lean
