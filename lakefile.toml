@@ -1,6 +1,6 @@
 name = "math"
 version = "0.1.0"
-defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "Erdos677", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "BanLinial", "Kneser94", "EighteenLines", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "LensShearBound", "A013927", "KimberlingHardCount", "EntanglementAssistedCodes", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "FixFree9", "ConvexPentagons", "PartitionLists"]
+defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "Erdos677", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "BanLinial", "Kneser94", "EighteenLines", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "LensShearBound", "A013927", "KimberlingHardCount", "EntanglementAssistedCodes", "Rule30Period", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "FixFree9", "ConvexPentagons", "PartitionLists"]
 
 [leanOptions]
 autoImplicit = false
@@ -300,6 +300,16 @@ globs = ["EntanglementAssistedCodes.+"]
 name = "EntanglementAssistedCodesStatements"
 srcDir = "preprints/entanglement-assisted-qubit-codes/lean"
 globs = ["Challenge.EntanglementAssistedCodesN09", "Challenge.EntanglementAssistedCodesN10", "Challenge.EntanglementAssistedCodesN12", "Challenge.EntanglementAssistedCodesN13", "Challenge.EntanglementAssistedCodesN14", "Challenge.EntanglementAssistedCodesN16", "Challenge.EntanglementAssistedCodesN18", "Challenge.EntanglementAssistedCodesN19", "Challenge.EntanglementAssistedCodesN20", "Challenge.EntanglementAssistedCodesN21", "Challenge.EntanglementAssistedCodesN22", "Challenge.EntanglementAssistedCodesN24", "Challenge.EntanglementAssistedCodesN25", "Challenge.EntanglementAssistedCodesN27", "Challenge.EntanglementAssistedCodesN30"]
+
+[[lean_lib]]
+name = "Rule30Period"
+srcDir = "preprints/an-eventual-period-of-the-center-column-of-rule-30/lean"
+globs = ["Rule30Period", "Rule30Period.+"]
+
+[[lean_lib]]
+name = "Rule30PeriodStatements"
+srcDir = "preprints/an-eventual-period-of-the-center-column-of-rule-30/lean"
+globs = ["Challenge.Rule30Period"]
 
 [[lean_lib]]
 name = "IgnatowskyN1"

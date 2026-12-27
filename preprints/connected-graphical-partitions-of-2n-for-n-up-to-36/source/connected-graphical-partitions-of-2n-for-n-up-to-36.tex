@@ -95,7 +95,7 @@
 \title{Connected graphical partitions of $2n$ for $n\le 36$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \begin{abstract}
@@ -144,10 +144,10 @@ For $n\ge1$, $a(n)$ counts the partitions of $2n$ into at most $n+1$ parts that 
 Theorem~\ref{eg}.
 \end{corollary}
 
-\begin{together}
 The graphical partitions of $6$ are drawn in Fig.~\ref{f}. Here $n=3$, and the three with at most four parts are
 connected graphical, so $a(3)=3$.
 
+\begin{together}
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -187,10 +187,7 @@ $9$ & $106$ & $18$ & $5\,884$ & $27$ & $134\,185$ & $36$ & $1\,914\,512$ \\
 \end{tabular}
 \end{table}
 
-Theorem~\ref{hak} was also verified, for $n\ge1$, with the proof assistant Lean~4 and its library Mathlib. The formal
-proof does not cover Theorem~\ref{eg} or the computed values.
-
-The programs and the Lean files are in this deposit and at \href{https://github.com/xThreeh/math}{github.com/xThreeh/math}.
+Theorems~\ref{eg} and~\ref{hak}, Corollary~\ref{c} and Table~\ref{t} for $n\ge1$ were also verified in Lean~4 with Mathlib. For the table, it is proved in Lean that if a program written in Lean returns true, then Table~\ref{t} gives $a(n)$; the compiled program returned true, so these values also rest on the compiler and on the computer that ran it; earlier versions did not have this proof. The programs and Lean files are in this deposit and at \href{https://github.com/xThreeh/math}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Erd\H{o}s and Gallai(1960)]{eg} \by{Erd\H{o}s, P. \& Gallai, T.}{1960} Graphs with prescribed degrees of vertices

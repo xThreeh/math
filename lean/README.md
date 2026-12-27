@@ -640,6 +640,24 @@ The file of [[30,8,14;18]] takes most of the time, more than half an hour. The b
 operators to a quantum code is the theorem of Brun, Devetak and Hsieh (Science 314, 2006) and is not proved here. The
 comparison with the known codes is not part of the proof.
 
+## [`Rule30Period`](../preprints/an-eventual-period-of-the-center-column-of-rule-30/lean/Rule30Period/)
+
+Proof for [An eventual period of the center column of Rule 30 needs T + P > 262144](../preprints/an-eventual-period-of-the-center-column-of-rule-30/README.md).
+
+The proof uses only the three standard axioms of Lean (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is
+taken as a hypothesis, and the library does not use Mathlib.
+
+`cell t p` is the color of the cell at position `p` after `t` steps of Rule 30 from one black cell, and `center t` is `cell t 0`.
+
+| Theorem | Statement |
+|---|---|
+| `transient_add_period_gt` | If `P > 0` and `center (t + P) = center t` for every `t ≥ T`, then `262144 < T + P` |
+
+- `good_step`, `loop_spec`, `inv_succ`: the computation of the column on rows packed as natural numbers is right.
+- `add_pieces`: compiled code writes the row at the beginning of each of the 129 pieces, and the kernel of Lean checks each
+  piece, so the proof does not depend on that code.
+- `occ_zero`: the block of 40 cells at 262144 does not occur earlier.
+
 ## [`IgnatowskyN1`](../preprints/dimension-n-1-with-a-proof-in-lean/lean/IgnatowskyN1/)
 
 Proof for [Ignatowsky's theorem in dimension *n*+1 with a proof in Lean](../preprints/dimension-n-1-with-a-proof-in-lean/README.md).

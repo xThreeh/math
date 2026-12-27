@@ -95,7 +95,7 @@
 \title{Partitions of $2n$ that are not degree sequences\\ of graphs with loops, $n\le 36$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \begin{abstract}
@@ -136,6 +136,14 @@ contain it.
 We tested all the partitions of $2n$ with Theorem~\ref{cmt} for $n\le 36$. The largest case has $p(72)=5\,392\,783$
 partitions. Table~\ref{t} gives $a(n)$, and $b(n)$ follows from \eqref{sum}.
 
+
+The values with $n\le 25$ agree with those known before. For every $n\le 36$ we also counted the partitions
+without Theorem~\ref{cmt}: subtract $2$ from the degrees of the vertices that carry a loop, and test the result with the
+procedure of Havel~\cite{havel} and Hakimi~\cite{hakimi} for simple graphs. It is enough to place the loops on the vertices of
+largest degree. Indeed, let $d_u\ge d_v$, with a loop at $v$ and none at $u$. Then $u$ has two neighbors $x,y\ne v$ that are not
+neighbors of $v$, so we can move the loop to $u$ and replace the edges $ux,uy$ by $vx,vy$. The degrees do not change.
+For $n\le 7$ we used the definition alone, trying every set of distinct pairs of vertices, equal or not. All the results agree.
+
 \begin{table}[H]
 \centering\setlength{\tabcolsep}{4pt}\renewcommand{\gap}{\hspace{1.1em}}
 \caption{Partitions of $2n$ that are not loop-graphical}\label{t}
@@ -153,14 +161,13 @@ $9$ & $156$ & $18$ & $8\,350$ & $27$ & $190\,362$ & $36$ & $2\,755\,491$ \\
 \end{tabular}
 \end{table}
 
-The values with $n\le 25$ agree with those known before. For every $n\le 36$ we also counted the partitions
-without Theorem~\ref{cmt}: subtract $2$ from the degrees of the vertices that carry a loop, and test the result with the
-procedure of Havel~\cite{havel} and Hakimi~\cite{hakimi} for simple graphs. It is enough to place the loops on the vertices of
-largest degree. Indeed, let $d_u\ge d_v$, with a loop at $v$ and none at $u$. Then $u$ has two neighbors $x,y\ne v$ that are not
-neighbors of $v$, so we can move the loop to $u$ and replace the edges $ux,uy$ by $vx,vy$. The degrees do not change.
-For $n\le 7$ we used the definition alone, trying every set of distinct pairs of vertices, equal or not. All the results agree.
+Theorem~\ref{cmt}, the placement of the loops on the vertices of largest degree and Table~\ref{t} were also verified with the
+proof assistant Lean~4 and its library Mathlib. For the table, a program written in Lean counts the partitions that fail an inequality of Theorem~\ref{cmt}, and it is proved in Lean that if the program returns the values of Table~\ref{t},
+they are the numbers of partitions of $2n$ that are not loop-graphical. The compiled program returned them. These values therefore rest on Lean
+and also on its compiler and on the computer that ran the program. The first
+version of this paper did not have the formal proof.
 
-This deposit includes the programs and the values.
+This deposit includes the programs, the values and the Lean files.
 
 \begin{thebibliography}{9}
 \bibitem[Cairns and Mendan(2013)]{cm} \by{Cairns, G. \& Mendan, S.}{2013} Degree sequences for graphs with loops.

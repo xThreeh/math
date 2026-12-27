@@ -4,10 +4,19 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 ## December 27, 2026
 
+**New manuscripts**
+
+- [An eventual period of the center column of Rule 30 needs T + P > 262144](preprints/an-eventual-period-of-the-center-column-of-rule-30/an-eventual-period-of-the-center-column-of-rule-30.pdf)
+
 **New versions**
 
 - [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md): [version 2](https://doi.org/10.5281/zenodo.25684497) has the whole theorem in Lean 4, with a certificate for each n checked by the kernel.
 - [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](preprints/three-congruences-of-detlefs/README.md): [version 2](https://doi.org/10.5281/zenodo.25686324) has the whole theorem in Lean 4, with a search program whose answer Lean proves to imply the theorem.
+- [Partitions of 2*n* that are not degree sequences of graphs with loops, *n* ≤ 36](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md): [version 2](https://doi.org/10.5281/zenodo.25684737) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
+- [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md): [version 3](https://doi.org/10.5281/zenodo.25684712) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
+- [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](preprints/connected-graphical-partitions-and-68-corrected-values/README.md): [version 3](https://doi.org/10.5281/zenodo.25690871) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
+- [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md): [version 2](https://doi.org/10.5281/zenodo.25684782) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
+- [Forcibly connected partitions of 2*n* for *n* ≤ 40](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md): [version 2](https://doi.org/10.5281/zenodo.25685713) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
 
 ## December 26, 2026
 
