@@ -45,7 +45,7 @@ LoopGraphs	(hn : 3 ≤ n)	(hn : 2 ≤ n)
 OneTriangle	n.choose 3 *	n.choose 2 *
 PartialTripleSystems	∃ t ∈ T, v ∈ t	∃ t ∈ T, v ∉ t
 RightTriangles	+ c + 4	+ c + 5
-SquareWithoutZeros	factorial / 2 ∣	factorial ∣
+SquareWithoutZeros	∃ k, k ≠ z ∧ M z k ∧ M k j	∃ k, k ≠ z ∧ M z k ∧ M j k
 ZeilbergerUnfairBet	denomInt q l A B = dFull q l ∧	denomInt q l A B < dFull q l ∧
 ZetaTails	^ 4	^ 5
 ZetaTailsFive	^ 5	^ 4

@@ -146,6 +146,9 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `card_extensions` | The number of extensions of a given matrix |
 | `card_good` | The number for one more vertex, as a sum over all the matrices of the previous order |
 | `symmetry` | The numbers of matrices fixed by the even permutations add up to a multiple of `n!/2` |
+| `good_rows` | The three conditions on the rows |
+| `card_rows` | The number as a sum over the choices of the first `n - 1` rows |
+| `card_first_row` | The number of matrices with a given row depends only on the size of that row and on its loop |
 
 The value for `n = 7` is a computation of the programs and is not part of this proof.
 

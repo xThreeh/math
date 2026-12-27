@@ -1,4 +1,4 @@
-import SquareWithoutZeros.Extension
+import SquareWithoutZeros.Rows
 
 /-! The theorems may use only `propext`, `Classical.choice` and `Quot.sound`. -/
 
@@ -7,3 +7,6 @@ import SquareWithoutZeros.Extension
 #print axioms SquareWithoutZeros.card_extensions
 #print axioms SquareWithoutZeros.card_good
 #print axioms SquareWithoutZeros.symmetry
+#print axioms SquareWithoutZeros.good_rows
+#print axioms SquareWithoutZeros.card_rows
+#print axioms SquareWithoutZeros.card_first_row
