@@ -30,7 +30,7 @@ ForcedSplits	909945	909946
 ForciblyBiconnected	F2 9 = 7	F2 9 = 6
 ForciblyConnected	μ.card = N	μ.card ≤ N
 ForciblyConnectedOrder	3 * (j + 1) ≤ n	3 * j ≤ n
-GraphicalPartitionsFormula	∧ G.Connected	∧ G.Preconnected
+GraphicalPartitionsFormula	,785248045934826459879497012757828,	,785248045934826459879497012757829,
 HamiltonianLoops	2 ^ (n - 1) - independentSets	2 ^ n - independentSets
 HamiltonianPaths	X ≠ univ ∧ u ∈ E D X	u ∈ E D X
 HamiltonSquares	(h17 : ¬ 17 ∣ n)	(h17 : ¬ 19 ∣ n)

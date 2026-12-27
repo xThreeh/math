@@ -490,6 +490,9 @@ status:
     - comparator_config: comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.proportion
       file: GraphicalPartitionsFormula/Proportion.lean
+    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      declaration: GraphicalPartitionsFormula.values
+      file: GraphicalPartitionsFormula/Values.lean
     - comparator_config: comparator/LoopGraphs.json
       declaration: LoopGraphs.connLoopGraphical_iff
       file: LoopGraphs/Loops.lean

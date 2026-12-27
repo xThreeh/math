@@ -162,3 +162,7 @@ globs = ["PartitionLists.+"]
 [[lean_exe]]
 name = "partition_values"
 root = "PartitionLists.Main"
+
+[[lean_exe]]
+name = "graphical_values"
+root = "GraphicalPartitionsFormula.Main"
