@@ -25,6 +25,8 @@ lake exe cache get
 lake build ConnectedGraphicalPartitions
 ```
 
+The Lean proof covers the criterion and its corollary with the inequalities of Erdős and Gallai. The values are not part of it. The package at Zenodo has an earlier proof.
+
 The source of the paper is [`connected-graphical-partitions-of-2n-for-n-up-to-36.tex`](source/connected-graphical-partitions-of-2n-for-n-up-to-36.tex).
 
 ## Citation

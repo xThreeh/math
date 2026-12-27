@@ -30,7 +30,7 @@ lake exe cache get
 lake build SquareWithoutZeros
 ```
 
-The Lean proof covers the method and the divisibility of the control. The value for $n=7$ is a computation of the programs. This Lean proof was written after the publication, and the package at Zenodo does not have it.
+The Lean proof covers the two methods and the divisibility of the control. The value for $n=7$ is a computation of the programs. This Lean proof was written after the publication, and the package at Zenodo does not have it.
 
 The source of the paper is [`binary-matrices-whose-square-has-no-zero-entry.tex`](source/binary-matrices-whose-square-has-no-zero-entry.tex).
 

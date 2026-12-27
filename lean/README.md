@@ -155,6 +155,9 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `card_extensions` | The number of extensions of a given matrix |
 | `card_good` | The number for one more vertex, as a sum over all the matrices of the previous order |
 | `symmetry` | The numbers of matrices fixed by the even permutations add up to a multiple of `n!/2` |
+| `good_rows` | The three conditions on the rows |
+| `card_rows` | The number as a sum over the choices of the first `n - 1` rows |
+| `card_first_row` | The number of matrices with a given row depends only on the size of that row and on its loop |
 
 The value for `n = 7` is a computation of the programs and is not part of this proof.
 
@@ -172,6 +175,7 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `card_hamiltonian` | The Hamiltonian graphs with loops allowed are `2^n h(n)` |
 | `card_simple` | There are `2^C(n,2)` simple graphs |
 | `card_not_hamiltonian` | The graphs with loops allowed that are not Hamiltonian are `2^n (2^C(n,2) - h(n))` |
+| `adding_a_vertex` | For `n ≥ 3`, `h(n)` is the sum of `2^(n-1) - i(E(G))` over the graphs `G` on `n - 1` vertices, where `i` counts the independent sets and `E(G)` joins the ends of the Hamiltonian paths of `G` |
 
 The values of `h(n)` are not part of this proof.
 
@@ -222,8 +226,9 @@ The build prints the axioms of the final theorems, which are the three standard 
 | Theorem | Statement |
 |---|---|
 | `binomial` | `a m` for `n` vertices is the sum of `C(n, k)` times `c m` for `k` vertices, for every `m` |
+| `outside` | For `n ≥ 3`, `a 1` is `C(n, 3)` times the sum, over the graphs `K` without triangles on `n - 3` vertices, of the ordered triples of pairwise disjoint independent sets of `K` |
 
-The paper is the case `m = 1`. The values of `c` and the second formula, over the graphs without triangles on `n - 3` vertices, are not part of this proof.
+The paper is the case `m = 1`. The values of `c` are not part of this proof.
 
 ## `HamiltonSquares`
 
@@ -325,15 +330,18 @@ The table of values is a computation of the programs and is not part of this pro
 
 Proof for [Connected graphical partitions of 2*n* for *n* ≤ 36](../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md).
 
-The build prints the axioms of the final theorem, which are the three standard ones of Lean
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
 | Theorem | Statement |
 |---|---|
 | `connGraphical_iff` | For `n ≥ 1`, a graphical partition of `2n` is connected graphical if and only if it has at most `n + 1` parts |
+| `graphical_iff_erdosGallai` | The theorem of Erdős and Gallai: a partition of an even number is graphical if and only if its parts satisfy the inequalities |
+| `connGraphical_iff_erdosGallai` | For `n ≥ 1`, a partition of `2n` is connected graphical if and only if it has at most `n + 1` parts and satisfies the inequalities |
+| `card_connGraphical` | The number of connected graphical partitions of `2n` is the number of partitions with these two properties |
 
-`Criterion.lean` has the definitions and the proof. The Erdős–Gallai criterion and the computed values
-are not part of it.
+`Criterion.lean` has the definitions and the first theorem, `Diagrams.lean` and `ErdosGallai.lean` the theorem of
+Erdős and Gallai for Young diagrams, and `Inequalities.lean` the others. The computed values are not part of the proof.
 
 ## `GraphicalPartitionsFormula`
 
@@ -373,16 +381,18 @@ the table of values are not part of this proof.
 
 Proof for [Forcibly connected partitions of 2*n* for *n* ≤ 40](../preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md).
 
-The build prints the axioms of the final theorem, which are the three standard ones of Lean
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
 | Theorem | Statement |
 |---|---|
 | `forciblyConnected_iff` | A nonempty list of degrees is not the union of two nonempty graphical ones if and only if every graph with those degrees is connected |
+| `exists_small_split` | A list of `k` positive degrees that is not forcibly connected and contains `m` is the union of two nonempty graphical lists, one of them with at least 2 and at most `k - m - 1` elements |
+| `forciblyConnected_of_card_le` | Positive degrees with an element `m` and at most `m + 2` elements are forcibly connected |
 
-In this statement a list with no graph counts as forcibly connected, so for a graphical partition it is the
-theorem of the paper. The bound for the size of the parts, the Erdős–Gallai criterion and the table of values
-are not part of this proof.
+In these statements a list with no graph counts as forcibly connected, so for a graphical partition they are
+those of the paper, with its largest part as `m`. The Erdős–Gallai criterion, which is a known theorem, and the
+table of values are not part of this proof.
 
 ## `ForciblyConnected`
 

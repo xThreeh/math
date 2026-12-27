@@ -2,7 +2,7 @@ library	statement	altered
 A013927	2 * n * n ≤	3 * n * n ≤
 AttackingKings	q.1 ≤ p.1 + 1 ∧ p.2 ≤ q.2 + 1 ∧ q.2 ≤ p.2 + 1	q.1 ≤ p.1 + 1 ∧ p.2 ≤ q.2 + 1 ∧ q.2 ≤ p.2 + 2
 BanLinial	(ht : 1 ≤ t)	(ht : 0 ≤ t)
-ConnectedGraphicalPartitions	p.parts.card ≤ n + 1	p.parts.card ≤ n
+ConnectedGraphicalPartitions	hN : Even N	hN : 0 < N
 ConvexPentagons	182 ≤ pentagons S	183 ≤ pentagons S
 DegreesWithLoops	j * (j + 1) +	j * (j - 1) +
 DerangementPowers	numDerangements 4 = 3 ^ 2	numDerangements 4 = 3 ^ 3
@@ -26,12 +26,12 @@ EntanglementAssistedCodesN30	14 ≤ weight 30 e	15 ≤ weight 30 e
 Erdos677	(h : n < m)	(h : n ≤ m)
 FixFree9	≤ 3 / 4	≤ 4 / 5
 ForcedFormula	μ.card = N	μ.card ≤ N
-ForcedSplits	a ≠ 0 ∧ b ≠ 0 ∧ a + b	a ≠ 0 ∧ a + b
+ForcedSplits	2 ≤ a.card	3 ≤ a.card
 ForciblyBiconnected	F2 9 = 7	F2 9 = 6
 ForciblyConnected	μ.card = N	μ.card ≤ N
 ForciblyConnectedOrder	3 * (j + 1) ≤ n	3 * j ≤ n
 GraphicalPartitionsFormula	∧ G.Connected	∧ G.Preconnected
-HamiltonianLoops	(h : 2 ≤ Fintype.card V)	(h : 1 ≤ Fintype.card V)
+HamiltonianLoops	2 ^ (n - 1) - independentSets	2 ^ n - independentSets
 HamiltonianPaths	X ≠ univ ∧ u ∈ E D X	u ∈ E D X
 HamiltonSquares	(h17 : ¬ 17 ∣ n)	(h17 : ¬ 19 ∣ n)
 HamiltonSquaresOrders	SqDec 253	SqDec 257
@@ -42,10 +42,10 @@ Kneser94	131 ≤ size C	130 ≤ size C
 LensShearBound	≤ 56	≤ 55
 LensShearTen	F.card = 10	F.card = 11
 LoopGraphs	(hn : 3 ≤ n)	(hn : 2 ≤ n)
-OneTriangle	range (Fintype.card V + 1)	range (Fintype.card V)
+OneTriangle	n.choose 3 *	n.choose 2 *
 PartialTripleSystems	∃ t ∈ T, v ∈ t	∃ t ∈ T, v ∉ t
 RightTriangles	extent s ≤ k ^ 2 + 1	extent s ≤ k ^ 2
-SquareWithoutZeros	factorial / 2 ∣	factorial ∣
+SquareWithoutZeros	∃ k, k ≠ z ∧ M z k ∧ M k j	∃ k, k ≠ z ∧ M z k ∧ M j k
 ZeilbergerUnfairBet	denomInt q l A B = dFull q l ∧	denomInt q l A B < dFull q l ∧
 ZetaTails	^ 4	^ 5
 ZetaTailsFive	^ 5	^ 4

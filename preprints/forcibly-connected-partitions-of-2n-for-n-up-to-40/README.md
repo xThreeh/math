@@ -23,6 +23,8 @@ lake exe cache get
 lake build ForcedSplits
 ```
 
+The Lean proof covers the theorem and the bound for the size of the parts. The values are not part of it. The package at Zenodo has an earlier proof.
+
 The source of the paper is [`forcibly-connected-partitions-of-2n-for-n-up-to-40.tex`](source/forcibly-connected-partitions-of-2n-for-n-up-to-40.tex).
 
 ## Citation

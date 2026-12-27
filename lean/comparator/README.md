@@ -62,9 +62,7 @@ others:
 |---|---|
 | `DerangementPowers` | The main theorem, a computation up to 100000: Lean proves the sieve |
 | `DetlefsCongruences` | The main theorem, a computation up to 10^7: Lean proves the sieve |
-| `SquareWithoutZeros` | The main theorem, the computed value a(7), and the three conditions on the rows, used by two of the programs |
-| `HamiltonianLoops` | The formula for `h(n)` as a sum over the graphs on `n - 1` vertices |
-| `OneTriangle` | The formula over the graphs without triangles on `n - 3` vertices |
+| `SquareWithoutZeros` | The main theorem, the computed value a(7) |
 | `ConvexPentagons` | The result of the search, which is a hypothesis of the five theorems |
 | `ForcedFormula` | The values of `A`, `F` and `N` |
 | `ForciblyConnectedOrder` | The ten common values of Theorem 4 |
@@ -73,7 +71,5 @@ others:
 | `EntanglementAssistedCodes` | The theorem of Brun, Devetak and Hsieh and the comparison with the known codes |
 | `ZeilbergerUnfairBet` | The asymptotic formula of Janson, Nica and Segert |
 | `GraphicalPartitionsFormula` | The bound for the proportion of exceptions |
-| `ForcedSplits` | The bound for the number of parts of `B` |
-| `ConnectedGraphicalPartitions` | The corollary with the Erdős–Gallai inequalities |
 
 Comparator does not say whether the definitions mean what the paper says, only that both files have the same ones.
