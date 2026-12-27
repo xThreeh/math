@@ -1,11 +1,12 @@
 {
   "challenge_module": "Challenge.ConnectedGraphicalPartitions",
-  "solution_module": "ConnectedGraphicalPartitions.Inequalities",
+  "solution_module": "ConnectedGraphicalPartitions.Values",
   "theorem_names": [
     "ConnectedGraphicalPartitions.connGraphical_iff",
     "ConnectedGraphicalPartitions.graphical_iff_erdosGallai",
     "ConnectedGraphicalPartitions.connGraphical_iff_erdosGallai",
-    "ConnectedGraphicalPartitions.card_connGraphical"
+    "ConnectedGraphicalPartitions.card_connGraphical",
+    "ConnectedGraphicalPartitions.values"
   ],
   "permitted_axioms": [
     "propext",

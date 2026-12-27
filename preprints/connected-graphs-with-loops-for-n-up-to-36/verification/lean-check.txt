@@ -1,0 +1,5 @@
+Command:  lake exe partition_values check connected-loops 36   (in lean/, math commit 453d9b3)
+Date:     2026-12-27
+Machine:  x86_64, 12 threads, Ubuntu under WSL, Lean 4 v4.37.1
+Output:   connected-loops: check 36 = true, 292839 ms
+Time:     292.85 s, 9176 KB peak memory (wall clock, /usr/bin/time)

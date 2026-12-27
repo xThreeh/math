@@ -21,7 +21,13 @@ The proof in Lean 4 is [`LoopGraphs`](../../lean/LoopGraphs/). To check it, from
 ```sh
 lake exe cache get
 lake build LoopGraphs
+lake exe partition_values check connected-loops 36
 ```
+
+The Lean proof covers the criterion, the formula for the count, the theorem of Cairns and Mendan and the table: Lean proves that if the program `check 36`, written in Lean, returns `true`,
+the values of the table are right. The program is too long for the kernel of Lean, so it was compiled and run: it
+returned `true` in 293 seconds on December 27, 2026 ([`verification/lean-check.txt`](verification/lean-check.txt)).
+The values therefore rest on Lean and also on its compiler and on the computer that ran the program.
 
 The source of the paper is [`connected-graphs-with-loops-for-n-up-to-36.tex`](source/connected-graphs-with-loops-for-n-up-to-36.tex).
 
