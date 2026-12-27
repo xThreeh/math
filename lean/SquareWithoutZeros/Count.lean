@@ -1,4 +1,4 @@
-import SquareWithoutZeros.Extension
+import SquareWithoutZeros.Rows
 import SquareWithoutZeros.Program
 import Mathlib.Algebra.BigOperators.Intervals
 
