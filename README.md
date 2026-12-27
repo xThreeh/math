@@ -1,6 +1,6 @@
-# Maths
+# Math
 
-Maths by Franco Ceballos Rastello, with Lean 4 + Mathlib + Comparator to check the results.
+Maths by Franco Ceballos Rastello, with Lean, Comparator and Mathlib to check the results.
 
 ## Navigating the collection
 

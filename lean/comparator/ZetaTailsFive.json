@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.ZetaTailsFive",
+  "solution_module": "ZetaTails.Five",
+  "theorem_names": [
+    "ZetaTails.tail5_eq",
+    "ZetaTails.closed_form5",
+    "ZetaTails.recurrence5",
+    "ZetaTails.ferreira5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

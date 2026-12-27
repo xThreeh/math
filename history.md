@@ -6,6 +6,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **New manuscripts**
 
+- [Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)](preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf)
 - [Proof that two disjoint blocks of four consecutive integers have different least common multiples](preprints/blocks-of-four-consecutive-integers/blocks-of-four-consecutive-integers.pdf)
 - [Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 34](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf)
 - [Proof that the pebbling number of the Kneser graph K(9,4) is at most 131](preprints/pebbling-number-of-the-kneser-graph/pebbling-number-of-the-kneser-graph.pdf)
@@ -50,7 +51,6 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 - [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/perfect-powers-among-the-first-hundred-thousand-derangement-numbers.pdf)
 - [Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million](preprints/three-congruences-of-detlefs/three-congruences-of-detlefs.pdf)
-- [Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)](preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf)
 - [Kings with up to 4 attacking pairs on boards up to 16×16](preprints/kings-with-up-to-4-attacking-pairs/kings-with-up-to-4-attacking-pairs.pdf)
 - [Recurrence for right triangles in lattice grids of fixed width](preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf)
 - [The number of 7×7 binary matrices whose square has no zero entry](preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf)
@@ -66,6 +66,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 - [Almost no graphical partition is forcibly connected](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf)
 - [The number of 7×7 binary matrices whose square has no zero entry](https://github.com/xThreeh/math/blob/b24651c/preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf), first version ([doi:10.5281/zenodo.25511435](https://doi.org/10.5281/zenodo.25511435)), replaced by version 2, which adds a second method
 - [Almost no graphical partition is forcibly connected](https://github.com/xThreeh/math/blob/a89f349/preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf), first version ([doi:10.5281/zenodo.25496784](https://doi.org/10.5281/zenodo.25496784)), replaced by version 2, whose Lean proof takes no published result as a hypothesis
+- [Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)](https://github.com/xThreeh/math/blob/b24651c/preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf), first version ([doi:10.5281/zenodo.25511434](https://doi.org/10.5281/zenodo.25511434)), replaced by version 2, which proves in Lean the results for ζ(5) and a conjecture of Ferreira
 
 **Lean**
 

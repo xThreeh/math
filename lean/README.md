@@ -60,7 +60,8 @@ Proof for [Recurrences for the integer part of the reciprocal tails of ζ(4) and
 The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
-`a n` is the integer part of the reciprocal of `tail n`, the sum of `1/h^4` over all `h > n`.
+`a n` is the integer part of the reciprocal of `tail n`, the sum of `1/h^4` over all `h > n`. `b n` and `tail5 n` are the same
+with the exponent 5.
 
 | Theorem | Statement |
 |---|---|
@@ -68,8 +69,12 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `closed_form` | `a n = 3n³ + (9n² + 7n)/2 + 1 + ⌊n/4⌋` for all `n ≥ 1` |
 | `recurrence` | `a n = 3a(n-1) - 3a(n-2) + a(n-3) + a(n-4) - 3a(n-5) + 3a(n-6) - a(n-7)` for all `n ≥ 8` |
 | `printed_fails` | With `-a(n-2)` in place of `-3a(n-2)`, the right-hand side is greater than `a n` for all `n ≥ 8` |
+| `tail5_eq` | `tail5 n` is the sum of the whole series minus its first `n` terms |
+| `closed_form5` | `b n = 4m⁴ - 8m³ + 9m² - 5m + ⌊(m+1)(m-2)/3⌋` with `m = n + 1`, for all `n ≥ 3` |
+| `recurrence5` | `b n = 4b(n-1) - 6b(n-2) + 5b(n-3) - 5b(n-4) + 6b(n-5) - 4b(n-6) + b(n-7)` for all `n ≥ 10` |
+| `ferreira5` | `b n = (2n+1)(n³ + (n+1)³) + c(n-1)` for all `n ≥ 2`, where `c` is the sequence A183861 |
 
-`Basic.lean` has the definitions and the formula, and `Main.lean` the recurrences.
+`Basic.lean` has the definitions and the formula, `Main.lean` the recurrences, and `Five.lean` the exponent 5.
 
 ## `Erdos677`
 

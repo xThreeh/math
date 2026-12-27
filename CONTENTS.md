@@ -18,9 +18,9 @@ The converses conjectured by Detlefs have no counterexample below $10^7$.
 
 ### 003. [Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)](preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf)
 
-The published recurrence fails for every $n\ge 8$. The right one differs in one coefficient and follows from a closed form of Sahu.
+The published recurrence fails for every $n\ge 8$. The right one differs in one coefficient and follows from a closed form of Sahu. For $\zeta(5)$, the recurrence stated without proof in the OEIS and a conjecture of Ferreira hold.
 
-*Correction of a published recurrence.* Part in Lean 4. [Details and verification](preprints/integer-part-of-the-reciprocal-tails/README.md)
+*Correction of a published recurrence.* Whole theorem in Lean 4. [Details and verification](preprints/integer-part-of-the-reciprocal-tails/README.md)
 
 ### 004. [Proof that two disjoint blocks of four consecutive integers have different least common multiples](preprints/blocks-of-four-consecutive-integers/blocks-of-four-consecutive-integers.pdf)
 
