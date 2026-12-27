@@ -223,6 +223,12 @@ status:
     - comparator_config: comparator/AttackingKings.json
       declaration: AttackingKings.last_row
       file: AttackingKings/Rows.lean
+    - comparator_config: comparator/AttackingKings.json
+      declaration: AttackingKings.count_eq
+      file: AttackingKings/Cells.lean
+    - comparator_config: comparator/AttackingKings.json
+      declaration: AttackingKings.table_of_check
+      file: AttackingKings/Cells.lean
     - comparator_config: comparator/RightTriangles.json
       declaration: RightTriangles.extent_le
       file: RightTriangles/Formula.lean
@@ -301,6 +307,9 @@ status:
     - comparator_config: comparator/HamiltonianLoops.json
       declaration: HamiltonianLoops.adding_a_vertex
       file: HamiltonianLoops/Extension.lean
+    - comparator_config: comparator/HamiltonianLoops.json
+      declaration: HamiltonianLoops.table
+      file: HamiltonianLoops/Values.lean
     - comparator_config: comparator/PartialTripleSystems.json
       declaration: PartialTripleSystems.system_top
       file: PartialTripleSystems/Removal.lean
@@ -325,6 +334,9 @@ status:
     - comparator_config: comparator/OneTriangle.json
       declaration: OneTriangle.outside
       file: OneTriangle/Outside.lean
+    - comparator_config: comparator/OneTriangle.json
+      declaration: OneTriangle.values
+      file: OneTriangle/Values.lean
     - comparator_config: comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_mul13
       file: HamiltonSquares/Main.lean

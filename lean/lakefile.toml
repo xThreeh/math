@@ -154,3 +154,7 @@ globs = ["FixFree9", "FixFree9.+"]
 [[lean_lib]]
 name = "Challenge"
 globs = ["Challenge.+"]
+
+[[lean_exe]]
+name = "kings"
+root = "AttackingKings.Main"

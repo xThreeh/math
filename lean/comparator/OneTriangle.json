@@ -1,9 +1,10 @@
 {
   "challenge_module": "Challenge.OneTriangle",
-  "solution_module": "OneTriangle.Outside",
+  "solution_module": "OneTriangle.Values",
   "theorem_names": [
     "OneTriangle.binomial",
-    "OneTriangle.outside"
+    "OneTriangle.outside",
+    "OneTriangle.values"
   ],
   "permitted_axioms": [
     "propext",
