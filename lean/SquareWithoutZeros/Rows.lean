@@ -60,10 +60,15 @@ def rows : (Option V → Option V → Prop) ≃ (V → Option V → Prop) × (Op
 
 theorem good_iff_rows (M : Option V → Option V → Prop) :
     Good M ↔ FirstRows (rows M).1 ∧ LastRow (rows M).1 (rows M).2 := by
+  have h1 : ∀ p : Option V → Prop, (∀ i, i ≠ none → p i) ↔ ∀ i, p (some i) := fun p => by
+    simp [Option.forall]
+  have h2 : ∀ p : Option V → Prop, (∃ k, k ≠ none ∧ p k) ↔ ∃ k, p (some k) := fun p => by
+    simp [Option.exists]
   rw [good_rows M none]
-  simp only [Option.forall, Option.exists, FirstRows, LastRow, rows, Equiv.coe_fn_mk]
-  simp
-  tauto
+  simp only [h1, h2]
+  refine and_congr (forall_congr' fun i => forall_congr' fun hi => forall_congr' fun j => ?_) Iff.rfl
+  rw [Option.exists]
+  exact or_iff_right fun h => hi h.1
 
 open Classical in
 /-- The sum that gives `a(n)` from the choices of the first `n - 1` rows. -/
@@ -77,7 +82,9 @@ theorem card_rows [Fintype V] :
     card_equiv rows fun M => by simp only [mem_filter, mem_univ, true_and, good_iff_rows]
   rw [h, card_filter, ← univ_product_univ, sum_product, sum_filter]
   refine sum_congr rfl fun A _ => ?_
-  by_cases hA : FirstRows A <;> simp [hA, card_filter]
+  by_cases hA : FirstRows A
+  · simp only [hA, true_and, if_true, card_filter]
+  · simp [hA]
 
 /-- Two sets with the same size that agree on `v` are the same up to a renaming that fixes `v`. -/
 theorem exists_rename [Fintype V] (v : V) (N N' : Finset V) (hv : v ∈ N ↔ v ∈ N')
@@ -128,8 +135,7 @@ theorem exists_rename [Fintype V] (v : V) (N N' : Finset V) (hv : v ∈ N ↔ v 
     intro c
     rw [key, key]
     rcases c with ⟨_ | _, _ | _⟩ <;> by_cases h : v ∈ N <;>
-      simp [h, hv.mp, ← hv, card_compl, card_erase_of_mem, hc, card_insert_of_notMem]
-    all_goals simp [hv.mp h, card_erase_of_mem, hc]
+      simp [h, hv.mp, ← hv, card_compl, card_erase_of_mem, hc]
   let σ : Equiv.Perm V := Equiv.ofFiberEquiv fun c => Fintype.equivOfCardEq (he c)
   have hσ : ∀ j, f N' (σ j) = f N j := fun j => Equiv.ofFiberEquiv_map _ j
   refine ⟨σ, ?_, fun j => ?_⟩
