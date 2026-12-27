@@ -181,6 +181,9 @@ status:
     - comparator_config: comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.franel_prime
       file: DetlefsCongruences/Sieve.lean
+    - comparator_config: comparator/DetlefsCongruences.json
+      declaration: DetlefsCongruences.detlefs_of_check
+      file: DetlefsCongruences/Check.lean
     - comparator_config: comparator/ZetaTails.json
       declaration: ZetaTails.tail_eq
       file: ZetaTails/Basic.lean

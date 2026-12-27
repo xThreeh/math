@@ -1,4 +1,4 @@
-import DetlefsCongruences.Sieve
+import DetlefsCongruences.Check
 
 /-! The theorems may use only `propext`, `Classical.choice` and `Quot.sound`. -/
 
@@ -8,3 +8,4 @@ import DetlefsCongruences.Sieve
 #print axioms DetlefsCongruences.three_sieve
 #print axioms DetlefsCongruences.four_sieve
 #print axioms DetlefsCongruences.franel_prime
+#print axioms DetlefsCongruences.detlefs_of_check
