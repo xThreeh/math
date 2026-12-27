@@ -369,16 +369,18 @@ the table of values are not part of this proof.
 
 Proof for [Forcibly connected partitions of 2*n* for *n* ≤ 40](../preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md).
 
-The build prints the axioms of the final theorem, which are the three standard ones of Lean
+The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
 | Theorem | Statement |
 |---|---|
 | `forciblyConnected_iff` | A nonempty list of degrees is not the union of two nonempty graphical ones if and only if every graph with those degrees is connected |
+| `exists_small_split` | A list of `k` positive degrees that is not forcibly connected and contains `m` is the union of two nonempty graphical lists, one of them with at least 2 and at most `k - m - 1` elements |
+| `forciblyConnected_of_card_le` | Positive degrees with an element `m` and at most `m + 2` elements are forcibly connected |
 
-In this statement a list with no graph counts as forcibly connected, so for a graphical partition it is the
-theorem of the paper. The bound for the size of the parts, the Erdős–Gallai criterion and the table of values
-are not part of this proof.
+In these statements a list with no graph counts as forcibly connected, so for a graphical partition they are
+those of the paper, with its largest part as `m`. The Erdős–Gallai criterion, which is a known theorem, and the
+table of values are not part of this proof.
 
 ## `ForciblyConnected`
 

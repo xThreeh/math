@@ -26,7 +26,7 @@ EntanglementAssistedCodesN30	14 ≤ weight 30 e	15 ≤ weight 30 e
 Erdos677	(h : n < m)	(h : n ≤ m)
 FixFree9	≤ 3 / 4	≤ 4 / 5
 ForcedFormula	μ.card = N	μ.card ≤ N
-ForcedSplits	a ≠ 0 ∧ b ≠ 0 ∧ a + b	a ≠ 0 ∧ a + b
+ForcedSplits	2 ≤ a.card	3 ≤ a.card
 ForciblyBiconnected	F2 9 = 7	F2 9 = 6
 ForciblyConnected	μ.card = N	μ.card ≤ N
 ForciblyConnectedOrder	3 * (j + 1) ≤ n	3 * j ≤ n
