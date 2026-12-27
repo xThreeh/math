@@ -25,7 +25,7 @@ lake exe cache get
 lake build OneTriangle
 ```
 
-The Lean proof covers the relation with the graphs without isolated vertices. The values and the second method are not part of it. This Lean proof was written after the publication, and the package at Zenodo does not have it.
+The Lean proof covers the relation with the graphs without isolated vertices and the formula over the graphs without triangles on $n-3$ vertices. The values are not part of it. This Lean proof was written after the publication, and the package at Zenodo does not have it.
 
 The source of the paper is [`graphs-with-exactly-one-triangle-on-up-to-14-vertices.tex`](source/graphs-with-exactly-one-triangle-on-up-to-14-vertices.tex).
 
