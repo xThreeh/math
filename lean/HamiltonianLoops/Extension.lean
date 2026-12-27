@@ -21,14 +21,9 @@ def Joined (G : SimpleGraph V) (u v : V) : Prop :=
 
 theorem Joined.symm {G : SimpleGraph V} {u v : V} : Joined G u v → Joined G v u := by
   rintro ⟨p, h, hu, hv⟩
-  refine ⟨Fin.revPerm.trans p, fun i j hij => ?_, fun i hi => hv _ ?_, fun i hi => hu _ ?_⟩
-  · refine (h _ _ ?_).symm
-    simp only [Fin.revPerm_apply, Fin.val_rev]
-    omega
-  · simp only [Fin.revPerm_apply, Fin.val_rev]
-    omega
-  · simp only [Fin.revPerm_apply, Fin.val_rev]
-    omega
+  refine ⟨Fin.revPerm.trans p, fun i j hij => (h j.rev i.rev ?_).symm, fun i hi => hv i.rev ?_,
+    fun i hi => hu i.rev ?_⟩ <;> rw [Fin.val_rev] <;> try rw [Fin.val_rev]
+  all_goals omega
 
 /-- The graph `E(G)`: two vertices are adjacent if and only if some Hamiltonian path of `G` joins them. -/
 def E (G : SimpleGraph V) : SimpleGraph V where
