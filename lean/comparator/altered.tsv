@@ -44,7 +44,7 @@ LensShearTen	F.card = 10	F.card = 11
 LoopGraphs	(hn : 3 ≤ n)	(hn : 2 ≤ n)
 OneTriangle	n.choose 3 *	n.choose 2 *
 PartialTripleSystems	∃ t ∈ T, v ∈ t	∃ t ∈ T, v ∉ t
-RightTriangles	+ c + 4	+ c + 5
+RightTriangles	extent s ≤ k ^ 2 + 1	extent s ≤ k ^ 2
 SquareWithoutZeros	∃ k, k ≠ z ∧ M z k ∧ M k j	∃ k, k ≠ z ∧ M z k ∧ M j k
 ZeilbergerUnfairBet	denomInt q l A B = dFull q l ∧	denomInt q l A B < dFull q l ∧
 ZetaTails	^ 4	^ 5

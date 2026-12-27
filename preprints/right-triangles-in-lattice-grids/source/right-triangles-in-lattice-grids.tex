@@ -95,14 +95,15 @@
 \title{Recurrence for right triangles in lattice grids\\ of fixed width}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 26, 2026}
 
 \begin{document}
 \begin{abstract}
 Let $T_k(n)$ be the number of right triangles with vertices in the grid $\{0,\dots,n\}\times\{0,\dots,k\}$. We prove that, for
 every $k\ge2$, $T_k(n)$ is a quadratic polynomial in $n$ exactly from $n=k^2$ on, and that the recurrence
 $T_k(n)=3T_k(n-1)-3T_k(n-2)+T_k(n-3)$ holds for all $n>k^2+2$ and fails at $n=k^2+2$. This proves the empirical formulas given
-by Hardin for $k\le14$ and corrects the range of the recurrence in two entries of the OEIS.
+by Hardin for $k\le14$ and corrects the range of the recurrence in two entries of the OEIS. The coefficients of the polynomial are
+given as sums over divisors.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -114,7 +115,7 @@ points of the grid with $n=k=1$ form a right triangle, so $T_1(1)=4$.
 \begin{together}
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=.62]
+\begin{tikzpicture}[scale=.7]
 \foreach \x in {0,...,6} \foreach \y in {0,...,3} \fill (\x,\y) circle (1.5pt);
 \draw (0,1)--(2,0)--(3,2)--cycle;
 \draw (4,0)--(6,0)--(4,3)--cycle;
@@ -186,6 +187,36 @@ the last one, $T_k(k^2-1)$, is not, and it is greater by $4$.
 
 For $k=1$ the same proof applies, except that only two triangles have extent $2$, and $T_1(n)=2n^2+4n-2$ for $n\ge1$.
 
+\section{The coefficients}
+
+The numbers $D_k$ and $E_k$, and with them $b_k$ and $c_k$, are sums over the divisors of the products $ij$ with $1\le i,j\le k$.
+
+\begin{proposition}\label{div}
+For every $k\ge1$,
+\begin{align*}
+D_k&=2\sum_{i,j=1}^{k}\,\sum_{uv=ij}\bigl(M_{ij}+N_{ij}\bigr),\\
+E_k&=2\sum_{i,j=1}^{k}\,\sum_{uv=ij}\bigl(M_{ij}\,(u+v)+N_{ij}\max(u,v)\bigr),
+\end{align*}
+where $M_{ij}=k+1-\max(i,j)$, $N_{ij}=\max(0,k+1-i-j)$, and the inner sums are over the ordered pairs $(u,v)$ of positive integers
+with $uv=ij$.
+\end{proposition}
+\begin{proof}
+Let $(a,b)$ and $(c,d)$ be the legs, ordered so that $ad-bc>0$, and let
+$i=|b|$, $j=|d|$, $u=|a|$ and $v=|c|$. Then $uv=ij$, and exactly one of the products $ac$ and $bd$ is negative.
+If it is $ac$, the two vertices of the acute angles are on the same side of the row of the right angle. The triangle has
+extent $u+v$ and height $\max(i,j)$, so it has $M_{ij}$ vertical positions. If it is $bd$, the extent is $\max(u,v)$ and the
+height is $i+j$, which gives $N_{ij}$ positions. In each case the order of the legs leaves two choices of the signs, one the
+half-turn of the other.
+\end{proof}
+
+With the same notation, the proof of Theorem~\ref{main} gives a formula for all $k\ge1$ and $n\ge0$:
+\begin{align*}
+T_k(n)={}&k(k+1)n(n+1)\\
+&+2\sum_{i,j=1}^{k}\,\sum_{uv=ij}\bigl(M_{ij}\,(n+1-u-v)^+\\
+&\hspace{4.8em}+N_{ij}\,(n+1-\max(u,v))^+\bigr),
+\end{align*}
+where $x^+=\max(0,x)$.
+
 \section{Values}
 
 By Corollary~\ref{r}, the recurrence holds for all $n>11$ if $k=3$ and for all $n>18$ if $k=4$. In the ranges stated in the
@@ -215,9 +246,10 @@ $10$ & $5\,090$ & $-67\,626$ & $20$ & $56\,068$ & $-1\,915\,562$ \\
 We checked the count behind the table in two other ways: from the definition, with all the triples of points, for $k\le6$ and
 $n\le7$, and by the vertex of the right angle for $k\le4$ and $n\le k^2+8$. The results agree.
 
-The recurrence of Corollary~\ref{r}, its failure at $n=k^2+2$ and the existence of $b_k$ and $c_k$ with the properties of
-Theorem~\ref{main} were also verified, for every $k\ge2$, with the proof assistant Lean~4 and its library Mathlib. The formal
-proof does not cover the expressions of $b_k$ and $c_k$ in terms of $D_k$ and $E_k$, or Table~\ref{tab}.
+Every statement of this paper about $T_k(n)$, $D_k$ and $E_k$ was also verified, from the definitions, with the proof assistant
+Lean~4 and its library Mathlib: Lemma~\ref{ext}, Theorem~\ref{main}, Corollary~\ref{r}, Proposition~\ref{div}, the formula for
+$T_k(n)$ after it, the case $k=1$, the values of~$n$ for which the recurrence fails if $k=3$ and $k=4$, and Table~\ref{tab}. The first
+version of this paper did not have Proposition~\ref{div}, and its formal proof did not cover the coefficients.
 
 The program and the Lean files are in this deposit.
 
