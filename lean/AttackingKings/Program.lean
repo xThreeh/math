@@ -14,10 +14,10 @@ def val (a : Array Nat) (m j : Nat) : Nat := a.getD (5 * m + j) 0
 
 /-- One square more. -/
 def next (n k : Nat) (a : Array Nat) : Array Nat :=
-  Array.ofFn fun i : Fin (5 * 2 ^ (n + 1)) =>
+  Array.ofFn fun i : Fin (5 * Nat.pow 2 (n + 1)) =>
     let m := i.1 / 5
     let j := i.1 % 5
-    let q := 2 * (m % 2 ^ n)
+    let q := 2 * (m % Nat.pow 2 n)
     if m.testBit n = true then
       (if gain n k q ≤ j then val a q (j - gain n k q) else 0) +
         (if gain n k (q + 1) ≤ j then val a (q + 1) (j - gain n k (q + 1)) else 0)
@@ -25,19 +25,19 @@ def next (n k : Nat) (a : Array Nat) : Array Nat :=
 
 /-- The counts after `k` squares, for `j ≤ 4` attacking pairs. -/
 def run (n : Nat) : Nat → Array Nat
-  | 0 => Array.ofFn fun i : Fin (5 * 2 ^ (n + 1)) => if i.1 = 0 then 1 else 0
+  | 0 => Array.ofFn fun i : Fin (5 * Nat.pow 2 (n + 1)) => if i.1 = 0 then 1 else 0
   | k + 1 => next n k (run n k)
 
 /-- The sum of `f m` for `m < N`. -/
 def total (f : Nat → Nat) (N : Nat) : Nat := (List.range N).foldl (fun s m => s + f m) 0
 
 /-- The program: placements on the `n × n` board with `j` attacking pairs, for `j ≤ 4`. -/
-def count (n j : Nat) : Nat := total (fun m => val (run n (n * n)) m j) (2 ^ (n + 1))
+def count (n j : Nat) : Nat := total (fun m => val (run n (n * n)) m j) (Nat.pow 2 (n + 1))
 
 /-- The placements with at most 2, 3 and 4 attacking pairs, from one run of the program. -/
 def upTo (n : Nat) : Nat × Nat × Nat :=
   let a := run n (n * n)
-  let c := fun j => total (fun m => val a m j) (2 ^ (n + 1))
+  let c := fun j => total (fun m => val a m j) (Nat.pow 2 (n + 1))
   (c 0 + c 1 + c 2, c 0 + c 1 + c 2 + c 3, c 0 + c 1 + c 2 + c 3 + c 4)
 
 /-- The table of the paper: `n` and the placements on the `n × n` board with at most 2, 3 and 4 attacking pairs. -/

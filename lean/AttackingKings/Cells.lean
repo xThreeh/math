@@ -319,6 +319,8 @@ theorem G_succ {n k m j : ℕ} (hn : 3 ≤ n) (hm : m < 2 ^ (n + 1)) :
 
 /-! ## The program -/
 
+theorem pw (k : ℕ) : Nat.pow 2 k = 2 ^ k := rfl
+
 theorem total_eq (f : ℕ → ℕ) (N : ℕ) : total f N = ∑ m ∈ range N, f m := by
   induction N with
   | zero => rfl
@@ -334,7 +336,7 @@ theorem val_run {n : ℕ} (hn : 3 ≤ n) (k : ℕ) {m j : ℕ} (hm : m < 2 ^ (n 
     val (run n k) m j = G n k m j := by
   induction k generalizing m j with
   | zero =>
-    rw [run, val_ofFn _ _ _ (by omega), G]
+    rw [run, val_ofFn _ _ _ (by simp only [pw]; omega), G]
     simp only [range_zero, powerset_empty, sum_singleton, win, pairsOf, sum_empty]
     by_cases h : m = 0 ∧ j = 0
     · obtain ⟨rfl, rfl⟩ := h
@@ -343,8 +345,8 @@ theorem val_run {n : ℕ} (hn : 3 ≤ n) (k : ℕ) {m j : ℕ} (hm : m < 2 ^ (n 
       have h2 : (0 = m ∧ 0 = j) = False := by simp only [eq_iff_iff, iff_false]; omega
       simp only [Fin.val_mk, h1, h2, if_false]
   | succ k ih =>
-    rw [run, next, val_ofFn _ _ _ (by omega), G_succ hn hm]
-    simp only [show (5 * m + j) / 5 = m by omega, show (5 * m + j) % 5 = j by omega]
+    rw [run, next, val_ofFn _ _ _ (by simp only [pw]; omega), G_succ hn hm]
+    simp only [pw, show (5 * m + j) / 5 = m by omega, show (5 * m + j) % 5 = j by omega]
     have hq : 2 * (m % 2 ^ n) + 1 < 2 ^ (n + 1) := by
       have := Nat.mod_lt m (Nat.two_pow_pos n)
       rw [pow_succ]; omega
@@ -377,7 +379,7 @@ theorem cell_index {n a b : ℕ} (hb : b < n) : cell n (a * n + b) = (a, b) := b
 
 /-- The program counts the placements of kings on the `n × n` board with `j ≤ 4` attacking pairs. -/
 theorem count_eq {n j : ℕ} (hn : 3 ≤ n) (hj : j < 5) : count n j = e n (n - 1) j := by
-  rw [count, total_eq, sum_congr rfl fun m hm => val_run hn _ (mem_range.1 hm) hj, sum_G, e,
+  rw [count, pw, total_eq, sum_congr rfl fun m hm => val_run hn _ (mem_range.1 hm) hj, sum_G, e,
     show n - 1 + 1 = n by omega]
   have hn0 : 0 < n := by omega
   symm
