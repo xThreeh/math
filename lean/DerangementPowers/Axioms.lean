@@ -1,4 +1,4 @@
-import DerangementPowers.Sieve
+import DerangementPowers.Main
 
 /-! The theorems may use only `propext`, `Classical.choice` and `Quot.sound`. -/
 
@@ -7,3 +7,4 @@ import DerangementPowers.Sieve
 #print axioms DerangementPowers.residue
 #print axioms DerangementPowers.not_power
 #print axioms DerangementPowers.four
+#print axioms DerangementPowers.derangement_powers

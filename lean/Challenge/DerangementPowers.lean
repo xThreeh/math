@@ -30,4 +30,9 @@ theorem not_power {N : ℕ}
 theorem four : numDerangements 4 = 3 ^ 2 := by
   sorry
 
+/-- For `3 ≤ n ≤ 100 000`, the number `D(n)` of derangements of `n` elements is a perfect power only if `n = 4`. -/
+theorem derangement_powers (n : ℕ) (h3 : 3 ≤ n) (hn : n ≤ 100000)
+    (h : ∃ y k, 2 ≤ y ∧ 2 ≤ k ∧ numDerangements n = y ^ k) : n = 4 := by
+  sorry
+
 end DerangementPowers
