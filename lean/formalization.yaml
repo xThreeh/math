@@ -163,6 +163,9 @@ status:
     - comparator_config: comparator/DerangementPowers.json
       declaration: DerangementPowers.four
       file: DerangementPowers/Sieve.lean
+    - comparator_config: comparator/DerangementPowers.json
+      declaration: DerangementPowers.derangement_powers
+      file: DerangementPowers/Main.lean
     - comparator_config: comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.franel_reduce
       file: DetlefsCongruences/Sieve.lean
