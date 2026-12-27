@@ -18,15 +18,15 @@ If you only have a few minutes, these are the nine that I would read first:
 
 | Manuscript | Subject |
 |:---:|---|
-| [022](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) | [Wang's conjecture on forcibly connected graphical partitions](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf) |
-| [026](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md) | [A gravitational lens with ten bright images](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf) |
+| [013](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/README.md) | [The Ban–Linial conjecture on internal partitions is false](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf) |
+| [022](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) | [Proof of Wang's conjecture on forcibly connected partitions](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf) |
+| [026](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md) | [A gravitational lens with ten bright images, against the conjecture of eight](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf) |
+| [032](preprints/constant-words-give-the-most-unfair-bets/README.md) | [Proof of the conjecture on the most unfair bet in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf) |
 | [012](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/README.md) | [Squares of Hamilton cycles: infinitely many new cases](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf) |
-| [033](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md) | [Pendant edges in the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf) |
+| [030](preprints/entanglement-assisted-qubit-codes/README.md) | [42 quantum codes better than the known ones](preprints/entanglement-assisted-qubit-codes/entanglement-assisted-qubit-codes.pdf) |
+| [034](preprints/fix-free-codes-of-length-at-most-9/README.md) | [The 3/4 conjecture for fix-free codes of length at most 9](preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf) |
 | [015](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md) | [The least number of convex pentagons for 17 and 18 points](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf) |
-| [019](preprints/connected-graphical-partitions-and-68-corrected-values/README.md) | [Graphical partitions and 68 corrected values of a published table](preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf) |
-| [007](preprints/binary-matrices-whose-square-has-no-zero-entry/README.md) | [The 7×7 binary matrices whose square has no zero entry](preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf) |
-| [020](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md) | [Degree sequences of connected graphs with loops](preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf) |
-| [006](preprints/right-triangles-in-lattice-grids/README.md) | [Right triangles in lattice grids](preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf) |
+| [033](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md) | [Pendant edges in the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf) |
 
 ## How the results are checked
 
@@ -38,6 +38,8 @@ I say that a whole theorem is proved only when Lean proves the main theorem of t
 
 ## Versions and citations
 
-I keep the public history of this collection. Corrections are recorded as new versions, and the earlier versions remain accessible.
+I keep the public history of this collection.
+
+Corrections are recorded as new versions, and the earlier versions remain accessible.
 
 To cite a manuscript, use the BibTeX block in its directory.
