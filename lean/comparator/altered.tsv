@@ -45,7 +45,7 @@ LoopGraphs	(hn : 3 ≤ n)	(hn : 2 ≤ n)
 OneTriangle	| 14 => 244563277202460008884	| 14 => 244563277202460008885
 PartialTripleSystems	∃ t ∈ T, v ∈ t	∃ t ∈ T, v ∉ t
 RightTriangles	extent s ≤ k ^ 2 + 1	extent s ≤ k ^ 2
-SquareWithoutZeros	∃ k, k ≠ z ∧ M z k ∧ M k j	∃ k, k ≠ z ∧ M z k ∧ M j k
+SquareWithoutZeros	(6, 32246907334993)]	(6, 32246907334994)]
 ZeilbergerUnfairBet	denomInt q l A B = dFull q l ∧	denomInt q l A B < dFull q l ∧
 ZetaTails	^ 4	^ 5
 ZetaTailsFive	^ 5	^ 4
