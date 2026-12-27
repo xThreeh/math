@@ -25,6 +25,8 @@ lake exe cache get
 lake build GraphicalPartitionsFormula
 ```
 
+The Lean proof covers the formula and the bound for the proportion of exceptions. The values are not part of it.
+
 The source of the paper is [`connected-graphical-partitions-and-68-corrected-values.tex`](source/connected-graphical-partitions-and-68-corrected-values.tex).
 
 ## Citation

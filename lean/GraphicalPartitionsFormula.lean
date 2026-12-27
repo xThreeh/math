@@ -1,3 +1,4 @@
 import GraphicalPartitionsFormula.Basic
 import GraphicalPartitionsFormula.Connected
+import GraphicalPartitionsFormula.Proportion
 import GraphicalPartitionsFormula.Axioms
