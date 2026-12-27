@@ -119,7 +119,7 @@ occupation of the last `n + 1` squares, and `check` compares it with the table o
 - `Main.lean`: runs the program for `n ≤ 16`.
 
 The program is too long for the kernel of Lean, so it runs compiled: `lake build kings` and `.lake/build/bin/kings`.
-On December 27, 2026 it printed `check = true` after 266 seconds on one computer; the output is
+On December 27, 2026 it printed `check = true` after 255 seconds on one computer; the output is
 [`verification/lean-run.txt`](../preprints/kings-with-up-to-4-attacking-pairs/verification/lean-run.txt). The table
 therefore rests on these theorems and also on the compiler of Lean and the computer that ran the program.
 
