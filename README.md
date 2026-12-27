@@ -4,13 +4,13 @@ Maths by Franco Ceballos Rastello, with Lean, Comparator and Mathlib to check th
 
 ## Navigating the collection
 
-The current catalogue contains 34 manuscripts in eleven subjects. All of them are published at Zenodo, each with its own DOI.
+The catalogue has 34 manuscripts in eleven subjects, all published at Zenodo with their own DOI.
 
 - Start with the [overview](overview.pdf) for a description of each result.
 - Use the [manuscript map](CONTENTS.md) to find individual papers and their supporting materials.
 - The [`preprints/`](preprints/) directory contains the PDFs, the source files, the programs and the citation of each manuscript.
-- The [Lean library](lean/README.md) and the [formalization catalogue](lean/formalization.yaml) describe the formal proofs and the papers that they belong to. See the [Comparator instructions](lean/comparator/README.md) to repeat the check.
 - Updates to the repository are described in the [history](history.md).
+- The [Lean library](lean/README.md) and the [formalization catalogue](lean/formalization.yaml) describe the formal proofs and the papers that they belong to. See the [Comparator instructions](lean/comparator/README.md) to repeat the check.
 
 ### Selected results
 
