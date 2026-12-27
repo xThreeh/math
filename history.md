@@ -40,9 +40,9 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **Lean**
 
-- [`ConvexPentagons`](lean/ConvexPentagons/) proves that the values 182 and 252 for 17 and 18 points follow from a search written in Lean. The search is still running.
+- [`ConvexPentagons`](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/) proves that the values 182 and 252 for 17 and 18 points follow from a search written in Lean. The search is still running.
 - GitHub now checks the proofs with four more kernels, besides the kernel of Lean. See the [Comparator page](lean/comparator/README.md).
-- [`LensShearTen`](lean/LensShearTen/) has a [blueprint](lean/LensShearTen/BLUEPRINT.md), which connects each step of the proof with the paper.
+- [`LensShearTen`](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/LensShearTen/) has a [blueprint](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/LensShearTen/BLUEPRINT.md), which connects each step of the proof with the paper.
 
 ## December 25, 2026
 
@@ -78,9 +78,9 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **Lean**
 
-- Each manuscript has its own Lean proof. The library that two manuscripts shared is now [`ConnectedGraphicalPartitions`](lean/ConnectedGraphicalPartitions/) and [`GraphicalPartitionsFormula`](lean/GraphicalPartitionsFormula/).
-- The [statements of the theorems](lean/Challenge/) are there without their proofs, and [Comparator](lean/comparator/README.md) checks that the libraries prove exactly those statements.
-- Nine manuscripts have a Lean proof of their method that was written after their publication at Zenodo: [`DerangementPowers`](lean/DerangementPowers/), [`DetlefsCongruences`](lean/DetlefsCongruences/), [`AttackingKings`](lean/AttackingKings/), [`SquareWithoutZeros`](lean/SquareWithoutZeros/), [`HamiltonianLoops`](lean/HamiltonianLoops/), [`PartialTripleSystems`](lean/PartialTripleSystems/), [`HamiltonianPaths`](lean/HamiltonianPaths/), [`OneTriangle`](lean/OneTriangle/), [`DegreesWithLoops`](lean/DegreesWithLoops/). Each README says what the proof covers.
+- Each manuscript has its own Lean proof. The library that two manuscripts shared is now [`ConnectedGraphicalPartitions`](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/ConnectedGraphicalPartitions/) and [`GraphicalPartitionsFormula`](preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/).
+- The [statements of the theorems](lean/README.md) are there without their proofs, and [Comparator](lean/comparator/README.md) checks that the libraries prove exactly those statements.
+- Nine manuscripts have a Lean proof of their method that was written after their publication at Zenodo: [`DerangementPowers`](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/), [`DetlefsCongruences`](preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/), [`AttackingKings`](preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/), [`SquareWithoutZeros`](preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/), [`HamiltonianLoops`](preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/), [`PartialTripleSystems`](preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/PartialTripleSystems/), [`HamiltonianPaths`](preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/HamiltonianPaths/), [`OneTriangle`](preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/), [`DegreesWithLoops`](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/DegreesWithLoops/). Each README says what the proof covers.
 
 **Programs**
 

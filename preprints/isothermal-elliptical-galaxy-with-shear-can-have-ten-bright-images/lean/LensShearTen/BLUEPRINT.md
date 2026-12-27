@@ -1,6 +1,6 @@
 # Blueprint of `LensShearTen`
 
-This page connects the paper [An isothermal elliptical galaxy with shear can have ten bright images](../../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md) with its [proof in Lean](Main.lean). Each name links to its line in the file.
+This page connects the paper [An isothermal elliptical galaxy with shear can have ten bright images](../../README.md) with its [proof in Lean](Main.lean). Each name links to its line in the file.
 
 The Lean proof does not follow the proof of the paper. The paper finds the images through the sign changes of a function of one variable. Lean starts from ten approximate points and proves that there is a solution next to each one. Both prove the same theorem.
 

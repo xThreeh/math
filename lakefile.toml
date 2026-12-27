@@ -1,0 +1,372 @@
+name = "math"
+version = "0.1.0"
+defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "Erdos677", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "BanLinial", "Kneser94", "EighteenLines", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "LensShearBound", "A013927", "KimberlingHardCount", "EntanglementAssistedCodes", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "FixFree9", "ConvexPentagons", "PartitionLists"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "DerangementPowers"
+srcDir = "preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean"
+globs = ["DerangementPowers.+"]
+
+[[lean_lib]]
+name = "DerangementPowersStatements"
+srcDir = "preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean"
+globs = ["Challenge.DerangementPowers"]
+
+[[lean_lib]]
+name = "DetlefsCongruences"
+srcDir = "preprints/three-congruences-of-detlefs/lean"
+globs = ["DetlefsCongruences.+"]
+
+[[lean_lib]]
+name = "DetlefsCongruencesStatements"
+srcDir = "preprints/three-congruences-of-detlefs/lean"
+globs = ["Challenge.DetlefsCongruences"]
+
+[[lean_lib]]
+name = "ZetaTails"
+srcDir = "preprints/integer-part-of-the-reciprocal-tails/lean"
+globs = ["ZetaTails.+"]
+
+[[lean_lib]]
+name = "ZetaTailsStatements"
+srcDir = "preprints/integer-part-of-the-reciprocal-tails/lean"
+globs = ["Challenge.ZetaTails", "Challenge.ZetaTailsFive"]
+
+[[lean_lib]]
+name = "Erdos677"
+srcDir = "preprints/blocks-of-four-consecutive-integers/lean"
+globs = ["Erdos677", "Erdos677.+"]
+
+[[lean_lib]]
+name = "Erdos677Statements"
+srcDir = "preprints/blocks-of-four-consecutive-integers/lean"
+globs = ["Challenge.Erdos677"]
+
+[[lean_lib]]
+name = "AttackingKings"
+srcDir = "preprints/kings-with-up-to-4-attacking-pairs/lean"
+globs = ["AttackingKings.+"]
+
+[[lean_lib]]
+name = "AttackingKingsStatements"
+srcDir = "preprints/kings-with-up-to-4-attacking-pairs/lean"
+globs = ["Challenge.AttackingKings"]
+
+[[lean_lib]]
+name = "RightTriangles"
+srcDir = "preprints/right-triangles-in-lattice-grids/lean"
+globs = ["RightTriangles.+"]
+
+[[lean_lib]]
+name = "RightTrianglesStatements"
+srcDir = "preprints/right-triangles-in-lattice-grids/lean"
+globs = ["Challenge.RightTriangles"]
+
+[[lean_lib]]
+name = "SquareWithoutZeros"
+srcDir = "preprints/binary-matrices-whose-square-has-no-zero-entry/lean"
+globs = ["SquareWithoutZeros.+"]
+
+[[lean_lib]]
+name = "SquareWithoutZerosStatements"
+srcDir = "preprints/binary-matrices-whose-square-has-no-zero-entry/lean"
+globs = ["Challenge.SquareWithoutZeros"]
+
+[[lean_lib]]
+name = "HamiltonianLoops"
+srcDir = "preprints/graphs-with-loops-on-up-to-11-vertices/lean"
+globs = ["HamiltonianLoops.+"]
+
+[[lean_lib]]
+name = "HamiltonianLoopsStatements"
+srcDir = "preprints/graphs-with-loops-on-up-to-11-vertices/lean"
+globs = ["Challenge.HamiltonianLoops"]
+
+[[lean_lib]]
+name = "PartialTripleSystems"
+srcDir = "preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean"
+globs = ["PartialTripleSystems.+"]
+
+[[lean_lib]]
+name = "PartialTripleSystemsStatements"
+srcDir = "preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean"
+globs = ["Challenge.PartialTripleSystems"]
+
+[[lean_lib]]
+name = "HamiltonianPaths"
+srcDir = "preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean"
+globs = ["HamiltonianPaths.+"]
+
+[[lean_lib]]
+name = "HamiltonianPathsStatements"
+srcDir = "preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean"
+globs = ["Challenge.HamiltonianPaths"]
+
+[[lean_lib]]
+name = "OneTriangle"
+srcDir = "preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean"
+globs = ["OneTriangle.+"]
+
+[[lean_lib]]
+name = "OneTriangleStatements"
+srcDir = "preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean"
+globs = ["Challenge.OneTriangle"]
+
+[[lean_lib]]
+name = "HamiltonSquares"
+srcDir = "preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean"
+globs = ["HamiltonSquares.+"]
+
+[[lean_lib]]
+name = "HamiltonSquaresStatements"
+srcDir = "preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean"
+globs = ["Challenge.HamiltonSquares", "Challenge.HamiltonSquaresOrders"]
+
+[[lean_lib]]
+name = "BanLinial"
+srcDir = "preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean"
+globs = ["BanLinial.+"]
+
+[[lean_lib]]
+name = "BanLinialStatements"
+srcDir = "preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean"
+globs = ["Challenge.BanLinial"]
+
+[[lean_lib]]
+name = "Kneser94"
+srcDir = "preprints/pebbling-number-of-the-kneser-graph/lean"
+globs = ["Kneser94", "Kneser94.+"]
+
+[[lean_lib]]
+name = "Kneser94Statements"
+srcDir = "preprints/pebbling-number-of-the-kneser-graph/lean"
+globs = ["Challenge.Kneser94"]
+
+[[lean_lib]]
+name = "EighteenLines"
+srcDir = "preprints/eighteen-lines-at-angles-of-at-least-60-degrees/lean"
+globs = ["EighteenLines", "EighteenLines.+"]
+
+[[lean_lib]]
+name = "EighteenLinesStatements"
+srcDir = "preprints/eighteen-lines-at-angles-of-at-least-60-degrees/lean"
+globs = ["Challenge.EighteenLines"]
+
+[[lean_lib]]
+name = "DegreesWithLoops"
+srcDir = "preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean"
+globs = ["DegreesWithLoops.+"]
+
+[[lean_lib]]
+name = "DegreesWithLoopsStatements"
+srcDir = "preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean"
+globs = ["Challenge.DegreesWithLoops"]
+
+[[lean_lib]]
+name = "ConnectedGraphicalPartitions"
+srcDir = "preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean"
+globs = ["ConnectedGraphicalPartitions.+"]
+
+[[lean_lib]]
+name = "ConnectedGraphicalPartitionsStatements"
+srcDir = "preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean"
+globs = ["Challenge.ConnectedGraphicalPartitions"]
+
+[[lean_lib]]
+name = "GraphicalPartitionsFormula"
+srcDir = "preprints/connected-graphical-partitions-and-68-corrected-values/lean"
+globs = ["GraphicalPartitionsFormula.+"]
+
+[[lean_lib]]
+name = "GraphicalPartitionsFormulaStatements"
+srcDir = "preprints/connected-graphical-partitions-and-68-corrected-values/lean"
+globs = ["Challenge.GraphicalPartitionsFormula"]
+
+[[lean_lib]]
+name = "LoopGraphs"
+srcDir = "preprints/connected-graphs-with-loops-for-n-up-to-36/lean"
+globs = ["LoopGraphs.+"]
+
+[[lean_lib]]
+name = "LoopGraphsStatements"
+srcDir = "preprints/connected-graphs-with-loops-for-n-up-to-36/lean"
+globs = ["Challenge.LoopGraphs"]
+
+[[lean_lib]]
+name = "ForcedSplits"
+srcDir = "preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean"
+globs = ["ForcedSplits.+"]
+
+[[lean_lib]]
+name = "ForcedSplitsStatements"
+srcDir = "preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean"
+globs = ["Challenge.ForcedSplits"]
+
+[[lean_lib]]
+name = "ForciblyConnected"
+srcDir = "preprints/almost-no-graphical-partition-is-forcibly-connected/lean"
+globs = ["ForciblyConnected.+"]
+
+[[lean_lib]]
+name = "ForciblyConnectedStatements"
+srcDir = "preprints/almost-no-graphical-partition-is-forcibly-connected/lean"
+globs = ["Challenge.ForciblyConnected"]
+
+[[lean_lib]]
+name = "ForcedFormula"
+srcDir = "preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/lean"
+globs = ["ForcedFormula.+"]
+
+[[lean_lib]]
+name = "ForcedFormulaStatements"
+srcDir = "preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/lean"
+globs = ["Challenge.ForcedFormula"]
+
+[[lean_lib]]
+name = "ForciblyConnectedOrder"
+srcDir = "preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean"
+globs = ["ForciblyConnectedOrder.+"]
+
+[[lean_lib]]
+name = "ForciblyConnectedOrderStatements"
+srcDir = "preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean"
+globs = ["Challenge.ForciblyConnectedOrder"]
+
+[[lean_lib]]
+name = "ForciblyBiconnected"
+srcDir = "preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean"
+globs = ["ForciblyBiconnected.+"]
+
+[[lean_lib]]
+name = "ForciblyBiconnectedStatements"
+srcDir = "preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean"
+globs = ["Challenge.ForciblyBiconnected"]
+
+[[lean_lib]]
+name = "LensShearTen"
+srcDir = "preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean"
+globs = ["LensShearTen.+"]
+
+[[lean_lib]]
+name = "LensShearTenStatements"
+srcDir = "preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean"
+globs = ["Challenge.LensShearTen"]
+
+[[lean_lib]]
+name = "LensShearBound"
+srcDir = "preprints/galaxy-with-shear-has-at-most-56-bright-images/lean"
+globs = ["LensShearBound.+"]
+
+[[lean_lib]]
+name = "LensShearBoundStatements"
+srcDir = "preprints/galaxy-with-shear-has-at-most-56-bright-images/lean"
+globs = ["Challenge.LensShearBound"]
+
+[[lean_lib]]
+name = "A013927"
+srcDir = "preprints/reversing-40-piles/lean"
+globs = ["A013927", "A013927.+"]
+
+[[lean_lib]]
+name = "A013927Statements"
+srcDir = "preprints/reversing-40-piles/lean"
+globs = ["Challenge.A013927"]
+
+[[lean_lib]]
+name = "KimberlingHardCount"
+srcDir = "preprints/how-many-numbers-can-be-left-out/lean"
+globs = ["KimberlingHardCount.+"]
+
+[[lean_lib]]
+name = "KimberlingHardCountStatements"
+srcDir = "preprints/how-many-numbers-can-be-left-out/lean"
+globs = ["Challenge.KimberlingHardCount"]
+
+[[lean_lib]]
+name = "EntanglementAssistedCodes"
+srcDir = "preprints/entanglement-assisted-qubit-codes/lean"
+globs = ["EntanglementAssistedCodes.+"]
+
+[[lean_lib]]
+name = "EntanglementAssistedCodesStatements"
+srcDir = "preprints/entanglement-assisted-qubit-codes/lean"
+globs = ["Challenge.EntanglementAssistedCodesN09", "Challenge.EntanglementAssistedCodesN10", "Challenge.EntanglementAssistedCodesN12", "Challenge.EntanglementAssistedCodesN13", "Challenge.EntanglementAssistedCodesN14", "Challenge.EntanglementAssistedCodesN16", "Challenge.EntanglementAssistedCodesN18", "Challenge.EntanglementAssistedCodesN19", "Challenge.EntanglementAssistedCodesN20", "Challenge.EntanglementAssistedCodesN21", "Challenge.EntanglementAssistedCodesN22", "Challenge.EntanglementAssistedCodesN24", "Challenge.EntanglementAssistedCodesN25", "Challenge.EntanglementAssistedCodesN27", "Challenge.EntanglementAssistedCodesN30"]
+
+[[lean_lib]]
+name = "IgnatowskyN1"
+srcDir = "preprints/dimension-n-1-with-a-proof-in-lean/lean"
+globs = ["IgnatowskyN1.+"]
+
+[[lean_lib]]
+name = "IgnatowskyN1Statements"
+srcDir = "preprints/dimension-n-1-with-a-proof-in-lean/lean"
+globs = ["Challenge.IgnatowskyN1"]
+
+[[lean_lib]]
+name = "ZeilbergerUnfairBet"
+srcDir = "preprints/constant-words-give-the-most-unfair-bets/lean"
+globs = ["ZeilbergerUnfairBet.+"]
+
+[[lean_lib]]
+name = "ZeilbergerUnfairBetStatements"
+srcDir = "preprints/constant-words-give-the-most-unfair-bets/lean"
+globs = ["Challenge.ZeilbergerUnfairBet"]
+
+[[lean_lib]]
+name = "IsingLeafMonotonicity"
+srcDir = "preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean"
+globs = ["IsingLeafMonotonicity.+"]
+
+[[lean_lib]]
+name = "IsingLeafMonotonicityStatements"
+srcDir = "preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean"
+globs = ["Challenge.IsingLeafMonotonicity"]
+
+[[lean_lib]]
+name = "ConvexPentagons"
+srcDir = "preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean"
+globs = ["ConvexPentagons.+"]
+
+[[lean_lib]]
+name = "ConvexPentagonsStatements"
+srcDir = "preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean"
+globs = ["Challenge.ConvexPentagons"]
+
+[[lean_exe]]
+name = "pentagons"
+srcDir = "preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean"
+root = "ConvexPentagons.Main"
+
+[[lean_lib]]
+name = "FixFree9"
+srcDir = "preprints/fix-free-codes-of-length-at-most-9/lean"
+globs = ["FixFree9", "FixFree9.+"]
+
+[[lean_lib]]
+name = "FixFree9Statements"
+srcDir = "preprints/fix-free-codes-of-length-at-most-9/lean"
+globs = ["Challenge.FixFree9"]
+
+[[lean_lib]]
+name = "PartitionLists"
+srcDir = "lean"
+globs = ["PartitionLists.+"]
+
+[[lean_exe]]
+name = "partition_values"
+srcDir = "lean"
+root = "PartitionLists.Main"
+
+[[lean_exe]]
+name = "graphical_values"
+srcDir = "preprints/connected-graphical-partitions-and-68-corrected-values/lean"
+root = "GraphicalPartitionsFormula.Main"

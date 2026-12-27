@@ -18,7 +18,7 @@ g++ -O3 -march=native -fopenmp one_triangle.cpp -o one_triangle
 ./one_triangle 14
 ```
 
-The proof in Lean 4 is [`OneTriangle`](../../lean/OneTriangle/). To check it, from [`lean/`](../../lean/):
+The proof in Lean 4 is in [`lean/OneTriangle/`](lean/OneTriangle/). The statement of its theorems without the proof is in [`lean/Challenge/`](lean/Challenge/), and the settings that Comparator uses to check that the proof proves exactly that statement are in [`lean/comparator/`](lean/comparator/). The repository is one Lean project with one copy of Mathlib. To check this proof, from the root of the repository:
 
 ```sh
 lake exe cache get

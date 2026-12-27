@@ -1,17 +1,17 @@
 # Statements for Comparator
 
-The folder [`Challenge/`](../Challenge/) has, for each manuscript, the final theorems and the definitions that they use,
+The folder `lean/Challenge/` of each manuscript, in `preprints/<paper>/`, has the final theorems and the definitions that they use,
 without proofs. [Comparator](https://github.com/leanprover/comparator) checks that the library of the manuscript proves
 exactly those statements, with the same definitions and only the three standard axioms of Lean (`propext`,
 `Classical.choice`, `Quot.sound`). A reader has to compare only these short files with the paper.
 
-This folder has the settings of Comparator for each library. Lean includes Comparator since version 4.35, so nothing
+The settings of Comparator for each library are in `lean/comparator/` of its paper; this folder has the programs that GitHub runs. Lean includes Comparator since version 4.35, so nothing
 else has to be built. It needs Linux, with `bubblewrap` for its sandbox. For each library, for example `ZetaTails`, run
-in the folder `lean`:
+at the root of the repository:
 
 ```sh
 lake exe cache get
-lake comparator --paranoid --config comparator/ZetaTails.json
+lake comparator --paranoid --config preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTails.json
 ```
 
 It accepts only with exit code 0 and the message "Your solution is okay!". It warns that the statements use `sorry`,
