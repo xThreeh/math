@@ -8,7 +8,9 @@ lake exe cache get
 lake build
 ```
 
-Each manuscript with a Lean proof has its own library, and no library imports another.
+Each manuscript with a Lean proof has its own library. The tables of four papers on graphical partitions share
+`PartitionLists`, and `LoopGraphs` and `ForcedSplits` also use theorems of `DegreesWithLoops` and
+`ConnectedGraphicalPartitions`; no other library imports another.
 `lake build` followed by the name of a library checks only that one.
 
 The folder [`Challenge/`](Challenge/) has the statements of the theorems without their proofs, to be read against the
@@ -323,8 +325,13 @@ The graphs have at most one loop at each vertex, and a loop adds 2 to the degree
 | `move_loop` | A loop can be moved to a vertex of the same or larger degree without changing any degree |
 | `loops_first` | If the degrees do not increase, the loops can be placed on the first `j` vertices, for some `j` |
 | `cairns_mendan` | The theorem of Cairns and Mendan: a partition of an even number into `m` parts is the degree sequence of such a graph if and only if, for `1 ≤ j ≤ m`, the first `j` parts add up to at most `j(j+1)` plus the sum of `min(λ_i, j)` over the other parts |
+| `values` | If `check 37` returns `true`, the number of partitions of `2n` that are not degree sequences of such graphs is the value of the table, for `0 ≤ n ≤ 36` |
 
-The table of values is a computation of the programs and is not part of this proof.
+The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
+`check 37` returns `true`, the values of the table are right (`0 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
+it was compiled and run with `lake exe partition_values check loops 37`: it returned `true` in 312 seconds on
+December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
+ran the program. The counts themselves are made by `PartitionLists`.
 
 ## `ConnectedGraphicalPartitions`
 
@@ -339,9 +346,16 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `graphical_iff_erdosGallai` | The theorem of Erdős and Gallai: a partition of an even number is graphical if and only if its parts satisfy the inequalities |
 | `connGraphical_iff_erdosGallai` | For `n ≥ 1`, a partition of `2n` is connected graphical if and only if it has at most `n + 1` parts and satisfies the inequalities |
 | `card_connGraphical` | The number of connected graphical partitions of `2n` is the number of partitions with these two properties |
+| `values` | If `check 36` returns `true`, the number of connected graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 36` |
 
 `Criterion.lean` has the definitions and the first theorem, `Diagrams.lean` and `ErdosGallai.lean` the theorem of
-Erdős and Gallai for Young diagrams, and `Inequalities.lean` the others. The computed values are not part of the proof.
+Erdős and Gallai for Young diagrams, and `Inequalities.lean` the others.
+
+The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
+`check 36` returns `true`, the values of the table are right (`1 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
+it was compiled and run with `lake exe partition_values check connected 36`: it returned `true` in 243 seconds on
+December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
+ran the program. The counts themselves are made by `PartitionLists`.
 
 ## `GraphicalPartitionsFormula`
 
@@ -357,13 +371,25 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `connGraphical_iff` | For `n ≥ 1`, a graphical partition of `2n` is connected graphical if and only if it has at most `n + 1` parts |
 | `exists_forest` | Positive integers with sum `2n`, at least `n + 1` of them, are the degrees of a forest |
 | `card_many_parts` | The partitions of `2n` with at least `n + 2` parts are `p(0) + ... + p(n-2)` |
+| `values` | If `check i` returns `true` for the 29 moduli, the number of graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 860` |
 
 `Basic.lean` has the count of partitions and `Connected.lean` the definitions and the part about graphs.
 `Proportion.lean` proves the bound for the proportion of exceptions. Instead of the formula of Hardy and Ramanujan it
 uses two elementary bounds proved here: the partitions of the numbers up to `n` are at most `2 √α exp(π √(2n/3))`, with
 `α = π/√(6n)`, and the graphical partitions of `2n` are at least `c exp(π √(4n/3)) / (2n)^(7/4)`. The second one counts
 the partitions without parts equal to 1, by the inequality of Erdős and Richmond, whose proof with the Erdős–Gallai
-criterion is in `ErdosGallai.lean`. The tables of values are not part of this proof.
+criterion is in `ErdosGallai.lean`.
+
+The table of the number of graphical partitions of `2n`, `n ≤ 860`, with the 68 corrected values, is proved in
+`Values.lean` from the recurrence of Kohnert. `Rows.lean` writes the theorem of Erdős and Gallai, in the form of
+Nash-Williams, with the list of the parts; `Durfee.lean` and `Decompose.lean` cut a partition at its Durfee square into
+two lists of columns, and `Pairs.lean` counts these pairs by removing the first column of both. The program, in
+`Kohnert.lean` and `Table.lean`, computes the counts modulo each of 29 primes below `2^61`, and `Checker.lean` proves
+what it computes. Lean proves that if `check i` returns `true` for `i < 29`, the values of the table are right
+(`1 ≤ n ≤ 860`): the counts agree modulo the product of the primes, which is larger than `2^1720`, and the counts and
+the values are smaller than `2^1720`. The program is too long for the kernel of Lean, so it was compiled and run with
+`lake exe graphical_values K` for `K = 0, ..., 28`: each check took between 354 and 519 seconds and at most 589 MB of memory, 3.6 hours in all. The values therefore rest on these theorems and also on the
+compiler of Lean and the computer that ran the program.
 
 ## `LoopGraphs`
 
@@ -376,10 +402,18 @@ The build prints the axioms of the final theorems, which are the three standard 
 |---|---|
 | `connLoopGraphical_iff` | For `n ≥ 1`, a loop-graphical partition of `2n` is connected loop-graphical if and only if it has at most `n + 1` parts and is not `2 + 2` |
 | `card_loopGraphical` | For `n ≥ 3`, the loop-graphical partitions of `2n` are the connected loop-graphical ones and `p(0) + ... + p(n-2)` more |
+| `values` | If `check 36` returns `true`, the number of connected loop-graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 36` |
 
 `Loops.lean` has the definitions and the proofs for graphs with loops. `Basic.lean` and `Connected.lean` have
-the count of partitions and the theorem for simple graphs that they use. The criterion of Cairns and Mendan and
-the table of values are not part of this proof.
+the count of partitions and the theorem for simple graphs that they use. `Values.lean` shows that the graphs with
+loops of this library and those of `DegreesWithLoops` give the same partitions, and uses the theorem of Cairns and
+Mendan proved there.
+
+The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
+`check 36` returns `true`, the values of the table are right (`1 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
+it was compiled and run with `lake exe partition_values check connected-loops 36`: it returned `true` in 293 seconds on
+December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
+ran the program. The counts themselves are made by `PartitionLists`.
 
 ## `ForcedSplits`
 
@@ -393,10 +427,18 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `forciblyConnected_iff` | A nonempty list of degrees is not the union of two nonempty graphical ones if and only if every graph with those degrees is connected |
 | `exists_small_split` | A list of `k` positive degrees that is not forcibly connected and contains `m` is the union of two nonempty graphical lists, one of them with at least 2 and at most `k - m - 1` elements |
 | `forciblyConnected_of_card_le` | Positive degrees with an element `m` and at most `m + 2` elements are forcibly connected |
+| `values` | If `check 40` returns `true`, the number of forcibly connected graphical partitions of `2n` is the value of the table, for `1 ≤ n ≤ 40` |
 
 In these statements a list with no graph counts as forcibly connected, so for a graphical partition they are
-those of the paper, with its largest part as `m`. The Erdős–Gallai criterion, which is a known theorem, and the
-table of values are not part of this proof.
+those of the paper, with its largest part as `m`. `Values.lean` uses the theorem of Erdős and Gallai proved in
+`ConnectedGraphicalPartitions`.
+
+The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
+`check 40` returns `true`, the values of the table are right (`1 ≤ n ≤ 40`). The program is too long for the kernel of Lean, so
+it was compiled and run with `lake exe partition_values check forced 40`: it returned `true` in 5191 seconds on
+December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
+ran the program. The counts themselves are made by `PartitionLists`. The values of `g(n)` and their ratio are not part of
+this proof.
 
 ## `ForciblyConnected`
 
@@ -685,3 +727,19 @@ The build prints the axioms of the final theorems, which are at most the three s
 - `Words.lean`, `Main.lean`: the words as lists of letters, and the proof that the 692 groups cover every case.
 - `Starts.lean`, `Part00.lean` to `Part47.lean`, `Exceptions.lean`: the words of the codes. A separate program wrote them, and the
   kernel of Lean checks them with `decide +kernel`, so the proof does not depend on that program.
+
+## `PartitionLists`
+
+The programs that count partitions, and their proofs, for `ConnectedGraphicalPartitions`, `DegreesWithLoops`,
+`LoopGraphs` and `ForcedSplits`.
+
+| Theorem | Statement |
+|---|---|
+| `mem_gen`, `nodup_gen` | `gen m t` lists each partition of `m` with parts at most `t` once, largest part first |
+| `cnt_eq` | The program `cnt` counts the members of `gen` that a test accepts, without keeping them |
+| `card_filter` | The number of partitions of `N` with a property is `count Q N` for a test `Q` of that property on lists |
+| `ineqs_iff` | The test `ineqs c` checks the inequalities of Erdős and Gallai (`c = 0`) or of Cairns and Mendan (`c = 2`) |
+
+`Program.lean` has the programs and no proofs, and imports nothing; `Main.lean` runs them:
+`lake exe partition_values check NAME K` runs `check K` of the table `NAME` (`connected`, `loops`, `connected-loops`,
+`forced`), and `lake exe partition_values count NAME N` prints the counts up to `N`.

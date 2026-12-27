@@ -1,6 +1,6 @@
 name = "math"
 version = "0.1.0"
-defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "Erdos677", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "BanLinial", "Kneser94", "EighteenLines", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "LensShearBound", "A013927", "KimberlingHardCount", "EntanglementAssistedCodes", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "FixFree9", "ConvexPentagons"]
+defaultTargets = ["DerangementPowers", "DetlefsCongruences", "ZetaTails", "Erdos677", "AttackingKings", "RightTriangles", "SquareWithoutZeros", "HamiltonianLoops", "PartialTripleSystems", "HamiltonianPaths", "OneTriangle", "HamiltonSquares", "BanLinial", "Kneser94", "EighteenLines", "DegreesWithLoops", "ConnectedGraphicalPartitions", "GraphicalPartitionsFormula", "LoopGraphs", "ForcedSplits", "ForciblyConnected", "ForcedFormula", "ForciblyConnectedOrder", "ForciblyBiconnected", "LensShearTen", "LensShearBound", "A013927", "KimberlingHardCount", "EntanglementAssistedCodes", "IgnatowskyN1", "ZeilbergerUnfairBet", "IsingLeafMonotonicity", "FixFree9", "ConvexPentagons", "PartitionLists"]
 
 [leanOptions]
 autoImplicit = false
@@ -154,3 +154,15 @@ globs = ["FixFree9", "FixFree9.+"]
 [[lean_lib]]
 name = "Challenge"
 globs = ["Challenge.+"]
+
+[[lean_lib]]
+name = "PartitionLists"
+globs = ["PartitionLists.+"]
+
+[[lean_exe]]
+name = "partition_values"
+root = "PartitionLists.Main"
+
+[[lean_exe]]
+name = "graphical_values"
+root = "GraphicalPartitionsFormula.Main"

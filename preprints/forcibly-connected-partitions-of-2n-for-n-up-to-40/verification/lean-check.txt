@@ -1,0 +1,5 @@
+Command:  lake exe partition_values check forced 40   (in lean/, math commit 453d9b3)
+Date:     2026-12-27
+Machine:  x86_64, 12 threads, Ubuntu under WSL, Lean 4 v4.37.1
+Output:   forced: check 40 = true, 5190708 ms
+Time:     5190.80 s, 9068 KB peak memory (wall clock, /usr/bin/time; the computer was busy with other work and the program got about half of one thread)
