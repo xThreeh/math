@@ -1,4 +1,4 @@
-# Paths are relative to lean/.
+# Paths are relative to the root of the repository.
 version: "v0.4"
 
 project:
@@ -10,1416 +10,1416 @@ project:
 sources:
   - title: "Sun's conjecture on perfect powers among the first hundred thousand derangement numbers"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/perfect-powers-among-the-first-hundred-thousand-derangement-numbers.pdf
+    id: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/perfect-powers-among-the-first-hundred-thousand-derangement-numbers.pdf
     type: article
   - title: "Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/three-congruences-of-detlefs/three-congruences-of-detlefs.pdf
+    id: preprints/three-congruences-of-detlefs/three-congruences-of-detlefs.pdf
     type: article
   - title: "Recurrences for the integer part of the reciprocal tails of ζ(4) and ζ(5)"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf
+    id: preprints/integer-part-of-the-reciprocal-tails/integer-part-of-the-reciprocal-tails.pdf
     type: article
   - title: "Proof that two disjoint blocks of four consecutive integers have different least common multiples"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/blocks-of-four-consecutive-integers/blocks-of-four-consecutive-integers.pdf
+    id: preprints/blocks-of-four-consecutive-integers/blocks-of-four-consecutive-integers.pdf
     type: article
   - title: "Kings with up to 4 attacking pairs on boards up to 16×16"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/kings-with-up-to-4-attacking-pairs/kings-with-up-to-4-attacking-pairs.pdf
+    id: preprints/kings-with-up-to-4-attacking-pairs/kings-with-up-to-4-attacking-pairs.pdf
     type: article
   - title: "Recurrence for right triangles in lattice grids of fixed width"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf
+    id: preprints/right-triangles-in-lattice-grids/right-triangles-in-lattice-grids.pdf
     type: article
   - title: "The number of 7×7 binary matrices whose square has no zero entry"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf
+    id: preprints/binary-matrices-whose-square-has-no-zero-entry/binary-matrices-whose-square-has-no-zero-entry.pdf
     type: article
   - title: "Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/graphs-with-loops-on-up-to-11-vertices/graphs-with-loops-on-up-to-11-vertices.pdf
+    id: preprints/graphs-with-loops-on-up-to-11-vertices/graphs-with-loops-on-up-to-11-vertices.pdf
     type: article
   - title: "Partial triple systems without isolated points on up to 13 points"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/triple-systems-without-isolated-points-on-up-to-13-points/triple-systems-without-isolated-points-on-up-to-13-points.pdf
+    id: preprints/triple-systems-without-isolated-points-on-up-to-13-points/triple-systems-without-isolated-points-on-up-to-13-points.pdf
     type: article
   - title: "Labeled digraphs without a Hamiltonian path on up to 7 vertices"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices.pdf
+    id: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices.pdf
     type: article
   - title: "Labeled graphs with exactly one triangle on up to 14 vertices"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/graphs-with-exactly-one-triangle-on-up-to-14-vertices.pdf
+    id: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/graphs-with-exactly-one-triangle-on-up-to-14-vertices.pdf
     type: article
   - title: "A multiplication theorem for squares of Hamilton cycles"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf
+    id: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf
     type: article
   - title: "Failure of the Ban–Linial conjecture on q-internal partitions of regular graphs in all even degrees and in degrees 4 to 34"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf
+    id: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf
     type: article
   - title: "Proof that the pebbling number of the Kneser graph K(9,4) is at most 131"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/pebbling-number-of-the-kneser-graph/pebbling-number-of-the-kneser-graph.pdf
+    id: preprints/pebbling-number-of-the-kneser-graph/pebbling-number-of-the-kneser-graph.pdf
     type: article
   - title: "Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/eighteen-lines-at-angles-of-at-least-60-degrees/eighteen-lines-at-angles-of-at-least-60-degrees.pdf
+    id: preprints/eighteen-lines-at-angles-of-at-least-60-degrees/eighteen-lines-at-angles-of-at-least-60-degrees.pdf
     type: article
   - title: "Partitions of 2n that are not degree sequences of graphs with loops, n ≤ 36"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/degree-sequences-of-graphs-with-loops-n-up-to-36.pdf
+    id: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/degree-sequences-of-graphs-with-loops-n-up-to-36.pdf
     type: article
   - title: "Connected graphical partitions of 2n for n ≤ 36"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf
+    id: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/connected-graphical-partitions-of-2n-for-n-up-to-36.pdf
     type: article
   - title: "A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf
+    id: preprints/connected-graphical-partitions-and-68-corrected-values/connected-graphical-partitions-and-68-corrected-values.pdf
     type: article
   - title: "Partitions of 2n that are degree sequences of connected graphs with loops, for n ≤ 36"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf
+    id: preprints/connected-graphs-with-loops-for-n-up-to-36/connected-graphs-with-loops-for-n-up-to-36.pdf
     type: article
   - title: "Forcibly connected partitions of 2n for n ≤ 40"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf
+    id: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/forcibly-connected-partitions-of-2n-for-n-up-to-40.pdf
     type: article
   - title: "Almost no graphical partition is forcibly connected"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf
+    id: preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf
     type: article
   - title: "An exact formula for the number of forcibly connected graphical partitions"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions.pdf
+    id: preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions.pdf
     type: article
   - title: "The proportion of forcibly connected graphical partitions is of order 1/√n"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/proportion-of-forcibly-connected-graphical-partitions-is-of-order.pdf
+    id: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/proportion-of-forcibly-connected-graphical-partitions-is-of-order.pdf
     type: article
   - title: "The proportion of forcibly biconnected graphical partitions is not monotone"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone.pdf
+    id: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone.pdf
     type: article
   - title: "An isothermal elliptical galaxy with shear can have ten bright images"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf
+    id: preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf
     type: article
   - title: "An isothermal elliptical galaxy with shear has at most 56 bright images"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/galaxy-with-shear-has-at-most-56-bright-images/galaxy-with-shear-has-at-most-56-bright-images.pdf
+    id: preprints/galaxy-with-shear-has-at-most-56-bright-images/galaxy-with-shear-has-at-most-56-bright-images.pdf
     type: article
   - title: "Reversing 40 piles in Winkler's sorting problem takes 1054 moves"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/reversing-40-piles/reversing-40-piles.pdf
+    id: preprints/reversing-40-piles/reversing-40-piles.pdf
     type: article
   - title: "How many numbers can be left out of Kimberling's Hard Count"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf
+    id: preprints/how-many-numbers-can-be-left-out/how-many-numbers-can-be-left-out.pdf
     type: article
   - title: "42 entanglement-assisted qubit codes that raise the known minimum distance"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/entanglement-assisted-qubit-codes/entanglement-assisted-qubit-codes.pdf
+    id: preprints/entanglement-assisted-qubit-codes/entanglement-assisted-qubit-codes.pdf
     type: article
   - title: "Ignatowsky's theorem in dimension n+1 with a proof in Lean"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf
+    id: preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf
     type: article
   - title: "Proof that constant words give the most unfair bets in Litt's game"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf
+    id: preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf
     type: article
   - title: "A stronger pendant edge slows the Glauber dynamics of the Ising model"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf
+    id: preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf
     type: article
   - title: "The 3/4 conjecture holds for fix-free codes of length at most 9"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf
+    id: preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf
     type: article
   - title: "Seventeen points in general position determine at least 182 convex pentagons"
     authors: ["Franco Ceballos Rastello"]
-    id: ../preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf
+    id: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf
     type: article
 
 status:
   scope: "The front page says which papers are proved whole."
   main_results:
-    - comparator_config: comparator/DerangementPowers.json
+    - comparator_config: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/comparator/DerangementPowers.json
       declaration: DerangementPowers.recurrence
-      file: DerangementPowers/Sieve.lean
-    - comparator_config: comparator/DerangementPowers.json
+      file: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/Sieve.lean
+    - comparator_config: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/comparator/DerangementPowers.json
       declaration: DerangementPowers.prime_exponent
-      file: DerangementPowers/Sieve.lean
-    - comparator_config: comparator/DerangementPowers.json
+      file: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/Sieve.lean
+    - comparator_config: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/comparator/DerangementPowers.json
       declaration: DerangementPowers.residue
-      file: DerangementPowers/Sieve.lean
-    - comparator_config: comparator/DerangementPowers.json
+      file: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/Sieve.lean
+    - comparator_config: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/comparator/DerangementPowers.json
       declaration: DerangementPowers.not_power
-      file: DerangementPowers/Sieve.lean
-    - comparator_config: comparator/DerangementPowers.json
+      file: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/Sieve.lean
+    - comparator_config: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/comparator/DerangementPowers.json
       declaration: DerangementPowers.four
-      file: DerangementPowers/Sieve.lean
-    - comparator_config: comparator/DerangementPowers.json
+      file: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/Sieve.lean
+    - comparator_config: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/comparator/DerangementPowers.json
       declaration: DerangementPowers.derangement_powers
-      file: DerangementPowers/Main.lean
-    - comparator_config: comparator/DetlefsCongruences.json
+      file: preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/lean/DerangementPowers/Main.lean
+    - comparator_config: preprints/three-congruences-of-detlefs/lean/comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.franel_reduce
-      file: DetlefsCongruences/Sieve.lean
-    - comparator_config: comparator/DetlefsCongruences.json
+      file: preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/Sieve.lean
+    - comparator_config: preprints/three-congruences-of-detlefs/lean/comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.choose_reduce
-      file: DetlefsCongruences/Sieve.lean
-    - comparator_config: comparator/DetlefsCongruences.json
+      file: preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/Sieve.lean
+    - comparator_config: preprints/three-congruences-of-detlefs/lean/comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.franel_sieve
-      file: DetlefsCongruences/Sieve.lean
-    - comparator_config: comparator/DetlefsCongruences.json
+      file: preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/Sieve.lean
+    - comparator_config: preprints/three-congruences-of-detlefs/lean/comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.three_sieve
-      file: DetlefsCongruences/Sieve.lean
-    - comparator_config: comparator/DetlefsCongruences.json
+      file: preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/Sieve.lean
+    - comparator_config: preprints/three-congruences-of-detlefs/lean/comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.four_sieve
-      file: DetlefsCongruences/Sieve.lean
-    - comparator_config: comparator/DetlefsCongruences.json
+      file: preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/Sieve.lean
+    - comparator_config: preprints/three-congruences-of-detlefs/lean/comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.franel_prime
-      file: DetlefsCongruences/Sieve.lean
-    - comparator_config: comparator/DetlefsCongruences.json
+      file: preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/Sieve.lean
+    - comparator_config: preprints/three-congruences-of-detlefs/lean/comparator/DetlefsCongruences.json
       declaration: DetlefsCongruences.detlefs_of_check
-      file: DetlefsCongruences/Check.lean
-    - comparator_config: comparator/ZetaTails.json
+      file: preprints/three-congruences-of-detlefs/lean/DetlefsCongruences/Check.lean
+    - comparator_config: preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTails.json
       declaration: ZetaTails.tail_eq
-      file: ZetaTails/Basic.lean
-    - comparator_config: comparator/ZetaTails.json
+      file: preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/Basic.lean
+    - comparator_config: preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTails.json
       declaration: ZetaTails.closed_form
-      file: ZetaTails/Basic.lean
-    - comparator_config: comparator/ZetaTails.json
+      file: preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/Basic.lean
+    - comparator_config: preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTails.json
       declaration: ZetaTails.recurrence
-      file: ZetaTails/Main.lean
-    - comparator_config: comparator/ZetaTails.json
+      file: preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/Main.lean
+    - comparator_config: preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTails.json
       declaration: ZetaTails.printed_fails
-      file: ZetaTails/Main.lean
-    - comparator_config: comparator/ZetaTailsFive.json
+      file: preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/Main.lean
+    - comparator_config: preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTailsFive.json
       declaration: ZetaTails.tail5_eq
-      file: ZetaTails/Five.lean
-    - comparator_config: comparator/ZetaTailsFive.json
+      file: preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/Five.lean
+    - comparator_config: preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTailsFive.json
       declaration: ZetaTails.closed_form5
-      file: ZetaTails/Five.lean
-    - comparator_config: comparator/ZetaTailsFive.json
+      file: preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/Five.lean
+    - comparator_config: preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTailsFive.json
       declaration: ZetaTails.recurrence5
-      file: ZetaTails/Five.lean
-    - comparator_config: comparator/ZetaTailsFive.json
+      file: preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/Five.lean
+    - comparator_config: preprints/integer-part-of-the-reciprocal-tails/lean/comparator/ZetaTailsFive.json
       declaration: ZetaTails.ferreira5
-      file: ZetaTails/Five.lean
-    - comparator_config: comparator/Erdos677.json
+      file: preprints/integer-part-of-the-reciprocal-tails/lean/ZetaTails/Five.lean
+    - comparator_config: preprints/blocks-of-four-consecutive-integers/lean/comparator/Erdos677.json
       declaration: Erdos677.erdos677_k2
-      file: Erdos677/Basic.lean
-    - comparator_config: comparator/Erdos677.json
+      file: preprints/blocks-of-four-consecutive-integers/lean/Erdos677/Basic.lean
+    - comparator_config: preprints/blocks-of-four-consecutive-integers/lean/comparator/Erdos677.json
       declaration: Erdos677.erdos677_k4_iff
-      file: Erdos677/Basic.lean
-    - comparator_config: comparator/Erdos677.json
+      file: preprints/blocks-of-four-consecutive-integers/lean/Erdos677/Basic.lean
+    - comparator_config: preprints/blocks-of-four-consecutive-integers/lean/comparator/Erdos677.json
       declaration: Erdos677.erdos677_k4_disjoint
-      file: Erdos677/Basic.lean
-    - comparator_config: comparator/AttackingKings.json
+      file: preprints/blocks-of-four-consecutive-integers/lean/Erdos677/Basic.lean
+    - comparator_config: preprints/kings-with-up-to-4-attacking-pairs/lean/comparator/AttackingKings.json
       declaration: AttackingKings.first_row
-      file: AttackingKings/Rows.lean
-    - comparator_config: comparator/AttackingKings.json
+      file: preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/Rows.lean
+    - comparator_config: preprints/kings-with-up-to-4-attacking-pairs/lean/comparator/AttackingKings.json
       declaration: AttackingKings.next_row
-      file: AttackingKings/Rows.lean
-    - comparator_config: comparator/AttackingKings.json
+      file: preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/Rows.lean
+    - comparator_config: preprints/kings-with-up-to-4-attacking-pairs/lean/comparator/AttackingKings.json
       declaration: AttackingKings.last_row
-      file: AttackingKings/Rows.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/Rows.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.extent_le
-      file: RightTriangles/Formula.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Formula.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.four_of_largest_extent
-      file: RightTriangles/Formula.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Formula.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.two_of_largest_extent
-      file: RightTriangles/Table.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Table.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.D_eq
-      file: RightTriangles/Formula.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Formula.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.E_eq
-      file: RightTriangles/Formula.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Formula.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.T_formula
-      file: RightTriangles/Formula.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Formula.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.coefficients
-      file: RightTriangles/Formula.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Formula.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.excess
-      file: RightTriangles/Formula.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Formula.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.quadratic
-      file: RightTriangles/Main.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Main.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.recurrence
-      file: RightTriangles/Main.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Main.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.recurrence_fails
-      file: RightTriangles/Main.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Main.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.table_correct
-      file: RightTriangles/Table.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Table.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.failures_three
-      file: RightTriangles/Table.lean
-    - comparator_config: comparator/RightTriangles.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Table.lean
+    - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.failures_four
-      file: RightTriangles/Table.lean
-    - comparator_config: comparator/SquareWithoutZeros.json
+      file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Table.lean
+    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.square_ne_zero
-      file: SquareWithoutZeros/Extension.lean
-    - comparator_config: comparator/SquareWithoutZeros.json
+      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Extension.lean
+    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.good_extend
-      file: SquareWithoutZeros/Extension.lean
-    - comparator_config: comparator/SquareWithoutZeros.json
+      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Extension.lean
+    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.card_extensions
-      file: SquareWithoutZeros/Extension.lean
-    - comparator_config: comparator/SquareWithoutZeros.json
+      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Extension.lean
+    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.card_good
-      file: SquareWithoutZeros/Extension.lean
-    - comparator_config: comparator/SquareWithoutZeros.json
+      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Extension.lean
+    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.symmetry
-      file: SquareWithoutZeros/Extension.lean
-    - comparator_config: comparator/SquareWithoutZeros.json
+      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Extension.lean
+    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.good_rows
-      file: SquareWithoutZeros/Rows.lean
-    - comparator_config: comparator/SquareWithoutZeros.json
+      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Rows.lean
+    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.card_rows
-      file: SquareWithoutZeros/Rows.lean
-    - comparator_config: comparator/SquareWithoutZeros.json
+      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Rows.lean
+    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.card_first_row
-      file: SquareWithoutZeros/Rows.lean
-    - comparator_config: comparator/HamiltonianLoops.json
+      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Rows.lean
+    - comparator_config: preprints/graphs-with-loops-on-up-to-11-vertices/lean/comparator/HamiltonianLoops.json
       declaration: HamiltonianLoops.card_hamiltonian
-      file: HamiltonianLoops/Count.lean
-    - comparator_config: comparator/HamiltonianLoops.json
+      file: preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/Count.lean
+    - comparator_config: preprints/graphs-with-loops-on-up-to-11-vertices/lean/comparator/HamiltonianLoops.json
       declaration: HamiltonianLoops.card_simple
-      file: HamiltonianLoops/Count.lean
-    - comparator_config: comparator/HamiltonianLoops.json
+      file: preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/Count.lean
+    - comparator_config: preprints/graphs-with-loops-on-up-to-11-vertices/lean/comparator/HamiltonianLoops.json
       declaration: HamiltonianLoops.card_not_hamiltonian
-      file: HamiltonianLoops/Count.lean
-    - comparator_config: comparator/HamiltonianLoops.json
+      file: preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/Count.lean
+    - comparator_config: preprints/graphs-with-loops-on-up-to-11-vertices/lean/comparator/HamiltonianLoops.json
       declaration: HamiltonianLoops.adding_a_vertex
-      file: HamiltonianLoops/Extension.lean
-    - comparator_config: comparator/PartialTripleSystems.json
+      file: preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/Extension.lean
+    - comparator_config: preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/comparator/PartialTripleSystems.json
       declaration: PartialTripleSystems.system_top
-      file: PartialTripleSystems/Removal.lean
-    - comparator_config: comparator/PartialTripleSystems.json
+      file: preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/PartialTripleSystems/Removal.lean
+    - comparator_config: preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/comparator/PartialTripleSystems.json
       declaration: PartialTripleSystems.removal
-      file: PartialTripleSystems/Removal.lean
-    - comparator_config: comparator/PartialTripleSystems.json
+      file: preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/PartialTripleSystems/Removal.lean
+    - comparator_config: preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/comparator/PartialTripleSystems.json
       declaration: PartialTripleSystems.binomial
-      file: PartialTripleSystems/Cover.lean
-    - comparator_config: comparator/HamiltonianPaths.json
+      file: preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/PartialTripleSystems/Cover.lean
+    - comparator_config: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/comparator/HamiltonianPaths.json
       declaration: HamiltonianPaths.no_path_iff
-      file: HamiltonianPaths/Extension.lean
-    - comparator_config: comparator/HamiltonianPaths.json
+      file: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/HamiltonianPaths/Extension.lean
+    - comparator_config: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/comparator/HamiltonianPaths.json
       declaration: HamiltonianPaths.card_avoid
-      file: HamiltonianPaths/Extension.lean
-    - comparator_config: comparator/HamiltonianPaths.json
+      file: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/HamiltonianPaths/Extension.lean
+    - comparator_config: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/comparator/HamiltonianPaths.json
       declaration: HamiltonianPaths.card_no_path
-      file: HamiltonianPaths/Extension.lean
-    - comparator_config: comparator/OneTriangle.json
+      file: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/HamiltonianPaths/Extension.lean
+    - comparator_config: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/comparator/OneTriangle.json
       declaration: OneTriangle.binomial
-      file: OneTriangle/Isolated.lean
-    - comparator_config: comparator/OneTriangle.json
+      file: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/Isolated.lean
+    - comparator_config: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/comparator/OneTriangle.json
       declaration: OneTriangle.outside
-      file: OneTriangle/Outside.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/Outside.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_mul13
-      file: HamiltonSquares/Main.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Main.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_13_pow
-      file: HamiltonSquares/Main.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Main.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_mul17
-      file: HamiltonSquares/Mul17.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Mul17.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_mul29
-      file: HamiltonSquares/Mul29.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Mul29.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_9_mul
-      file: HamiltonSquares/Family9.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Family9.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_13_mul
-      file: HamiltonSquares/Family13.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Family13.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_17_mul
-      file: HamiltonSquares/Family17.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Family17.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_21_mul
-      file: HamiltonSquares/Family21.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Family21.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_25_mul
-      file: HamiltonSquares/Family25.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Family25.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_29_mul
-      file: HamiltonSquares/Family29.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Family29.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_37_mul
-      file: HamiltonSquares/Family37.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Family37.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_6409
-      file: HamiltonSquares/Products.lean
-    - comparator_config: comparator/HamiltonSquares.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Products.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_1989
-      file: HamiltonSquares/Products.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Products.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_73
-      file: HamiltonSquares/Order73.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order73.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_77
-      file: HamiltonSquares/Order77.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order77.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_81
-      file: HamiltonSquares/Order81.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order81.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_85
-      file: HamiltonSquares/Order85.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order85.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_89
-      file: HamiltonSquares/Order89.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order89.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_93
-      file: HamiltonSquares/Order93.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order93.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_117
-      file: HamiltonSquares/Order117.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order117.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_121
-      file: HamiltonSquares/Order121.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order121.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_133
-      file: HamiltonSquares/Order133.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order133.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_145
-      file: HamiltonSquares/Order145.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order145.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_153
-      file: HamiltonSquares/Order153.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order153.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_161
-      file: HamiltonSquares/Order161.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order161.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_165
-      file: HamiltonSquares/Order165.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order165.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_209
-      file: HamiltonSquares/Order209.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order209.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_221
-      file: HamiltonSquares/Order221.lean
-    - comparator_config: comparator/HamiltonSquaresOrders.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order221.lean
+    - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquaresOrders.json
       declaration: HamiltonSquares.sqDec_253
-      file: HamiltonSquares/Order253.lean
-    - comparator_config: comparator/BanLinial.json
+      file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Order253.lean
+    - comparator_config: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/comparator/BanLinial.json
       declaration: BanLinial.no_internal_partition
-      file: BanLinial/Main.lean
-    - comparator_config: comparator/BanLinial.json
+      file: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/BanLinial/Main.lean
+    - comparator_config: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/comparator/BanLinial.json
       declaration: BanLinial.even_degree
-      file: BanLinial/Main.lean
-    - comparator_config: comparator/BanLinial.json
+      file: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/BanLinial/Main.lean
+    - comparator_config: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/comparator/BanLinial.json
       declaration: BanLinial.degree_one_mod_four
-      file: BanLinial/Main.lean
-    - comparator_config: comparator/BanLinial.json
+      file: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/BanLinial/Main.lean
+    - comparator_config: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/comparator/BanLinial.json
       declaration: BanLinial.multiples_of_four
-      file: BanLinial/Degrees.lean
-    - comparator_config: comparator/BanLinial.json
+      file: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/BanLinial/Degrees.lean
+    - comparator_config: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/comparator/BanLinial.json
       declaration: BanLinial.small_degrees
-      file: BanLinial/Degrees.lean
-    - comparator_config: comparator/BanLinial.json
+      file: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/BanLinial/Degrees.lean
+    - comparator_config: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/comparator/BanLinial.json
       declaration: BanLinial.five_twelfths
-      file: BanLinial/Degrees.lean
-    - comparator_config: comparator/BanLinial.json
+      file: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/BanLinial/Degrees.lean
+    - comparator_config: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/comparator/BanLinial.json
       declaration: BanLinial.four_ninths
-      file: BanLinial/Degrees.lean
-    - comparator_config: comparator/Kneser94.json
+      file: preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/lean/BanLinial/Degrees.lean
+    - comparator_config: preprints/pebbling-number-of-the-kneser-graph/lean/comparator/Kneser94.json
       declaration: Kneser94.pebbling_le_131
-      file: Kneser94/Main.lean
-    - comparator_config: comparator/Kneser94.json
+      file: preprints/pebbling-number-of-the-kneser-graph/lean/Kneser94/Main.lean
+    - comparator_config: preprints/pebbling-number-of-the-kneser-graph/lean/comparator/Kneser94.json
       declaration: Kneser94.number_of_vertices
-      file: Kneser94/Main.lean
-    - comparator_config: comparator/EighteenLines.json
+      file: preprints/pebbling-number-of-the-kneser-graph/lean/Kneser94/Main.lean
+    - comparator_config: preprints/eighteen-lines-at-angles-of-at-least-60-degrees/lean/comparator/EighteenLines.json
       declaration: EighteenLines.eighteen_lines_plane
-      file: EighteenLines/Main.lean
-    - comparator_config: comparator/EighteenLines.json
+      file: preprints/eighteen-lines-at-angles-of-at-least-60-degrees/lean/EighteenLines/Main.lean
+    - comparator_config: preprints/eighteen-lines-at-angles-of-at-least-60-degrees/lean/comparator/EighteenLines.json
       declaration: EighteenLines.constant_le
-      file: EighteenLines/Example.lean
-    - comparator_config: comparator/DegreesWithLoops.json
+      file: preprints/eighteen-lines-at-angles-of-at-least-60-degrees/lean/EighteenLines/Example.lean
+    - comparator_config: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/comparator/DegreesWithLoops.json
       declaration: DegreesWithLoops.move_loop
-      file: DegreesWithLoops/Criterion.lean
-    - comparator_config: comparator/DegreesWithLoops.json
+      file: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/DegreesWithLoops/Criterion.lean
+    - comparator_config: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/comparator/DegreesWithLoops.json
       declaration: DegreesWithLoops.loops_first
-      file: DegreesWithLoops/Criterion.lean
-    - comparator_config: comparator/DegreesWithLoops.json
+      file: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/DegreesWithLoops/Criterion.lean
+    - comparator_config: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/comparator/DegreesWithLoops.json
       declaration: DegreesWithLoops.cairns_mendan
-      file: DegreesWithLoops/Criterion.lean
-    - comparator_config: comparator/DegreesWithLoops.json
+      file: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/DegreesWithLoops/Criterion.lean
+    - comparator_config: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/comparator/DegreesWithLoops.json
       declaration: DegreesWithLoops.values
-      file: DegreesWithLoops/Values.lean
-    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      file: preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/lean/DegreesWithLoops/Values.lean
+    - comparator_config: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/comparator/ConnectedGraphicalPartitions.json
       declaration: ConnectedGraphicalPartitions.connGraphical_iff
-      file: ConnectedGraphicalPartitions/Criterion.lean
-    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      file: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/ConnectedGraphicalPartitions/Criterion.lean
+    - comparator_config: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/comparator/ConnectedGraphicalPartitions.json
       declaration: ConnectedGraphicalPartitions.graphical_iff_erdosGallai
-      file: ConnectedGraphicalPartitions/Inequalities.lean
-    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      file: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/ConnectedGraphicalPartitions/Inequalities.lean
+    - comparator_config: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/comparator/ConnectedGraphicalPartitions.json
       declaration: ConnectedGraphicalPartitions.connGraphical_iff_erdosGallai
-      file: ConnectedGraphicalPartitions/Inequalities.lean
-    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      file: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/ConnectedGraphicalPartitions/Inequalities.lean
+    - comparator_config: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/comparator/ConnectedGraphicalPartitions.json
       declaration: ConnectedGraphicalPartitions.card_connGraphical
-      file: ConnectedGraphicalPartitions/Inequalities.lean
-    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      file: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/ConnectedGraphicalPartitions/Inequalities.lean
+    - comparator_config: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/comparator/ConnectedGraphicalPartitions.json
       declaration: ConnectedGraphicalPartitions.values
-      file: ConnectedGraphicalPartitions/Values.lean
-    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      file: preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/lean/ConnectedGraphicalPartitions/Values.lean
+    - comparator_config: preprints/connected-graphical-partitions-and-68-corrected-values/lean/comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.card_many_parts
-      file: GraphicalPartitionsFormula/Basic.lean
-    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      file: preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/Basic.lean
+    - comparator_config: preprints/connected-graphical-partitions-and-68-corrected-values/lean/comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.exists_forest
-      file: GraphicalPartitionsFormula/Connected.lean
-    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      file: preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/Connected.lean
+    - comparator_config: preprints/connected-graphical-partitions-and-68-corrected-values/lean/comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.ForestDegrees.graphical
-      file: GraphicalPartitionsFormula/Connected.lean
-    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      file: preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/Connected.lean
+    - comparator_config: preprints/connected-graphical-partitions-and-68-corrected-values/lean/comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.connGraphical_iff
-      file: GraphicalPartitionsFormula/Connected.lean
-    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      file: preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/Connected.lean
+    - comparator_config: preprints/connected-graphical-partitions-and-68-corrected-values/lean/comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.card_graphical
-      file: GraphicalPartitionsFormula/Connected.lean
-    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      file: preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/Connected.lean
+    - comparator_config: preprints/connected-graphical-partitions-and-68-corrected-values/lean/comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.proportion
-      file: GraphicalPartitionsFormula/Proportion.lean
-    - comparator_config: comparator/GraphicalPartitionsFormula.json
+      file: preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/Proportion.lean
+    - comparator_config: preprints/connected-graphical-partitions-and-68-corrected-values/lean/comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.values
-      file: GraphicalPartitionsFormula/Values.lean
-    - comparator_config: comparator/LoopGraphs.json
+      file: preprints/connected-graphical-partitions-and-68-corrected-values/lean/GraphicalPartitionsFormula/Values.lean
+    - comparator_config: preprints/connected-graphs-with-loops-for-n-up-to-36/lean/comparator/LoopGraphs.json
       declaration: LoopGraphs.connLoopGraphical_iff
-      file: LoopGraphs/Loops.lean
-    - comparator_config: comparator/LoopGraphs.json
+      file: preprints/connected-graphs-with-loops-for-n-up-to-36/lean/LoopGraphs/Loops.lean
+    - comparator_config: preprints/connected-graphs-with-loops-for-n-up-to-36/lean/comparator/LoopGraphs.json
       declaration: LoopGraphs.card_loopGraphical
-      file: LoopGraphs/Loops.lean
-    - comparator_config: comparator/LoopGraphs.json
+      file: preprints/connected-graphs-with-loops-for-n-up-to-36/lean/LoopGraphs/Loops.lean
+    - comparator_config: preprints/connected-graphs-with-loops-for-n-up-to-36/lean/comparator/LoopGraphs.json
       declaration: LoopGraphs.values
-      file: LoopGraphs/Values.lean
-    - comparator_config: comparator/ForcedSplits.json
+      file: preprints/connected-graphs-with-loops-for-n-up-to-36/lean/LoopGraphs/Values.lean
+    - comparator_config: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/comparator/ForcedSplits.json
       declaration: ForcedSplits.forciblyConnected_iff
-      file: ForcedSplits/Splits.lean
-    - comparator_config: comparator/ForcedSplits.json
+      file: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/ForcedSplits/Splits.lean
+    - comparator_config: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/comparator/ForcedSplits.json
       declaration: ForcedSplits.exists_small_split
-      file: ForcedSplits/Small.lean
-    - comparator_config: comparator/ForcedSplits.json
+      file: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/ForcedSplits/Small.lean
+    - comparator_config: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/comparator/ForcedSplits.json
       declaration: ForcedSplits.forciblyConnected_of_card_le
-      file: ForcedSplits/Small.lean
-    - comparator_config: comparator/ForcedSplits.json
+      file: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/ForcedSplits/Small.lean
+    - comparator_config: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/comparator/ForcedSplits.json
       declaration: ForcedSplits.values
-      file: ForcedSplits/Values.lean
-    - comparator_config: comparator/ForciblyConnected.json
+      file: preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/lean/ForcedSplits/Values.lean
+    - comparator_config: preprints/almost-no-graphical-partition-is-forcibly-connected/lean/comparator/ForciblyConnected.json
       declaration: Forcibly.main
-      file: ForciblyConnected/Main.lean
-    - comparator_config: comparator/ForciblyConnected.json
+      file: preprints/almost-no-graphical-partition-is-forcibly-connected/lean/ForciblyConnected/Main.lean
+    - comparator_config: preprints/almost-no-graphical-partition-is-forcibly-connected/lean/comparator/ForciblyConnected.json
       declaration: Forcibly.wang_conjecture
-      file: ForciblyConnected/Main.lean
-    - comparator_config: comparator/ForciblyConnected.json
+      file: preprints/almost-no-graphical-partition-is-forcibly-connected/lean/ForciblyConnected/Main.lean
+    - comparator_config: preprints/almost-no-graphical-partition-is-forcibly-connected/lean/comparator/ForciblyConnected.json
       declaration: Forcibly.ratio_tendsto
-      file: ForciblyConnected/Main.lean
-    - comparator_config: comparator/ForciblyConnected.json
+      file: preprints/almost-no-graphical-partition-is-forcibly-connected/lean/ForciblyConnected/Main.lean
+    - comparator_config: preprints/almost-no-graphical-partition-is-forcibly-connected/lean/comparator/ForciblyConnected.json
       declaration: Forcibly.finite_card
-      file: ForciblyConnected/Combinatorics.lean
-    - comparator_config: comparator/ForcedFormula.json
+      file: preprints/almost-no-graphical-partition-is-forcibly-connected/lean/ForciblyConnected/Combinatorics.lean
+    - comparator_config: preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/lean/comparator/ForcedFormula.json
       declaration: Forcibly.F_formula
-      file: ForcedFormula/Formula.lean
-    - comparator_config: comparator/ForcedFormula.json
+      file: preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/lean/ForcedFormula/Formula.lean
+    - comparator_config: preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/lean/comparator/ForcedFormula.json
       declaration: Forcibly.finite_card
-      file: ForcedFormula/Basic.lean
-    - comparator_config: comparator/ForciblyConnectedOrder.json
+      file: preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions/lean/ForcedFormula/Basic.lean
+    - comparator_config: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/comparator/ForciblyConnectedOrder.json
       declaration: Forcibly.fraction_le
-      file: ForciblyConnectedOrder/UpperBound.lean
-    - comparator_config: comparator/ForciblyConnectedOrder.json
+      file: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/UpperBound.lean
+    - comparator_config: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/comparator/ForciblyConnectedOrder.json
       declaration: Forcibly.exact_order
-      file: ForciblyConnectedOrder/LowerBound.lean
-    - comparator_config: comparator/ForciblyConnectedOrder.json
+      file: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/LowerBound.lean
+    - comparator_config: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/comparator/ForciblyConnectedOrder.json
       declaration: Forcibly.falls_eventually
-      file: ForciblyConnectedOrder/LowerBound.lean
-    - comparator_config: comparator/ForciblyConnectedOrder.json
+      file: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/LowerBound.lean
+    - comparator_config: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/comparator/ForciblyConnectedOrder.json
       declaration: Forcibly.card_parts_eq
-      file: ForciblyConnectedOrder/ConjectureThree.lean
-    - comparator_config: comparator/ForciblyConnectedOrder.json
+      file: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/ConjectureThree.lean
+    - comparator_config: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/comparator/ForciblyConnectedOrder.json
       declaration: Forcibly.conjecture_three_end
-      file: ForciblyConnectedOrder/ConjectureThree.lean
-    - comparator_config: comparator/ForciblyConnectedOrder.json
+      file: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/ConjectureThree.lean
+    - comparator_config: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/comparator/ForciblyConnectedOrder.json
       declaration: Forcibly.largest_stable
-      file: ForciblyConnectedOrder/ConjectureSeven.lean
-    - comparator_config: comparator/ForciblyConnectedOrder.json
+      file: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/ConjectureSeven.lean
+    - comparator_config: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/comparator/ForciblyConnectedOrder.json
       declaration: Forcibly.conjecture_seven_end
-      file: ForciblyConnectedOrder/ConjectureSeven.lean
-    - comparator_config: comparator/ForciblyConnectedOrder.json
+      file: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/ConjectureSeven.lean
+    - comparator_config: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/comparator/ForciblyConnectedOrder.json
       declaration: Forcibly.finite_card
-      file: ForciblyConnectedOrder/Combinatorics.lean
-    - comparator_config: comparator/ForciblyBiconnected.json
+      file: preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order/lean/ForciblyConnectedOrder/Combinatorics.lean
+    - comparator_config: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/comparator/ForciblyBiconnected.json
       declaration: Forcibly.F_eight
-      file: ForciblyBiconnected/Values.lean
-    - comparator_config: comparator/ForciblyBiconnected.json
+      file: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/ForciblyBiconnected/Values.lean
+    - comparator_config: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/comparator/ForciblyBiconnected.json
       declaration: Forcibly.F2_eight
-      file: ForciblyBiconnected/Values.lean
-    - comparator_config: comparator/ForciblyBiconnected.json
+      file: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/ForciblyBiconnected/Values.lean
+    - comparator_config: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/comparator/ForciblyBiconnected.json
       declaration: Forcibly.F_nine
-      file: ForciblyBiconnected/Values.lean
-    - comparator_config: comparator/ForciblyBiconnected.json
+      file: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/ForciblyBiconnected/Values.lean
+    - comparator_config: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/comparator/ForciblyBiconnected.json
       declaration: Forcibly.F2_nine
-      file: ForciblyBiconnected/Values.lean
-    - comparator_config: comparator/ForciblyBiconnected.json
+      file: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/ForciblyBiconnected/Values.lean
+    - comparator_config: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/comparator/ForciblyBiconnected.json
       declaration: Forcibly.ratio_up
-      file: ForciblyBiconnected/Values.lean
-    - comparator_config: comparator/ForciblyBiconnected.json
+      file: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/ForciblyBiconnected/Values.lean
+    - comparator_config: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/comparator/ForciblyBiconnected.json
       declaration: Forcibly.not_antitone
-      file: ForciblyBiconnected/Values.lean
-    - comparator_config: comparator/ForciblyBiconnected.json
+      file: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/ForciblyBiconnected/Values.lean
+    - comparator_config: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/comparator/ForciblyBiconnected.json
       declaration: Forcibly.finite_card
-      file: ForciblyBiconnected/Combinatorics.lean
-    - comparator_config: comparator/LensShearTen.json
+      file: preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone/lean/ForciblyBiconnected/Combinatorics.lean
+    - comparator_config: preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/comparator/LensShearTen.json
       declaration: LensShearTen.ten_bright_images
-      file: LensShearTen/Main.lean
-    - comparator_config: comparator/LensShearTen.json
+      file: preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/LensShearTen/Main.lean
+    - comparator_config: preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/comparator/LensShearTen.json
       declaration: LensShearTen.not_at_most_eight
-      file: LensShearTen/Main.lean
-    - comparator_config: comparator/LensShearBound.json
+      file: preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/lean/LensShearTen/Main.lean
+    - comparator_config: preprints/galaxy-with-shear-has-at-most-56-bright-images/lean/comparator/LensShearBound.json
       declaration: LensShearBound.encard_bright_le
-      file: LensShearBound/Main.lean
-    - comparator_config: comparator/A013927.json
+      file: preprints/galaxy-with-shear-has-at-most-56-bright-images/lean/LensShearBound/Main.lean
+    - comparator_config: preprints/reversing-40-piles/lean/comparator/A013927.json
       declaration: A013927.winkler_lower_bound
-      file: A013927/LowerBound.lean
-    - comparator_config: comparator/A013927.json
+      file: preprints/reversing-40-piles/lean/A013927/LowerBound.lean
+    - comparator_config: preprints/reversing-40-piles/lean/comparator/A013927.json
       declaration: A013927.exact_a_24
-      file: A013927/Witnesses.lean
-    - comparator_config: comparator/A013927.json
+      file: preprints/reversing-40-piles/lean/A013927/Witnesses.lean
+    - comparator_config: preprints/reversing-40-piles/lean/comparator/A013927.json
       declaration: A013927.exact_a_26
-      file: A013927/Witnesses.lean
-    - comparator_config: comparator/A013927.json
+      file: preprints/reversing-40-piles/lean/A013927/Witnesses.lean
+    - comparator_config: preprints/reversing-40-piles/lean/comparator/A013927.json
       declaration: A013927.exact_a_40
-      file: A013927/Witness40.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/reversing-40-piles/lean/A013927/Witness40.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.card_missing_le
-      file: KimberlingHardCount/Missing.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/Missing.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.card_never_le
-      file: KimberlingHardCount/Missing.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/Missing.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.never_sparse
-      file: KimberlingHardCount/Missing.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/Missing.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.card_le_of_noPass_from
-      file: KimberlingHardCount/Passing.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/Passing.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.passes_for_ever
-      file: KimberlingHardCount/Passing.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/Passing.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.one_new_of_noPass
-      file: KimberlingHardCount/Passing.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/Passing.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.odd_never_written
-      file: KimberlingHardCount/OddStart.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/OddStart.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.never_written
-      file: KimberlingHardCount/EvenStart.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/EvenStart.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.run_from_one_exists
-      file: KimberlingHardCount/Passing.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/Passing.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.run_exists
-      file: KimberlingHardCount/OddStart.lean
-    - comparator_config: comparator/KimberlingHardCount.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/OddStart.lean
+    - comparator_config: preprints/how-many-numbers-can-be-left-out/lean/comparator/KimberlingHardCount.json
       declaration: HardCount.wave_run_exists
-      file: KimberlingHardCount/EvenStart.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      file: preprints/how-many-numbers-can-be-left-out/lean/KimberlingHardCount/EvenStart.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN09.json
       declaration: EaCodes.C9_3_4_2.commute
-      file: EntanglementAssistedCodes/C9_3_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN09.json
       declaration: EaCodes.C9_3_4_2.independent
-      file: EntanglementAssistedCodes/C9_3_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN09.json
       declaration: EaCodes.C9_3_4_2.ebits
-      file: EntanglementAssistedCodes/C9_3_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN09.json
       declaration: EaCodes.C9_3_4_2.distance
-      file: EntanglementAssistedCodes/C9_3_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN09.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN09.json
       declaration: EaCodes.C9_3_4_2.distance_attained
-      file: EntanglementAssistedCodes/C9_3_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C9_3_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN10.json
       declaration: EaCodes.C10_3_5_3.commute
-      file: EntanglementAssistedCodes/C10_3_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN10.json
       declaration: EaCodes.C10_3_5_3.independent
-      file: EntanglementAssistedCodes/C10_3_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN10.json
       declaration: EaCodes.C10_3_5_3.ebits
-      file: EntanglementAssistedCodes/C10_3_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN10.json
       declaration: EaCodes.C10_3_5_3.distance
-      file: EntanglementAssistedCodes/C10_3_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN10.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN10.json
       declaration: EaCodes.C10_3_5_3.distance_attained
-      file: EntanglementAssistedCodes/C10_3_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C10_3_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN12.json
       declaration: EaCodes.C12_5_4_1.commute
-      file: EntanglementAssistedCodes/C12_5_4_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN12.json
       declaration: EaCodes.C12_5_4_1.independent
-      file: EntanglementAssistedCodes/C12_5_4_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN12.json
       declaration: EaCodes.C12_5_4_1.ebits
-      file: EntanglementAssistedCodes/C12_5_4_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN12.json
       declaration: EaCodes.C12_5_4_1.distance
-      file: EntanglementAssistedCodes/C12_5_4_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN12.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN12.json
       declaration: EaCodes.C12_5_4_1.distance_attained
-      file: EntanglementAssistedCodes/C12_5_4_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C12_5_4_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_3_7_6.commute
-      file: EntanglementAssistedCodes/C13_3_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_3_7_6.independent
-      file: EntanglementAssistedCodes/C13_3_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_3_7_6.ebits
-      file: EntanglementAssistedCodes/C13_3_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_3_7_6.distance
-      file: EntanglementAssistedCodes/C13_3_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_3_7_6.distance_attained
-      file: EntanglementAssistedCodes/C13_3_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_3_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_4_7_7.commute
-      file: EntanglementAssistedCodes/C13_4_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_4_7_7.independent
-      file: EntanglementAssistedCodes/C13_4_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_4_7_7.ebits
-      file: EntanglementAssistedCodes/C13_4_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_4_7_7.distance
-      file: EntanglementAssistedCodes/C13_4_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_4_7_7.distance_attained
-      file: EntanglementAssistedCodes/C13_4_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_4_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_7_4_2.commute
-      file: EntanglementAssistedCodes/C13_7_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_7_4_2.independent
-      file: EntanglementAssistedCodes/C13_7_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_7_4_2.ebits
-      file: EntanglementAssistedCodes/C13_7_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_7_4_2.distance
-      file: EntanglementAssistedCodes/C13_7_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN13.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN13.json
       declaration: EaCodes.C13_7_4_2.distance_attained
-      file: EntanglementAssistedCodes/C13_7_4_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C13_7_4_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_3_6_3.commute
-      file: EntanglementAssistedCodes/C14_3_6_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_3_6_3.independent
-      file: EntanglementAssistedCodes/C14_3_6_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_3_6_3.ebits
-      file: EntanglementAssistedCodes/C14_3_6_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_3_6_3.distance
-      file: EntanglementAssistedCodes/C14_3_6_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_3_6_3.distance_attained
-      file: EntanglementAssistedCodes/C14_3_6_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_3_6_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_5_7_7.commute
-      file: EntanglementAssistedCodes/C14_5_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_5_7_7.independent
-      file: EntanglementAssistedCodes/C14_5_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_5_7_7.ebits
-      file: EntanglementAssistedCodes/C14_5_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_5_7_7.distance
-      file: EntanglementAssistedCodes/C14_5_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN14.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN14.json
       declaration: EaCodes.C14_5_7_7.distance_attained
-      file: EntanglementAssistedCodes/C14_5_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C14_5_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_3_6_1.commute
-      file: EntanglementAssistedCodes/C16_3_6_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_3_6_1.independent
-      file: EntanglementAssistedCodes/C16_3_6_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_3_6_1.ebits
-      file: EntanglementAssistedCodes/C16_3_6_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_3_6_1.distance
-      file: EntanglementAssistedCodes/C16_3_6_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_3_6_1.distance_attained
-      file: EntanglementAssistedCodes/C16_3_6_1.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_3_6_1.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_5_8_9.commute
-      file: EntanglementAssistedCodes/C16_5_8_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_5_8_9.independent
-      file: EntanglementAssistedCodes/C16_5_8_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_5_8_9.ebits
-      file: EntanglementAssistedCodes/C16_5_8_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_5_8_9.distance
-      file: EntanglementAssistedCodes/C16_5_8_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_5_8_9.distance_attained
-      file: EntanglementAssistedCodes/C16_5_8_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_5_8_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_6_6_4.commute
-      file: EntanglementAssistedCodes/C16_6_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_6_6_4.independent
-      file: EntanglementAssistedCodes/C16_6_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_6_6_4.ebits
-      file: EntanglementAssistedCodes/C16_6_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_6_6_4.distance
-      file: EntanglementAssistedCodes/C16_6_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_6_6_4.distance_attained
-      file: EntanglementAssistedCodes/C16_6_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_6_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_7_6_5.commute
-      file: EntanglementAssistedCodes/C16_7_6_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_7_6_5.independent
-      file: EntanglementAssistedCodes/C16_7_6_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_7_6_5.ebits
-      file: EntanglementAssistedCodes/C16_7_6_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_7_6_5.distance
-      file: EntanglementAssistedCodes/C16_7_6_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_7_6_5.distance_attained
-      file: EntanglementAssistedCodes/C16_7_6_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_7_6_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_9_5_5.commute
-      file: EntanglementAssistedCodes/C16_9_5_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_9_5_5.independent
-      file: EntanglementAssistedCodes/C16_9_5_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_9_5_5.ebits
-      file: EntanglementAssistedCodes/C16_9_5_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_9_5_5.distance
-      file: EntanglementAssistedCodes/C16_9_5_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN16.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN16.json
       declaration: EaCodes.C16_9_5_5.distance_attained
-      file: EntanglementAssistedCodes/C16_9_5_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C16_9_5_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_6_7_6.commute
-      file: EntanglementAssistedCodes/C18_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_6_7_6.independent
-      file: EntanglementAssistedCodes/C18_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_6_7_6.ebits
-      file: EntanglementAssistedCodes/C18_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_6_7_6.distance
-      file: EntanglementAssistedCodes/C18_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_6_7_6.distance_attained
-      file: EntanglementAssistedCodes/C18_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_7_7_7.commute
-      file: EntanglementAssistedCodes/C18_7_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_7_7_7.independent
-      file: EntanglementAssistedCodes/C18_7_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_7_7_7.ebits
-      file: EntanglementAssistedCodes/C18_7_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_7_7_7.distance
-      file: EntanglementAssistedCodes/C18_7_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_7_7_7.distance_attained
-      file: EntanglementAssistedCodes/C18_7_7_7.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_7_7_7.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_8_7_8.commute
-      file: EntanglementAssistedCodes/C18_8_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_8_7_8.independent
-      file: EntanglementAssistedCodes/C18_8_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_8_7_8.ebits
-      file: EntanglementAssistedCodes/C18_8_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_8_7_8.distance
-      file: EntanglementAssistedCodes/C18_8_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_8_7_8.distance_attained
-      file: EntanglementAssistedCodes/C18_8_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_8_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_9_5_3.commute
-      file: EntanglementAssistedCodes/C18_9_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_9_5_3.independent
-      file: EntanglementAssistedCodes/C18_9_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_9_5_3.ebits
-      file: EntanglementAssistedCodes/C18_9_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_9_5_3.distance
-      file: EntanglementAssistedCodes/C18_9_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN18.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN18.json
       declaration: EaCodes.C18_9_5_3.distance_attained
-      file: EntanglementAssistedCodes/C18_9_5_3.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C18_9_5_3.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN19.json
       declaration: EaCodes.C19_7_6_4.commute
-      file: EntanglementAssistedCodes/C19_7_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN19.json
       declaration: EaCodes.C19_7_6_4.independent
-      file: EntanglementAssistedCodes/C19_7_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN19.json
       declaration: EaCodes.C19_7_6_4.ebits
-      file: EntanglementAssistedCodes/C19_7_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN19.json
       declaration: EaCodes.C19_7_6_4.distance
-      file: EntanglementAssistedCodes/C19_7_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN19.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN19.json
       declaration: EaCodes.C19_7_6_4.distance_attained
-      file: EntanglementAssistedCodes/C19_7_6_4.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C19_7_6_4.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_4_9_8.commute
-      file: EntanglementAssistedCodes/C20_4_9_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_4_9_8.independent
-      file: EntanglementAssistedCodes/C20_4_9_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_4_9_8.ebits
-      file: EntanglementAssistedCodes/C20_4_9_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_4_9_8.distance
-      file: EntanglementAssistedCodes/C20_4_9_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_4_9_8.distance_attained
-      file: EntanglementAssistedCodes/C20_4_9_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_4_9_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_9_9.commute
-      file: EntanglementAssistedCodes/C20_5_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_9_9.independent
-      file: EntanglementAssistedCodes/C20_5_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_9_9.ebits
-      file: EntanglementAssistedCodes/C20_5_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_9_9.distance
-      file: EntanglementAssistedCodes/C20_5_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_9_9.distance_attained
-      file: EntanglementAssistedCodes/C20_5_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_10_11.commute
-      file: EntanglementAssistedCodes/C20_5_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_10_11.independent
-      file: EntanglementAssistedCodes/C20_5_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_10_11.ebits
-      file: EntanglementAssistedCodes/C20_5_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_10_11.distance
-      file: EntanglementAssistedCodes/C20_5_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_10_11.distance_attained
-      file: EntanglementAssistedCodes/C20_5_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_11_13.commute
-      file: EntanglementAssistedCodes/C20_5_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_11_13.independent
-      file: EntanglementAssistedCodes/C20_5_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_11_13.ebits
-      file: EntanglementAssistedCodes/C20_5_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_11_13.distance
-      file: EntanglementAssistedCodes/C20_5_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_5_11_13.distance_attained
-      file: EntanglementAssistedCodes/C20_5_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_5_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_7_6.commute
-      file: EntanglementAssistedCodes/C20_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_7_6.independent
-      file: EntanglementAssistedCodes/C20_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_7_6.ebits
-      file: EntanglementAssistedCodes/C20_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_7_6.distance
-      file: EntanglementAssistedCodes/C20_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_7_6.distance_attained
-      file: EntanglementAssistedCodes/C20_6_7_6.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_7_6.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_9_10.commute
-      file: EntanglementAssistedCodes/C20_6_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_9_10.independent
-      file: EntanglementAssistedCodes/C20_6_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_9_10.ebits
-      file: EntanglementAssistedCodes/C20_6_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_9_10.distance
-      file: EntanglementAssistedCodes/C20_6_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_9_10.distance_attained
-      file: EntanglementAssistedCodes/C20_6_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_10_12.commute
-      file: EntanglementAssistedCodes/C20_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_10_12.independent
-      file: EntanglementAssistedCodes/C20_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_10_12.ebits
-      file: EntanglementAssistedCodes/C20_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_10_12.distance
-      file: EntanglementAssistedCodes/C20_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_6_10_12.distance_attained
-      file: EntanglementAssistedCodes/C20_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_8_8_8.commute
-      file: EntanglementAssistedCodes/C20_8_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_8_8_8.independent
-      file: EntanglementAssistedCodes/C20_8_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_8_8_8.ebits
-      file: EntanglementAssistedCodes/C20_8_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_8_8_8.distance
-      file: EntanglementAssistedCodes/C20_8_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_8_8_8.distance_attained
-      file: EntanglementAssistedCodes/C20_8_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_8_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_10_7_8.commute
-      file: EntanglementAssistedCodes/C20_10_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_10_7_8.independent
-      file: EntanglementAssistedCodes/C20_10_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_10_7_8.ebits
-      file: EntanglementAssistedCodes/C20_10_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_10_7_8.distance
-      file: EntanglementAssistedCodes/C20_10_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN20.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN20.json
       declaration: EaCodes.C20_10_7_8.distance_attained
-      file: EntanglementAssistedCodes/C20_10_7_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C20_10_7_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_3_7_2.commute
-      file: EntanglementAssistedCodes/C21_3_7_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_3_7_2.independent
-      file: EntanglementAssistedCodes/C21_3_7_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_3_7_2.ebits
-      file: EntanglementAssistedCodes/C21_3_7_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_3_7_2.distance
-      file: EntanglementAssistedCodes/C21_3_7_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_3_7_2.distance_attained
-      file: EntanglementAssistedCodes/C21_3_7_2.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_3_7_2.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_7_5.commute
-      file: EntanglementAssistedCodes/C21_6_7_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_7_5.independent
-      file: EntanglementAssistedCodes/C21_6_7_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_7_5.ebits
-      file: EntanglementAssistedCodes/C21_6_7_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_7_5.distance
-      file: EntanglementAssistedCodes/C21_6_7_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_7_5.distance_attained
-      file: EntanglementAssistedCodes/C21_6_7_5.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_7_5.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_11_13.commute
-      file: EntanglementAssistedCodes/C21_6_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_11_13.independent
-      file: EntanglementAssistedCodes/C21_6_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_11_13.ebits
-      file: EntanglementAssistedCodes/C21_6_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_11_13.distance
-      file: EntanglementAssistedCodes/C21_6_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_6_11_13.distance_attained
-      file: EntanglementAssistedCodes/C21_6_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_6_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_7_8_8.commute
-      file: EntanglementAssistedCodes/C21_7_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_7_8_8.independent
-      file: EntanglementAssistedCodes/C21_7_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_7_8_8.ebits
-      file: EntanglementAssistedCodes/C21_7_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_7_8_8.distance
-      file: EntanglementAssistedCodes/C21_7_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN21.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN21.json
       declaration: EaCodes.C21_7_8_8.distance_attained
-      file: EntanglementAssistedCodes/C21_7_8_8.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C21_7_8_8.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_6_10_12.commute
-      file: EntanglementAssistedCodes/C22_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_6_10_12.independent
-      file: EntanglementAssistedCodes/C22_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_6_10_12.ebits
-      file: EntanglementAssistedCodes/C22_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_6_10_12.distance
-      file: EntanglementAssistedCodes/C22_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_6_10_12.distance_attained
-      file: EntanglementAssistedCodes/C22_6_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_6_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_10_8_10.commute
-      file: EntanglementAssistedCodes/C22_10_8_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_10_8_10.independent
-      file: EntanglementAssistedCodes/C22_10_8_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_10_8_10.ebits
-      file: EntanglementAssistedCodes/C22_10_8_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_10_8_10.distance
-      file: EntanglementAssistedCodes/C22_10_8_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN22.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN22.json
       declaration: EaCodes.C22_10_8_10.distance_attained
-      file: EntanglementAssistedCodes/C22_10_8_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C22_10_8_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_6_12_14.commute
-      file: EntanglementAssistedCodes/C24_6_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_6_12_14.independent
-      file: EntanglementAssistedCodes/C24_6_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_6_12_14.ebits
-      file: EntanglementAssistedCodes/C24_6_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_6_12_14.distance
-      file: EntanglementAssistedCodes/C24_6_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_6_12_14.distance_attained
-      file: EntanglementAssistedCodes/C24_6_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_6_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_7_12_15.commute
-      file: EntanglementAssistedCodes/C24_7_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_7_12_15.independent
-      file: EntanglementAssistedCodes/C24_7_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_7_12_15.ebits
-      file: EntanglementAssistedCodes/C24_7_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_7_12_15.distance
-      file: EntanglementAssistedCodes/C24_7_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_7_12_15.distance_attained
-      file: EntanglementAssistedCodes/C24_7_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_7_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_8_11_14.commute
-      file: EntanglementAssistedCodes/C24_8_11_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_8_11_14.independent
-      file: EntanglementAssistedCodes/C24_8_11_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_8_11_14.ebits
-      file: EntanglementAssistedCodes/C24_8_11_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_8_11_14.distance
-      file: EntanglementAssistedCodes/C24_8_11_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN24.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN24.json
       declaration: EaCodes.C24_8_11_14.distance_attained
-      file: EntanglementAssistedCodes/C24_8_11_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C24_8_11_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_9_9.commute
-      file: EntanglementAssistedCodes/C25_6_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_9_9.independent
-      file: EntanglementAssistedCodes/C25_6_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_9_9.ebits
-      file: EntanglementAssistedCodes/C25_6_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_9_9.distance
-      file: EntanglementAssistedCodes/C25_6_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_9_9.distance_attained
-      file: EntanglementAssistedCodes/C25_6_9_9.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_9_9.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_10_11.commute
-      file: EntanglementAssistedCodes/C25_6_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_10_11.independent
-      file: EntanglementAssistedCodes/C25_6_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_10_11.ebits
-      file: EntanglementAssistedCodes/C25_6_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_10_11.distance
-      file: EntanglementAssistedCodes/C25_6_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_6_10_11.distance_attained
-      file: EntanglementAssistedCodes/C25_6_10_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_6_10_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_9_10.commute
-      file: EntanglementAssistedCodes/C25_7_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_9_10.independent
-      file: EntanglementAssistedCodes/C25_7_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_9_10.ebits
-      file: EntanglementAssistedCodes/C25_7_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_9_10.distance
-      file: EntanglementAssistedCodes/C25_7_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_9_10.distance_attained
-      file: EntanglementAssistedCodes/C25_7_9_10.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_9_10.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_10_12.commute
-      file: EntanglementAssistedCodes/C25_7_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_10_12.independent
-      file: EntanglementAssistedCodes/C25_7_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_10_12.ebits
-      file: EntanglementAssistedCodes/C25_7_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_10_12.distance
-      file: EntanglementAssistedCodes/C25_7_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_7_10_12.distance_attained
-      file: EntanglementAssistedCodes/C25_7_10_12.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_7_10_12.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_8_9_11.commute
-      file: EntanglementAssistedCodes/C25_8_9_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_8_9_11.independent
-      file: EntanglementAssistedCodes/C25_8_9_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_8_9_11.ebits
-      file: EntanglementAssistedCodes/C25_8_9_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_8_9_11.distance
-      file: EntanglementAssistedCodes/C25_8_9_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN25.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN25.json
       declaration: EaCodes.C25_8_9_11.distance_attained
-      file: EntanglementAssistedCodes/C25_8_9_11.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C25_8_9_11.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_6_13_15.commute
-      file: EntanglementAssistedCodes/C27_6_13_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_6_13_15.independent
-      file: EntanglementAssistedCodes/C27_6_13_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_6_13_15.ebits
-      file: EntanglementAssistedCodes/C27_6_13_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_6_13_15.distance
-      file: EntanglementAssistedCodes/C27_6_13_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_6_13_15.distance_attained
-      file: EntanglementAssistedCodes/C27_6_13_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_6_13_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_12_14.commute
-      file: EntanglementAssistedCodes/C27_7_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_12_14.independent
-      file: EntanglementAssistedCodes/C27_7_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_12_14.ebits
-      file: EntanglementAssistedCodes/C27_7_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_12_14.distance
-      file: EntanglementAssistedCodes/C27_7_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_12_14.distance_attained
-      file: EntanglementAssistedCodes/C27_7_12_14.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_12_14.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_13_16.commute
-      file: EntanglementAssistedCodes/C27_7_13_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_13_16.independent
-      file: EntanglementAssistedCodes/C27_7_13_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_13_16.ebits
-      file: EntanglementAssistedCodes/C27_7_13_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_13_16.distance
-      file: EntanglementAssistedCodes/C27_7_13_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_7_13_16.distance_attained
-      file: EntanglementAssistedCodes/C27_7_13_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_7_13_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_11_13.commute
-      file: EntanglementAssistedCodes/C27_8_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_11_13.independent
-      file: EntanglementAssistedCodes/C27_8_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_11_13.ebits
-      file: EntanglementAssistedCodes/C27_8_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_11_13.distance
-      file: EntanglementAssistedCodes/C27_8_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_11_13.distance_attained
-      file: EntanglementAssistedCodes/C27_8_11_13.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_11_13.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_12_15.commute
-      file: EntanglementAssistedCodes/C27_8_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_12_15.independent
-      file: EntanglementAssistedCodes/C27_8_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_12_15.ebits
-      file: EntanglementAssistedCodes/C27_8_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_12_15.distance
-      file: EntanglementAssistedCodes/C27_8_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_12_15.distance_attained
-      file: EntanglementAssistedCodes/C27_8_12_15.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_12_15.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_13_17.commute
-      file: EntanglementAssistedCodes/C27_8_13_17.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_13_17.independent
-      file: EntanglementAssistedCodes/C27_8_13_17.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_13_17.ebits
-      file: EntanglementAssistedCodes/C27_8_13_17.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_13_17.distance
-      file: EntanglementAssistedCodes/C27_8_13_17.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_8_13_17.distance_attained
-      file: EntanglementAssistedCodes/C27_8_13_17.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_8_13_17.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_9_12_16.commute
-      file: EntanglementAssistedCodes/C27_9_12_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_9_12_16.independent
-      file: EntanglementAssistedCodes/C27_9_12_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_9_12_16.ebits
-      file: EntanglementAssistedCodes/C27_9_12_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_9_12_16.distance
-      file: EntanglementAssistedCodes/C27_9_12_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN27.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN27.json
       declaration: EaCodes.C27_9_12_16.distance_attained
-      file: EntanglementAssistedCodes/C27_9_12_16.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C27_9_12_16.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN30.json
       declaration: EaCodes.C30_8_14_18.commute
-      file: EntanglementAssistedCodes/C30_8_14_18.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN30.json
       declaration: EaCodes.C30_8_14_18.independent
-      file: EntanglementAssistedCodes/C30_8_14_18.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN30.json
       declaration: EaCodes.C30_8_14_18.ebits
-      file: EntanglementAssistedCodes/C30_8_14_18.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN30.json
       declaration: EaCodes.C30_8_14_18.distance
-      file: EntanglementAssistedCodes/C30_8_14_18.lean
-    - comparator_config: comparator/EntanglementAssistedCodesN30.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN30.json
       declaration: EaCodes.C30_8_14_18.distance_attained
-      file: EntanglementAssistedCodes/C30_8_14_18.lean
-    - comparator_config: comparator/IgnatowskyN1.json
+      file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: preprints/dimension-n-1-with-a-proof-in-lean/lean/comparator/IgnatowskyN1.json
       declaration: IgnatowskyN1.ignatowsky
-      file: IgnatowskyN1/Basic.lean
-    - comparator_config: comparator/IgnatowskyN1.json
+      file: preprints/dimension-n-1-with-a-proof-in-lean/lean/IgnatowskyN1/Basic.lean
+    - comparator_config: preprints/dimension-n-1-with-a-proof-in-lean/lean/comparator/IgnatowskyN1.json
       declaration: IgnatowskyN1.ignatowsky_nonneg
-      file: IgnatowskyN1/Sign.lean
-    - comparator_config: comparator/IgnatowskyN1.json
+      file: preprints/dimension-n-1-with-a-proof-in-lean/lean/IgnatowskyN1/Sign.lean
+    - comparator_config: preprints/dimension-n-1-with-a-proof-in-lean/lean/comparator/IgnatowskyN1.json
       declaration: IgnatowskyN1.galilei_family
-      file: IgnatowskyN1/Basic.lean
-    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      file: preprints/dimension-n-1-with-a-proof-in-lean/lean/IgnatowskyN1/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
       declaration: ZeilbergerUnfairBet.zeilberger_most_unfair_bet
-      file: ZeilbergerUnfairBet/Basic.lean
-    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
       declaration: ZeilbergerUnfairBet.zeilberger_most_unfair_bet_eq_iff
-      file: ZeilbergerUnfairBet/Basic.lean
-    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
       declaration: ZeilbergerUnfairBet.zeilberger_full_alphabet_bound
-      file: ZeilbergerUnfairBet/Basic.lean
-    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
       declaration: ZeilbergerUnfairBet.full_alphabet_extremal_attains
-      file: ZeilbergerUnfairBet/Basic.lean
-    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
       declaration: ZeilbergerUnfairBet.zeilberger_full_alphabet_eq_iff
-      file: ZeilbergerUnfairBet/Basic.lean
-    - comparator_config: comparator/ZeilbergerUnfairBet.json
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
       declaration: ZeilbergerUnfairBet.zeilberger_full_alphabet_q_minus_one
-      file: ZeilbergerUnfairBet/Basic.lean
-    - comparator_config: comparator/IsingLeafMonotonicity.json
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean/comparator/IsingLeafMonotonicity.json
       declaration: IsingLeafMonotonicity.spectralGap_antitone_leaf
-      file: IsingLeafMonotonicity/Gap.lean
-    - comparator_config: comparator/IsingLeafMonotonicity.json
+      file: preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean/IsingLeafMonotonicity/Gap.lean
+    - comparator_config: preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean/comparator/IsingLeafMonotonicity.json
       declaration: IsingLeafMonotonicity.spectralGap_star_antitone
-      file: IsingLeafMonotonicity/Gap.lean
-    - comparator_config: comparator/FixFree9.json
+      file: preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean/IsingLeafMonotonicity/Gap.lean
+    - comparator_config: preprints/fix-free-codes-of-length-at-most-9/lean/comparator/FixFree9.json
       declaration: FixFree9.threeQuarters_nine
-      file: FixFree9/Main.lean
-    - comparator_config: comparator/ConvexPentagons.json
+      file: preprints/fix-free-codes-of-length-at-most-9/lean/FixFree9/Main.lean
+    - comparator_config: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/comparator/ConvexPentagons.json
       declaration: ConvexPentagons.seventeen
-      file: ConvexPentagons/Final.lean
-    - comparator_config: comparator/ConvexPentagons.json
+      file: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/Final.lean
+    - comparator_config: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/comparator/ConvexPentagons.json
       declaration: ConvexPentagons.eighteen
-      file: ConvexPentagons/Final.lean
-    - comparator_config: comparator/ConvexPentagons.json
+      file: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/Final.lean
+    - comparator_config: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/comparator/ConvexPentagons.json
       declaration: ConvexPentagons.value_seventeen
-      file: ConvexPentagons/Values.lean
-    - comparator_config: comparator/ConvexPentagons.json
+      file: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/Values.lean
+    - comparator_config: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/comparator/ConvexPentagons.json
       declaration: ConvexPentagons.value_eighteen
-      file: ConvexPentagons/Values.lean
-    - comparator_config: comparator/ConvexPentagons.json
+      file: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/Values.lean
+    - comparator_config: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/comparator/ConvexPentagons.json
       declaration: ConvexPentagons.nineteen
-      file: ConvexPentagons/Values.lean
+      file: preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/Values.lean

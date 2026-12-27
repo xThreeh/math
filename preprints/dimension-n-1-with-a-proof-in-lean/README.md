@@ -16,7 +16,7 @@ With Python 3, from [`verification/`](verification/):
 python checks.py
 ```
 
-The proof in Lean 4 is [`IgnatowskyN1`](../../lean/IgnatowskyN1/). To check it, from [`lean/`](../../lean/):
+The proof in Lean 4 is in [`lean/IgnatowskyN1/`](lean/IgnatowskyN1/). The statement of its theorems without the proof is in [`lean/Challenge/`](lean/Challenge/), and the settings that Comparator uses to check that the proof proves exactly that statement are in [`lean/comparator/`](lean/comparator/). The repository is one Lean project with one copy of Mathlib. To check this proof, from the root of the repository:
 
 ```sh
 lake exe cache get
