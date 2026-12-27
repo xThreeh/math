@@ -193,6 +193,18 @@ status:
     - comparator_config: comparator/ZetaTails.json
       declaration: ZetaTails.printed_fails
       file: ZetaTails/Main.lean
+    - comparator_config: comparator/ZetaTailsFive.json
+      declaration: ZetaTails.tail5_eq
+      file: ZetaTails/Five.lean
+    - comparator_config: comparator/ZetaTailsFive.json
+      declaration: ZetaTails.closed_form5
+      file: ZetaTails/Five.lean
+    - comparator_config: comparator/ZetaTailsFive.json
+      declaration: ZetaTails.recurrence5
+      file: ZetaTails/Five.lean
+    - comparator_config: comparator/ZetaTailsFive.json
+      declaration: ZetaTails.ferreira5
+      file: ZetaTails/Five.lean
     - comparator_config: comparator/Erdos677.json
       declaration: Erdos677.erdos677_k2
       file: Erdos677/Basic.lean

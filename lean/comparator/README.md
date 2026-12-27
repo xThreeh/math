@@ -53,6 +53,8 @@ its files were adapted to 4.37.1, with the same statement.
 
 `BanLinial`, `EighteenLines` and `FixFree9` were accepted the same day, and for each one a copy with an altered statement was rejected.
 
+`ZetaTailsFive`, the results for ζ(5), was accepted the same day, and a copy with an altered statement was rejected.
+
 These results of the papers are outside the Lean proofs, besides the computed values and the theorems quoted from
 others:
 
@@ -70,7 +72,6 @@ others:
 | `KimberlingHardCount` | The figures for 3000 steps |
 | `EntanglementAssistedCodes` | The theorem of Brun, Devetak and Hsieh and the comparison with the known codes |
 | `ZeilbergerUnfairBet` | The asymptotic formula of Janson, Nica and Segert |
-| `ZetaTails` | The recurrence for ζ(5) |
 | `RightTriangles` | The lemma on the extent as a separate statement, and the expressions of `b_k` and `c_k` |
 | `GraphicalPartitionsFormula` | The bound for the proportion of exceptions |
 | `ForcedSplits` | The bound for the number of parts of `B` |
