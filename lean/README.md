@@ -329,7 +329,7 @@ The graphs have at most one loop at each vertex, and a loop adds 2 to the degree
 
 The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
 `check 37` returns `true`, the values of the table are right (`0 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
-it was compiled and run with `lake exe partition_values check loops 37`: it returned `true` in 309 seconds on
+it was compiled and run with `lake exe partition_values check loops 37`: it returned `true` in 312 seconds on
 December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
 ran the program. The counts themselves are made by `PartitionLists`.
 
@@ -353,7 +353,7 @@ Erdős and Gallai for Young diagrams, and `Inequalities.lean` the others.
 
 The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
 `check 36` returns `true`, the values of the table are right (`1 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
-it was compiled and run with `lake exe partition_values check connected 36`: it returned `true` in 277 seconds on
+it was compiled and run with `lake exe partition_values check connected 36`: it returned `true` in 243 seconds on
 December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
 ran the program. The counts themselves are made by `PartitionLists`.
 
@@ -399,7 +399,7 @@ Mendan proved there.
 
 The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
 `check 36` returns `true`, the values of the table are right (`1 ≤ n ≤ 36`). The program is too long for the kernel of Lean, so
-it was compiled and run with `lake exe partition_values check connected-loops 36`: it returned `true` in 318 seconds on
+it was compiled and run with `lake exe partition_values check connected-loops 36`: it returned `true` in 293 seconds on
 December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
 ran the program. The counts themselves are made by `PartitionLists`.
 
@@ -423,7 +423,7 @@ those of the paper, with its largest part as `m`. `Values.lean` uses the theorem
 
 The table is proved in `Values.lean` from a program written in Lean, in `Table.lean`. Lean proves that if the program
 `check 40` returns `true`, the values of the table are right (`1 ≤ n ≤ 40`). The program is too long for the kernel of Lean, so
-it was compiled and run with `lake exe partition_values check forced 40`: it returned `true` in FORCEDSECS seconds on
+it was compiled and run with `lake exe partition_values check forced 40`: it returned `true` in 5191 seconds on
 December 27, 2026. The values therefore rest on these theorems and also on the compiler of Lean and the computer that
 ran the program. The counts themselves are made by `PartitionLists`. The values of `g(n)` and their ratio are not part of
 this proof.
