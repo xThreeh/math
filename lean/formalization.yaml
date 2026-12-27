@@ -454,6 +454,9 @@ status:
     - comparator_config: comparator/DegreesWithLoops.json
       declaration: DegreesWithLoops.cairns_mendan
       file: DegreesWithLoops/Criterion.lean
+    - comparator_config: comparator/DegreesWithLoops.json
+      declaration: DegreesWithLoops.values
+      file: DegreesWithLoops/Values.lean
     - comparator_config: comparator/ConnectedGraphicalPartitions.json
       declaration: ConnectedGraphicalPartitions.connGraphical_iff
       file: ConnectedGraphicalPartitions/Criterion.lean
@@ -466,6 +469,9 @@ status:
     - comparator_config: comparator/ConnectedGraphicalPartitions.json
       declaration: ConnectedGraphicalPartitions.card_connGraphical
       file: ConnectedGraphicalPartitions/Inequalities.lean
+    - comparator_config: comparator/ConnectedGraphicalPartitions.json
+      declaration: ConnectedGraphicalPartitions.values
+      file: ConnectedGraphicalPartitions/Values.lean
     - comparator_config: comparator/GraphicalPartitionsFormula.json
       declaration: GraphicalPartitionsFormula.card_many_parts
       file: GraphicalPartitionsFormula/Basic.lean
@@ -490,6 +496,9 @@ status:
     - comparator_config: comparator/LoopGraphs.json
       declaration: LoopGraphs.card_loopGraphical
       file: LoopGraphs/Loops.lean
+    - comparator_config: comparator/LoopGraphs.json
+      declaration: LoopGraphs.values
+      file: LoopGraphs/Values.lean
     - comparator_config: comparator/ForcedSplits.json
       declaration: ForcedSplits.forciblyConnected_iff
       file: ForcedSplits/Splits.lean
@@ -499,6 +508,9 @@ status:
     - comparator_config: comparator/ForcedSplits.json
       declaration: ForcedSplits.forciblyConnected_of_card_le
       file: ForcedSplits/Small.lean
+    - comparator_config: comparator/ForcedSplits.json
+      declaration: ForcedSplits.values
+      file: ForcedSplits/Values.lean
     - comparator_config: comparator/ForciblyConnected.json
       declaration: Forcibly.main
       file: ForciblyConnected/Main.lean
