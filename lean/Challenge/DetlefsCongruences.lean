@@ -69,7 +69,7 @@ decreasing_by
 def primesOf : Nat → Nat → List Nat
   | 0, _ => []
   | fuel + 1, n =>
-    if 2 ≤ n then leastFrom n 2 :: primesOf fuel (n / leastFrom n 2 ^ (strip (leastFrom n 2) n).1) else []
+    if 2 ≤ n then leastFrom n 2 :: primesOf fuel (n / Nat.pow (leastFrom n 2) (strip (leastFrom n 2) n).1) else []
 
 /-- `∏_{i < b} (a - i)` modulo `m`. -/
 def descMod (m a : Nat) : Nat → Nat
@@ -137,7 +137,7 @@ def modP (k p m : Nat) : Nat := if k = 2 then lucasFranel p m else lucasChoose p
 
 /-- `F(n) ≢ k` modulo `q = p ^ j`. -/
 def differs (k p j n : Nat) : Bool :=
-  let q := p ^ j
+  let q := Nat.pow p j
   if k = 2 then
     let r := franelGo p q n 0 0 (1 % q) (1 % q) (1 % q)
     r.1 % q != 2 * (r.2 * r.2 % q * r.2) % q

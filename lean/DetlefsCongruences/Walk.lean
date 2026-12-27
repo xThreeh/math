@@ -172,13 +172,13 @@ theorem franelGo_eq {p q n : ℕ} (hp : p.Prime) (h : franel n ≡ 2 [MOD q]) :
 
 theorem differs_two {p j n : ℕ} (hp : p.Prime) (h : differs 2 p j n = true) : ¬ franel n ≡ 2 [MOD p ^ j] := by
   intro hf
-  simp only [differs, ↓reduceIte, bne_iff_ne, ne_eq] at h
+  simp only [differs, Nat.pow_eq, ↓reduceIte, bne_iff_ne, ne_eq] at h
   exact h (franelGo_eq hp hf)
 
 theorem differs_choose {p j n k : ℕ} (hp : p.Prime) (hk : k ≠ 2) (h : differs k p j n = true) :
     ¬ ((k - 1) * n + n).choose n ≡ k [MOD p ^ j] := by
   intro hf
-  simp only [differs, hk, ↓reduceIte, bne_iff_ne, ne_eq] at h
+  simp only [differs, Nat.pow_eq, hk, ↓reduceIte, bne_iff_ne, ne_eq] at h
   exact h (chooseGo_eq hp hf)
 
 end DetlefsCongruences
