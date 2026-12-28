@@ -95,16 +95,16 @@
 \title{Proof that constant words give the most\\ unfair bets in Litt's game}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 26, 2026}
+\date{December 28, 2026}
 
 \begin{document}
 \begin{abstract}
-In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, and I find all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet, for $\ell\ge q-1$. The proofs are elementary once the asymptotic formula of Janson, Nica and Segert is given.
+In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, and I find all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet. An earlier proof of the conjecture is due to Davis. The proofs are elementary once the asymptotic formula of Janson, Nica and Segert is given.
 \end{abstract}
 \maketitle
 
 \section{The game and the results}
-Let $\mathcal A$ be an alphabet with $q\ge2$ letters, and let $A\ne B$ be two words of length $\ell\ge2$. We choose $n$ letters at random, uniformly and independently. Alice gets a point for each occurrence of $A$ and Bob one for each occurrence of $B$, and the player with more points wins. Litt proposed the game for a coin with $HH$ against $HT$, and \citet{EZ24} studied it for other words. On the web page of that paper they conjecture that the most unfair bet for words of length $\ell$ is $H^{\ell-1}T$ against $H^\ell$, and that the analogous statement holds for larger alphabets. They checked it for the coin up to $\ell=6$ and offered a donation to the OEIS for a proof.
+Let $\mathcal A$ be an alphabet with $q\ge2$ letters, and let $A\ne B$ be two words of length $\ell\ge2$. We choose $n$ letters at random, uniformly and independently. Alice gets a point for each occurrence of $A$ and Bob one for each occurrence of $B$, and the player with more points wins. Litt proposed the game for a coin with $HH$ against $HT$, and \citet{EZ24} studied it for other words. On the web page of that paper they conjecture that the most unfair bet for words of length $\ell$ is $H^{\ell-1}T$ against $H^\ell$, and that the analogous statement holds for larger alphabets. They checked it for the coin up to $\ell=6$ and offered a donation to the OEIS for a proof. \citet{Dav26} proved the conjecture in November 2026, on a web page that I found after the first version of this paper. The proof of Theorems~\ref{thm:all} and~\ref{thm:full} given here was obtained independently and is different.
 
 For two words $U=u_1\cdots u_\ell$ and $V=v_1\cdots v_\ell$ let $\Theta(U,V)$ be the set of shifts $s$ with $1\le s\le\ell-1$ and $u_{s+1}\cdots u_\ell=v_1\cdots v_{\ell-s}$. Define
 \begin{align*}
@@ -115,7 +115,7 @@ Let $\delta_n=P(\text{Alice wins})-P(\text{Bob wins})$. \citet{JNS25} proved tha
 \begin{equation}\label{eq:jns}
 \delta_n=\frac{C(B,B)-C(A,A)}{2\sqrt{\pi D(A,B)\,n}}+O(n^{-1}).
 \end{equation}
-If $C(A,A)=C(B,B)$ the game is fair for every $n$ \citep{Bas24}. So the unfairness of a bet is measured by
+If $C(A,A)=C(B,B)$ the game is fair for every $n$ \citep{Bas24}. Otherwise \citet{Las26} determined which player, if any, is favored for each $n$. So the unfairness of a bet is measured by
 \[
 \mu(A,B)=\frac{|C(B,B)-C(A,A)|}{2\sqrt{D(A,B)}},
 \]
@@ -152,7 +152,17 @@ D_0=q^\ell+M-\sum_{j=1}^{m}q^j.
 Then $\mu(A,B)\le M/(2\sqrt{D_0})$. Equality holds if and only if $B=c^\ell$ and $A$ is $c^mw$ or $wc^m$, where $w$ has each letter different from $c$ exactly once.
 \end{theorem}
 
-Corollary~\ref{cor:prob} holds for these pairs too, with the same proof. For $q=2$ the two theorems are the same. If $\ell<q-1$ no constant word can be part of such a pair, and this case is not considered here. Table~\ref{tab:max} gives the first maxima of Theorem~\ref{thm:full}, with $B=1^\ell$. For the coin and for $q=3$ they agree with the output files of \citet{EZ24}.
+Corollary~\ref{cor:prob} holds for these pairs too, with the same proof. For $q=2$ the two theorems are the same. If $\ell<q-1$ no constant word can be part of such a pair. Davis solved this case, and Section~\ref{sec:large} gives another proof, written after reading that page.
+
+\begin{theorem}[\citealp{Dav26}]\label{thm:large}
+Let $\ell\ge2$ and $q\ge\ell+2$, and suppose that every letter is in $A$ or in $B$. If $q\ge2\ell$, then $C(A,A)=C(B,B)=0$ and the game is fair. Let $q<2\ell$ and $C(B,B)>C(A,A)$, and put $d=q-\ell$ and
+\[
+K=\sum_{1\le j<\ell/d}q^{\ell-dj}.
+\]
+Then $\mu(A,B)\le K/(2\sqrt{q^\ell+K})$. Equality holds if and only if $B$ repeats a block of $d$ different letters and $A$ has the other $\ell$ letters, once each.
+\end{theorem}
+
+Table~\ref{tab:max} gives the first maxima of Theorem~\ref{thm:full}, with $B=1^\ell$. For the coin and for $q=3$ they agree with the output files of \citet{EZ24}.
 
 \begin{table}[H]
 \centering\setlength{\tabcolsep}{4pt}
@@ -235,18 +245,37 @@ and the inequality of Theorem~\ref{thm:all} is strict. In Theorem~\ref{thm:full}
 \]
 and both inequalities are strict. This also shows that $D(A,B)>0$ in all cases.
 
+\section{Large alphabets}\label{sec:large}
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+If $s\in\Theta(B,B)$, each letter of $B$ is equal to one of its first $s$ letters. So $A$ and the first $s$ letters of $B$ contain the whole alphabet, and $\ell+s\ge q$. The same holds for $A$. If $q\ge2\ell$ there is no such shift with $s<\ell$, and $C(A,A)=C(B,B)=0$.
+
+Let $q<2\ell$. Then $2\le d<\ell$, and every shift in $\Theta(B,B)$ is at least $d$. Suppose first that $d\in\Theta(B,B)$. The $\ell$ letters of $A$ and the first $d$ letters of $B$ are $q$ letters that contain the whole alphabet, so they are all different. Then $B$ repeats a block of $d$ different letters, $A$ has the other letters, once each, and $\Theta(B,B)$ is the set of multiples of $d$ smaller than $\ell$. So $C(B,B)=K$, the other three correlations are $0$, and there is equality. Conversely, if $B$ repeats a block of $d$ letters, then $d\in\Theta(B,B)$.
+
+Suppose now that $d\notin\Theta(B,B)$, and let $x=C(B,B)-C(A,A)$. All the shifts in $\Theta(B,B)$ are greater than $d$, so
+\[
+(q-1)x\le(q-1)\sum_{j=1}^{\ell-d-1}q^j<q^{\ell-d}\le K,
+\]
+and $3x<K$ because $q\ge4$. The word $B$ is not constant, since $1<d$, and $\ell\ge3$. So Lemma~\ref{lem:den} gives $3D(A,B)>q^\ell$. Since $K\le M<q^\ell$,
+\[
+9(q^\ell+K)x^2<2q^\ell K^2<6K^2D(A,B),
+\]
+and the inequality is strict.
+\end{proof}
+
 \section{Checks}
-A program that uses only the definitions compared all the pairs of words for $q=2$ and $\ell\le8$, $q=3$ and $\ell\le5$, $q=4$ and $\ell\le4$, and $q=5$ and $\ell\le3$. In every case the maxima of both theorems and the pairs that attain them are the ones stated.
+A program that uses only the definitions compared all the pairs of words for $q=2$ and $\ell\le8$, $q=3$ and $\ell\le5$, $q=4$ and $\ell\le4$, and $q=5$ and $\ell\le3$. In every case the maxima of Theorems~\ref{thm:all} and~\ref{thm:full} and the pairs that attain them are the ones stated. The same holds for Theorem~\ref{thm:large} with $(\ell,q)=(2,4)$, $(3,5)$, $(3,6)$, $(4,6)$, $(4,7)$ and $(4,8)$.
 
 The same program computes $\delta_n$ exactly, which shows how large $n$ has to be in Corollary~\ref{cor:prob}. For the coin, the pairs of Theorem~\ref{thm:all} are the only ones with the largest $|\delta_n|$ for every $n$ from $3$ to $80$ if $\ell=2$, from $13$ to $80$ if $\ell=3$, and from $27$ to $80$ if $\ell=4$. For $q=3$ and $\ell=2$ this happens from $n=11$ to $60$. For every smaller $n$ it is false.
 
 For smaller $n$ other pairs have the largest difference. For the coin and $\ell=3$, it is the one of $HTT$ against $HHH$ for $n$ from $5$ to $12$. For $\ell=4$ it is the one of $HTTT$ against $HHHH$ for $n$ from $7$ to $21$, and the one of $HHTT$ against $HHHH$ for $n$ from $22$ to $26$. In each case only the pairs obtained by symmetry are equal.
 
-Both theorems, with the pairs that attain the maximum, are also proved in Lean~4 as inequalities between integers, and that proof accompanies the paper. The formula~\eqref{eq:jns} and Corollary~\ref{cor:prob} are not part of it.
+The three theorems, with the pairs that attain the maximum, are also proved in Lean~4 as inequalities between integers, and that proof accompanies the paper. The formula~\eqref{eq:jns} and Corollary~\ref{cor:prob} are not part of it.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Basdevant et~al.(2024)]{Bas24} \by{Basdevant, A.-L., H\'enard, O., Maurel-Segala, E. and Singh, A.}{2024} On cases where Litt's game is fair. arXiv:2406.20049.\newline \href{https://doi.org/10.48550/arXiv.2406.20049}{doi:10.48550/arXiv.2406.20049}
+\bibitem[Davis(2026)]{Dav26} \by{Davis, C.}{2026} Ekhad--Zeilberger's most unfair bet conjecture. In \emph{Solved conjectures}, web page.\newline \url{https://itsdavis.com/solved-conjectures/results/ekhad-zeilberger-unfair-bet/proof/}
 \bibitem[Ekhad and Zeilberger(2024)]{EZ24} \by{Ekhad, S. B. and Zeilberger, D.}{2024} How to answer questions of the type: if you toss a coin $n$ times, how likely is HH to show up more than HT? arXiv:2405.13561, with a web page updated on June 14, 2024.\newline \url{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/litt.html}
 \bibitem[Janson et~al.(2025)]{JNS25} \by{Janson, S., Nica, M. and Segert, S.}{2025} The generalized Alice HH vs Bob HT problem. \emph{J. Theoret. Probab.} 38, Article 83.\newline \href{https://doi.org/10.1007/s10959-025-01452-7}{doi:10.1007/s10959-025-01452-7}
+\bibitem[Laschos(2026)]{Las26} \by{Laschos, V.}{2026} Finite-horizon win probabilities in Litt's game. arXiv:2612.29309.\newline \href{https://doi.org/10.48550/arXiv.2612.29309}{doi:10.48550/arXiv.2612.29309}
 \end{thebibliography}
 \end{document}

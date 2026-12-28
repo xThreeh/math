@@ -2,6 +2,12 @@
 
 Corrected manuscripts keep their earlier versions, linked from this page. A withdrawn manuscript keeps its directory, with a README that explains the gap.
 
+## December 28, 2026
+
+**New versions**
+
+- [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/README.md): [version 2](https://doi.org/10.5281/zenodo.25705964) cites the earlier proof by C. Davis and adds the alphabets with at least ℓ + 2 letters, also in Lean 4.
+
 ## December 27, 2026
 
 **New manuscripts**

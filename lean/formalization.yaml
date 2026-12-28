@@ -1421,6 +1421,15 @@ status:
     - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
       declaration: ZeilbergerUnfairBet.zeilberger_full_alphabet_q_minus_one
       file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.very_large_alphabet_fair
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.large_alphabet_bound
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
+      declaration: ZeilbergerUnfairBet.large_alphabet_eq_iff
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
     - comparator_config: preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean/comparator/IsingLeafMonotonicity.json
       declaration: IsingLeafMonotonicity.spectralGap_antitone_leaf
       file: preprints/stronger-pendant-edge-slows-the-glauber-dynamics/lean/IsingLeafMonotonicity/Gap.lean

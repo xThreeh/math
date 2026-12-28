@@ -702,7 +702,7 @@ The build prints the axioms of the final theorems, which are the three standard 
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
 Words are functions `Fin l → Fin q`. `corr q l U V` is `C(U,V)` of the paper, `cMax q l` is `M`, `denomInt q l A B` is
-`D(A,B)`, and `dFull q l` is `D_0`.
+`D(A,B)`, `dFull q l` is `D_0`, and `blockCorr q l` is `K`.
 
 | Theorem | Statement |
 |---|---|
@@ -712,6 +712,9 @@ Words are functions `Fin l → Fin q`. `corr q l U V` is `C(U,V)` of the paper, 
 | `full_alphabet_extremal_attains` | A pair that attains the previous bound |
 | `zeilberger_full_alphabet_eq_iff` | All the pairs that attain it |
 | `zeilberger_full_alphabet_q_minus_one` | The bound and the equality for `l = q - 1` |
+| `very_large_alphabet_fair` | `C(A,A) = C(B,B) = 0` if every letter is used and `q ≥ 2l` |
+| `large_alphabet_bound` | `(q^l + K) (C(B,B) - C(A,A))^2 ≤ K^2 D(A,B)` if every letter is used and `l + 2 ≤ q < 2l` |
+| `large_alphabet_eq_iff` | Equality holds exactly when `B` repeats a block of `q - l` different letters and `A` has the other `l` letters, once each |
 
 The asymptotic formula of Janson, Nica and Segert, which relates these numbers to the probabilities of winning, is not
 part of this proof.
