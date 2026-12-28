@@ -46,6 +46,10 @@ end LittThreshold
 
 end
 
+/- Lean gives a name to the small proofs inside a definition, such as `2 ≤ 4` for the numeral `4`, and uses it again in the rest of the file.
+The library has these definitions in separate files, so the names are forgotten here at the end of each part. -/
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
 section
 
 open Finset MeasureTheory Filter Topology
@@ -60,6 +64,8 @@ variable {q : ℕ} [NeZero q]
 end LittThreshold
 
 end
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 section
 
@@ -77,6 +83,8 @@ variable {f g : ℝ → ℂ} {C D : ℝ}
 end LittExact
 
 end
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 section
 
@@ -107,6 +115,8 @@ end LittExact
 
 end
 
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
 section
 
 open MeasureTheory Set Filter Topology
@@ -128,6 +138,8 @@ variable {j : ℕ} {x : ℝ}
 end LittExact
 
 end
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 section
 
@@ -153,6 +165,8 @@ end LittExact
 
 end
 
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
 section
 
 open MeasureTheory Set Filter Topology
@@ -177,6 +191,8 @@ end LittExact
 
 end
 
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
 section
 
 open Finset
@@ -196,6 +212,8 @@ variable {q : ℕ} [NeZero q]
 end LittThreshold
 
 end
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 section
 
@@ -231,6 +249,8 @@ end LittThreshold
 
 end
 
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
 section
 
 open Finset LittThreshold Filter Topology
@@ -249,6 +269,8 @@ def MostUnfairFull (n : ℕ) (A B : Fin l → Fin q) : Prop :=
 end LittFixed
 
 end
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 section
 
