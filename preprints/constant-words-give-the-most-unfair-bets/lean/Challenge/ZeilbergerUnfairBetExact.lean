@@ -39,6 +39,9 @@ namespace LittThreshold
 
 variable {q : ℕ} [NeZero q] (l : ℕ) (A B : ℕ → Fin q)
 
+/-- The point of the unit circle with `τ = cot (θ / 2) / 2`. -/
+noncomputable def pt (τ : ℝ) : ℂ := (2 * Complex.I * τ - 1) / (2 * Complex.I * τ + 1)
+
 /-- `1 / 2 + i τ`. -/
 noncomputable def hp (τ : ℝ) : ℂ := 1 / 2 + Complex.I * τ
 
