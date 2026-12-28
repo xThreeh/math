@@ -69,7 +69,7 @@ others:
 | `ForciblyBiconnected` | The counts for `n` other than 8 and 9 |
 | `KimberlingHardCount` | The figures for 3000 steps |
 | `EntanglementAssistedCodes` | The theorem of Brun, Devetak and Hsieh and the comparison with the known codes |
-| `ZeilbergerUnfairBet` | The asymptotic formula of Janson, Nica and Segert |
+| `ZeilbergerUnfairBet` | The asymptotic formula of Janson, Nica and Segert, which the theorem on the number of letters does not use, and the decimals of its constants |
 | `GraphicalPartitionsFormula` | The bound for the proportion of exceptions |
 
 Comparator does not say whether the definitions mean what the paper says, only that both files have the same ones.

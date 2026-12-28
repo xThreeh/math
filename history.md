@@ -6,7 +6,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 **New versions**
 
-- [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/README.md): [version 2](https://doi.org/10.5281/zenodo.25705964) cites the earlier proof by C. Davis and adds the alphabets with at least ℓ + 2 letters, also in Lean 4.
+- [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/README.md): [version 2](https://doi.org/10.5281/zenodo.25705964) cites the earlier proof by C. Davis and adds the alphabets with at least ℓ + 2 letters, also in Lean 4. [Version 3](https://doi.org/10.5281/zenodo.25710654) finds how many letters are needed when the words are long, and the whole theorem is proved in Lean 4.
 
 ## December 27, 2026
 

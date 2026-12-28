@@ -48,5 +48,6 @@ RightTriangles	extent s ≤ k ^ 2 + 1	extent s ≤ k ^ 2
 Rule30Period	262144 < T + P	262145 < T + P
 SquareWithoutZeros	∃ k, k ≠ z ∧ M z k ∧ M k j	∃ k, k ≠ z ∧ M z k ∧ M j k
 ZeilbergerUnfairBet	denomInt q l A B = dFull q l ∧	denomInt q l A B < dFull q l ∧
+ZeilbergerUnfairBetThreshold	J q x = J q ((1 + 1 / (q:ℝ)) * x)	J q x = J q ((1 + 2 / (q:ℝ)) * x)
 ZetaTails	^ 4	^ 5
 ZetaTailsFive	^ 5	^ 4
