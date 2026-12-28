@@ -95,7 +95,7 @@
 \title{Forcibly connected partitions of $2n$ for $n\le 40$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \begin{abstract}
@@ -174,10 +174,7 @@ Wang~\cite{wan}.
 With these values and those of $g(n)$, the ratio $a(n)/g(n)$ decreases at every step from $n=5$, where it is $8/17$, to $n=40$,
 where it is about $0.158$.
 
-Theorem~\ref{split} was also verified with the proof assistant Lean~4 and its library Mathlib. The formal proof does not cover
-Corollary~\ref{small} or the computed values.
-
-This deposit includes the programs, the values and the Lean files.
+Theorem~\ref{split}, Corollary~\ref{small}, the criterion of Erd\H{o}s and Gallai and Table~\ref{t} were also verified in Lean~4 with Mathlib. For the table, it is proved in Lean that if a program written in Lean, which tests the graphical partitions with Theorem~\ref{split} and Corollary~\ref{small}, returns true, then Table~\ref{t} gives $a(n)$; the compiled program returned true, so these values also rest on the compiler and on the computer that ran it. The values of $g(n)$ and the ratio are not part of the formal proof, and the first version of this paper did not have it. This deposit includes the programs, the values and the Lean files.
 
 \begin{thebibliography}{9}
 \bibitem[Ceballos Rastello(2026a)]{oeisf} \by{Ceballos Rastello, F.}{2026a} Sequence A403601. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A403601}{oeis.org/A403601}.

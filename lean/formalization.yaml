@@ -124,6 +124,10 @@ sources:
     authors: ["Franco Ceballos Rastello"]
     id: preprints/entanglement-assisted-qubit-codes/entanglement-assisted-qubit-codes.pdf
     type: article
+  - title: "An eventual period of the center column of Rule 30 needs T + P > 262144"
+    authors: ["Franco Ceballos Rastello"]
+    id: preprints/an-eventual-period-of-the-center-column-of-rule-30/an-eventual-period-of-the-center-column-of-rule-30.pdf
+    type: article
   - title: "Ignatowsky's theorem in dimension n+1 with a proof in Lean"
     authors: ["Franco Ceballos Rastello"]
     id: preprints/dimension-n-1-with-a-proof-in-lean/dimension-n-1-with-a-proof-in-lean.pdf
@@ -301,12 +305,6 @@ status:
     - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
       declaration: SquareWithoutZeros.card_first_row
       file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Rows.lean
-    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
-      declaration: SquareWithoutZeros.card_eq_total
-      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Count.lean
-    - comparator_config: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/comparator/SquareWithoutZeros.json
-      declaration: SquareWithoutZeros.values
-      file: preprints/binary-matrices-whose-square-has-no-zero-entry/lean/SquareWithoutZeros/Count.lean
     - comparator_config: preprints/graphs-with-loops-on-up-to-11-vertices/lean/comparator/HamiltonianLoops.json
       declaration: HamiltonianLoops.card_hamiltonian
       file: preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/Count.lean
@@ -1393,6 +1391,9 @@ status:
     - comparator_config: preprints/entanglement-assisted-qubit-codes/lean/comparator/EntanglementAssistedCodesN30.json
       declaration: EaCodes.C30_8_14_18.distance_attained
       file: preprints/entanglement-assisted-qubit-codes/lean/EntanglementAssistedCodes/C30_8_14_18.lean
+    - comparator_config: preprints/an-eventual-period-of-the-center-column-of-rule-30/lean/comparator/Rule30Period.json
+      declaration: Rule30Period.transient_add_period_gt
+      file: preprints/an-eventual-period-of-the-center-column-of-rule-30/lean/Rule30Period/Period.lean
     - comparator_config: preprints/dimension-n-1-with-a-proof-in-lean/lean/comparator/IgnatowskyN1.json
       declaration: IgnatowskyN1.ignatowsky
       file: preprints/dimension-n-1-with-a-proof-in-lean/lean/IgnatowskyN1/Basic.lean

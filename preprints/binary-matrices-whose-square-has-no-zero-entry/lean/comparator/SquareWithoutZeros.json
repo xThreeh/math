@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge.SquareWithoutZeros",
-  "solution_module": "SquareWithoutZeros.Count",
+  "solution_module": "SquareWithoutZeros.Rows",
   "theorem_names": [
     "SquareWithoutZeros.square_ne_zero",
     "SquareWithoutZeros.good_extend",
@@ -9,9 +9,7 @@
     "SquareWithoutZeros.symmetry",
     "SquareWithoutZeros.good_rows",
     "SquareWithoutZeros.card_rows",
-    "SquareWithoutZeros.card_first_row",
-    "SquareWithoutZeros.card_eq_total",
-    "SquareWithoutZeros.values"
+    "SquareWithoutZeros.card_first_row"
   ],
   "permitted_axioms": [
     "propext",

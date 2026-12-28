@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Rule30Period",
+  "solution_module": "Rule30Period.Period",
+  "theorem_names": [
+    "Rule30Period.transient_add_period_gt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

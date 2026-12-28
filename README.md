@@ -4,7 +4,7 @@ Maths by Franco Ceballos Rastello, with Lean, Comparator and Mathlib to check th
 
 ## Navigating the collection
 
-The catalogue has 34 manuscripts in eleven subjects, all published at Zenodo with their own DOI.
+The catalogue has 35 manuscripts in twelve subjects, all published at Zenodo with their own DOI.
 
 - Start with the [overview](overview.pdf) for a description of each result.
 - Use the [manuscript map](CONTENTS.md) to find individual papers and their supporting materials.
@@ -31,12 +31,12 @@ If you only have a few minutes, these are the nine that I would read first:
 | [013](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/README.md) | [The Ban–Linial conjecture on internal partitions is false](preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions/failure-of-the-ban-linial-conjecture-on-q-internal-partitions.pdf) |
 | [022](preprints/almost-no-graphical-partition-is-forcibly-connected/README.md) | [Proof of Wang's conjecture on forcibly connected partitions](preprints/almost-no-graphical-partition-is-forcibly-connected/almost-no-graphical-partition-is-forcibly-connected.pdf) |
 | [026](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/README.md) | [A gravitational lens with ten bright images, against the conjecture of eight](preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images.pdf) |
-| [032](preprints/constant-words-give-the-most-unfair-bets/README.md) | [Proof of the conjecture on the most unfair bet in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf) |
+| [033](preprints/constant-words-give-the-most-unfair-bets/README.md) | [Proof of the conjecture on the most unfair bet in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf) |
 | [012](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/README.md) | [Squares of Hamilton cycles: infinitely many new cases](preprints/multiplication-theorem-for-squares-of-hamilton-cycles/multiplication-theorem-for-squares-of-hamilton-cycles.pdf) |
 | [030](preprints/entanglement-assisted-qubit-codes/README.md) | [42 quantum codes better than the known ones](preprints/entanglement-assisted-qubit-codes/entanglement-assisted-qubit-codes.pdf) |
-| [034](preprints/fix-free-codes-of-length-at-most-9/README.md) | [The 3/4 conjecture for fix-free codes of length at most 9](preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf) |
+| [035](preprints/fix-free-codes-of-length-at-most-9/README.md) | [The 3/4 conjecture for fix-free codes of length at most 9](preprints/fix-free-codes-of-length-at-most-9/fix-free-codes-of-length-at-most-9.pdf) |
 | [015](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/README.md) | [The least number of convex pentagons for 17 and 18 points](preprints/points-in-general-position-determine-at-least-182-convex-pentagons/points-in-general-position-determine-at-least-182-convex-pentagons.pdf) |
-| [033](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md) | [Pendant edges in the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf) |
+| [034](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/README.md) | [Pendant edges in the Glauber dynamics of the Ising model](preprints/stronger-pendant-edge-slows-the-glauber-dynamics/stronger-pendant-edge-slows-the-glauber-dynamics.pdf) |
 
 ## How the results are checked
 

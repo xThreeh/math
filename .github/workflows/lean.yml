@@ -4,8 +4,7 @@ on:
   push:
     branches: [main]
     paths: ["lean/**", "preprints/*/lean/**", "lakefile.toml", "lean-toolchain", "lake-manifest.json", ".github/workflows/lean.yml"]
-  pull_request:
-    paths: ["lean/**", "preprints/*/lean/**", "lakefile.toml", "lean-toolchain", "lake-manifest.json", ".github/workflows/lean.yml"]
+  pull_request:  # every one of them: main asks for the answer of the last job, also when only texts change
   workflow_dispatch:
   schedule:
     - cron: "17 9 1 * *"  # everything from scratch, once a month
@@ -81,3 +80,11 @@ jobs:
           key: lean-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lean/comparator/prepare.sh') }}
           fail-on-cache-miss: true
       - run: bash lean/comparator/check.sh "${{ matrix.library }}" "${{ matrix.version }}"
+
+  accepted:  # the one answer that main asks for before a merge
+    needs: [list, check]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.list.result }}" = success && [[ "${{ needs.check.result }}" =~ ^(success|skipped)$ ]]

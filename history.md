@@ -4,6 +4,10 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 
 ## December 27, 2026
 
+**New manuscripts**
+
+- [An eventual period of the center column of Rule 30 needs T + P > 262144](preprints/an-eventual-period-of-the-center-column-of-rule-30/an-eventual-period-of-the-center-column-of-rule-30.pdf)
+
 **New versions**
 
 - [Sun's conjecture on perfect powers among the first hundred thousand derangement numbers](preprints/perfect-powers-among-the-first-hundred-thousand-derangement-numbers/README.md): [version 2](https://doi.org/10.5281/zenodo.25684497) has the whole theorem in Lean 4, with a certificate for each n checked by the kernel.
@@ -12,6 +16,11 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 - [Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices](preprints/graphs-with-loops-on-up-to-11-vertices/README.md): [version 2](https://doi.org/10.5281/zenodo.25685136) proves the table in Lean 4 from the published values of A326208.
 - [Labeled digraphs without a Hamiltonian path on up to 7 vertices](preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/README.md): [version 2](https://doi.org/10.5281/zenodo.25685282) proves the table in Lean 4 from the published values of A326217.
 - [Labeled graphs with exactly one triangle on up to 14 vertices](preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/README.md): [version 2](https://doi.org/10.5281/zenodo.25685215) proves the table in Lean 4 from the published values of A372171.
+- [Partitions of 2*n* that are not degree sequences of graphs with loops, *n* ≤ 36](preprints/degree-sequences-of-graphs-with-loops-n-up-to-36/README.md): [version 2](https://doi.org/10.5281/zenodo.25684737) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
+- [Connected graphical partitions of 2*n* for *n* ≤ 36](preprints/connected-graphical-partitions-of-2n-for-n-up-to-36/README.md): [version 3](https://doi.org/10.5281/zenodo.25684712) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
+- [A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions](preprints/connected-graphical-partitions-and-68-corrected-values/README.md): [version 3](https://doi.org/10.5281/zenodo.25690871) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
+- [Partitions of 2*n* that are degree sequences of connected graphs with loops, for *n* ≤ 36](preprints/connected-graphs-with-loops-for-n-up-to-36/README.md): [version 2](https://doi.org/10.5281/zenodo.25684782) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
+- [Forcibly connected partitions of 2*n* for *n* ≤ 40](preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40/README.md): [version 2](https://doi.org/10.5281/zenodo.25685713) has the whole theorem in Lean 4, with a program whose answer Lean proves to imply the theorem.
 
 ## December 26, 2026
 
