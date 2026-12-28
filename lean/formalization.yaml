@@ -1448,6 +1448,21 @@ status:
     - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetAll.json
       declaration: LittFixed.full_alphabet_fair
       file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Fixed/Full.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetExact.json
+      declaration: LittExact.crossings
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Exact/Main.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetExact.json
+      declaration: LittExact.exact_threshold
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Exact/Main.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetExact.json
+      declaration: LittExact.exact_threshold_all
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Exact/Main.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetExact.json
+      declaration: LittExact.between_crossings
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Exact/Main.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetExact.json
+      declaration: LittExact.before_crossings
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Exact/Main.lean
     - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetThreshold.json
       declaration: LittThreshold.litt_threshold
       file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Threshold/Main.lean

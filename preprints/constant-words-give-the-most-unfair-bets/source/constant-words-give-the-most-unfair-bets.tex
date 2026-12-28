@@ -96,7 +96,7 @@
 
 \begin{document}
 \begin{abstract}
-In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, and I find all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet. These proofs are elementary once the asymptotic formula of Janson, Nica and Segert is given, and an earlier proof of the conjecture is due to Davis. Then I determine how many letters are needed. If $n_0$ is the first number of letters from which these bets are always the most unfair ones, $n_0/q^\ell$ tends to an explicit constant $x_q$ when $\ell$ grows. For the coin, $x_2\approx1.7290$. All the theorems are also proved in Lean, with the asymptotic formula that they need.
+In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, with all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet. These proofs are elementary, given the asymptotic formula of Janson, Nica and Segert, and an earlier proof of the conjecture is due to Davis. Then I determine how many letters are needed. If $n_0$ is the first number of letters from which these bets are always the most unfair ones, $n_0/q^\ell$ tends to an explicit constant $x_q$ when $\ell$ grows. For the coin, $x_2\approx1.7290$. For large $\ell$ I also give $n_0$ itself, up to the rounding of a formula $x_qq^\ell+a\ell+b$ whose error tends to $0$, the same for the pairs that use the whole alphabet, and the most unfair bets for smaller $n$. All the theorems are also proved in Lean, with the asymptotic formula that they need.
 \end{abstract}
 \maketitle
 
@@ -172,6 +172,24 @@ For every $q\ge2$ the equation $J_q(x)=J_q((1+1/q)x)$ has exactly one solution $
 \end{theorem}
 
 For the coin $J_2(x)=\frac12\bigl(e^{-x/2}I_0(x/2)-e^{-x}\bigr)$, where $I_0$ is the modified Bessel function. Theorem~\ref{thm:time} is proved in Section~\ref{sec:time}, and Table~\ref{tab:time} compares it with computed values.
+
+The next theorem gives $n_0(q,\ell)$ itself and the most unfair bets for smaller $n$. For $j\ge0$ let $e_j=1+q^{-1}+\cdots+q^{-j}$.
+
+\begin{theorem}\label{thm:exact}
+Let $q\ge2$. For every $j\ge0$ the equation $J_q(e_jx)=J_q(e_{j+1}x)$ has exactly one solution $x_j>0$. The numbers $x_0=x_q$, $x_1$, $x_2$, \ldots\ decrease to a limit $x_\infty>0$. Let $a_j$ and $b_j$ be the constants in \eqref{eq:a} and \eqref{eq:ab}, and put
+\[
+\nu_j=x_jq^\ell+a_j\ell+b_j.
+\]
+For every $\eta>0$ the following holds for all large $\ell$.
+\begin{enumerate}
+\item $\nu_0-\eta<n_0(q,\ell)<\nu_0+\eta+1$.
+\item The same bounds, with $\nu_{q-2}$ in place of $\nu_0$, hold for the first number of letters from which the most unfair bets that use the whole alphabet are always those of Theorem~\ref{thm:full}.
+\item If $\nu_{j+1}+\eta\le n\le\nu_j-\eta$, then $|\delta_n|$ is largest exactly when one word is $c^\ell$ and the other is $c^{\ell-j-2}w$ or its reverse, where $w$ has $j+2$ letters and its first and last letters are not $c$. Here $\ell$ is large for each $j$.
+\item If $0<s<t<x_\infty$ and $sq^\ell\le n\le tq^\ell$, then $|\delta_n|$ is largest exactly when one word is $c^\ell$ and the other word $A$, or its reverse, has $C(A,A)=0$ and satisfies this: if $q\ge3$, it does not begin or end with $c$; if $q=2$, it begins with exactly one $c$. Here $\ell$ is large for each $s$ and $t$.
+\end{enumerate}
+\end{theorem}
+
+So $n_0(q,\ell)$ is $\nu_0$ rounded up, unless $\nu_0$ is very close to an integer. As $n$ grows, the best word $A$ against $c^\ell$ has more and more letters $c$ at one end. For the coin and large $\ell$ the last changes are at about $1.170\cdot2^\ell$, $1.308\cdot2^\ell$ and $1.729\cdot2^\ell$ tosses. The theorem says nothing about values of $n$ much smaller than $q^\ell$.
 
 Table~\ref{tab:max} gives the first maxima of Theorem~\ref{thm:full}, with $B=1^\ell$. For the coin and for $q=3$ they agree with the output files of \citet{EZ24}.
 
@@ -342,6 +360,52 @@ $5$ & $25$, $122$, $611$ & $0.9776$ & $0.9770$ \\
 \end{tabular}
 \end{table}
 
+\section{The exact threshold}\label{sec:exact}
+Here is the proof of Theorem~\ref{thm:exact} in short form. The estimates are complete in the Lean proof.
+
+\emph{The numbers $x_j$.} Let $D_j(x)=J_q(e_jx)-J_q(e_{j+1}x)$. As in Section~\ref{sec:time}, the shape of $J_q$ gives exactly one zero $x_j>0$ of $D_j$, and $D_j'(x_j)>0$. If $y^*$ is the point where $J_q$ is largest, then $e_jx_j<y^*<e_{j+1}x_j$. So $x_j$ decreases and its limit is $x_\infty=(q-1)y^*/q$.
+
+\emph{The second term.} Let $\gamma=1/(q-1)$ and $y=e_jx$, and let $\sigma_j$ be the sum of $sq^{-s}$ for $s\le j$. For real $\tau$ let $m=1/(1/2-i\tau+\gamma)$ and $k=m/(1/2+i\tau)$, and for a function $f$ of $\tau$ let
+\[
+\mathcal L[f]=\frac1{\pi i}\int_{-\infty}^\infty f(\tau)\,\frac{\tau\,d\tau}{\tau^2+\frac14}.
+\]
+Then $J_q(y)=\mathcal L[e^{-yk}-1]$. Let $A=c^{\ell-j-1}w$, where $w$ has $j+1$ letters and its first and last letters are not $c$, and $B=c^\ell$. The values $c_{UV}(X)$ are needed now at the root of the first factor of \eqref{eq:renewal}, and not only at $X=1$. To the next order in $q^{-\ell}$ this gives, for $x=n/q^\ell$ in a fixed interval $[s,t]$ with $s>0$,
+\begin{equation}\label{eq:second}
+\delta_n=J_q(e_jx)+q^{-\ell}\bigl(\ell P_j(x)+W_j(x)+o(1)\bigr),
+\end{equation}
+where
+\begin{align*}
+P_j(x)&=-\frac{d}{dx}\Bigl(x\,\frac{d}{dx}J_q(e_jx)\Bigr),\\
+W_j(x)&=\mathcal L\bigl[\bigl((\sigma_jk-q\gamma^2e_jkm)(1-yk)\\
+&\quad{}-e_jk+\tfrac12e_jyk^2-q\gamma\,ykm\bigr)e^{-yk}\bigr].
+\end{align*}
+Two consecutive classes have the same $\delta_n$ where the difference of these expansions is zero. Since $D_j(x_j)=0$ and $D_j'(x_j)>0$, this happens at $n=\nu_j+o(1)$, with
+\begin{align}
+a_j&=1+x_jD_j''(x_j)/D_j'(x_j),\label{eq:a}\\
+b_j&=\bigl(W_{j+1}(x_j)-W_j(x_j)\bigr)/D_j'(x_j).\label{eq:ab}
+\end{align}
+
+\emph{The other pairs.} If $A$ begins with exactly $\ell-j-1$ letters $c$ and also ends with $c$, the limit of $\delta_n$ is the same as in \eqref{eq:second}, and the second term is smaller. All the other pairs are below the best class by a fixed margin, as in Section~\ref{sec:time}. This gives (i) and (iii). In (ii) the word $A$ must have the other $q-1$ letters. So the classes with $j<q-2$ do not take part, and the last change is the one of the classes $q-2$ and $q-1$. If $x\le t<x_\infty$, then $qx/(q-1)<y^*$ and $J_q$ increases up to there. Then the best words are the ones with the largest $E$ and, among those with almost the same $E$, the ones with the largest second term. They are the words of (iv).
+
+Table~\ref{tab:exact} has the first constants. The limit $x_\infty$ is $1.0594$, $0.9304$ and $0.8817$ for $q=2$, $3$ and $4$.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{The constants of Theorem~\ref{thm:exact}}\label{tab:exact}
+\begin{tabular}{@{}rr@{\gap}r@{\gap}r@{\gap}r@{}}
+\head{q} & \head{j} & \head{x_j} & \head{a_j} & \head{b_j} \\
+$2$ & $0$ & $1.7290$ & $0.0712$ & $-0.5916$ \\
+$2$ & $1$ & $1.3077$ & $0.0873$ & $0.7612$ \\
+$2$ & $2$ & $1.1697$ & $0.0895$ & $1.7845$ \\
+$3$ & $0$ & $1.2088$ & $-0.0424$ & $0.0751$ \\
+$3$ & $1$ & $1.0057$ & $-0.0358$ & $1.1851$ \\
+$3$ & $2$ & $0.9541$ & $-0.0353$ & $2.1595$ \\
+$4$ & $0$ & $1.0517$ & $-0.0981$ & $0.2476$ \\
+$4$ & $1$ & $0.9178$ & $-0.0947$ & $1.2972$ \\
+$4$ & $2$ & $0.8904$ & $-0.0946$ & $2.2739$ \\
+\end{tabular}
+\end{table}
+
 \section{Checks}\label{sec:checks}
 A program that uses only the definitions compared all the pairs of words for $q=2$ and $\ell\le8$, $q=3$ and $\ell\le5$, $q=4$ and $\ell\le4$, and $q=5$ and $\ell\le3$. In every case the maxima of Theorems~\ref{thm:all} and~\ref{thm:full} and their pairs are the ones stated. The same holds for Theorem~\ref{thm:large} for $\ell\le4$ and $q\le2\ell$.
 
@@ -349,9 +413,11 @@ The same program computes $\delta_n$ exactly. For the coin, the pairs of Theorem
 
 A second program computes $\delta_n$ in floating-point arithmetic, from the generating function that follows from~\eqref{eq:renewal}, for all the pairs of words. It gives Table~\ref{tab:time}, where $\ell$ goes from $3$ to $9$ for $q=2$, from $2$ to $6$ for $q=3$, and from $2$ to $4$ for $q=4$ and $q=5$. The third column is for the last $\ell$. The values of $n$ were examined up to $12q^\ell+60$, or up to $2000$ in the last cases of $q=2$ and $q=3$.
 
+The formula $\nu_0$, rounded up, gives all the values of Table~\ref{tab:time} except four, in which it is greater by one: $\ell=3$, $4$ and $5$ for the coin, and $\ell=3$ for $q=5$. For the pairs that use the whole alphabet the first number of letters is $28$, $83$ and $246$ for $q=3$ and $\ell=3$, $4$ and $5$, and $230$ for $q=4$ and $\ell=4$. The formula gives the last three, and $29$ in place of $28$.
+
 For smaller $n$ other pairs have the largest difference. For the coin and $\ell=3$, it is the one of $HTT$ against $HHH$ for $n$ from $5$ to $12$. For $\ell=4$ it is the one of $HTTT$ against $HHHH$ for $7\le n\le21$, and the one of $HHTT$ for $22\le n\le26$.
 
-The proof in Lean~4 of all these theorems accompanies the paper. It defines $\delta_n$ by counting words, and $n_0(q,\ell)$ from the most unfair pairs. Theorems~\ref{thm:all}, \ref{thm:full} and~\ref{thm:large} are proved as inequalities between integers, with the pairs that attain the maximum. The limit~\eqref{eq:limit} is proved for any two different words of the same length, and Corollary~\ref{cor:prob} follows from it for every $q\ge2$ and $\ell\ge2$, also for the pairs that use the whole alphabet. If $q\ge2\ell$, the proof gives $\delta_n=0$ for every $n$. Theorem~\ref{thm:time} is proved as it is stated. The decimals of $x_q$ and the tables are computed, not proved.
+The proof in Lean of all these theorems accompanies the paper. It defines $\delta_n$ by counting words, and $n_0(q,\ell)$ from the most unfair pairs. Theorems~\ref{thm:all}, \ref{thm:full} and~\ref{thm:large} are proved as inequalities between integers, with the pairs that attain the maximum. The limit~\eqref{eq:limit} is proved for any two different words of the same length, and Corollary~\ref{cor:prob} follows from it for every $q\ge2$ and $\ell\ge2$, also for the pairs that use the whole alphabet. If $q\ge2\ell$, the proof gives $\delta_n=0$ for every $n$. Theorems~\ref{thm:time} and~\ref{thm:exact} are proved as they are stated, with $a_j$ and $b_j$ defined by the formulas of Section~\ref{sec:exact}. The decimals of the constants and the tables are computed, not proved.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Basdevant et~al.(2024)]{Bas24} \by{Basdevant, A.-L., H\'enard, O., Maurel-Segala, E. and Singh, A.}{2024} On cases where Litt's game is fair. arXiv:2406.20049.\newline \href{https://doi.org/10.48550/arXiv.2406.20049}{doi:10.48550/arXiv.2406.20049}
