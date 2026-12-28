@@ -99,7 +99,7 @@
 
 \begin{document}
 \begin{abstract}
-In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, and I find all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet. An earlier proof of the conjecture is due to Davis. The proofs are elementary once the asymptotic formula of Janson, Nica and Segert is given.
+In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, and I find all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet. These proofs are elementary once the asymptotic formula of Janson, Nica and Segert is given, and an earlier proof of the conjecture is due to Davis. Then I determine how many letters are needed. If $n_0$ is the first number of letters from which these bets are always the most unfair ones, $n_0/q^\ell$ tends to an explicit constant $x_q$ when $\ell$ grows. For the coin, $x_2\approx1.7290$.
 \end{abstract}
 \maketitle
 
@@ -161,6 +161,20 @@ K=\sum_{1\le j<\ell/d}q^{\ell-dj}.
 \]
 Then $\mu(A,B)\le K/(2\sqrt{q^\ell+K})$. Equality holds if and only if $B$ repeats a block of $d$ different letters and $A$ has the other $\ell$ letters, once each.
 \end{theorem}
+
+The asymptotic formula does not say how large $n_0$ is in Corollary~\ref{cor:prob}. From now on $n_0(q,\ell)$ is the least such number. For $x\ge0$ let $\alpha=q/(q-1)$, $\beta=(q-2)/(q-1)$ and
+\[
+J_q(x)=\frac1{2\pi}\int_{-\infty}^{\infty}\Bigl(e^{-\frac{4x}{\alpha^2(1+s^2)}}-e^{-\frac{4x}{\alpha^2+\beta^2s^2}}\Bigr)\frac{ds}{1+s^2}.
+\]
+
+\begin{theorem}\label{thm:time}
+For every $q\ge2$ the equation $J_q(x)=J_q((1+1/q)x)$ has exactly one solution $x_q>0$, and
+\[
+\lim_{\ell\to\infty}\frac{n_0(q,\ell)}{q^\ell}=x_q.
+\]
+\end{theorem}
+
+For the coin $J_2(x)=\frac12\bigl(e^{-x/2}I_0(x/2)-e^{-x}\bigr)$, where $I_0$ is the modified Bessel function. Theorem~\ref{thm:time} is proved in Section~\ref{sec:time}, and Table~\ref{tab:time} compares it with computed values.
 
 Table~\ref{tab:max} gives the first maxima of Theorem~\ref{thm:full}, with $B=1^\ell$. For the coin and for $q=3$ they agree with the output files of \citet{EZ24}.
 
@@ -262,14 +276,81 @@ and $3x<K$ because $q\ge4$. The word $B$ is not constant, since $1<d$, and $\ell
 and the inequality is strict.
 \end{proof}
 
-\section{Checks}
+\section{The number of letters}\label{sec:time}
+In this section we prove Theorem~\ref{thm:time}. The estimates are given here in short form. They are complete in the Lean proof described in Section~\ref{sec:checks}, which follows the same steps.
+
+\emph{The exact formula.} Let $N_A$ and $N_B$ be the scores and $\varphi_n=\mathbb E\,e^{i\theta(N_A-N_B)}$, with $2\tau=\cot(\theta/2)$ and $w=2i\tau$. For any two words $U$ and $V$ let $c_{UV}(X)$ be the sum of $(X/q)^s$ over all $s\in\Theta(U,V)$, and put
+\begin{align*}
+4H&=(1+w+2c_{AA})(1-w+2c_{BB})-4c_{AB}c_{BA},\\
+\mathcal E&=1+c_{AA}+c_{BB}-c_{AB}-c_{BA}.
+\end{align*}
+Counting by the last occurrence of $A$ or $B$ gives
+\begin{equation}\label{eq:renewal}
+\Bigl(1-X+\frac{X^\ell}{q^\ell}\,\frac{\mathcal E}{H}\Bigr)\sum_{n\ge0}\varphi_nX^n=1.
+\end{equation}
+An equivalent identity for the winning probabilities is (3.10) of \citet{Las26}.
+
+\emph{The limit of $\delta_n$.} Let $u$, $v$, $p$ and $p'$ be the values at $X=1$ of $c_{AA}$, $c_{BB}$, $c_{AB}$ and $c_{BA}$. Exchange the players if necessary, so that $v\ge u$, and let $g=v-u$, $T^2=(1+u+v)^2-4pp'$ and $E=1+u+v-p-p'$, so that $E=q^{-\ell}D(A,B)$. If $g=0$ the game is fair. For $y\ge0$ let
+\begin{align*}
+2\pi\,\Phi_{g,T}(y)&=F(1+g)-F(1-g),\\
+F(b)&=\int_{-\infty}^{\infty}e^{-\frac{4y}{T^2+b^2s^2}}\,\frac{ds}{1+s^2}.
+\end{align*}
+We claim that there is an absolute constant $L$ such that, for each $q$, for every large $\ell$, every pair with $g>0$ and every $n\ge1$,
+\begin{equation}\label{eq:uniform}
+\bigl|\delta_n-\Phi_{g,T}(nE/q^\ell)\bigr|\le\frac{L(\ell+4)}n .
+\end{equation}
+Two periods of a word that are at most $\ell/6$ have their greatest common divisor as a period. So the elements of $\Theta(A,A)$ up to $\ell/6$ are the multiples of one of them, and the same holds for $B$. In the same way those of $\Theta(A,B)$ and $\Theta(B,A)$ are residue classes when $A$ or $B$ has such a period. Hence, up to terms of order $(3/4)^{\ell/6}$ in the norm $\sum_j|f_j|(3q/4)^j$, the series $H$ has a simple closed form, and $1/H$ has norm at most $98/(1/4+\tau^2)$. This bound does not depend on the words. Then \eqref{eq:renewal} is close to the equation with $\mathcal E/H$ replaced by its value at $X=1$, and $\varphi_n$ is close to $(1+\kappa)^{-n-1}$, where
+\[
+\kappa=\frac{q^{-\ell}E}{H(1)},\qquad H(1)=\tau^2+i\tau g+(T^2-g^2)/4.
+\]
+The sign of the score is recovered by integrating $\varphi_n$ over $\theta$. In the main term we move the line of integration of $\tau$ to $\operatorname{Im}\tau=-g/2$, where $H(1)$ is real, and this gives $\Phi_{g,T}$. The lower bound $E\ge1/4$, which follows from Lemmas~\ref{lem:const} and~\ref{lem:den}, keeps the errors uniform.
+
+\emph{The shape of $J_q$.} The derivative of $\Phi_{g,1+g}(y)$ in $y$ is the integral of $e^{-yt}$ against a function of $t$ that changes its sign once. So, for $0<g\le1$, this function is $0$ at $y=0$, increases up to a point and then decreases, and it is positive for $y>0$. The function $J_q$ is the case $g=1/(q-1)$. Consequently there is exactly one $x_q>0$ with $J_q(x_q)=J_q((1+1/q)x_q)$. Also $J_q(x)<J_q((1+1/q)x)$ for $0<x<x_q$, and
+\begin{equation}\label{eq:after}
+J_q(ex)<J_q(x)\quad\text{if }x>x_q\text{ and }e\ge1+\tfrac1q.
+\end{equation}
+
+\emph{After the threshold.} Let $x=n/q^\ell\ge x_q+\varepsilon$. The pairs of Theorem~\ref{thm:all} have $E=1$, $g=h$ and $T=1+h$, where $h=q^{-1}+\cdots+q^{-(\ell-1)}$ tends to $1/(q-1)$. Their limit function is $\Phi_{h,1+h}(x)$, which is at least a constant times $x^{-1/2}$. We compare it with the other pairs.
+
+If $B$ is constant, $1\notin\Theta(A,B)$ and $1\notin\Theta(B,A)$. A comparison of the exponents gives
+\[
+\Phi_{g,T}(xE)\le\Phi_{h,1+h}(ex),\qquad e=\frac{(1+h)^2E}{T^2},
+\]
+and $e\ge1+1/q-o(1)$, where the error is uniform in $A$. By \eqref{eq:after}, these pairs are below the first ones. For large $x$ they are so by a constant factor, because then $\Phi_{h,1+h}(x)$ decreases like $x^{-1/2}$.
+
+If $B$ is not constant, integration by parts gives, for $g<1$,
+\begin{align*}
+\Phi_{g,T}(y)&=\frac{4y}\pi\int_{-\infty}^\infty\frac{v\,a_g(v)}{(T^2+v^2)^2}\,e^{-\frac{4y}{T^2+v^2}}dv,\\
+a_g(v)&=\arctan\frac v{1-g}-\arctan\frac v{1+g}.
+\end{align*}
+The integrand is not negative. If $g$ is not close to $0$, we put $v=\sqrt E\,t$ and compare the integrands for each $t$. The one of $\Phi_{g,T}(xE)$ is at most $0.97$ times the one of $\Phi_{h,1+h}(x)$, for every $x>0$ if $q\ge3$ and for $x\ge6/5$ if $q=2$. This is enough, since $J_2(6/5)<J_2(9/5)$ and so $x_2>6/5$. If $g$ is close to $0$, the same integral gives $\Phi_{g,T}(xE)\le8g/\sqrt{xE}$.
+
+In all the cases the first pairs win by a margin of at least $\eta\,x^{-1/2}$, where $\eta>0$ depends only on $q$ and $\varepsilon$. The error in \eqref{eq:uniform} is $L(\ell+4)/(xq^\ell)$, which is smaller for large $\ell$. So $n_0(q,\ell)\le(x_q+\varepsilon)q^\ell+1$.
+
+\emph{Before the threshold.} The word $A=ddc^{\ell-2}$ against $B=c^\ell$ has the same $g$ and $T$ as the pairs of Theorem~\ref{thm:all}, and $E=1+1/q$. When $n=\lfloor(x_q-\varepsilon)q^\ell\rfloor$ and $\ell\to\infty$, its $\delta_n$ tends to $J_q((1+1/q)(x_q-\varepsilon))$, which is greater than $J_q(x_q-\varepsilon)$, the limit for those pairs. So $n_0(q,\ell)>(x_q-\varepsilon)q^\ell-1$ for large $\ell$, and Theorem~\ref{thm:time} follows.
+
+\begin{table}[H]
+\centering\setlength{\tabcolsep}{2pt}
+\caption{Computed values of $n_0(q,\ell)$ and the limit}\label{tab:time}
+\begin{tabular}{@{}r@{\hspace{.7em}}l@{\hspace{.5em}}r@{\hspace{.7em}}r@{}}
+\head{q} & $n_0(q,\ell)$ & \head{n_0/q^\ell} & \head{x_q} \\
+$2$ & $13$, $27$, $55$, $111$, $222$, $443$, $886$ & $1.7305$ & $1.7290$ \\
+$3$ & $11$, $33$, $98$, $294$, $882$ & $1.2099$ & $1.2088$ \\
+$4$ & $17$, $68$, $270$ & $1.0547$ & $1.0517$ \\
+$5$ & $25$, $122$, $611$ & $0.9776$ & $0.9770$ \\
+\end{tabular}
+\end{table}
+
+\section{Checks}\label{sec:checks}
 A program that uses only the definitions compared all the pairs of words for $q=2$ and $\ell\le8$, $q=3$ and $\ell\le5$, $q=4$ and $\ell\le4$, and $q=5$ and $\ell\le3$. In every case the maxima of Theorems~\ref{thm:all} and~\ref{thm:full} and the pairs that attain them are the ones stated. The same holds for Theorem~\ref{thm:large} with $(\ell,q)=(2,4)$, $(3,5)$, $(3,6)$, $(4,6)$, $(4,7)$ and $(4,8)$.
 
 The same program computes $\delta_n$ exactly, which shows how large $n$ has to be in Corollary~\ref{cor:prob}. For the coin, the pairs of Theorem~\ref{thm:all} are the only ones with the largest $|\delta_n|$ for every $n$ from $3$ to $80$ if $\ell=2$, from $13$ to $80$ if $\ell=3$, and from $27$ to $80$ if $\ell=4$. For $q=3$ and $\ell=2$ this happens from $n=11$ to $60$. For every smaller $n$ it is false.
 
+A second program computes $\delta_n$ in floating-point arithmetic, from the generating function that follows from~\eqref{eq:renewal}, for all the pairs of words. It gives Table~\ref{tab:time}, where $\ell$ goes from $3$ to $9$ for $q=2$, from $2$ to $6$ for $q=3$, and from $2$ to $4$ for $q=4$ and $q=5$. The third column is for the last $\ell$. The values of $n$ were examined up to $12q^\ell+60$, or up to $2000$ in the last cases of $q=2$ and $q=3$. The numbers of this table are computed and not proved.
+
 For smaller $n$ other pairs have the largest difference. For the coin and $\ell=3$, it is the one of $HTT$ against $HHH$ for $n$ from $5$ to $12$. For $\ell=4$ it is the one of $HTTT$ against $HHHH$ for $n$ from $7$ to $21$, and the one of $HHTT$ against $HHHH$ for $n$ from $22$ to $26$. In each case only the pairs obtained by symmetry are equal.
 
-The three theorems, with the pairs that attain the maximum, are also proved in Lean~4 as inequalities between integers, and that proof accompanies the paper. The formula~\eqref{eq:jns} and Corollary~\ref{cor:prob} are not part of it.
+Theorems~\ref{thm:all}, \ref{thm:full} and~\ref{thm:large}, with the pairs that attain the maximum, are also proved in Lean~4 as inequalities between integers. The formula~\eqref{eq:jns} and Corollary~\ref{cor:prob} are not part of that proof. Theorem~\ref{thm:time} is proved in Lean completely, and it does not use~\eqref{eq:jns}. There $\delta_n$ is defined by counting words, $n_0(q,\ell)$ is defined from the most unfair pairs, and the statement includes that $n_0(q,\ell)$ exists for every large $\ell$. The decimals of $x_q$ are not part of it. The two Lean proofs accompany the paper.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Basdevant et~al.(2024)]{Bas24} \by{Basdevant, A.-L., H\'enard, O., Maurel-Segala, E. and Singh, A.}{2024} On cases where Litt's game is fair. arXiv:2406.20049.\newline \href{https://doi.org/10.48550/arXiv.2406.20049}{doi:10.48550/arXiv.2406.20049}

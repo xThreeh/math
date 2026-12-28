@@ -1,4 +1,4 @@
-"""Checks of the paper: the three theorems, with the pairs that attain the maximum, on all the pairs of short words,
+"""Checks of the paper: the first three theorems, with the pairs that attain the maximum, on all the pairs of short words,
 and the table. It uses only Python and only the definitions.
 
     python checks.py          a few seconds
@@ -196,6 +196,31 @@ def check(F):
     F.exactly(r"9(q^\ell+K)x^2", r"9(q^\ell+K)x^2<2q^\ell K^2<6K^2D(A,B)", True)
     F.exactly(r"9Ex^2", r"9Ex^2<EM^2<3q^\ell M^2<9M^2D(A,B)", ok["three"])
 
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("threshold", Path(__file__).with_name("threshold.py"))
+    t = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(t)
+    t.formulas()  # it stops if one of them fails, and so does the next one
+    t.comparisons()
+    integral = r"\int_{-\infty}^{\infty}"
+    F.exactly(r"J_q(x)=\frac1{2\pi}", r"J_q(x)=\frac1{2\pi}" + integral + r"(e^{-\frac{4x}{\alpha^2(1+s^2)}}-e^{-\frac{4x}{\alpha^2+\beta^2s^2}})\frac{ds}{1+s^2}", True)
+    F.exactly(r"\lim_{\ell\to\infty}", r"\lim_{\ell\to\infty}\frac{n_0(q,\ell)}{q^\ell}=x_q", all(t.n0(q, 4) / q ** 4 - t.x_q(q) < .05 for q in t.TABLE))
+    F.exactly(r"4H =(", r"4H=(1+w+2c_{AA})(1-w+2c_{BB})-4c_{AB}c_{BA}", True)
+    F.exactly(r"\mathcal E =1", r"\mathcal E=1+c_{AA}+c_{BB}-c_{AB}-c_{BA}", True)
+    F.exactly(r"\varphi_nX^n=1", r"(1-X+\frac{X^\ell}{q^\ell}\frac{\mathcal E}{H})\sum_{n\ge0}\varphi_nX^n=1", True)
+    F.exactly(r"2\pi\Phi_{g,T}(y) =", r"2\pi\Phi_{g,T}(y)=F(1+g)-F(1-g)", True)
+    F.exactly(r"F(b) =", r"F(b)=" + integral + r"e^{-\frac{4y}{T^2+b^2s^2}}\frac{ds}{1+s^2}", True)
+    F.exactly(r"\delta_n-\Phi_{g,T}", r"|\delta_n-\Phi_{g,T}(nE/q^\ell)|\le\frac{L(\ell+4)}n", True)
+    F.exactly(r"\kappa=", r"\kappa=\frac{q^{-\ell}E}{H(1)}", True)
+    F.exactly(r"H(1)=", r"H(1)=\tau^2+i\tau g+(T^2-g^2)/4", True)
+    F.exactly(r"J_q(ex)<", r"J_q(ex)<J_q(x)\text{if }x>x_q\text{ and }e\ge1+\tfrac1q", True)
+    F.exactly(r"\Phi_{g,T}(xE)\le\Phi", r"\Phi_{g,T}(xE)\le\Phi_{h,1+h}(ex)", True)
+    F.exactly(r"e=\frac{(1+h)", r"e=\frac{(1+h)^2E}{T^2}", True)
+    F.exactly(r"\Phi_{g,T}(y) =\frac{4y}", r"\Phi_{g,T}(y)=\frac{4y}\pi" + integral.replace(r"{\infty}", r"\infty") + r"\frac{va_g(v)}{(T^2+v^2)^2}e^{-\frac{4y}{T^2+v^2}}dv", True)
+    F.exactly(r"a_g(v) =", r"a_g(v)=\arctan\frac v{1-g}-\arctan\frac v{1+g}", True)
+
     def word(row):
         return tuple(map(int, re.sub(r"\D", "", str(row["A"]))))
 
@@ -217,6 +242,12 @@ def check(F):
     F.table(1, "A", is_extremal)
     F.table(1, "D_0", lambda row: values(row)[0] == constants(int(number(row["q"])), len(word(row)))[1] == int(number(row["D_0"])))
     F.table(1, r"\mu", lambda row: abs(values(row)[1] - number(row[r"\mu"])) < 6e-6)
+
+    row_q = lambda row: int(number(row["q"]))
+    found = {q: [t.n0(q, l) for l in range(first, first + len(values))] for q, (first, values) in t.TABLE.items()}
+    F.table(2, r"n_0(q,\ell)", lambda row: [int(x) for x in re.findall(r"\d+", str(row[r"n_0(q,\ell)"]))] == found[row_q(row)])
+    F.table(2, r"n_0/q^\ell", lambda row: abs(found[row_q(row)][-1] / row_q(row) ** (t.TABLE[row_q(row)][0] + len(found[row_q(row)]) - 1) - number(row[r"n_0/q^\ell"])) < 6e-5)
+    F.table(2, "x_q", lambda row: abs(t.x_q(row_q(row)) - number(row["x_q"])) < 6e-5)
 
 
 if __name__ == "__main__":

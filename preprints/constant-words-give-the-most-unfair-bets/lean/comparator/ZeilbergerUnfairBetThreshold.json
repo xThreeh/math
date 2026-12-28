@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.ZeilbergerUnfairBetThreshold",
+  "solution_module": "ZeilbergerUnfairBet.Threshold.Main",
+  "theorem_names": [
+    "LittThreshold.litt_threshold"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

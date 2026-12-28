@@ -698,6 +698,9 @@ The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 Proof for [Proof that constant words give the most unfair bets in Litt's game](../preprints/constant-words-give-the-most-unfair-bets/README.md).
 
+`Basic.lean` has the inequalities between integers and does not use Mathlib. The folder `Threshold` has the theorem on the
+number of letters and uses Mathlib.
+
 The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
@@ -717,7 +720,25 @@ Words are functions `Fin l → Fin q`. `corr q l U V` is `C(U,V)` of the paper, 
 | `large_alphabet_eq_iff` | Equality holds exactly when `B` repeats a block of `q - l` different letters and `A` has the other `l` letters, once each |
 
 The asymptotic formula of Janson, Nica and Segert, which relates these numbers to the probabilities of winning, is not
-part of this proof.
+part of these theorems.
+
+### The number of letters
+
+`Threshold/Main.lean` ends with `litt_threshold`, for every `q ≥ 2`. The equation `J q x = J q ((1 + 1 / q) x)` has exactly
+one positive solution, the first time `n0 q l` from which the conjectured bets are always the most unfair ones exists for
+every large `l`, and `n0 q l / q ^ l` tends to that solution. This proof does not use the asymptotic formula.
+
+| Definition | Meaning |
+|---|---|
+| `occ A w` | The number of occurrences of `A` in the word `w` |
+| `bias n A B` | The probability that `A` occurs more times than `B` minus the probability that `B` does, by counting the words of length `n` |
+| `MostUnfair n A B` | No other pair of different words has a larger `|bias|` |
+| `LittPair A B` | `B = c…c` and `A` is `dc…c` or `c…cd` |
+| `settled q l n` | From `n` on, the most unfair pairs are these ones, in any order, and no other |
+| `n0 q l` | The least such `n` |
+| `J q` | The integral of the paper |
+
+The decimals of the solution are not part of the proof.
 
 ## [`ConvexPentagons`](../preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/)
 
