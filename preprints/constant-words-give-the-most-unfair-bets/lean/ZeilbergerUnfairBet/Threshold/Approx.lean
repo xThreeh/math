@@ -208,24 +208,16 @@ theorem ev_HS (hq : 2 ≤ q) (τ : ℝ) : ev (HS l A B τ) = DD (gW l A B) (tW l
   push_cast
   linear_combination (-((τ:ℂ) ^ 2) - ((vv l B B : ℂ) - vv l A A) ^ 2 / 4 - τ * ((vv l B B : ℂ) - vv l A A) * 0) * Complex.I_sq
 
-theorem delta_gap (hq : 2 ≤ q) (hl : Large q l) (hAB : ∃ i < l, A i ≠ B i) (hE : 1 / 4 ≤ eW l A B)
-    (hg : 0 ≤ gW l A B) {N : ℕ} (hN : 0 < N) :
-    ‖dlt l A B N - gap (gW l A B) (Real.sqrt (tW l A B)) (N * (c0 q l * eW l A B))‖ ≤ 10 ^ 31 * (l + 4) / N := by
+/-- The bias and its main term, from a bound for the characteristic function. -/
+theorem delta_gap_of (hq : 2 ≤ q) (hpar : Par (gW l A B) (tW l A B) (c0 q l * eW l A B)) {K : ℝ} (hK0 : 0 ≤ K)
+    {N : ℕ} (hN : 0 < N) (herr : ∀ τ : ℝ, ‖(chi l A B (pt τ) N - chi l A B (pt (-τ)) N) -
+      (((1 + KK l A B τ)⁻¹) ^ (N + 1) - ((1 + KK l A B (-τ))⁻¹) ^ (N + 1))‖ ≤ K / (‖hp τ‖ * N)) :
+    ‖dlt l A B N - gap (gW l A B) (Real.sqrt (tW l A B)) (N * (c0 q l * eW l A B))‖ ≤ (K + 4) / N := by
   have hNR : (0:ℝ) < N := by exact_mod_cast hN
   set g := gW l A B with hgd
   set T2 := tW l A B
   set s := c0 q l * eW l A B with hsd
-  have hc := c0_pos (q := q) (l := l)
-  have hs : 0 < s := mul_pos hc (by linarith)
-  have hpar : Par g T2 s := by
-    refine ⟨hg, ?_, ?_, hs⟩
-    · have h1 := (vv_le l B B).trans_lt (Gl_lt_one hq l)
-      have h2 := vv_nonneg l A A
-      rw [hgd, gW]; linarith
-    · obtain ⟨_, _, _, h3⟩ := HS_inv hq hl.1 hAB 0
-      rw [ev_HS hq, norm_hp_sq, DD_re] at h3
-      simp at h3
-      nlinarith
+  have hs := hpar.hs
   have hT : 0 < T2 := by have := hpar.hT; nlinarith [sq_nonneg g]
   have hK : ∀ τ : ℝ, ((1 + KK l A B τ)⁻¹) ^ (N + 1) = 1 - FF g T2 s N τ := by
     intro τ
@@ -233,7 +225,7 @@ theorem delta_gap (hq : 2 ≤ q) (hl : Large q l) (hAB : ∃ i < l, A i ≠ B i)
     rw [mul_div_assoc]; ring
   obtain ⟨i1, e1⟩ := dlt_eq l A B N
   have i2 : Integrable fun τ : ℝ => FF g T2 s N τ * wgt τ := by
-    have := prod_integrable hpar N (v := 0) le_rfl (by linarith)
+    have := prod_integrable hpar N (v := 0) le_rfl (by linarith [hpar.g0])
     simpa [ww_real] using this
   have w_odd : ∀ τ, wgt (-τ) = -wgt τ := fun τ => by simp [wgt, neg_div]
   have i3 : Integrable fun τ : ℝ => FF g T2 s N ((-τ : ℝ) : ℂ) * wgt τ := by
@@ -247,7 +239,7 @@ theorem delta_gap (hq : 2 ≤ q) (hl : Large q l) (hAB : ∃ i < l, A i ≠ B i)
   have e4 : ∫ τ : ℝ, (FF g T2 s N ((-τ : ℝ) : ℂ) * wgt τ - FF g T2 s N τ * wgt τ) = 2 * Real.pi * Complex.I * disc g T2 s N := by
     rw [integral_sub i3 i2, e3, main_integral hpar]; ring
   have hpi : (0:ℝ) < Real.pi := Real.pi_pos
-  have h5 : ‖2 * Real.pi * Complex.I * (dlt l A B N - disc g T2 s N)‖ ≤ 10 ^ 30 * (l + 4) / N * (2 * Real.pi) := by
+  have h5 : ‖2 * Real.pi * Complex.I * (dlt l A B N - disc g T2 s N)‖ ≤ K / N * (2 * Real.pi) := by
     have hden : ∫ τ : ℝ, (τ ^ 2 + 1 / 4)⁻¹ = 2 * Real.pi := by
       have := integral_den
       simp_rw [← Complex.ofReal_inv] at this
@@ -255,7 +247,7 @@ theorem delta_gap (hq : 2 ≤ q) (hl : Large q l) (hAB : ∃ i < l, A i ≠ B i)
       exact_mod_cast this
     rw [mul_sub, e1, ← e4, ← integral_sub i1 i4, ← hden, ← integral_const_mul]
     refine norm_integral_le_of_norm_le (integrable_den.const_mul _) (Eventually.of_forall fun τ => ?_)
-    have h6 := error_bound hq hl hAB ⟨eW l A B, hE, ev_ES hq⟩ τ hN
+    have h6 := herr τ
     rw [hK, hK] at h6
     have h7 : (chi l A B (pt τ) N - chi l A B (pt (-τ)) N) * (wgt τ : ℂ) -
         (FF g T2 s N ((-τ : ℝ) : ℂ) * wgt τ - FF g T2 s N τ * wgt τ) =
@@ -268,7 +260,7 @@ theorem delta_gap (hq : 2 ≤ q) (hl : Large q l) (hAB : ∃ i < l, A i ≠ B i)
       nlinarith [abs_le_hp τ]
     refine (mul_le_mul h6 h8 (norm_nonneg _) (by positivity)).trans (le_of_eq ?_)
     rw [← norm_hp_sq]; field_simp
-  have h9 : ‖dlt l A B N - disc g T2 s N‖ ≤ 10 ^ 30 * (l + 4) / N := by
+  have h9 : ‖dlt l A B N - disc g T2 s N‖ ≤ K / N := by
     rw [norm_mul] at h5
     have : ‖(2 * Real.pi * Complex.I : ℂ)‖ = 2 * Real.pi := by simp [abs_of_pos hpi]
     rw [this, mul_comm] at h5
@@ -277,11 +269,25 @@ theorem delta_gap (hq : 2 ≤ q) (hl : Large q l) (hAB : ∃ i < l, A i ≠ B i)
   have h11 : ‖(disc g T2 s N : ℂ) - gap g (Real.sqrt T2) (N * s)‖ ≤ 4 / N := by
     rw [← Complex.ofReal_sub, Complex.norm_real]; exact h10
   calc _ = ‖(dlt l A B N - disc g T2 s N) + ((disc g T2 s N : ℂ) - gap g (Real.sqrt T2) (N * s))‖ := by congr 1; ring
-    _ ≤ 10 ^ 30 * (l + 4) / N + 4 / N := (norm_add_le _ _).trans (add_le_add h9 h11)
-    _ ≤ _ := by
-        rw [← add_div]
-        refine div_le_div_of_nonneg_right ?_ hNR.le
-        have : (0:ℝ) ≤ l := by positivity
-        nlinarith
+    _ ≤ K / N + 4 / N := (norm_add_le _ _).trans (add_le_add h9 h11)
+    _ = _ := by rw [← add_div]
+
+theorem delta_gap (hq : 2 ≤ q) (hl : Large q l) (hAB : ∃ i < l, A i ≠ B i) (hE : 1 / 4 ≤ eW l A B)
+    (hg : 0 ≤ gW l A B) {N : ℕ} (hN : 0 < N) :
+    ‖dlt l A B N - gap (gW l A B) (Real.sqrt (tW l A B)) (N * (c0 q l * eW l A B))‖ ≤ 10 ^ 31 * (l + 4) / N := by
+  have hc := c0_pos (q := q) (l := l)
+  have hpar : Par (gW l A B) (tW l A B) (c0 q l * eW l A B) := by
+    refine ⟨hg, ?_, ?_, mul_pos hc (by linarith)⟩
+    · have h1 := (vv_le l B B).trans_lt (Gl_lt_one hq l)
+      have h2 := vv_nonneg l A A
+      rw [gW]; linarith
+    · obtain ⟨_, _, _, h3⟩ := HS_inv hq hl.1 hAB 0
+      rw [ev_HS hq, norm_hp_sq, DD_re] at h3
+      simp at h3
+      nlinarith
+  refine (delta_gap_of hq hpar (by positivity) hN fun τ => error_bound hq hl hAB ⟨eW l A B, hE, ev_ES hq⟩ τ hN).trans ?_
+  refine div_le_div_of_nonneg_right ?_ (by positivity)
+  have : (0:ℝ) ≤ l := by positivity
+  nlinarith
 
 end LittThreshold

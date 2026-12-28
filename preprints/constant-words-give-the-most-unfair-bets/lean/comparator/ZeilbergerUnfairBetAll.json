@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.ZeilbergerUnfairBetAll",
+  "solution_module": "ZeilbergerUnfairBet.Fixed.Full",
+  "theorem_names": [
+    "LittFixed.asymptotic",
+    "LittFixed.ekhad_zeilberger",
+    "LittFixed.full_alphabet",
+    "LittFixed.full_alphabet_succ",
+    "LittFixed.full_alphabet_large",
+    "LittFixed.full_alphabet_fair"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

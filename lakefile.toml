@@ -329,7 +329,7 @@ globs = ["ZeilbergerUnfairBet.+"]
 [[lean_lib]]
 name = "ZeilbergerUnfairBetStatements"
 srcDir = "preprints/constant-words-give-the-most-unfair-bets/lean"
-globs = ["Challenge.ZeilbergerUnfairBet", "Challenge.ZeilbergerUnfairBetThreshold"]
+globs = ["Challenge.ZeilbergerUnfairBet", "Challenge.ZeilbergerUnfairBetThreshold", "Challenge.ZeilbergerUnfairBetAll"]
 
 [[lean_lib]]
 name = "IsingLeafMonotonicity"

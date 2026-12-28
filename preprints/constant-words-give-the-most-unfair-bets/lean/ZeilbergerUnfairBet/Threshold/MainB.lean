@@ -77,7 +77,7 @@ theorem main_integral (h : Par g T2 s) (N : ℕ) :
       rw [div_eq_mul_inv]
       have hz2 : 0 < z.re ^ 2 := by rw [← sq_abs]; positivity
       have : 0 < 1 - g := by linarith
-      have hz3 : z.re ^ 2 ≤ z.re ^ 2 + 1 / 8 := by linarith
+      have hz3 : z.re ^ 2 ≤ z.re ^ 2 + (T2 - g ^ 2) / 4 := by have := h.hT; linarith
       refine mul_le_mul_of_nonneg_left (inv_anti₀ hz2 hz3) ?_
       positivity)
     (by simpa using prod_integrable h N le_rfl (by linarith)) (prod_integrable h N (by linarith) le_rfl)

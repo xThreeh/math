@@ -213,6 +213,7 @@ def check(F):
     F.exactly(r"2\pi\Phi_{g,T}(y) =", r"2\pi\Phi_{g,T}(y)=F(1+g)-F(1-g)", True)
     F.exactly(r"F(b) =", r"F(b)=" + integral + r"e^{-\frac{4y}{T^2+b^2s^2}}\frac{ds}{1+s^2}", True)
     F.exactly(r"\delta_n-\Phi_{g,T}", r"|\delta_n-\Phi_{g,T}(nE/q^\ell)|\le\frac{L(\ell+4)}n", True)
+    F.exactly(r"\sqrt n\delta_n\to", r"\sqrt n\delta_n\to\frac{C(B,B)-C(A,A)}{2\sqrt{\pi D(A,B)}}", t.fixed_length())
     F.exactly(r"\kappa=", r"\kappa=\frac{q^{-\ell}E}{H(1)}", True)
     F.exactly(r"H(1)=", r"H(1)=\tau^2+i\tau g+(T^2-g^2)/4", True)
     F.exactly(r"J_q(ex)<", r"J_q(ex)<J_q(x)\text{if }x>x_q\text{ and }e\ge1+\tfrac1q", True)

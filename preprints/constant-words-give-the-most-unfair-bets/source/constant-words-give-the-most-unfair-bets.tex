@@ -99,7 +99,7 @@
 
 \begin{document}
 \begin{abstract}
-In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, and I find all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet. These proofs are elementary once the asymptotic formula of Janson, Nica and Segert is given, and an earlier proof of the conjecture is due to Davis. Then I determine how many letters are needed. If $n_0$ is the first number of letters from which these bets are always the most unfair ones, $n_0/q^\ell$ tends to an explicit constant $x_q$ when $\ell$ grows. For the coin, $x_2\approx1.7290$.
+In Litt's game a fair coin is tossed $n$ times, and each of two players counts the occurrences of a chosen word. Ekhad and Zeilberger conjectured that among the words of length $\ell$ the most unfair bet is $H^{\ell-1}T$ against $H^\ell$, and that something analogous holds for larger alphabets. I prove this for every $\ell\ge2$ and every alphabet with $q\ge2$ letters, in the asymptotic sense of the conjecture, and I find all the pairs that attain the maximum. I also prove the version in which the two words together must use the whole alphabet. These proofs are elementary once the asymptotic formula of Janson, Nica and Segert is given, and an earlier proof of the conjecture is due to Davis. Then I determine how many letters are needed. If $n_0$ is the first number of letters from which these bets are always the most unfair ones, $n_0/q^\ell$ tends to an explicit constant $x_q$ when $\ell$ grows. For the coin, $x_2\approx1.7290$. All the theorems are also proved in Lean, with the asymptotic formula that they need.
 \end{abstract}
 \maketitle
 
@@ -152,7 +152,7 @@ D_0=q^\ell+M-\sum_{j=1}^{m}q^j.
 Then $\mu(A,B)\le M/(2\sqrt{D_0})$. Equality holds if and only if $B=c^\ell$ and $A$ is $c^mw$ or $wc^m$, where $w$ has each letter different from $c$ exactly once.
 \end{theorem}
 
-Corollary~\ref{cor:prob} holds for these pairs too, with the same proof. For $q=2$ the two theorems are the same. If $\ell<q-1$ no constant word can be part of such a pair. Davis solved this case, and Section~\ref{sec:large} gives another proof, written after reading that page.
+Corollary~\ref{cor:prob} holds for these pairs too, and for those of Theorem~\ref{thm:large} when $q<2\ell$, with the same proof. For $q=2$ the two theorems are the same. If $\ell<q-1$ no constant word can be part of such a pair. Davis solved this case, and Section~\ref{sec:large} gives another proof, written after reading that page.
 
 \begin{theorem}[\citealp{Dav26}]\label{thm:large}
 Let $\ell\ge2$ and $q\ge\ell+2$, and suppose that every letter is in $A$ or in $B$. If $q\ge2\ell$, then $C(A,A)=C(B,B)=0$ and the game is fair. Let $q<2\ell$ and $C(B,B)>C(A,A)$, and put $d=q-\ell$ and
@@ -188,12 +188,10 @@ $2$ & $3$ & $112$ & $8$ & $1.06066$ \\
 $2$ & $4$ & $1112$ & $16$ & $1.75000$ \\
 $2$ & $5$ & $11112$ & $32$ & $2.65165$ \\
 $2$ & $6$ & $111112$ & $64$ & $3.87500$ \\
-$2$ & $7$ & $1111112$ & $128$ & $5.56847$ \\
 $3$ & $2$ & $23$ & $12$ & $0.43301$ \\
 $3$ & $3$ & $123$ & $36$ & $1.00000$ \\
 $3$ & $4$ & $1123$ & $108$ & $1.87639$ \\
 $3$ & $5$ & $11123$ & $324$ & $3.33333$ \\
-$3$ & $6$ & $111123$ & $972$ & $5.82162$ \\
 $4$ & $3$ & $234$ & $84$ & $1.09109$ \\
 $4$ & $4$ & $1234$ & $336$ & $2.29129$ \\
 $4$ & $5$ & $11234$ & $1344$ & $4.63713$ \\
@@ -310,7 +308,7 @@ The sign of the score is recovered by integrating $\varphi_n$ over $\theta$. In 
 J_q(ex)<J_q(x)\quad\text{if }x>x_q\text{ and }e\ge1+\tfrac1q.
 \end{equation}
 
-\emph{After the threshold.} Let $x=n/q^\ell\ge x_q+\varepsilon$. The pairs of Theorem~\ref{thm:all} have $E=1$, $g=h$ and $T=1+h$, where $h=q^{-1}+\cdots+q^{-(\ell-1)}$ tends to $1/(q-1)$. Their limit function is $\Phi_{h,1+h}(x)$, which is at least a constant times $x^{-1/2}$. We compare it with the other pairs.
+\emph{After the threshold.} Let $x=n/q^\ell\ge x_q+\varepsilon$. The pairs of Theorem~\ref{thm:all} have $E=1$, $g=h$ and $T=1+h$, where $h=q^{-1}+\cdots+q^{-(\ell-1)}$ tends to $1/(q-1)$. Their limit function is $\Phi_{h,1+h}(x)$, which is at least a constant times $x^{-1/2}$. We compare it with the rest.
 
 If $B$ is constant, $1\notin\Theta(A,B)$ and $1\notin\Theta(B,A)$. A comparison of the exponents gives
 \[
@@ -329,6 +327,12 @@ In all the cases the first pairs win by a margin of at least $\eta\,x^{-1/2}$, w
 
 \emph{Before the threshold.} The word $A=ddc^{\ell-2}$ against $B=c^\ell$ has the same $g$ and $T$ as the pairs of Theorem~\ref{thm:all}, and $E=1+1/q$. When $n=\lfloor(x_q-\varepsilon)q^\ell\rfloor$ and $\ell\to\infty$, its $\delta_n$ tends to $J_q((1+1/q)(x_q-\varepsilon))$, which is greater than $J_q(x_q-\varepsilon)$, the limit for those pairs. So $n_0(q,\ell)>(x_q-\varepsilon)q^\ell-1$ for large $\ell$, and Theorem~\ref{thm:time} follows.
 
+\emph{A fixed length.} The same method proves \eqref{eq:jns} for two words of the same length, in the form
+\begin{equation}\label{eq:limit}
+\sqrt n\,\delta_n\to\frac{C(B,B)-C(A,A)}{2\sqrt{\pi D(A,B)}},
+\end{equation}
+which is all that Corollary~\ref{cor:prob} needs. Let $g>0$. The variance of $N_A-N_B$ is not negative, and this gives $T^2>g^2$ and $E>0$. If $\theta$ is close to $0$, the series $1/H$ has norm at most a constant times $\tau^{-2}$, and $\varphi_n$ is close to the main term as before. For the other values of $\theta$, $\varphi_n$ comes from the $n$-th power of the transition matrix of the last $\ell$ letters, where a step that ends an $A$ has the weight $e^{i\theta}$ and one that ends a $B$ has $e^{-i\theta}$. Suppose that this matrix has an eigenvalue $\lambda$ with $|\lambda|=1$ for some $\theta\not\equiv0$. Then its eigenvector has constant modulus, and in each step it changes exactly by $\lambda$ and the weight. Since $g\ne0$, there is a letter $c$ with $c^\ell$ different from $A$ and $B$. The step from $c^\ell$ to itself gives $\lambda=1$. Then $A$ and $B$ alternate in every word, so $|N_A-N_B|\le1$, and $\varphi_n$ would not tend to $0$ for $\theta$ close to $0$, which it does. Hence there is no such eigenvalue, and by compactness $\varphi_n$ decreases exponentially, uniformly for $\theta$ away from $0$. So $|\delta_n-\Phi_{g,T}(nE/q^\ell)|\le K/n$ with a constant $K$ that depends on the words, and $\sqrt y\,\Phi_{g,T}(y)\to g/(2\sqrt\pi)$ when $y\to\infty$.
+
 \begin{table}[H]
 \centering\setlength{\tabcolsep}{2pt}
 \caption{Computed values of $n_0(q,\ell)$ and the limit}\label{tab:time}
@@ -342,15 +346,15 @@ $5$ & $25$, $122$, $611$ & $0.9776$ & $0.9770$ \\
 \end{table}
 
 \section{Checks}\label{sec:checks}
-A program that uses only the definitions compared all the pairs of words for $q=2$ and $\ell\le8$, $q=3$ and $\ell\le5$, $q=4$ and $\ell\le4$, and $q=5$ and $\ell\le3$. In every case the maxima of Theorems~\ref{thm:all} and~\ref{thm:full} and the pairs that attain them are the ones stated. The same holds for Theorem~\ref{thm:large} with $(\ell,q)=(2,4)$, $(3,5)$, $(3,6)$, $(4,6)$, $(4,7)$ and $(4,8)$.
+A program that uses only the definitions compared all the pairs of words for $q=2$ and $\ell\le8$, $q=3$ and $\ell\le5$, $q=4$ and $\ell\le4$, and $q=5$ and $\ell\le3$. In every case the maxima of Theorems~\ref{thm:all} and~\ref{thm:full} and their pairs are the ones stated. The same holds for Theorem~\ref{thm:large} for $\ell\le4$ and $q\le2\ell$.
 
-The same program computes $\delta_n$ exactly, which shows how large $n$ has to be in Corollary~\ref{cor:prob}. For the coin, the pairs of Theorem~\ref{thm:all} are the only ones with the largest $|\delta_n|$ for every $n$ from $3$ to $80$ if $\ell=2$, from $13$ to $80$ if $\ell=3$, and from $27$ to $80$ if $\ell=4$. For $q=3$ and $\ell=2$ this happens from $n=11$ to $60$. For every smaller $n$ it is false.
+The same program computes $\delta_n$ exactly. For the coin, the pairs of Theorem~\ref{thm:all} are the only ones with the largest $|\delta_n|$ for every $n$ from $3$ to $80$ if $\ell=2$, from $13$ to $80$ if $\ell=3$, and from $27$ to $80$ if $\ell=4$. For every smaller $n$ it is false.
 
-A second program computes $\delta_n$ in floating-point arithmetic, from the generating function that follows from~\eqref{eq:renewal}, for all the pairs of words. It gives Table~\ref{tab:time}, where $\ell$ goes from $3$ to $9$ for $q=2$, from $2$ to $6$ for $q=3$, and from $2$ to $4$ for $q=4$ and $q=5$. The third column is for the last $\ell$. The values of $n$ were examined up to $12q^\ell+60$, or up to $2000$ in the last cases of $q=2$ and $q=3$. The numbers of this table are computed and not proved.
+A second program computes $\delta_n$ in floating-point arithmetic, from the generating function that follows from~\eqref{eq:renewal}, for all the pairs of words. It gives Table~\ref{tab:time}, where $\ell$ goes from $3$ to $9$ for $q=2$, from $2$ to $6$ for $q=3$, and from $2$ to $4$ for $q=4$ and $q=5$. The third column is for the last $\ell$. The values of $n$ were examined up to $12q^\ell+60$, or up to $2000$ in the last cases of $q=2$ and $q=3$.
 
-For smaller $n$ other pairs have the largest difference. For the coin and $\ell=3$, it is the one of $HTT$ against $HHH$ for $n$ from $5$ to $12$. For $\ell=4$ it is the one of $HTTT$ against $HHHH$ for $n$ from $7$ to $21$, and the one of $HHTT$ against $HHHH$ for $n$ from $22$ to $26$. In each case only the pairs obtained by symmetry are equal.
+For smaller $n$ other pairs have the largest difference. For the coin and $\ell=3$, it is the one of $HTT$ against $HHH$ for $n$ from $5$ to $12$. For $\ell=4$ it is the one of $HTTT$ against $HHHH$ for $7\le n\le21$, and the one of $HHTT$ for $22\le n\le26$.
 
-Theorems~\ref{thm:all}, \ref{thm:full} and~\ref{thm:large}, with the pairs that attain the maximum, are also proved in Lean~4 as inequalities between integers. The formula~\eqref{eq:jns} and Corollary~\ref{cor:prob} are not part of that proof. Theorem~\ref{thm:time} is proved in Lean completely, and it does not use~\eqref{eq:jns}. There $\delta_n$ is defined by counting words, $n_0(q,\ell)$ is defined from the most unfair pairs, and the statement includes that $n_0(q,\ell)$ exists for every large $\ell$. The decimals of $x_q$ are not part of it. The two Lean proofs accompany the paper.
+The proof in Lean~4 of all these theorems accompanies the paper. It defines $\delta_n$ by counting words, and $n_0(q,\ell)$ from the most unfair pairs. Theorems~\ref{thm:all}, \ref{thm:full} and~\ref{thm:large} are proved as inequalities between integers, with the pairs that attain the maximum. The limit~\eqref{eq:limit} is proved for any two different words of the same length, and Corollary~\ref{cor:prob} follows from it for every $q\ge2$ and $\ell\ge2$, also for the pairs that use the whole alphabet. If $q\ge2\ell$, the proof gives $\delta_n=0$ for every $n$. Theorem~\ref{thm:time} is proved as it is stated. The decimals of $x_q$ and the tables are computed, not proved.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Basdevant et~al.(2024)]{Bas24} \by{Basdevant, A.-L., H\'enard, O., Maurel-Segala, E. and Singh, A.}{2024} On cases where Litt's game is fair. arXiv:2406.20049.\newline \href{https://doi.org/10.48550/arXiv.2406.20049}{doi:10.48550/arXiv.2406.20049}
