@@ -8,16 +8,7 @@ The catalogue has 35 manuscripts in twelve subjects, all published at Zenodo wit
 
 - Start with the [overview](overview.pdf) for a description of each result.
 - Use the [manuscript map](CONTENTS.md) to find individual papers and their supporting materials.
-- The [`preprints/`](preprints/) directory has one folder for each manuscript, with its PDF and these folders:
-
-  | Folder | Contents |
-  |---|---|
-  | `source/` | The LaTeX source |
-  | `verification/` | The programs and the data |
-  | `lean/<Library>/` | The proof in Lean |
-  | `lean/Challenge/` | The statements of the theorems, without the proofs |
-  | `lean/comparator/` | The settings of Comparator |
-
+- The [`preprints/`](preprints/) directory has one folder for each manuscript, with its PDF and its supporting materials.
 - The file [`lakefile.toml`](lakefile.toml) joins all the proofs in one Lean project, so that Mathlib is downloaded once. `lake build` checks them all, and `lake build <Library>` only one.
 - Updates to the repository are described in the [history](history.md).
 - The [Lean library](lean/README.md) and the [formalization catalogue](lean/formalization.yaml) describe the formal proofs and the papers that they belong to. See the [Comparator instructions](lean/comparator/README.md) to repeat the check.
