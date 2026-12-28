@@ -1,3 +1,4 @@
 import ZeilbergerUnfairBet.Basic
 import ZeilbergerUnfairBet.Threshold.Main
 import ZeilbergerUnfairBet.Fixed.Full
+import ZeilbergerUnfairBet.Exact.Main

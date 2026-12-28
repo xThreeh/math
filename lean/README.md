@@ -699,7 +699,8 @@ The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 Proof for [Proof that constant words give the most unfair bets in Litt's game](../preprints/constant-words-give-the-most-unfair-bets/README.md).
 
 `Basic.lean` has the inequalities between integers and does not use Mathlib. The folder `Fixed` has the theorems on the bets
-for each length, and the folder `Threshold` has the theorem on the number of letters. Both use Mathlib.
+for each length, the folder `Threshold` has the theorem on the number of letters, and the folder `Exact` has its exact value
+and the best bets before it. The three use Mathlib.
 
 The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
@@ -749,7 +750,29 @@ every large `l`, and `n0 q l / q ^ l` tends to that solution.
 | `n0 q l` | The least such `n` |
 | `J q` | The integral of the paper |
 
-The decimals of the solution are not part of the proof.
+### The exact threshold
+
+`Exact/Main.lean` ends with these theorems, for every `q ≥ 2`. Except the first one, they hold for every large `l`.
+
+| Theorem | Statement |
+|---|---|
+| `crossings` | For each `j` the equation `J q (En q j * x) = J q (En q (j + 1) * x)` has exactly one positive solution, and these solutions decrease to a positive limit |
+| `exact_threshold` | `n0 q l` is `place q 0 x l` rounded up, with an error before the rounding that tends to zero |
+| `exact_threshold_all` | The same for the bets that use the whole alphabet, with `place q (q - 2) x l` |
+| `between_crossings` | Between two consecutive places the most unfair bets are the ones of one class, and no other |
+| `before_crossings` | For `n` between two positive multiples of `q ^ l` below all the crossings, the most unfair bets are the ones with the fewest overlaps, and no other |
+
+| Definition | Meaning |
+|---|---|
+| `En q j` | `1 + 1/q + … + 1/q^j` |
+| `IsCrossing q j x` | `x` is the solution number `j` |
+| `place q j x l` | `x q^l + coefA q j x * l + coefB q j x` |
+| `coefA`, `coefB` | The constants `a_j` and `b_j` of the paper, with their integrals |
+| `Class j A B` | `B = c…c` and `A`, read in one of the two directions, is `c…c` followed by `j + 1` letters, the first and the last of them different from `c` |
+| `FreePair A B` | `B = c…c` and `A` has no overlap with itself and as few as possible with `B` |
+| `settledAll q l n`, `nAll q l` | As `settled` and `n0`, for the bets that use the whole alphabet |
+
+The decimals of the solutions and of the constants are not part of the proof.
 
 ## [`ConvexPentagons`](../preprints/points-in-general-position-determine-at-least-182-convex-pentagons/lean/ConvexPentagons/)
 

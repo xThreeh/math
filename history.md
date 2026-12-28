@@ -7,7 +7,7 @@ Corrected manuscripts keep their earlier versions, linked from this page. A with
 **New versions**
 
 - The PDF of every paper has thinner letters, as LaTeX draws them. Each one is a new version at Zenodo with the same content, and the README of the paper has its DOI.
-- [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/README.md): [version 2](https://doi.org/10.5281/zenodo.25705964) cites the earlier proof by C. Davis and adds the alphabets with at least ℓ + 2 letters, also in Lean 4. [Version 3](https://doi.org/10.5281/zenodo.25710654) finds how many letters are needed when the words are long, and the whole theorem is proved in Lean 4. [Version 4](https://doi.org/10.5281/zenodo.25724641) has all the theorems in Lean 4, with the asymptotic formula of Janson, Nica and Segert for two words of the same length.
+- [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/README.md): [version 2](https://doi.org/10.5281/zenodo.25705964) cites the earlier proof by C. Davis and adds the alphabets with at least ℓ + 2 letters, also in Lean 4. [Version 3](https://doi.org/10.5281/zenodo.25710654) finds how many letters are needed when the words are long, and the whole theorem is proved in Lean 4. [Version 4](https://doi.org/10.5281/zenodo.25724641) has all the theorems in Lean 4, with the asymptotic formula of Janson, Nica and Segert for two words of the same length. [Version 6](https://doi.org/10.5281/zenodo.25730495) gives for long words a formula for the exact number of letters, also for the pairs that use the whole alphabet, and the most unfair bets before it, all proved in Lean.
 
 ## December 27, 2026
 

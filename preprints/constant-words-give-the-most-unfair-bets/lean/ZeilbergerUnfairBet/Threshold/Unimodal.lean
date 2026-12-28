@@ -58,12 +58,13 @@ theorem threshold {F : ℝ → ℝ} {m c : ℝ} (hm : 0 < m) (hc : 1 < c) (hF : 
       linarith
 
 /-- A function whose derivative is `e y * D y`, with `e > 0` and `D` strictly decreasing, that starts at `0`, is
-positive and tends to `0`, increases up to some `m > 0` and then decreases. -/
+positive and tends to `0`, increases up to some `m > 0` and then decreases, and its derivative is not `0` out of `m`. -/
 theorem unimodal_of_deriv {F D e : ℝ → ℝ} (hF : ContinuousOn F (Ici 0))
     (hd : ∀ y, 0 < y → HasDerivAt F (e y * D y) y) (he : ∀ y, 0 < e y) (hD : StrictAntiOn D (Ioi 0))
     (hDc : ContinuousOn D (Ioi 0)) (h0 : F 0 = 0) (hpos : ∀ y, 0 < y → 0 < F y)
     (hlim : Tendsto F atTop (𝓝 0)) :
-    ∃ m, 0 < m ∧ StrictMonoOn F (Icc 0 m) ∧ StrictAntiOn F (Ici m) := by
+    ∃ m, 0 < m ∧ StrictMonoOn F (Icc 0 m) ∧ StrictAntiOn F (Ici m) ∧ (∀ y, 0 < y → y < m → 0 < deriv F y) ∧
+      ∀ y, m < y → deriv F y < 0 := by
   -- `D` is positive somewhere and negative somewhere
   have hA : ∃ a, 0 < a ∧ 0 < D a := by
     by_contra h
@@ -98,7 +99,7 @@ theorem unimodal_of_deriv {F D e : ℝ → ℝ} (hF : ContinuousOn F (Ici 0))
   obtain ⟨m, hm, hDm⟩ := intermediate_value_Icc' hab.le
     (hDc.mono fun y hy => ha.trans_le hy.1) ⟨hDb.le, hDa.le⟩
   have hm0 : 0 < m := ha.trans_le hm.1
-  refine ⟨m, hm0, ?_, ?_⟩
+  refine ⟨m, hm0, ?_, ?_, fun y hy hym => ?_, fun y hy => ?_⟩
   · refine strictMonoOn_of_deriv_pos (convex_Icc 0 m) (hF.mono Icc_subset_Ici_self) fun y hy => ?_
     rw [interior_Icc] at hy
     rw [(hd y hy.1).deriv]
@@ -106,6 +107,11 @@ theorem unimodal_of_deriv {F D e : ℝ → ℝ} (hF : ContinuousOn F (Ici 0))
   · refine strictAntiOn_of_deriv_neg (convex_Ici m) (hF.mono (Ici_subset_Ici.2 hm0.le)) fun y hy => ?_
     rw [interior_Ici] at hy
     have hy0 : (0:ℝ) < y := hm0.trans hy
+    rw [(hd y hy0).deriv]
+    exact mul_neg_of_pos_of_neg (he y) (hDm ▸ hD hm0 hy0 hy)
+  · rw [(hd y hy).deriv]
+    exact mul_pos (he y) (hDm ▸ hD hy hm0 hym)
+  · have hy0 : (0:ℝ) < y := hm0.trans hy
     rw [(hd y hy0).deriv]
     exact mul_neg_of_pos_of_neg (he y) (hDm ▸ hD hm0 hy0 hy)
 

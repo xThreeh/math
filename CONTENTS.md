@@ -218,7 +218,7 @@ The principle of relativity leads to the Lorentz transformations in a space of a
 
 ### 033. [Proof that constant words give the most unfair bets in Litt's game](preprints/constant-words-give-the-most-unfair-bets/constant-words-give-the-most-unfair-bets.pdf)
 
-Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet, and the number of letters that it needs grows like an explicit constant times $q^\ell$.
+Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet, and an explicit formula gives, for long words, the number of letters that it needs.
 
 *Proof of a conjecture.* Whole theorem in Lean 4. [Details and verification](preprints/constant-words-give-the-most-unfair-bets/README.md)
 

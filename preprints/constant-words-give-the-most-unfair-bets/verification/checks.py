@@ -4,6 +4,7 @@ and the table. It uses only Python and only the definitions.
     python checks.py          a few seconds
 """
 import re
+import sys
 from itertools import combinations, permutations, product
 from math import pi
 
@@ -222,6 +223,21 @@ def check(F):
     F.exactly(r"\Phi_{g,T}(y) =\frac{4y}", r"\Phi_{g,T}(y)=\frac{4y}\pi" + integral.replace(r"{\infty}", r"\infty") + r"\frac{va_g(v)}{(T^2+v^2)^2}e^{-\frac{4y}{T^2+v^2}}dv", True)
     F.exactly(r"a_g(v) =", r"a_g(v)=\arctan\frac v{1-g}-\arctan\frac v{1+g}", True)
 
+    spec = importlib.util.spec_from_file_location("phases", Path(__file__).with_name("phases.py"))
+    sys.modules["threshold"] = t  # the third program imports the second one by its name
+    p = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(p)
+    places, order2 = p.constants() and p.rounded() and p.whole() and p.between(), p.second()
+    inf = r"\int_{-\infty}^\infty"
+    F.exactly(r"\nu_j=", r"\nu_j=x_jq^\ell+a_j\ell+b_j", places)
+    F.exactly(r"\mathcal L[f]=", r"\mathcal L[f]=\frac1{\pi i}" + inf + r"f(\tau)\frac{\tau\,d\tau}{\tau^2+\frac14}", order2)
+    F.exactly(r"\delta_n=J_q(e_jx)", r"\delta_n=J_q(e_jx)+q^{-\ell}(\ell P_j(x)+W_j(x)+o(1))", order2)
+    F.exactly(r"P_j(x) =-", r"P_j(x)=-\frac{d}{dx}(x\,\frac{d}{dx}J_q(e_jx))", order2)
+    F.exactly(r"W_j(x) =", r"W_j(x)=\mathcal L[((\sigma_jk-q\gamma^2e_jkm)(1-yk)", order2)  # printed in two lines
+    F.exactly(r"-e_jk+", r"-e_jk+\tfrac12e_jyk^2-q\gamma\,ykm)e^{-yk}]", order2)
+    F.exactly(r"a_j =1+", r"a_j=1+x_jD_j''(x_j)/D_j'(x_j)", places)
+    F.exactly(r"b_j =", r"b_j=(W_{j+1}(x_j)-W_j(x_j))/D_j'(x_j)", places)
+
     def word(row):
         return tuple(map(int, re.sub(r"\D", "", str(row["A"]))))
 
@@ -249,6 +265,9 @@ def check(F):
     F.table(2, r"n_0(q,\ell)", lambda row: [int(x) for x in re.findall(r"\d+", str(row[r"n_0(q,\ell)"]))] == found[row_q(row)])
     F.table(2, r"n_0/q^\ell", lambda row: abs(found[row_q(row)][-1] / row_q(row) ** (t.TABLE[row_q(row)][0] + len(found[row_q(row)]) - 1) - number(row[r"n_0/q^\ell"])) < 6e-5)
     F.table(2, "x_q", lambda row: abs(t.x_q(row_q(row)) - number(row["x_q"])) < 6e-5)
+    F.table(3, "j", lambda row: int(number(row["j"])) in range(3))
+    for column, i in (("x_j", 0), ("a_j", 1), ("b_j", 2)):
+        F.table(3, column, lambda row, column=column, i=i: float(str(row[column]).replace("$", "").replace("\u2212", "-")) == p.CONSTANTS[row_q(row)][int(number(row["j"]))][i])
 
 
 if __name__ == "__main__":
