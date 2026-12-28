@@ -131,4 +131,39 @@ theorem zeilberger_full_alphabet_q_minus_one {q : Nat} (hq : 3 ≤ q)
         (cMax q (q - 1) : Int) ^ 2 * denomInt q (q - 1) A B ↔ isConst B) := by
   sorry
 
+/-- `∑ q^(l-s)` over the multiples `s` of `d` with `1 ≤ s ≤ n`. -/
+def blockAux (q l d : Nat) : Nat → Nat
+  | 0 => 0
+  | s + 1 => blockAux q l d s + if d ∣ s + 1 then q ^ (l - (s + 1)) else 0
+
+/-- The correlation of a word of length `l` that repeats a block of `q - l` different letters. -/
+def blockCorr (q l : Nat) : Nat := blockAux q l (q - l) (l - 1)
+
+/-- `B` repeats a block of `q - l` different letters, and `A` has `l` different letters that are not in `B`. -/
+def isBlockPair {l q : Nat} (A B : Fin l → Fin q) : Prop :=
+  (∀ i j : Fin l, B i = B j ↔ i.val % (q - l) = j.val % (q - l)) ∧
+  (∀ i j : Fin l, A i = A j → i = j) ∧ (∀ i j : Fin l, A i ≠ B j)
+
+/-- If the alphabet has at least `2 l` letters, no word of the pair overlaps itself and the bet is fair. -/
+theorem very_large_alphabet_fair {l q : Nat} (hl : 2 ≤ l) (hq : 2 * l ≤ q) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x)) :
+    corr q l A A = 0 ∧ corr q l B B = 0 := by
+  sorry
+
+/-- The most unfair bet that uses the whole alphabet, for `l + 2 ≤ q < 2 l`. -/
+theorem large_alphabet_bound {l q : Nat} (h1 : l + 2 ≤ q) (h2 : q < 2 * l) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x))
+    (hgt : corr q l B B > corr q l A A) :
+    ((q ^ l : Int) + blockCorr q l) * ((corr q l B B : Int) - corr q l A A) ^ 2 ≤
+      (blockCorr q l : Int) ^ 2 * denomInt q l A B := by
+  sorry
+
+/-- Only the pairs of `isBlockPair` attain the bound. -/
+theorem large_alphabet_eq_iff {l q : Nat} (h1 : l + 2 ≤ q) (h2 : q < 2 * l) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x))
+    (hgt : corr q l B B > corr q l A A) :
+    ((q ^ l : Int) + blockCorr q l) * ((corr q l B B : Int) - corr q l A A) ^ 2 =
+      (blockCorr q l : Int) ^ 2 * denomInt q l A B ↔ isBlockPair A B := by
+  sorry
+
 end ZeilbergerUnfairBet

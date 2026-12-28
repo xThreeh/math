@@ -2290,4 +2290,295 @@ theorem zeilberger_full_alphabet_q_minus_one {q : Nat} (hq : 3 ≤ q)
 #print axioms zeilberger_full_alphabet_eq_iff
 #print axioms zeilberger_full_alphabet_q_minus_one
 
+/-!
+### Words that use the whole alphabet when it is large
+
+Here `l + 2 ≤ q` and the words `A`, `B` of length `l` together use the `q` letters. Put `d = q - l`.
+* `large_alphabet_bound`: if `q < 2 l`, the unfairness is at most the one of the pairs of `isBlockPair`:
+  `B` repeats a block of `d` different letters and `A` has the other `l` letters, once each.
+* `large_alphabet_eq_iff`: only those pairs attain it.
+* `very_large_alphabet_fair`: if `2 l ≤ q`, both words have correlation zero.
+-/
+/-! ### Counting letters -/
+
+theorem nodup_length_le {α : Type} [DecidableEq α] :
+    ∀ (xs ys : List α), xs.Nodup → (∀ x ∈ xs, x ∈ ys) → xs.length ≤ ys.length := by
+  intro xs
+  induction xs with
+  | nil => intro ys _ _; exact Nat.zero_le _
+  | cons x xs ih =>
+    intro ys hnd hsub
+    have hx : x ∈ ys := hsub x (List.mem_cons_self ..)
+    have hnd' := List.nodup_cons.mp hnd
+    have h := ih (ys.erase x) hnd'.2 (by
+      intro y hy
+      have hne : y ≠ x := fun h => hnd'.1 (h ▸ hy)
+      exact (List.mem_erase_of_ne hne).mpr (hsub y (List.mem_cons_of_mem _ hy)))
+    have hlen := List.length_erase_of_mem hx
+    have hpos : 0 < ys.length := List.length_pos_of_mem hx
+    simp only [List.length_cons]
+    omega
+
+theorem le_of_cover {q : Nat} (f : Nat → Fin q) (m : Nat)
+    (h : ∀ x : Fin q, ∃ i, i < m ∧ f i = x) : q ≤ m := by
+  have := nodup_length_le (List.finRange q) ((List.range m).map f) (List.nodup_finRange q) (by
+    intro x _
+    obtain ⟨i, hi, hx⟩ := h x
+    exact List.mem_map.mpr ⟨i, List.mem_range.mpr hi, hx⟩)
+  simpa using this
+
+theorem inj_of_cover {q : Nat} (f : Nat → Fin q)
+    (h : ∀ x : Fin q, ∃ i, i < q ∧ f i = x) {i j : Nat} (hi : i < q) (hj : j < q)
+    (hij : f i = f j) : i = j := by
+  apply Decidable.byContradiction
+  intro hne
+  have h2 := nodup_length_le (List.finRange q) (((List.range q).erase j).map f) (List.nodup_finRange q) (by
+    intro x _
+    obtain ⟨k, hk, hx⟩ := h x
+    by_cases hkj : k = j
+    · exact List.mem_map.mpr ⟨i, (List.mem_erase_of_ne hne).mpr (List.mem_range.mpr hi), by rw [hij, ← hkj, hx]⟩
+    · exact List.mem_map.mpr ⟨k, (List.mem_erase_of_ne hkj).mpr (List.mem_range.mpr hk), hx⟩)
+  have h3 := List.length_erase_of_mem (List.mem_range.mpr hj)
+  simp only [List.length_map, List.length_finRange, List.length_range] at h2 h3
+  omega
+
+/-! ### The extremal pairs -/
+
+/-- `∑ q^(l-s)` over the multiples `s` of `d` with `1 ≤ s ≤ n`. -/
+def blockAux (q l d : Nat) : Nat → Nat
+  | 0 => 0
+  | s + 1 => blockAux q l d s + if d ∣ s + 1 then q ^ (l - (s + 1)) else 0
+
+/-- The correlation of a word of length `l` that repeats a block of `q - l` different letters. -/
+def blockCorr (q l : Nat) : Nat := blockAux q l (q - l) (l - 1)
+
+/-- `B` repeats a block of `q - l` different letters, and `A` has `l` different letters that are not in `B`. -/
+def isBlockPair {l q : Nat} (A B : Fin l → Fin q) : Prop :=
+  (∀ i j : Fin l, B i = B j ↔ i.val % (q - l) = j.val % (q - l)) ∧
+  (∀ i j : Fin l, A i = A j → i = j) ∧ (∀ i j : Fin l, A i ≠ B j)
+
+theorem blockAux_succ (q l d s : Nat) :
+    blockAux q l d (s + 1) = blockAux q l d s + if d ∣ s + 1 then q ^ (l - (s + 1)) else 0 := rfl
+
+theorem blockAux_mono (q l d : Nat) {n m : Nat} (h : n ≤ m) : blockAux q l d n ≤ blockAux q l d m := by
+  induction h with
+  | refl => exact Nat.le_refl _
+  | step _ ih => exact Nat.le_trans ih (Nat.le_add_right _ _)
+
+theorem corrAux_eq_blockAux {q l : Nat} (d : Nat) (u v : Fin l → Fin q) (n : Nat)
+    (h : ∀ s, 1 ≤ s → s ≤ n → (hasShift u v s = true ↔ d ∣ s)) :
+    corrAux q l u v n = blockAux q l d n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have h1 := h (n + 1) (by omega) (by omega)
+    rw [corrAux_succ, ih (fun s a b => h s a (by omega)), blockAux_succ]
+    by_cases hd : d ∣ n + 1
+    · rw [ite_eq_left (h1.mpr hd), ite_eq_left hd]
+    · rw [ite_eq_right (fun hs => hd (h1.mp hs)), ite_eq_right hd]
+
+theorem pow_le_blockCorr {q l : Nat} (h1 : l < q) (h2 : q < 2 * l) :
+    q ^ (l - (q - l)) ≤ blockCorr q l := by
+  obtain ⟨d, hd⟩ : ∃ d, q - l = d + 1 := ⟨q - l - 1, by omega⟩
+  have hm := blockAux_mono q l (q - l) (n := d + 1) (m := l - 1) (by omega)
+  have hs : blockAux q l (q - l) (d + 1) = blockAux q l (q - l) d + q ^ (l - (d + 1)) := by
+    show blockAux q l (q - l) d + (if (q - l) ∣ d + 1 then _ else _) = _
+    rw [ite_eq_left (by rw [hd]; exact Nat.dvd_refl _)]
+  unfold blockCorr
+  rw [hd] at hm hs ⊢
+  omega
+
+/-! ### The periods of a word -/
+
+/-- The letters of `A`, and then those of `B`. -/
+def both {l q : Nat} (hl : 0 < l) (A B : Fin l → Fin q) (i : Nat) : Fin q :=
+  if h : i < l then A ⟨i, h⟩ else B ⟨(i - l) % l, Nat.mod_lt _ hl⟩
+
+theorem shift_mod {l q s : Nat} (B : Fin l → Fin q) (h : hasShift B B s = true) :
+    ∀ (i : Nat) (hi : i < l), B ⟨i, hi⟩ = B ⟨i % s, Nat.lt_of_le_of_lt (Nat.mod_le _ _) hi⟩ := by
+  obtain ⟨hs1, _, hs⟩ := (hasShift_true_iff B B s).mp h
+  intro i
+  induction i using Nat.strongRecOn with
+  | ind i ih =>
+    intro hi
+    by_cases his : i < s
+    · congr 1; exact Fin.ext (Nat.mod_eq_of_lt his).symm
+    · have h1 := hs (i - s) (by omega) (by omega)
+      have h2 := ih (i - s) (by omega) (by omega)
+      have e1 : (⟨s + (i - s), by omega⟩ : Fin l) = ⟨i, hi⟩ := Fin.ext (by show s + (i - s) = i; omega)
+      rw [e1] at h1
+      rw [h1, h2]
+      congr 1; exact Fin.ext (Nat.mod_eq_sub_mod (by omega)).symm
+
+theorem cover_of_shift {l q s : Nat} (hl : 0 < l) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x))
+    (h : hasShift B B s = true) : ∀ x : Fin q, ∃ i, i < l + s ∧ both hl A B i = x := by
+  obtain ⟨hs1, hs2, _⟩ := (hasShift_true_iff B B s).mp h
+  intro x
+  rcases hcov x with ⟨i, hi⟩ | ⟨i, hi⟩
+  · exact ⟨i.val, by omega, by unfold both; rw [dite_eq_left i.isLt]; exact hi⟩
+  · have hlt : i.val % s < s := Nat.mod_lt _ (by omega)
+    refine ⟨l + i.val % s, by omega, ?_⟩
+    unfold both
+    rw [dite_eq_right (by omega), ← hi, shift_mod B h i.val i.isLt]
+    congr 1; apply Fin.ext
+    show (l + i.val % s - l) % l = i.val % s
+    rw [Nat.add_sub_cancel_left, Nat.mod_eq_of_lt (by omega)]
+
+theorem no_short_shift {l q s : Nat} (hl : 0 < l) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x))
+    (hs : l + s < q) : hasShift B B s = false := by
+  cases h : hasShift B B s
+  · rfl
+  · have := le_of_cover _ _ (cover_of_shift hl A B hcov h); omega
+
+/-- If the alphabet has at least `2 l` letters, no word of the pair overlaps itself and the bet is fair. -/
+theorem very_large_alphabet_fair {l q : Nat} (hl : 2 ≤ l) (hq : 2 * l ≤ q) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x)) :
+    corr q l A A = 0 ∧ corr q l B B = 0 :=
+  ⟨corr_eq_zero_of_all_false _ _ fun _ _ h2 =>
+      no_short_shift (by omega) B A (fun x => (hcov x).symm) (by omega),
+   corr_eq_zero_of_all_false _ _ fun _ _ h2 => no_short_shift (by omega) A B hcov (by omega)⟩
+
+theorem blockPair_of_shift {l q : Nat} (h1 : l < q) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x))
+    (h : hasShift B B (q - l) = true) : isBlockPair A B := by
+  obtain ⟨hs1, hs2, _⟩ := (hasShift_true_iff B B (q - l)).mp h
+  have hl : 0 < l := by omega
+  have hc := cover_of_shift hl A B hcov h
+  have e : l + (q - l) = q := by omega
+  rw [e] at hc
+  have inj := @inj_of_cover q (both hl A B) hc
+  have bA : ∀ i : Fin l, both hl A B i.val = A i := fun i => by unfold both; rw [dite_eq_left i.isLt]
+  have bB : ∀ i : Fin l, both hl A B (l + i.val % (q - l)) = B i := fun i => by
+    have hlt : i.val % (q - l) < q - l := Nat.mod_lt _ (by omega)
+    unfold both
+    rw [dite_eq_right (by omega), shift_mod B h i.val i.isLt]
+    congr 1; apply Fin.ext
+    show (l + i.val % (q - l) - l) % l = i.val % (q - l)
+    rw [Nat.add_sub_cancel_left, Nat.mod_eq_of_lt (by omega)]
+  have lt : ∀ i : Fin l, i.val % (q - l) < q - l := fun i => Nat.mod_lt _ (by omega)
+  refine ⟨fun i j => ⟨fun hij => ?_, fun hij => ?_⟩, fun i j hij => ?_, fun i j hij => ?_⟩
+  · have := inj (i := l + i.val % (q - l)) (j := l + j.val % (q - l))
+      (by have := lt i; omega) (by have := lt j; omega) (by rw [bB, bB, hij])
+    omega
+  · rw [← bB i, ← bB j, hij]
+  · exact Fin.ext (inj (by have := i.isLt; omega) (by have := j.isLt; omega) (by rw [bA, bA, hij]))
+  · have := inj (i := i.val) (j := l + j.val % (q - l))
+      (by have := i.isLt; omega) (by have := lt j; omega) (by rw [bA, bB, hij])
+    have := i.isLt; omega
+
+theorem blockPair_values {l q : Nat} (A B : Fin l → Fin q) (h : isBlockPair A B) :
+    corr q l A A = 0 ∧ corr q l A B = 0 ∧ corr q l B A = 0 ∧ corr q l B B = blockCorr q l := by
+  obtain ⟨hB, hA, hAB⟩ := h
+  refine ⟨corr_eq_zero_of_all_false _ _ fun s h1 h2 => ?_, corr_eq_zero_of_all_false _ _ fun s h1 h2 => ?_,
+    corr_eq_zero_of_all_false _ _ fun s h1 h2 => ?_, ?_⟩
+  · exact hasShift_false_of_witness A A s 0 (by omega) (by omega) fun he => by
+      have := congrArg Fin.val (hA _ _ he); simp only at this; omega
+  · exact hasShift_false_of_witness A B s 0 (by omega) (by omega) (hAB _ _)
+  · exact hasShift_false_of_witness B A s 0 (by omega) (by omega) fun he => hAB _ _ he.symm
+  · refine corrAux_eq_blockAux (q - l) B B (l - 1) fun s hs1 hs2 => ⟨fun hs => ?_, fun hs => ?_⟩
+    · obtain ⟨_, _, hf⟩ := (hasShift_true_iff B B s).mp hs
+      have := (hB _ _).mp (hf 0 (by omega) (by omega))
+      simp only [Nat.add_zero, Nat.zero_mod] at this
+      exact Nat.dvd_of_mod_eq_zero this
+    · refine (hasShift_true_iff B B s).mpr ⟨hs1, by omega, fun i hi1 hi2 => (hB _ _).mpr ?_⟩
+      show (s + i) % (q - l) = i % (q - l)
+      obtain ⟨k, rfl⟩ := hs
+      rw [Nat.add_comm, Nat.add_mul_mod_self_left]
+
+/-! ### The bound -/
+
+theorem strict_of_no_block {l q : Nat} (hl : 2 ≤ l) (h1 : l + 2 ≤ q) (h2 : q < 2 * l) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x))
+    (hgt : corr q l B B > corr q l A A) (hd : hasShift B B (q - l) = false) :
+    ((q ^ l : Int) + blockCorr q l) * ((corr q l B B : Int) - corr q l A A) ^ 2 <
+      (blockCorr q l : Int) ^ 2 * denomInt q l A B := by
+  have hT := corr_le_tailSum_of_zero_prefix (by omega) B B (q - l) (by omega) (fun s _ hs => by
+    by_cases he : s = q - l
+    · rw [he]; exact hd
+    · exact no_short_shift (by omega) A B hcov (by omega))
+  have htel := tailSum_telescope (q := q) (by omega) (l - 1 - (q - l))
+  have he : l - 1 - (q - l) + 1 = l - (q - l) := by omega
+  rw [he] at htel
+  have hpow := pow_le_blockCorr (q := q) (l := l) (by omega) h2
+  have h3T : 3 * tailSum q (l - 1 - (q - l)) ≤ (q - 1) * tailSum q (l - 1 - (q - l)) :=
+    Nat.mul_le_mul_right _ (by omega)
+  have hx : 3 * (corr q l B B - corr q l A A) < blockCorr q l := by omega
+  have hCl : blockCorr q l ≤ 2 * q ^ l := by
+    have h : ∀ n, n < l → blockAux q l (q - l) n + tailSum q (l - 1 - n) ≤ tailSum q (l - 1) := by
+      intro n
+      induction n with
+      | zero => intro _; show 0 + _ ≤ _; simp
+      | succ n ih =>
+        intro hn
+        have := ih (by omega)
+        have hstep := tailSum_step_desc q l n hn
+        show blockAux q l (q - l) n + (if (q - l) ∣ n + 1 then _ else _) + _ ≤ _
+        split <;> omega
+    have a := h (l - 1) (by omega)
+    have b := cMax_lt_pow (q := q) (l := l) (by omega) (by omega)
+    unfold cMax at b
+    unfold blockCorr
+    omega
+  have hD := three_mul_denom_gt_pow_qge3 (by omega) (by omega) A B hgt
+  have hsub : (corr q l B B : Int) - corr q l A A = ((corr q l B B - corr q l A A : Nat) : Int) := by omega
+  rw [hsub]
+  generalize corr q l B B - corr q l A A = x at hx
+  generalize blockCorr q l = C at hx hCl
+  generalize denomInt q l A B = D at hD
+  have hCl' : (C : Int) ≤ 2 * (q ^ l : Int) := by exact_mod_cast hCl
+  have hq0 : (0 : Int) ≤ (q ^ l : Int) := by exact_mod_cast Nat.zero_le (q ^ l)
+  generalize (q ^ l : Int) = Q at hD hCl' hq0
+  have hx' : 3 * (x : Int) < C := by exact_mod_cast hx
+  have hx0 : (0 : Int) ≤ x := Int.natCast_nonneg x
+  rw [int_sq_eq_mul, int_sq_eq_mul]
+  have s1 : (3 * (x : Int)) * (3 * x) ≤ (C : Int) * C :=
+    int_mul_le_mul_nonneg (by omega) (by omega) (by omega) (by omega)
+  have s2 : (Q + C) * ((3 * (x : Int)) * (3 * x)) ≤ (3 * Q) * ((C : Int) * C) :=
+    int_mul_le_mul_nonneg (by omega) (Int.mul_nonneg (by omega) (by omega)) (by omega) s1
+  have hCC : (0 : Int) < (C : Int) * C := Int.mul_pos (by omega) (by omega)
+  have s3 : (3 * Q) * ((C : Int) * C) < (9 * D) * ((C : Int) * C) :=
+    int_mul_lt_mul_of_pos_right (by omega) hCC
+  have e1 : (Q + C) * ((3 * (x : Int)) * (3 * x)) = 9 * ((Q + C) * ((x : Int) * x)) := by
+    simp only [Int.mul_assoc, Int.mul_left_comm _ (3 : Int)]; omega
+  have e2 : (9 * D) * ((C : Int) * C) = 9 * ((C : Int) * C * D) := by
+    rw [Int.mul_assoc, Int.mul_comm D]
+  omega
+
+theorem block_eq {l q : Nat} (A B : Fin l → Fin q) (h : isBlockPair A B) :
+    ((q ^ l : Int) + blockCorr q l) * ((corr q l B B : Int) - corr q l A A) ^ 2 =
+      (blockCorr q l : Int) ^ 2 * denomInt q l A B := by
+  obtain ⟨a, b, c, e⟩ := blockPair_values A B h
+  unfold denomInt
+  rw [a, b, c, e]
+  simp only [Int.natCast_zero, Int.sub_zero, Int.add_zero]
+  exact Int.mul_comm _ _
+
+/-- The most unfair bet that uses the whole alphabet, for `l + 2 ≤ q < 2 l`. -/
+theorem large_alphabet_bound {l q : Nat} (h1 : l + 2 ≤ q) (h2 : q < 2 * l) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x))
+    (hgt : corr q l B B > corr q l A A) :
+    ((q ^ l : Int) + blockCorr q l) * ((corr q l B B : Int) - corr q l A A) ^ 2 ≤
+      (blockCorr q l : Int) ^ 2 * denomInt q l A B := by
+  cases hd : hasShift B B (q - l)
+  · exact Int.le_of_lt (strict_of_no_block (by omega) h1 h2 A B hcov hgt hd)
+  · exact Int.le_of_eq (block_eq A B (blockPair_of_shift (by omega) A B hcov hd))
+
+/-- Only the pairs of `isBlockPair` attain the bound. -/
+theorem large_alphabet_eq_iff {l q : Nat} (h1 : l + 2 ≤ q) (h2 : q < 2 * l) (A B : Fin l → Fin q)
+    (hcov : ∀ x : Fin q, (∃ i : Fin l, A i = x) ∨ (∃ i : Fin l, B i = x))
+    (hgt : corr q l B B > corr q l A A) :
+    ((q ^ l : Int) + blockCorr q l) * ((corr q l B B : Int) - corr q l A A) ^ 2 =
+      (blockCorr q l : Int) ^ 2 * denomInt q l A B ↔ isBlockPair A B := by
+  refine ⟨fun he => ?_, block_eq A B⟩
+  cases hd : hasShift B B (q - l)
+  · have := strict_of_no_block (by omega) h1 h2 A B hcov hgt hd
+    omega
+  · exact blockPair_of_shift (by omega) A B hcov hd
+
+#print axioms large_alphabet_bound
+#print axioms large_alphabet_eq_iff
+#print axioms very_large_alphabet_fair
+
 end ZeilbergerUnfairBet
