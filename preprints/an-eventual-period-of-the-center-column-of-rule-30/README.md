@@ -6,7 +6,7 @@
 
 Rule $30$ is the cellular automaton in which a cell becomes the exclusive or of its left neighbor with the disjunction of itself and its right neighbor. Wolfram asked whether the center column, started from one black cell, is eventually periodic. We prove in Lean that if it repeats with period $P$ from time $T$ on, then $T+P>262\thinspace 144$. The proof compares a single block of $40$ cells with all the earlier ones.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25699626](https://doi.org/10.5281/zenodo.25699626).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727927](https://doi.org/10.5281/zenodo.25727927).
 
 ## Verification
 
@@ -32,8 +32,8 @@ The source of the paper is [`an-eventual-period-of-the-center-column-of-rule-30.
 @misc{Ceballos:an-eventual-period-of-the-center-column-of-rule-30,
   author = {Ceballos Rastello, Franco},
   title = {{An eventual period of the center column of Rule $30$ needs $T+P>262\,144$}},
-  doi = {10.5281/zenodo.25699626},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25699626}},
+  doi = {10.5281/zenodo.25727927},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727927}},
   year = {2026}
 }
 ```

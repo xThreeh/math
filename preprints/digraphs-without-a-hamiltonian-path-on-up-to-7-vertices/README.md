@@ -6,7 +6,7 @@
 
 Let $a(n)$ be the number of digraphs without loops on $n$ labeled vertices that have no directed Hamiltonian path. The values were known for $n\le 4$. We give them for $n\le 7$, as the complement of the number of digraphs that have such a path and, independently, by a method that adds one vertex at a time.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25685282](https://doi.org/10.5281/zenodo.25685282).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727833](https://doi.org/10.5281/zenodo.25727833).
 
 ## Verification
 
@@ -35,8 +35,8 @@ The source of the paper is [`digraphs-without-a-hamiltonian-path-on-up-to-7-vert
 @misc{Ceballos:digraphs-without-a-hamiltonian-path-on-up-to-7-vertices,
   author = {Ceballos Rastello, Franco},
   title = {{Labeled digraphs without a Hamiltonian path on up to 7 vertices}},
-  doi = {10.5281/zenodo.25685282},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25685282}},
+  doi = {10.5281/zenodo.25727833},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727833}},
   year = {2026}
 }
 ```

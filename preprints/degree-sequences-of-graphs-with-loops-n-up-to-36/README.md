@@ -6,7 +6,7 @@
 
 A partition of $2n$ is loop-graphical if its parts are the vertex degrees of a graph with at most one loop at each vertex, where a loop adds two to the degree. We compute the number $a(n)$ of partitions of $2n$ that are not loop-graphical for $n\le 36$, with a criterion of Cairns and Mendan. A second method, which does not use the criterion, confirms the values.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25684737](https://doi.org/10.5281/zenodo.25684737).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727764](https://doi.org/10.5281/zenodo.25727764).
 
 ## Verification
 
@@ -37,8 +37,8 @@ The source of the paper is [`degree-sequences-of-graphs-with-loops-n-up-to-36.te
 @misc{Ceballos:degree-sequences-of-graphs-with-loops-n-up-to-36,
   author = {Ceballos Rastello, Franco},
   title = {{Partitions of $2n$ that are not degree sequences of graphs with loops, $n\le 36$}},
-  doi = {10.5281/zenodo.25684737},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25684737}},
+  doi = {10.5281/zenodo.25727764},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727764}},
   year = {2026}
 }
 ```

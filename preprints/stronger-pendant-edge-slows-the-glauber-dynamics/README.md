@@ -6,7 +6,7 @@
 
 Peres asked if the spectral gap of the Glauber dynamics of a ferromagnetic Ising model never increases when a coupling increases. We prove it for the coupling of every pendant edge, on any finite graph, when the leaf has no external field. In particular it holds for every edge of a star with arbitrary couplings. The other vertices can have any field.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25643049](https://doi.org/10.5281/zenodo.25643049).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727461](https://doi.org/10.5281/zenodo.25727461).
 
 ## Verification
 
@@ -33,8 +33,8 @@ The source of the paper is [`stronger-pendant-edge-slows-the-glauber-dynamics.te
 @misc{Ceballos:stronger-pendant-edge-slows-the-glauber-dynamics,
   author = {Ceballos Rastello, Franco},
   title = {{A stronger pendant edge slows the Glauber dynamics of the Ising model}},
-  doi = {10.5281/zenodo.25643049},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25643049}},
+  doi = {10.5281/zenodo.25727461},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727461}},
   year = {2026}
 }
 ```

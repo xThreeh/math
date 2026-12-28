@@ -6,7 +6,7 @@
 
 Let $a(n)$ be the number of simple graphs on $n$ labeled vertices with exactly one triangle. The values were known for $n\le 10$. We obtain $a(n)$ for $n\le 14$ from the numbers of such graphs without isolated vertices, and confirm all the values by a second formula, which runs over the graphs without triangles on $n-3$ vertices.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25685215](https://doi.org/10.5281/zenodo.25685215).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727814](https://doi.org/10.5281/zenodo.25727814).
 
 ## Verification
 
@@ -35,8 +35,8 @@ The source of the paper is [`graphs-with-exactly-one-triangle-on-up-to-14-vertic
 @misc{Ceballos:graphs-with-exactly-one-triangle-on-up-to-14-vertices,
   author = {Ceballos Rastello, Franco},
   title = {{Labeled graphs with exactly one triangle on up to 14 vertices}},
-  doi = {10.5281/zenodo.25685215},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25685215}},
+  doi = {10.5281/zenodo.25727814},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727814}},
   year = {2026}
 }
 ```

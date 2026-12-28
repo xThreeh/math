@@ -6,7 +6,7 @@
 
 Detlefs conjectured in 2013 that $f(n)\equiv 2$, $\binom{3n}{n}\equiv 3$ and $\binom{4n}{n}\equiv 4\pmod{n^3}$ hold, up to trivial cases, exactly when $n$ is prime, where $f(n)=\sum_k\binom nk^3$ is the Franel number. That primes satisfy these congruences is classical. We show by computation that no composite $n<10^7$ satisfies any of the three. The search is also written in Lean, which proves that the answer of the program implies the theorem.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25686324](https://doi.org/10.5281/zenodo.25686324).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727877](https://doi.org/10.5281/zenodo.25727877).
 
 ## Verification
 
@@ -40,8 +40,8 @@ The source of the paper is [`three-congruences-of-detlefs.tex`](source/three-con
 @misc{Ceballos:three-congruences-of-detlefs,
   author = {Ceballos Rastello, Franco},
   title = {{Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million}},
-  doi = {10.5281/zenodo.25686324},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25686324}},
+  doi = {10.5281/zenodo.25727877},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727877}},
   year = {2026}
 }
 ```

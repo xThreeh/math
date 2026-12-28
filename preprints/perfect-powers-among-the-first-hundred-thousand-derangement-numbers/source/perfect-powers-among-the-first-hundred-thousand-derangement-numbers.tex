@@ -34,9 +34,6 @@
 \setlength{\parindent}{1em}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
-\newcommand{\ink}{.24}
-\AddToHook{shipout/background}{\pdfliteral direct{2 Tr \ink\space w}}
-\AddToHook{env/tikzpicture/begin}{\tikzset{every node/.append style={execute at begin node=\pdfliteral direct{0 Tr}}}}
 
 \DeclareMathVersion{title}
 \DeclareSymbolFont{textit}{T1}{\rmdefault}{m}{it}
@@ -49,7 +46,7 @@
 \makeatletter
 \newcommand{\titleletters}[2]{\count@=`#1 \loop \mathcode\count@=\numexpr"7000+\symtextit*256+\count@\relax \ifnum\count@<`#2 \advance\count@ 1 \repeat}
 \makeatother
-\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{1 j #1 w}#2\pdfliteral direct{0 j \ink\space w}}
+\newcommand{\bolder}[2]{\leavevmode\pdfliteral direct{2 Tr 1 j #1 w}#2\pdfliteral direct{0 Tr 0 j}}
 \newcommand{\titleface}{\normalfont\fontfamily{qcs}\fontsize{13.4}{17.4}\selectfont\mathversion{title}\titleletters AZ\titleletters az\mathcode`\(="4028 \mathcode`\)="5029 \spaceskip=.35em plus .08em minus .05em\relax}
 \newcommand{\authorface}{\normalfont\fontfamily{lmr}\fontsize{12.3}{15}\selectfont}
 \newcommand{\settitle}[1]{{\titleface\bolder{.42}{\lsstyle\MakeUppercase{#1}}\par}}

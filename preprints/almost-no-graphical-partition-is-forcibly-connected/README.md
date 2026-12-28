@@ -6,7 +6,7 @@
 
 A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ edges and no isolated vertices. It is forcibly connected if every graph with those degrees is connected. Wang conjectured in 2018 that the proportion of forcibly connected partitions among the graphical partitions of $2n$ tends to $0$. I prove this, with the rate $O(\log n/\sqrt n)$. The proof also shows that the numbers of graphical partitions of $2n-2$ and of $2n$ are asymptotically equal.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25578503](https://doi.org/10.5281/zenodo.25578503).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727394](https://doi.org/10.5281/zenodo.25727394).
 
 ## Verification
 
@@ -33,8 +33,8 @@ The source of the paper is [`almost-no-graphical-partition-is-forcibly-connected
 @misc{Ceballos:almost-no-graphical-partition-is-forcibly-connected,
   author = {Ceballos Rastello, Franco},
   title = {{Almost no graphical partition is forcibly connected}},
-  doi = {10.5281/zenodo.25578503},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25578503}},
+  doi = {10.5281/zenodo.25727394},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727394}},
   year = {2026}
 }
 ```

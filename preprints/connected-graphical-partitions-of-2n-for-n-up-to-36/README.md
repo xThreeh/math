@@ -8,7 +8,7 @@ A partition of $2n$ is graphical if its parts are the vertex degrees of a simple
 
 The terms are published in [OEIS A320921](https://oeis.org/A320921).
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25684712](https://doi.org/10.5281/zenodo.25684712).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727751](https://doi.org/10.5281/zenodo.25727751).
 
 ## Verification
 
@@ -39,8 +39,8 @@ The source of the paper is [`connected-graphical-partitions-of-2n-for-n-up-to-36
 @misc{Ceballos:connected-graphical-partitions-of-2n-for-n-up-to-36,
   author = {Ceballos Rastello, Franco},
   title = {{Connected graphical partitions of $2n$ for $n\le 36$}},
-  doi = {10.5281/zenodo.25684712},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25684712}},
+  doi = {10.5281/zenodo.25727751},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727751}},
   year = {2026}
 }
 ```

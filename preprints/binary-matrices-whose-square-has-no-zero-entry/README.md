@@ -6,7 +6,7 @@
 
 Let $a(n)$ be the number of $n\times n$ matrices with entries $0$ and $1$ whose square has no zero entry. The values were known for $n\le 6$. We obtain $a(7)=32\thinspace 246\thinspace 907\thinspace 334\thinspace 993$ by two methods. One adds a vertex to the associated directed graph, and the other works only with the rows of the matrix. We also confirm the residue modulo $2520$ by counting the matrices fixed by each nontrivial even permutation of the vertices.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25584655](https://doi.org/10.5281/zenodo.25584655).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727407](https://doi.org/10.5281/zenodo.25727407).
 
 ## Verification
 
@@ -40,8 +40,8 @@ The source of the paper is [`binary-matrices-whose-square-has-no-zero-entry.tex`
 @misc{Ceballos:binary-matrices-whose-square-has-no-zero-entry,
   author = {Ceballos Rastello, Franco},
   title = {{The number of $7\times 7$ binary matrices whose square has no zero entry}},
-  doi = {10.5281/zenodo.25584655},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25584655}},
+  doi = {10.5281/zenodo.25727407},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727407}},
   year = {2026}
 }
 ```

@@ -6,7 +6,7 @@
 
 Khavinson and Lundberg conjectured that an isothermal elliptical galaxy with an external shear produces at most eight bright images of a point source. We give an example with ten. The proof reduces the lens equation, for a source on the minor axis, to four sign changes of a function of one variable.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25619911](https://doi.org/10.5281/zenodo.25619911).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727416](https://doi.org/10.5281/zenodo.25727416).
 
 ## Verification
 
@@ -34,8 +34,8 @@ The source of the paper is [`isothermal-elliptical-galaxy-with-shear-can-have-te
 @misc{Ceballos:isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images,
   author = {Ceballos Rastello, Franco},
   title = {{An isothermal elliptical galaxy with shear can have ten bright images}},
-  doi = {10.5281/zenodo.25619911},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25619911}},
+  doi = {10.5281/zenodo.25727416},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727416}},
   year = {2026}
 }
 ```
