@@ -6,7 +6,7 @@
 
 An entanglement-assisted quantum code uses pairs of entangled qubits that the sender and the receiver share before the transmission. I give 49 such codes, of lengths from 9 to 30 qubits. The minimum distance of 42 of them is larger than that of the known codes with the same length, dimension and number of pairs. The comparison uses the table of codetables.de and the recent papers. The other 7 have the best distance known. The distance of each code is exact and is verified in Lean 4.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25671592](https://doi.org/10.5281/zenodo.25671592).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727672](https://doi.org/10.5281/zenodo.25727672).
 
 ## Verification
 
@@ -32,8 +32,8 @@ The source of the paper is [`entanglement-assisted-qubit-codes.tex`](source/enta
 @misc{Ceballos:entanglement-assisted-qubit-codes,
   author = {Ceballos Rastello, Franco},
   title = {{42 entanglement-assisted qubit codes that raise the known minimum distance}},
-  doi = {10.5281/zenodo.25671592},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25671592}},
+  doi = {10.5281/zenodo.25727672},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727672}},
   year = {2026}
 }
 ```

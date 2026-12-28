@@ -6,7 +6,7 @@
 
 A galaxy that lies in front of a distant source can produce several images of the source. For an isothermal elliptical galaxy without external shear, Bergweiler and Eremenko proved that at most six of them are bright. With shear, I found no explicit upper bound in the literature. I prove that there are at most 56 bright images for every position of the source and every shear of modulus less than 1. The images lie on a level line of the imaginary part of a holomorphic function, and the proof counts the critical points between them. An example with ten bright images is known, so the maximum is between 10 and 56.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25657020](https://doi.org/10.5281/zenodo.25657020).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727594](https://doi.org/10.5281/zenodo.25727594).
 
 ## Verification
 
@@ -33,8 +33,8 @@ The source of the paper is [`galaxy-with-shear-has-at-most-56-bright-images.tex`
 @misc{Ceballos:galaxy-with-shear-has-at-most-56-bright-images,
   author = {Ceballos Rastello, Franco},
   title = {{An isothermal elliptical galaxy with shear has at most 56 bright images}},
-  doi = {10.5281/zenodo.25657020},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25657020}},
+  doi = {10.5281/zenodo.25727594},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727594}},
   year = {2026}
 }
 ```

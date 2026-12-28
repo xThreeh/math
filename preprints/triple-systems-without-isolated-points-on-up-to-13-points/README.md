@@ -6,7 +6,7 @@
 
 A partial triple system is a set of triples of points, no two of which share two points. Let $a(n)$ be the number of such systems on $n$ labeled points in which every point is covered. The values were known for $n\le 9$. We compute them for $n\le 13$ with two programs that remove the points in different orders. For $n=13$ the total number of systems differs from the value published in 2026.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25511437](https://doi.org/10.5281/zenodo.25511437).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727168](https://doi.org/10.5281/zenodo.25727168).
 
 ## Verification
 
@@ -36,8 +36,8 @@ The source of the paper is [`triple-systems-without-isolated-points-on-up-to-13-
 @misc{Ceballos:triple-systems-without-isolated-points-on-up-to-13-points,
   author = {Ceballos Rastello, Franco},
   title = {{Partial triple systems without isolated points on up to 13 points}},
-  doi = {10.5281/zenodo.25511437},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25511437}},
+  doi = {10.5281/zenodo.25727168},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727168}},
   year = {2026}
 }
 ```

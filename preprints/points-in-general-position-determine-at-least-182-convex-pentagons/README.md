@@ -6,7 +6,7 @@
 
 Let $\mu_5(n)$ be the minimum number of convex pentagons determined by $n$ points in the plane, no three on a line. We prove with a computer search that $\mu_5(17)=182$. It follows that $\mu_5(18)=252$. These are the values conjectured by Subercaseaux, Mackey, Heule and Martins, who had proved them for $n\le16$.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25624312](https://doi.org/10.5281/zenodo.25624312).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727432](https://doi.org/10.5281/zenodo.25727432).
 
 ## Verification
 
@@ -41,8 +41,8 @@ The source of the paper is [`points-in-general-position-determine-at-least-182-c
 @misc{Ceballos:points-in-general-position-determine-at-least-182-convex-pentagons,
   author = {Ceballos Rastello, Franco},
   title = {{Seventeen points in general position determine at least 182 convex pentagons}},
-  doi = {10.5281/zenodo.25624312},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25624312}},
+  doi = {10.5281/zenodo.25727432},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727432}},
   year = {2026}
 }
 ```

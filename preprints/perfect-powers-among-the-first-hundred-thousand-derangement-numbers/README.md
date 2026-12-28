@@ -6,7 +6,7 @@
 
 Let $D(n)$ be the number of permutations of $n$ elements without fixed points. Z.-W. Sun conjectured that $D(4)=3^2$ is the only perfect power among the numbers $D(n)$ with $n>2$. We verify the conjecture for $n\le 100\thinspace 000$ with two methods that share only the recurrence for $D(n)$: a perfect-power test on the exact integers, and a sieve by $q$-th power residues. A third check is a proof in Lean 4 of the whole statement, in which the kernel of Lean verifies a short certificate for each $n$.
 
-The paper is published at Zenodo, [doi:10.5281/zenodo.25684497](https://doi.org/10.5281/zenodo.25684497).
+The paper is published at Zenodo, [doi:10.5281/zenodo.25727735](https://doi.org/10.5281/zenodo.25727735).
 
 ## Verification
 
@@ -34,8 +34,8 @@ The source of the paper is [`perfect-powers-among-the-first-hundred-thousand-der
 @misc{Ceballos:perfect-powers-among-the-first-hundred-thousand-derangement-numbers,
   author = {Ceballos Rastello, Franco},
   title = {{Sun's conjecture on perfect powers among the first hundred thousand derangement numbers}},
-  doi = {10.5281/zenodo.25684497},
-  howpublished = {\url{https://doi.org/10.5281/zenodo.25684497}},
+  doi = {10.5281/zenodo.25727735},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25727735}},
   year = {2026}
 }
 ```
