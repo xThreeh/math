@@ -1,4 +1,4 @@
-"""Checks of the paper: the two theorems, with the pairs that attain the maximum, on all the pairs of short words,
+"""Checks of the paper: the three theorems, with the pairs that attain the maximum, on all the pairs of short words,
 and the table. It uses only Python and only the definitions.
 
     python checks.py          a few seconds
@@ -48,9 +48,43 @@ def compare(q, n):
     return pairs
 
 
+def large(n, q):
+    """Theorem 3: the pairs that use the q letters, with q >= n + 2. B is taken up to the names of its letters."""
+    d, best, most = q - n, set(), (0, 1)
+    K = sum(q ** (n - d * j) for j in range(1, n) if d * j < n)
+    for b in product(range(q), repeat=n):
+        if any(x > max(b[:i], default=-1) + 1 for i, x in enumerate(b)):
+            continue
+        rest, own = set(range(q)) - set(b), C(b, b, q)
+        if len(rest) > n:
+            continue
+        for a in product(range(q), repeat=n):
+            if not rest <= set(a):
+                continue
+            x = own - C(a, a, q)
+            if q >= 2 * n:
+                assert own == C(a, a, q) == 0
+            elif x > 0:
+                D = q ** n + C(a, a, q) + own - C(a, b, q) - C(b, a, q)
+                assert (q ** n + K) * x * x <= K * K * D
+                if d not in {s for s in range(1, n) if b[s:] == b[:n - s]}:
+                    assert (q - 1) * x < q ** (n - d) <= K
+                    assert 9 * (q ** n + K) * x * x < 2 * q ** n * K * K < 6 * K * K * D
+                if (q ** n + K) * x * x == K * K * D:
+                    best.add((a, b))
+    block = tuple(i % d for i in range(n))
+    assert best == ({(a, block) for a in permutations(range(d, q))} if q < 2 * n else set()), (n, q)
+    return True
+
+
+LARGE = ((2, 4), (3, 5), (3, 6), (4, 6), (4, 7), (4, 8))
+
+
 def main(last={2: 8, 3: 5, 4: 4, 5: 3}):
     pairs = sum(compare(q, n) for q in last for n in range(2, last[q] + 1))
     print(f"both theorems hold, with the stated equality, for {pairs} pairs of words")
+    assert all(large(*p) for p in LARGE)
+    print("the third theorem holds for (l, q) in", *LARGE)
     assert [first_n(2, 2, 80), first_n(2, 3, 80), first_n(2, 4, 80), first_n(3, 2, 60)] == [3, 13, 27, 11]
     # the words 011, 0111 and 0011 against the constant one, and the pairs obtained by exchanging letters or reversing
     before = {(3, n): "011" for n in range(5, 13)} | {(4, n): "0111" if n < 22 else "0011" for n in range(7, 27)}
@@ -157,6 +191,9 @@ def check(F):
     F.exactly(r"D(A,B)\ge q^\ell+M", r"D(A,B)\ge q^\ell+M-\sum_{j=1}^{\max(p,r)}q^j", ok["lemma"])
     F.exactly(r"6(q-1)M", r"6(q-1)M=6q^\ell-6q<(q-1)(2q^\ell+3q^{\ell-1})", ok["six"])
     F.exactly(r"4\cdot2^\ell x^2", r"4\cdot2^\ell x^2<2^\ell M^2\le4M^2D(A,B)", ok["two"])
+    F.exactly(r"K=\sum", r"K=\sum_{1\le j<\ell/d}q^{\ell-dj}", True)  # main() stops if large() fails
+    F.exactly(r"(q-1)x\le", r"(q-1)x\le(q-1)\sum_{j=1}^{\ell-d-1}q^j<q^{\ell-d}\le K", True)
+    F.exactly(r"9(q^\ell+K)x^2", r"9(q^\ell+K)x^2<2q^\ell K^2<6K^2D(A,B)", True)
     F.exactly(r"9Ex^2", r"9Ex^2<EM^2<3q^\ell M^2<9M^2D(A,B)", ok["three"])
 
     def word(row):
