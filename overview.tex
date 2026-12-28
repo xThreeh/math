@@ -92,75 +92,77 @@
 \setlength{\bibsep}{1pt}
 \newcommand{\by}[2]{\textsc{#1} (#2).}
 \geometry{hmargin=3.1cm,top=2.1cm,bottom=2.2cm}
-\newcommand{\result}[4]{\par\addvspace{8pt plus 2pt minus 1pt}\noindent\begin{minipage}{\textwidth}\parindent=0pt
+\usepackage{xcolor}\definecolor{doi}{HTML}{1F4E8C}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textcolor{doi}{doi:#1}}}
+\newcommand{\result}[6]{\par\addvspace{10pt plus 2pt minus 1pt}\noindent\begin{minipage}{\textwidth}\parindent=0pt
 \leftskip=1.9em \rightskip=0pt plus 3em \hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999
-\noindent\hskip-1.9em\hbox to 1.9em{\small#1\hfil}{\bfseries\boldmath#2}\par
-\rightskip=0pt \hyphenpenalty=200 \tolerance=1500 \noindent#3 {\itshape#4.}\par\end{minipage}\par}
+\noindent{\small#5}\par\noindent\hskip-1.9em\hbox to 1.9em{\small#1\hfil}{\bfseries\boldmath#2}\par
+\rightskip=0pt \hyphenpenalty=200 \tolerance=1500 \noindent#3 {\itshape#4.}\par\noindent{\small\doi{#6}}\par\end{minipage}\par}
 \newenvironment{subject}[1]{\par\addvspace{17pt plus 4pt minus 2pt}\pagebreak[2]\noindent{\bfseries\boldmath#1}\par\nobreak\vskip 3pt}{\par}
 \title{Mathematics manuscript collection}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 27, 2026}
 \begin{document}
-\begin{abstract}This collection has 35 manuscripts in twelve subjects, all of them published at Zenodo. For each one I give the title, what is proved or computed, and the kind of result. The programs, the proofs in Lean 4 and the citation of each manuscript are in the repository \url{https://github.com/xThreeh/math}.\end{abstract}
+\begin{abstract}This collection has 35 manuscripts in twelve subjects, all of them published at Zenodo. The main theorems are proved in Lean 4, most of them with Mathlib, and Comparator checks each proof against its statement. The programs and what each proof covers are at \href{https://github.com/xThreeh/math}{\textcolor{doi}{github.com/xThreeh/math}}.\end{abstract}
 \maketitle
 \begin{subject}{Number theory}
-\result{1}{Sun's conjecture on perfect powers among the first hundred thousand derangement numbers}{The fourth derangement number, $9$, is the only perfect power in the range, by two methods.}{Verification of a conjecture in a finite range}
-\result{2}{Composite solutions of three congruences of Detlefs for Franel numbers and binomial coefficients up to ten million}{The converses conjectured by Detlefs have no counterexample below $10^7$.}{Verification of three conjectures in a finite range}
-\result{3}{Recurrences for the integer part of the reciprocal tails of $\zeta(4)$ and $\zeta(5)$}{The published recurrence fails for every $n\ge 8$. The right one differs in one coefficient and follows from a closed form of Sahu. For $\zeta(5)$, the recurrence stated without proof in the OEIS and a conjecture of Ferreira hold.}{Correction of a published recurrence}
-\result{4}{Proof that two disjoint blocks of four consecutive integers have different least common multiples}{The only equality is $\mathrm{lcm}(2,3,4,5)=\mathrm{lcm}(3,4,5,6)$, whose blocks overlap. The equation behind it was solved by Ponnudurai in 1975, and this proof is short and elementary.}{Case of a problem of Erdős}
+\result{1}{Sun's conjecture on perfect powers among derangement numbers}{The fourth, $9$, is the only one for $n\le100\,000$.}{Verification of a conjecture in a finite range}{December 27, 2026}{10.5281/zenodo.25684497}
+\result{2}{Three congruences of Detlefs up to ten million}{No composite number contradicts the converses that he conjectured.}{Verification of three conjectures in a finite range}{December 27, 2026}{10.5281/zenodo.25686324}
+\result{3}{Reciprocal tails of $\zeta(4)$ and $\zeta(5)$}{The published recurrence for $\zeta(4)$ fails for every $n\ge8$, and this is the right one.}{Correction of a published recurrence}{December 26, 2026}{10.5281/zenodo.25672285}
+\result{4}{Least common multiples of four consecutive integers}{Two disjoint blocks never have the same least common multiple.}{Case of a problem of Erdős}{December 26, 2026}{10.5281/zenodo.25656245}
 \end{subject}
 \begin{subject}{Enumeration on lattices and matrices}
-\result{5}{Kings with up to 4 attacking pairs on boards up to $16\times 16$}{The values for $10\le n\le 16$ of three sequences, by two transfer-matrix programs.}{New terms of three sequences}
-\result{6}{Recurrence for right triangles in lattice grids of fixed width}{The recurrences hold from $n=12$ and $n=19$, and not from the published indices.}{Correction of two published ranges}
-\result{7}{The number of $7\times 7$ binary matrices whose square has no zero entry}{The number is $32\,246\,907\,334\,993$, by two methods. It was known up to $6\times 6$.}{New term of a sequence}
+\result{5}{Kings with up to 4 attacking pairs on boards up to $16\times 16$}{The number of placements for $10\le n\le16$.}{New terms of three sequences}{December 27, 2026}{10.5281/zenodo.25685407}
+\result{6}{Recurrence for right triangles in lattice grids of fixed width}{Two published recurrences hold, but from a later index than stated.}{Correction of two published ranges}{December 26, 2026}{10.5281/zenodo.25673254}
+\result{7}{The $7\times7$ binary matrices whose square has no zero}{There are $32\,246\,907\,334\,993$.}{New term of a sequence}{December 23, 2026}{10.5281/zenodo.25584655}
 \end{subject}
 \begin{subject}{Graphs and hypergraphs}
-\result{8}{Hamiltonian and non-Hamiltonian labeled graphs with loops on up to 11 vertices}{Both numbers follow from the number of Hamiltonian simple graphs.}{New terms of two sequences}
-\result{9}{Partial triple systems without isolated points on up to 13 points}{The values for $10\le n\le 13$, by two programs that remove the points in different orders.}{New terms of a sequence}
-\result{10}{Labeled digraphs without a Hamiltonian path on up to 7 vertices}{The values for $5\le n\le 7$, by complementation and by adding one vertex at a time.}{New terms of a sequence}
-\result{11}{Labeled graphs with exactly one triangle on up to 14 vertices}{The values for $11\le n\le 14$, from the graphs without isolated vertices.}{New terms of a sequence}
-\result{12}{A multiplication theorem for squares of Hamilton cycles}{A partition for $K_n$ with $n\ge 9$ gives one for $K_{13n}$, and for $K_{17n}$ and $K_{29n}$ if $17$ and $29$ do not divide $n$. There are also seven infinite families and sixteen single orders.}{Infinitely many cases of a conjecture}
-\result{13}{Failure of the Ban--Linial conjecture on $q$-internal partitions of regular graphs in all even degrees and in degrees $4$ to $34$}{Ban and Linial conjectured in 2016 that every large $d$-regular graph has a $q$-internal partition when $qd$ is an integer. It is false for every even $d$ with $q\ne 1/2$, and for $4\le d\le 34$ unless $qd$ is one of the integers nearest to $d/2$. The case $d=7$, $q=2/7$ was an open question.}{Counterexample to a conjecture}
-\result{14}{Proof that the pebbling number of the Kneser graph $K(9,4)$ is at most $131$}{Hurlbert conjectured that the number is $126$, the number of vertices. The bound known before was $132$.}{Improved bound}
+\result{8}{Hamiltonian graphs with loops on up to 11 vertices}{The number with a Hamiltonian cycle and the number without one.}{New terms of two sequences}{December 27, 2026}{10.5281/zenodo.25685136}
+\result{9}{Partial triple systems without isolated points on up to 13 points}{The number of labeled systems for $10\le n\le13$.}{New terms of a sequence}{December 23, 2026}{10.5281/zenodo.25511437}
+\result{10}{Labeled digraphs without a Hamiltonian path on up to 7 vertices}{The number of digraphs for $5\le n\le7$.}{New terms of a sequence}{December 27, 2026}{10.5281/zenodo.25685282}
+\result{11}{Labeled graphs with exactly one triangle on up to 14 vertices}{The number of graphs for $11\le n\le14$.}{New terms of a sequence}{December 27, 2026}{10.5281/zenodo.25685215}
+\result{12}{A multiplication theorem for squares of Hamilton cycles}{A partition of $K_n$ with $n\ge9$ gives one of $K_{13n}$, so infinitely many cases follow.}{Infinitely many cases of a conjecture}{December 25, 2026}{10.5281/zenodo.25646495}
+\result{13}{Failure of the Ban--Linial conjecture on internal partitions}{Large regular graphs can lack the partitions conjectured in 2016.}{Counterexample to a conjecture}{December 26, 2026}{10.5281/zenodo.25668864}
+\result{14}{The pebbling number of the Kneser graph $K(9,4)$ is at most 131}{The best bound was $132$, and the conjectured value is $126$.}{Improved bound}{December 26, 2026}{10.5281/zenodo.25655985}
 \end{subject}
 \begin{subject}{Discrete geometry}
-\result{15}{Seventeen points in general position determine at least 182 convex pentagons}{The minimum is $182$ for $17$ points and $252$ for $18$ points, as Subercaseaux, Mackey, Heule and Martins conjectured in 2024. They proved it for $n\le 16$.}{Proof by computer search of two cases of a conjecture}
-\result{16}{Proof that among eighteen lines at angles of at least 60 degrees in five dimensions one projects on a given plane above one third}{The squared length of the projection is greater than $2500/7499$, and an example shows that the constant cannot exceed $85/178$.}{Theorem}
+\result{15}{Convex pentagons among seventeen points}{They determine at least $182$, and eighteen points at least $252$, as conjectured in 2024.}{Proof by computer search of two cases of a conjecture}{December 25, 2026}{10.5281/zenodo.25624312}
+\result{16}{Eighteen lines at 60 degrees in five dimensions}{On any given plane, one of them projects above one third.}{Theorem}{December 26, 2026}{10.5281/zenodo.25664655}
 \end{subject}
 \begin{subject}{Degree sequences}
-\result{17}{Partitions of $2n$ that are not degree sequences of graphs with loops, $n\le 36$}{The values for $26\le n\le 36$, by two methods.}{New terms of a sequence}
-\result{18}{Connected graphical partitions of $2n$ for $n\le 36$}{The values for $9\le n\le 36$, published in the OEIS.}{New terms of a sequence}
-\result{19}{A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions}{All but $p(0)+p(1)+\dots+p(n-2)$ of the graphical partitions of $2n$ are connected graphical. The formula gives the values for $n\le 860$, and $68$ published values of a related table are corrected.}{Formula, new terms and correction of a table}
-\result{20}{Partitions of $2n$ that are degree sequences of connected graphs with loops, for $n\le 36$}{A partition of $2n$ with $k$ parts that is the degree sequence of a graph with loops is that of a connected one if and only if $k\le n+1$ and it is not $2+2$. The formula gives the values for $n\le 36$. The theorem is also verified in Lean 4.}{Theorem, formula and new sequence}
-\result{21}{Forcibly connected partitions of $2n$ for $n\le 40$}{The values for $n\le 40$, by two methods. The proportion among graphical partitions decreases from $n=5$ to $n=40$.}{New sequence}
-\result{22}{Almost no graphical partition is forcibly connected}{The proportion of forcibly connected partitions among the graphical partitions of $2n$ is $O(\log n/\sqrt n)$, so it tends to $0$, as Wang conjectured in 2018. The theorem is also verified in Lean 4, with no published result as a hypothesis.}{Proof of a conjecture}
-\result{23}{An exact formula for the number of forcibly connected graphical partitions}{$F(n)=A(n)-A(n-1)-N(n)$ for $n\ge 2$, where $A(n)$ counts the graphical partitions of $2n$ and $N(n)$ a small part of them.}{Formula and new terms}
-\result{24}{The proportion of forcibly connected graphical partitions is of order $1/\sqrt n$}{The proportion of forcibly connected partitions among the graphical partitions of $2n$ is of exact order $1/\sqrt n$.}{Theorem}
-\result{25}{The proportion of forcibly biconnected graphical partitions is not monotone}{Wang conjectured in 2019 that the proportion of forcibly biconnected partitions among the forcibly connected ones decreases for $n\ge 5$. It does not.}{Counterexample to a conjecture}
+\result{17}{Partitions that no graph with loops realizes}{Their number for $26\le n\le36$, by two methods.}{New terms of a sequence}{December 27, 2026}{10.5281/zenodo.25684737}
+\result{18}{Connected graphical partitions of $2n$ for $n\le36$}{Their number for $9\le n\le36$, published in the OEIS.}{New terms of a sequence}{December 27, 2026}{10.5281/zenodo.25684712}
+\result{19}{A formula for connected graphical partitions}{It gives the values for $n\le860$ and corrects $68$ values of a published table.}{Formula, new terms and correction of a table}{December 27, 2026}{10.5281/zenodo.25690871}
+\result{20}{Connected graphs with loops and their degree sequences}{A test for the partitions that a connected graph with loops realizes, with the count for $n\le36$.}{Theorem, formula and new sequence}{December 27, 2026}{10.5281/zenodo.25684782}
+\result{21}{Forcibly connected partitions of $2n$ for $n\le40$}{Their number, by two methods. Their proportion decreases from $n=5$ to $n=40$.}{New sequence}{December 27, 2026}{10.5281/zenodo.25685713}
+\result{22}{Almost no graphical partition is forcibly connected}{Wang conjectured in 2018 that their proportion tends to $0$. It does.}{Proof of a conjecture}{December 23, 2026}{10.5281/zenodo.25578503}
+\result{23}{An exact formula for forcibly connected partitions}{The count follows from the graphical partitions and a small correction.}{Formula and new terms}{December 26, 2026}{10.5281/zenodo.25651510}
+\result{24}{Forcibly connected partitions have proportion of order $1/\sqrt n$}{The bounds from above and below have the same order.}{Theorem}{December 26, 2026}{10.5281/zenodo.25649511}
+\result{25}{The proportion of forcibly biconnected partitions is not monotone}{Wang conjectured in 2019 that it decreases. It rises from $n=8$ to $n=9$.}{Counterexample to a conjecture}{December 26, 2026}{10.5281/zenodo.25649458}
 \end{subject}
 \begin{subject}{Gravitational lensing}
-\result{26}{An isothermal elliptical galaxy with shear can have ten bright images}{Khavinson and Lundberg conjectured in 2010 that there are at most eight. The example has ten, so the conjecture is false.}{Counterexample to a conjecture}
-\result{27}{An isothermal elliptical galaxy with shear has at most 56 bright images}{The bound holds for every position of the source and every shear of modulus less than $1$. An example with ten is known.}{Upper bound}
+\result{26}{A gravitational lens with ten bright images}{Khavinson and Lundberg conjectured in 2010 that there are at most eight.}{Counterexample to a conjecture}{December 25, 2026}{10.5281/zenodo.25619911}
+\result{27}{At most 56 bright images in a lens with shear}{The bound holds for every position of the source. An example with ten is known.}{Upper bound}{December 26, 2026}{10.5281/zenodo.25657020}
 \end{subject}
 \begin{subject}{Integer sequences}
-\result{28}{Reversing 40 piles in Winkler's sorting problem takes 1054 moves}{The value is equal to the lower bound. It was the smallest open case after the results of Vaid.}{New term of a sequence}
-\result{29}{How many numbers can be left out of Kimberling's Hard Count}{After $t$ steps at most $t$ positive integers below the largest count are unwritten.}{Partial answer to an open question}
+\result{28}{Winkler's sorting problem with 40 piles}{The reversal takes $1054$ moves, the least that the lower bound allows.}{New term of a sequence}{December 26, 2026}{10.5281/zenodo.25657773}
+\result{29}{Numbers left out of Kimberling's Hard Count}{After $t$ steps, at most $t$ numbers below the largest count are missing.}{Partial answer to an open question}{December 26, 2026}{10.5281/zenodo.25649500}
 \end{subject}
 \begin{subject}{Quantum codes}
-\result{30}{42 entanglement-assisted qubit codes that raise the known minimum distance}{There are $42$ codes, of lengths from $9$ to $30$ qubits, with a larger minimum distance than the known ones.}{New codes}
+\result{30}{42 better entanglement-assisted qubit codes}{Their minimum distance is larger than that of the known codes, from $9$ to $30$ qubits.}{New codes}{December 26, 2026}{10.5281/zenodo.25671592}
 \end{subject}
 \begin{subject}{Cellular automata}
-\result{31}{An eventual period of the center column of Rule $30$ needs $T+P>262\,144$}{The first Rule $30$ prize problem asks for a proof that the center column is not eventually periodic. The bound proved before was $T+P\ge 16\,359$.}{Improved bound}
+\result{31}{The center column of Rule 30}{If it repeats with period $P$ from time $T$ on, then $T+P>262\,144$.}{Improved bound}{December 27, 2026}{10.5281/zenodo.25699626}
 \end{subject}
 \begin{subject}{Mathematical physics}
-\result{32}{Ignatowsky's theorem in dimension $n+1$ with a proof in Lean}{The principle of relativity leads to the Lorentz transformations in a space of any dimension, from seven hypotheses.}{Theorem with a proof in Lean}
+\result{32}{Ignatowsky's theorem in every dimension}{Seven hypotheses on relative motion lead to the Lorentz transformations.}{Theorem with a proof in Lean}{December 26, 2026}{10.5281/zenodo.25649515}
 \end{subject}
 \begin{subject}{Probability}
-\result{33}{Proof that constant words give the most unfair bets in Litt's game}{Ekhad and Zeilberger conjectured which bet is the most unfair in Litt's game. The conjecture is true for every length and every alphabet.}{Proof of a conjecture}
-\result{34}{A stronger pendant edge slows the Glauber dynamics of the Ising model}{The spectral gap does not increase with the coupling of a pendant edge whose leaf has no field. This answers a question of Peres for those edges.}{Case of an open question}
+\result{33}{The most unfair bets in Litt's game}{Constant words give them for every length and alphabet, as Ekhad and Zeilberger conjectured.}{Proof of a conjecture}{December 26, 2026}{10.5281/zenodo.25652085}
+\result{34}{Pendant edges in the Glauber dynamics of the Ising model}{A stronger edge at a leaf never speeds up the dynamics, which answers a case of a question of Peres.}{Case of an open question}{December 25, 2026}{10.5281/zenodo.25643049}
 \end{subject}
 \begin{subject}{Coding theory}
-\result{35}{The 3/4 conjecture holds for fix-free codes of length at most 9}{Ahlswede, Balkenhol and Khachatrian conjectured in 1996 that a fix-free code exists when the sum of $2^{-\ell}$ over its lengths $\ell$ is at most $3/4$. It was known for lengths up to $8$, and is open from $10$ on.}{Case of a conjecture}
+\result{35}{The $3/4$ conjecture for fix-free codes up to length 9}{The conjecture dates from 1996 and was known up to length $8$.}{Case of a conjecture}{December 26, 2026}{10.5281/zenodo.25665693}
 \end{subject}
 \end{document}
