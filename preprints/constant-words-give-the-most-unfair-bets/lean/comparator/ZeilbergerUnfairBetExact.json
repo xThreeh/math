@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.ZeilbergerUnfairBetExact",
+  "solution_module": "ZeilbergerUnfairBet.Exact.Main",
+  "theorem_names": [
+    "LittExact.crossings",
+    "LittExact.exact_threshold",
+    "LittExact.exact_threshold_all",
+    "LittExact.between_crossings",
+    "LittExact.before_crossings"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -73,17 +73,24 @@ theorem exp_integrable {T b y : ℝ} (hT : 0 < T) (hy : 0 ≤ y) :
 /-- For `T = 1 + g`, the shape of `gap g T`. -/
 theorem gap_unimodal {g : ℝ} (hg0 : 0 < g) (hg1 : g ≤ 1) :
     ContinuousOn (gap g (1 + g)) (Ici 0) ∧ (∀ y, 0 < y → 0 < gap g (1 + g) y) ∧
-    ∃ m, 0 < m ∧ StrictMonoOn (gap g (1 + g)) (Icc 0 m) ∧ StrictAntiOn (gap g (1 + g)) (Ici m) := by
+    ∃ m, 0 < m ∧ StrictMonoOn (gap g (1 + g)) (Icc 0 m) ∧ StrictAntiOn (gap g (1 + g)) (Ici m) ∧
+      (∀ y, 0 < y → y < m → 0 < deriv (gap g (1 + g)) y) ∧ ∀ y, m < y → deriv (gap g (1 + g)) y < 0 := by
   have hpi : 0 < (2 * Real.pi)⁻¹ := by positivity
   -- it is enough to write the integral as in `kernel_unimodal`
   suffices h : ∃ G : ℝ → ℝ, EqOn (gap g (1 + g)) (fun y => (2 * Real.pi)⁻¹ * G y) (Ici 0) ∧
       ContinuousOn G (Ici 0) ∧ (∀ y, 0 < y → 0 < G y) ∧
-      ∃ m, 0 < m ∧ StrictMonoOn G (Icc 0 m) ∧ StrictAntiOn G (Ici m) by
-    obtain ⟨G, he, hc, hp, m, hm, h1, h2⟩ := h
-    refine ⟨(continuousOn_const.mul hc).congr he, fun y hy => ?_, m, hm, fun x hx y hy hxy => ?_, fun x hx y hy hxy => ?_⟩
+      ∃ m, 0 < m ∧ StrictMonoOn G (Icc 0 m) ∧ StrictAntiOn G (Ici m) ∧ (∀ y, 0 < y → y < m → 0 < deriv G y) ∧
+        ∀ y, m < y → deriv G y < 0 by
+    obtain ⟨G, he, hc, hp, m, hm, h1, h2, h3, h4⟩ := h
+    have hder : ∀ y, 0 < y → deriv (gap g (1 + g)) y = (2 * Real.pi)⁻¹ * deriv G y := fun y hy => by
+      rw [Filter.EventuallyEq.deriv_eq (f := fun y => (2 * Real.pi)⁻¹ * G y) (he.eventuallyEq_of_mem (Ici_mem_nhds hy)), deriv_const_mul_field]
+    refine ⟨(continuousOn_const.mul hc).congr he, fun y hy => ?_, m, hm, fun x hx y hy hxy => ?_, fun x hx y hy hxy => ?_,
+      fun y hy hym => ?_, fun y hy => ?_⟩
     · rw [he (le_of_lt hy)]; exact mul_pos hpi (hp y hy)
     · rw [he hx.1, he hy.1]; exact mul_lt_mul_of_pos_left (h1 hx hy hxy) hpi
     · rw [he (hm.le.trans hx), he (hm.le.trans hy)]; exact mul_lt_mul_of_pos_left (h2 hx hy hxy) hpi
+    · rw [hder y hy]; exact mul_pos hpi (h3 y hy hym)
+    · rw [hder y (hm.trans hy)]; exact mul_neg_of_pos_of_neg hpi (h4 y hy)
   have hT : 0 < 1 + g := by linarith
   set lam : ℝ := 4 / (1 + g) ^ 2 with hlam
   have hlam0 : 0 < lam := by positivity

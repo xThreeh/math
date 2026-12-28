@@ -325,11 +325,12 @@ globs = ["Challenge.IgnatowskyN1"]
 name = "ZeilbergerUnfairBet"
 srcDir = "preprints/constant-words-give-the-most-unfair-bets/lean"
 globs = ["ZeilbergerUnfairBet.+"]
+allowNonModules = true
 
 [[lean_lib]]
 name = "ZeilbergerUnfairBetStatements"
 srcDir = "preprints/constant-words-give-the-most-unfair-bets/lean"
-globs = ["Challenge.ZeilbergerUnfairBet", "Challenge.ZeilbergerUnfairBetThreshold", "Challenge.ZeilbergerUnfairBetAll"]
+globs = ["Challenge.ZeilbergerUnfairBet", "Challenge.ZeilbergerUnfairBetThreshold", "Challenge.ZeilbergerUnfairBetAll", "Challenge.ZeilbergerUnfairBetExact"]
 
 [[lean_lib]]
 name = "IsingLeafMonotonicity"

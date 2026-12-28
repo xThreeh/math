@@ -61,7 +61,9 @@ theorem kernel_unimodal (hp : Measurable p) (hk : Measurable k) (hp0 : ∀ x, 0 
     ContinuousOn (fun y => ∫ x, Real.exp (-(y * p x)) * k x ∂μ) (Ici 0) ∧
     (∀ y, 0 < y → 0 < ∫ x, Real.exp (-(y * p x)) * k x ∂μ) ∧
     ∃ m, 0 < m ∧ StrictMonoOn (fun y => ∫ x, Real.exp (-(y * p x)) * k x ∂μ) (Icc 0 m) ∧
-      StrictAntiOn (fun y => ∫ x, Real.exp (-(y * p x)) * k x ∂μ) (Ici m) := by
+      StrictAntiOn (fun y => ∫ x, Real.exp (-(y * p x)) * k x ∂μ) (Ici m) ∧
+      (∀ y, 0 < y → y < m → 0 < deriv (fun y => ∫ x, Real.exp (-(y * p x)) * k x ∂μ) y) ∧
+      ∀ y, m < y → deriv (fun y => ∫ x, Real.exp (-(y * p x)) * k x ∂μ) y < 0 := by
   have hb : ∀ {y : ℝ}, 0 ≤ y → ∀ x, Real.exp (-(y * p x)) ≤ 1 := fun hy x =>
     Real.exp_le_one_iff.2 (by have := mul_nonneg hy (hp0 x).le; linarith)
   have hbd : ∀ {f : Ω → ℝ} {C : ℝ}, (∀ x, |f x| ≤ C) → ∀ {y : ℝ}, 0 ≤ y → ∀ x, |Real.exp (-(y * p x)) * f x| ≤ C := by

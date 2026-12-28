@@ -16,7 +16,7 @@ def IsThr (G c x : ℝ) : Prop :=
     ∀ x', 0 < x' → x' < x → gap G (1 + G) x' < gap G (1 + G) (c * x')
 
 theorem exists_thr {G c : ℝ} (h0 : 0 < G) (h1 : G ≤ 1) (hc : 1 < c) : ∃ x, IsThr G c x := by
-  obtain ⟨hF, _, m, hm, hup, hdown⟩ := gap_unimodal h0 h1
+  obtain ⟨hF, _, m, hm, hup, hdown, -⟩ := gap_unimodal h0 h1
   exact threshold hm hc hF hup hdown
 
 theorem margin {G c x0 ε : ℝ} (h0 : 0 < G) (h1 : G ≤ 1) (hc : 1 < c) (hx0 : IsThr G c x0) (hε : 0 < ε) :

@@ -49,6 +49,7 @@ Rule30Period	262144 < T + P	262145 < T + P
 SquareWithoutZeros	∃ k, k ≠ z ∧ M z k ∧ M k j	∃ k, k ≠ z ∧ M z k ∧ M j k
 ZeilbergerUnfairBet	denomInt q l A B = dFull q l ∧	denomInt q l A B < dFull q l ∧
 ZeilbergerUnfairBetAll	: ∃ n, settled q l n	: settled q l 1
+ZeilbergerUnfairBetExact	(n0 q l : ℝ) < place q 0 x l + η + 1	(n0 q l : ℝ) < place q 0 x l + η
 ZeilbergerUnfairBetThreshold	J q x = J q ((1 + 1 / (q:ℝ)) * x)	J q x = J q ((1 + 2 / (q:ℝ)) * x)
 ZetaTails	^ 4	^ 5
 ZetaTailsFive	^ 5	^ 4
