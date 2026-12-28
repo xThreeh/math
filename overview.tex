@@ -96,8 +96,8 @@
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\textcolor{doi}{doi:#1}}}
 \newcommand{\result}[6]{\par\addvspace{10pt plus 2pt minus 1pt}\noindent\begin{minipage}{\textwidth}\parindent=0pt
 \leftskip=1.9em \rightskip=0pt plus 3em \hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999
-\noindent{\small#5}\par\noindent\hskip-1.9em\hbox to 1.9em{\small#1\hfil}{\bfseries\boldmath#2}\par
-\rightskip=0pt \hyphenpenalty=200 \tolerance=1500 \noindent#3 {\itshape#4.}\par\noindent{\small\doi{#6}}\par\end{minipage}\par}
+\noindent{\small#5\hspace{1em}\doi{#6}}\par\noindent\hskip-1.9em\hbox to 1.9em{\small#1\hfil}{\bfseries\boldmath#2}\par
+\rightskip=0pt \hyphenpenalty=200 \tolerance=1500 \noindent#3 {\itshape#4.}\par\end{minipage}\par}
 \newenvironment{subject}[1]{\par\addvspace{17pt plus 4pt minus 2pt}\pagebreak[2]\noindent{\bfseries\boldmath#1}\par\nobreak\vskip 3pt}{\par}
 \title{Mathematics manuscript collection}
 \author{Franco Ceballos Rastello}
