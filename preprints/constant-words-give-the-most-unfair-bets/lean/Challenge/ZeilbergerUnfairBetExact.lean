@@ -233,7 +233,7 @@ end
 
 section
 
-open Finset LittThreshold ZeilbergerUnfairBet Filter Topology
+open Finset LittThreshold Filter Topology
 
 namespace LittFixed
 
