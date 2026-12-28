@@ -12,7 +12,7 @@ namespace LittThreshold
 structure Par (g T2 s : ℝ) : Prop where
   g0 : 0 ≤ g
   g1 : g < 1
-  hT : g ^ 2 + 1 / 2 ≤ T2
+  hT : g ^ 2 < T2
   hs : 0 < s
 
 variable {g T2 s : ℝ}
@@ -24,7 +24,7 @@ theorem DD_re (z : ℂ) : (DD g T2 z).re = z.re ^ 2 - (z.im + g / 2) ^ 2 + T2 / 
   simp [DD, sq, Complex.add_re, Complex.mul_re, Complex.mul_im]
   try ring
 
-theorem DD_pos (h : Par g T2 s) {z : ℂ} (h1 : -(g / 2) ≤ z.im) (h2 : z.im ≤ 0) : z.re ^ 2 + 1 / 8 ≤ (DD g T2 z).re := by
+theorem DD_pos (h : Par g T2 s) {z : ℂ} (h1 : -(g / 2) ≤ z.im) (h2 : z.im ≤ 0) : z.re ^ 2 + (T2 - g ^ 2) / 4 ≤ (DD g T2 z).re := by
   rw [DD_re]
   have := h.hT
   nlinarith [h.g0]
@@ -51,8 +51,9 @@ theorem norm_one_sub_pow {w : ℂ} (hw : ‖w‖ ≤ 1) (n : ℕ) : ‖1 - w ^ n
     push_cast; linarith
 
 theorem FF_norm (h : Par g T2 s) (N : ℕ) {z : ℂ} (h1 : -(g / 2) ≤ z.im) (h2 : z.im ≤ 0) :
-    ‖FF g T2 s N z‖ ≤ (N + 1) * (s / (z.re ^ 2 + 1 / 8)) := by
+    ‖FF g T2 s N z‖ ≤ (N + 1) * (s / (z.re ^ 2 + (T2 - g ^ 2) / 4)) := by
   have hD := DD_pos h h1 h2
+  have hκ : 0 < T2 - g ^ 2 := sub_pos.2 h.hT
   have hD0 : 0 < (DD g T2 z).re := by nlinarith [sq_nonneg z.re]
   have hK := re_div_nonneg h.hs hD0
   have h3 := one_le_norm hK
@@ -111,6 +112,7 @@ theorem prod_diff (h : Par g T2 s) (N : ℕ) :
     DifferentiableOn ℂ (fun z => FF g T2 s N z * ww z) {z | -(g / 2) ≤ z.im ∧ z.im ≤ 0} := by
   rintro z ⟨h1, h2⟩
   have hD := DD_pos h h1 h2
+  have hκ : 0 < T2 - g ^ 2 := sub_pos.2 h.hT
   have hD0 : 0 < (DD g T2 z).re := by nlinarith [sq_nonneg z.re]
   have hD1 : DD g T2 z ≠ 0 := fun h0 => by rw [h0] at hD0; simp at hD0
   have hne : 1 + (s:ℂ) / DD g T2 z ≠ 0 := norm_pos_iff.1 (by linarith [one_le_norm (re_div_nonneg h.hs hD0)])
@@ -126,23 +128,26 @@ theorem prod_diff (h : Par g T2 s) (N : ℕ) :
     exact (e1.add e2).const_mul (1 / 2)
 
 theorem prod_bound (h : Par g T2 s) (N : ℕ) {z : ℂ} (h1 : -(g / 2) ≤ z.im) (h2 : z.im ≤ 0) :
-    ‖FF g T2 s N z * ww z‖ ≤ (N + 1) * s * (2 / (1 - g)) * (z.re ^ 2 + 1 / 8)⁻¹ := by
+    ‖FF g T2 s N z * ww z‖ ≤ (N + 1) * s * (2 / (1 - g)) * (z.re ^ 2 + (T2 - g ^ 2) / 4)⁻¹ := by
   rw [norm_mul]
   have := h.g1
   refine (mul_le_mul (FF_norm h N h1 h2) (ww_norm h.g0 h.g1 h1 h2) (norm_nonneg _)
-    (by have := h.hs; positivity)).trans (le_of_eq ?_)
+    (by have := h.hs; have hκ : 0 < T2 - g ^ 2 := sub_pos.2 h.hT; positivity)).trans (le_of_eq ?_)
   rw [div_eq_mul_inv]; ring
 
-theorem integrable_eighth : Integrable fun x : ℝ => (x ^ 2 + 1 / 8)⁻¹ := by
-  refine (integrable_inv_one_add_sq.const_mul 8).mono' (by fun_prop) (Eventually.of_forall fun x => ?_)
+theorem integrable_sq_add {κ : ℝ} (hκ : 0 < κ) : Integrable fun x : ℝ => (x ^ 2 + κ)⁻¹ := by
+  refine (integrable_inv_one_add_sq.const_mul (1 + κ⁻¹)).mono' (by fun_prop) (Eventually.of_forall fun x => ?_)
   rw [Real.norm_of_nonneg (by positivity), ← div_eq_mul_inv, ← one_div, div_le_div_iff₀ (by positivity) (by positivity)]
-  nlinarith [sq_nonneg x]
+  have e : (1 + κ⁻¹) * (x ^ 2 + κ) = x ^ 2 + κ + κ⁻¹ * x ^ 2 + κ⁻¹ * κ := by ring
+  have := inv_mul_cancel₀ hκ.ne'
+  have : 0 ≤ κ⁻¹ * x ^ 2 := by positivity
+  linarith
 
 theorem prod_integrable (h : Par g T2 s) (N : ℕ) {v : ℝ} (hv0 : 0 ≤ v) (hv : v ≤ g / 2) :
     Integrable fun x : ℝ => FF g T2 s N (x - v * Complex.I) * ww (x - v * Complex.I) := by
   have him : ∀ x : ℝ, ((x:ℂ) - v * Complex.I).im = -v := fun x => by simp
   have hre : ∀ x : ℝ, ((x:ℂ) - v * Complex.I).re = x := fun x => by simp
-  refine (integrable_eighth.const_mul ((N + 1) * s * (2 / (1 - g)))).mono' ?_ (Eventually.of_forall fun x => ?_)
+  refine ((integrable_sq_add (κ := (T2 - g ^ 2) / 4) (by have := h.hT; linarith)).const_mul ((N + 1) * s * (2 / (1 - g)))).mono' ?_ (Eventually.of_forall fun x => ?_)
   · have := (prod_diff h N).continuousOn.comp_continuous (f := fun x : ℝ => (x:ℂ) - v * Complex.I) (by fun_prop)
       fun x => by simp only [mem_ofPred_eq, him]; constructor <;> linarith
     exact this.aestronglyMeasurable

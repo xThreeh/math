@@ -698,8 +698,8 @@ The build uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 Proof for [Proof that constant words give the most unfair bets in Litt's game](../preprints/constant-words-give-the-most-unfair-bets/README.md).
 
-`Basic.lean` has the inequalities between integers and does not use Mathlib. The folder `Threshold` has the theorem on the
-number of letters and uses Mathlib.
+`Basic.lean` has the inequalities between integers and does not use Mathlib. The folder `Fixed` has the theorems on the bets
+for each length, and the folder `Threshold` has the theorem on the number of letters. Both use Mathlib.
 
 The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
@@ -719,14 +719,25 @@ Words are functions `Fin l → Fin q`. `corr q l U V` is `C(U,V)` of the paper, 
 | `large_alphabet_bound` | `(q^l + K) (C(B,B) - C(A,A))^2 ≤ K^2 D(A,B)` if every letter is used and `l + 2 ≤ q < 2l` |
 | `large_alphabet_eq_iff` | Equality holds exactly when `B` repeats a block of `q - l` different letters and `A` has the other `l` letters, once each |
 
-The asymptotic formula of Janson, Nica and Segert, which relates these numbers to the probabilities of winning, is not
-part of these theorems.
+### The bets
+
+`Fixed/All.lean` and `Fixed/Full.lean` go from these numbers to the probabilities of winning, for every length `l ≥ 2` and
+every alphabet of `q ≥ 2` letters. The definitions are in the table of the next section.
+
+| Theorem | Statement |
+|---|---|
+| `asymptotic` | The formula of Janson, Nica and Segert for two different words of the same length: `√n · bias n A B` tends to `(C(B,B) - C(A,A)) / (2 √(π D(A,B)))` |
+| `ekhad_zeilberger` | The conjecture: from some `n` on, the most unfair pairs are `c…c` against `dc…c` or `c…cd`, in any order, and no other |
+| `full_alphabet` | The same with the pairs that use every letter, if `q ≤ l` |
+| `full_alphabet_succ` | The same if `q = l + 1` |
+| `full_alphabet_large` | The same if `l + 2 ≤ q < 2l` |
+| `full_alphabet_fair` | If `q ≥ 2l`, all those bets are fair for every `n` |
 
 ### The number of letters
 
 `Threshold/Main.lean` ends with `litt_threshold`, for every `q ≥ 2`. The equation `J q x = J q ((1 + 1 / q) x)` has exactly
 one positive solution, the first time `n0 q l` from which the conjectured bets are always the most unfair ones exists for
-every large `l`, and `n0 q l / q ^ l` tends to that solution. This proof does not use the asymptotic formula.
+every large `l`, and `n0 q l / q ^ l` tends to that solution.
 
 | Definition | Meaning |
 |---|---|

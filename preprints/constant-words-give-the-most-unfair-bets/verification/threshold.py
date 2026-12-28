@@ -153,6 +153,19 @@ def parameters(key, q, l):
     return u, v, p, r, v - u, ((1 + u + v) ** 2 - 4 * p * r) ** .5, 1 + u + v - p - r
 
 
+def fixed_length(nmax=20000):
+    """The limit of sqrt(n) delta_n for all the pairs of short words: the error is small, and it decreases from nmax / 4 to nmax."""
+    for q, l in ((2, 2), (2, 3), (2, 4), (3, 2), (3, 3)):
+        keys = list(classes(q, l))
+        for key, d in zip(keys, series(q, l, keys, nmax)):
+            g, _, E = parameters(key, q, l)[4:]
+            want = g * q ** (l / 2) / (2 * (np.pi * E) ** .5)
+            far, near = (abs(k ** .5 * d[k] - want) for k in (nmax, nmax // 4))
+            if far > 1e-2 * abs(want) or far > .6 * near + 1e-6:
+                return False
+    return True
+
+
 def comparisons():
     """The approximation of phi_n, the value H(1), and the two comparisons after the threshold."""
     for q, l in ((2, 7), (3, 4)):
@@ -185,6 +198,7 @@ def comparisons():
                 g, T, E = parameters(key, q, l)[4:]
                 for x in (.1, .5, 1., 2., 5., 20.):
                     assert limit(g, T, x * E) <= limit(h, 1 + h, (1 + h) ** 2 * E / T**2 * x) + 1e-12
+    assert fixed_length()
     print("the approximation and the comparisons hold")
 
 

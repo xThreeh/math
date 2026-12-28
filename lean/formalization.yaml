@@ -1430,6 +1430,24 @@ status:
     - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBet.json
       declaration: ZeilbergerUnfairBet.large_alphabet_eq_iff
       file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Basic.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetAll.json
+      declaration: LittFixed.asymptotic
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Fixed/All.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetAll.json
+      declaration: LittFixed.ekhad_zeilberger
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Fixed/All.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetAll.json
+      declaration: LittFixed.full_alphabet
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Fixed/Full.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetAll.json
+      declaration: LittFixed.full_alphabet_succ
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Fixed/Full.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetAll.json
+      declaration: LittFixed.full_alphabet_large
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Fixed/Full.lean
+    - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetAll.json
+      declaration: LittFixed.full_alphabet_fair
+      file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Fixed/Full.lean
     - comparator_config: preprints/constant-words-give-the-most-unfair-bets/lean/comparator/ZeilbergerUnfairBetThreshold.json
       declaration: LittThreshold.litt_threshold
       file: preprints/constant-words-give-the-most-unfair-bets/lean/ZeilbergerUnfairBet/Threshold/Main.lean
