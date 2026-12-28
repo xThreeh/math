@@ -233,6 +233,12 @@ status:
     - comparator_config: preprints/kings-with-up-to-4-attacking-pairs/lean/comparator/AttackingKings.json
       declaration: AttackingKings.last_row
       file: preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/Rows.lean
+    - comparator_config: preprints/kings-with-up-to-4-attacking-pairs/lean/comparator/AttackingKings.json
+      declaration: AttackingKings.count_eq
+      file: preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/Cells.lean
+    - comparator_config: preprints/kings-with-up-to-4-attacking-pairs/lean/comparator/AttackingKings.json
+      declaration: AttackingKings.table_of_check
+      file: preprints/kings-with-up-to-4-attacking-pairs/lean/AttackingKings/Cells.lean
     - comparator_config: preprints/right-triangles-in-lattice-grids/lean/comparator/RightTriangles.json
       declaration: RightTriangles.extent_le
       file: preprints/right-triangles-in-lattice-grids/lean/RightTriangles/Formula.lean
@@ -311,6 +317,9 @@ status:
     - comparator_config: preprints/graphs-with-loops-on-up-to-11-vertices/lean/comparator/HamiltonianLoops.json
       declaration: HamiltonianLoops.adding_a_vertex
       file: preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/Extension.lean
+    - comparator_config: preprints/graphs-with-loops-on-up-to-11-vertices/lean/comparator/HamiltonianLoops.json
+      declaration: HamiltonianLoops.table
+      file: preprints/graphs-with-loops-on-up-to-11-vertices/lean/HamiltonianLoops/Values.lean
     - comparator_config: preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/comparator/PartialTripleSystems.json
       declaration: PartialTripleSystems.system_top
       file: preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/PartialTripleSystems/Removal.lean
@@ -329,12 +338,18 @@ status:
     - comparator_config: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/comparator/HamiltonianPaths.json
       declaration: HamiltonianPaths.card_no_path
       file: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/HamiltonianPaths/Extension.lean
+    - comparator_config: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/comparator/HamiltonianPaths.json
+      declaration: HamiltonianPaths.values
+      file: preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices/lean/HamiltonianPaths/Values.lean
     - comparator_config: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/comparator/OneTriangle.json
       declaration: OneTriangle.binomial
       file: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/Isolated.lean
     - comparator_config: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/comparator/OneTriangle.json
       declaration: OneTriangle.outside
       file: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/Outside.lean
+    - comparator_config: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/comparator/OneTriangle.json
+      declaration: OneTriangle.values
+      file: preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/Values.lean
     - comparator_config: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/comparator/HamiltonSquares.json
       declaration: HamiltonSquares.sqDec_mul13
       file: preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/Main.lean

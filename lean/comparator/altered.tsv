@@ -1,6 +1,6 @@
 library	statement	altered
 A013927	2 * n * n ≤	3 * n * n ≤
-AttackingKings	q.1 ≤ p.1 + 1 ∧ p.2 ≤ q.2 + 1 ∧ q.2 ≤ p.2 + 1	q.1 ≤ p.1 + 1 ∧ p.2 ≤ q.2 + 1 ∧ q.2 ≤ p.2 + 2
+AttackingKings	(16, 63566011905750866536182980755129585500,	(16, 63566011905750866536182980755129585501,
 BanLinial	(ht : 1 ≤ t)	(ht : 0 ≤ t)
 ConnectedGraphicalPartitions	1914512	1914513
 ConvexPentagons	182 ≤ pentagons S	183 ≤ pentagons S
@@ -31,8 +31,8 @@ ForciblyBiconnected	F2 9 = 7	F2 9 = 6
 ForciblyConnected	μ.card = N	μ.card ≤ N
 ForciblyConnectedOrder	3 * (j + 1) ≤ n	3 * j ≤ n
 GraphicalPartitionsFormula	,785248045934826459879497012757828,	,785248045934826459879497012757829,
-HamiltonianLoops	2 ^ (n - 1) - independentSets	2 ^ n - independentSets
-HamiltonianPaths	X ≠ univ ∧ u ∈ E D X	u ∈ E D X
+HamiltonianLoops	| 11 => 64851135920484515840	| 11 => 64851135920484515841
+HamiltonianPaths	| 7 => 92474402434	| 7 => 92474402435
 HamiltonSquares	(h17 : ¬ 17 ∣ n)	(h17 : ¬ 19 ∣ n)
 HamiltonSquaresOrders	SqDec 253	SqDec 257
 IgnatowskyN1	0 ≤ K ∧	0 < K ∧
@@ -42,7 +42,7 @@ Kneser94	131 ≤ size C	130 ≤ size C
 LensShearBound	≤ 56	≤ 55
 LensShearTen	F.card = 10	F.card = 11
 LoopGraphs	2571019	2571018
-OneTriangle	n.choose 3 *	n.choose 2 *
+OneTriangle	| 14 => 244563277202460008884	| 14 => 244563277202460008885
 PartialTripleSystems	∃ t ∈ T, v ∈ t	∃ t ∈ T, v ∉ t
 RightTriangles	extent s ≤ k ^ 2 + 1	extent s ≤ k ^ 2
 Rule30Period	262144 < T + P	262145 < T + P

@@ -161,7 +161,12 @@ This sum gives the values of Table~\ref{t} for $2\le n\le 7$. As a further check
 on six vertices one by one, and all the digraphs on at most five vertices against every order of the vertices. All these
 counts agree.
 
-This deposit includes the programs and the data.
+The proof assistant Lean~4 and its library Mathlib verify Proposition~\ref{ext}, formula~\eqref{comp} and the values
+of Table~\ref{t} for $2\le n\le 7$. For the table the formal statement takes the published values of $h(n)$ as its
+hypothesis: if they are correct, so are the table entries. The row $n=1$ follows the convention of the OEIS and is not part
+of it. The first version of this paper did not include the formal proof.
+
+This deposit includes the programs, the data and the Lean files.
 
 \begin{thebibliography}{9}
 \bibitem[Wiseman(2019a)]{without} \by{Wiseman, G.}{2019a} Sequence A326216. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326216}{oeis.org/A326216}.

@@ -1,11 +1,12 @@
 {
   "challenge_module": "Challenge.HamiltonianLoops",
-  "solution_module": "HamiltonianLoops.Extension",
+  "solution_module": "HamiltonianLoops.Values",
   "theorem_names": [
     "HamiltonianLoops.card_hamiltonian",
     "HamiltonianLoops.card_simple",
     "HamiltonianLoops.card_not_hamiltonian",
-    "HamiltonianLoops.adding_a_vertex"
+    "HamiltonianLoops.adding_a_vertex",
+    "HamiltonianLoops.table"
   ],
   "permitted_axioms": [
     "propext",

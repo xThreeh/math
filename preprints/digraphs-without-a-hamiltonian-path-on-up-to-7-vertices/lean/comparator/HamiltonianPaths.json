@@ -1,10 +1,11 @@
 {
   "challenge_module": "Challenge.HamiltonianPaths",
-  "solution_module": "HamiltonianPaths.Extension",
+  "solution_module": "HamiltonianPaths.Values",
   "theorem_names": [
     "HamiltonianPaths.no_path_iff",
     "HamiltonianPaths.card_avoid",
-    "HamiltonianPaths.card_no_path"
+    "HamiltonianPaths.card_no_path",
+    "HamiltonianPaths.values"
   ],
   "permitted_axioms": [
     "propext",

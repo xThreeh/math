@@ -125,16 +125,28 @@ Proof for [Kings with up to 4 attacking pairs on boards up to 16×16](../preprin
 The build prints the axioms of the final theorems, which are the three standard ones of Lean
 (`propext`, `Classical.choice`, `Quot.sound`). No published theorem is taken as a hypothesis.
 
-`e n r j` is the number of placements on a board with `r + 1` rows and `n` columns with `j` attacking pairs of kings, and
-`f n r B j` counts those whose last row is `B`.
+`e n r j` is the number of placements on a board with `r + 1` rows and `n` columns with `j` attacking pairs of kings,
+`f n r B j` counts those whose last row is `B`, and `atMost K n` is the number of placements on the `n × n` board with at
+most `K` attacking pairs. `count n j` is a program that adds the squares one at a time in reading order and keeps the
+occupation of the last `n + 1` squares, and `check` compares it with the table of the paper.
 
 | Theorem | Statement |
 |---|---|
 | `first_row` | `f n 0 B j` is 1 if `B` has `j` pairs of consecutive columns, and 0 otherwise |
 | `next_row` | `f n (r+1) B j` is the sum, over the rows `A`, of `f n r A` at `j` minus the pairs inside `B` and between `A` and `B` |
 | `last_row` | `e n r j` is the sum of `f n r B j` over the rows `B` |
+| `count_eq` | For `n ≥ 3` and `j ≤ 4`, `count n j = e n (n - 1) j` |
+| `table_of_check` | If `check` is `true`, `atMost 2 n`, `atMost 3 n` and `atMost 4 n` are the values of the table for `10 ≤ n ≤ 16` |
 
-The table of values is a computation of the programs and is not part of this proof.
+- `Rows.lean`: the recurrence over the rows.
+- `Program.lean`: the program. It has no proofs, and it is the program that runs.
+- `Cells.lean`: the program counts the placements, and the table follows from `check`.
+- `Main.lean`: runs the program for `n ≤ 16`.
+
+The program is too long for the kernel of Lean, so it runs compiled: `lake build kings` and `.lake/build/bin/kings`.
+On December 27, 2026 it printed `check = true` after 226 seconds on one computer; the output is
+[`verification/lean-run.txt`](../preprints/kings-with-up-to-4-attacking-pairs/verification/lean-run.txt). The table
+therefore rests on these theorems and also on the compiler of Lean and the computer that ran the program.
 
 ## [`RightTriangles`](../preprints/right-triangles-in-lattice-grids/lean/RightTriangles/)
 
@@ -201,8 +213,11 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `card_simple` | There are `2^C(n,2)` simple graphs |
 | `card_not_hamiltonian` | The graphs with loops allowed that are not Hamiltonian are `2^n (2^C(n,2) - h(n))` |
 | `adding_a_vertex` | For `n ≥ 3`, `h(n)` is the sum of `2^(n-1) - i(E(G))` over the graphs `G` on `n - 1` vertices, where `i` counts the independent sets and `E(G)` joins the ends of the Hamiltonian paths of `G` |
+| `table` | For `2 ≤ n ≤ 11`, if `h(n)` is the value `published n` of OEIS A326208, the numbers of Hamiltonian and non-Hamiltonian graphs with loops are `tableH n` and `tableN n`, the table of the paper |
 
-The values of `h(n)` are not part of this proof.
+The theorem `table` takes the values of `h(n)` published by Wiseman and Hüffner in A326208 as its hypothesis. The
+evaluation of `adding_a_vertex` for `n ≤ 11`, which confirms them, is a computation of the programs and is not part of
+this proof. The row `n = 1` of the table follows the convention of the OEIS and is not part of it either.
 
 ## [`PartialTripleSystems`](../preprints/triple-systems-without-isolated-points-on-up-to-13-points/lean/PartialTripleSystems/)
 
@@ -236,8 +251,11 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `no_path_iff` | The condition for a digraph with one more vertex to have no Hamiltonian path |
 | `card_avoid` | The number of sets that avoid a given set of vertices is a power of 2 |
 | `card_no_path` | The digraphs without a Hamiltonian path are `2^(n(n-1))` minus those that have one |
+| `values` | For `2 ≤ n ≤ 7`, if the digraphs with a Hamiltonian path are `published n`, the values of OEIS A326217, those without one are `table n`, the table of the paper |
 
-The table of values and the computation of `E` and `S` by subsets are not part of this proof.
+The theorem `values` takes the values published by Wiseman and Dobbelaere in A326217 as its hypothesis. The count by
+subsets that adds one vertex at a time, which confirms them, is a computation of the programs and is not part of this
+proof. The row `n = 1` of the table follows the convention of the OEIS and is not part of it either.
 
 ## [`OneTriangle`](../preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices/lean/OneTriangle/)
 
@@ -253,7 +271,11 @@ The build prints the axioms of the final theorems, which are the three standard 
 | `binomial` | `a m` for `n` vertices is the sum of `C(n, k)` times `c m` for `k` vertices, for every `m` |
 | `outside` | For `n ≥ 3`, `a 1` is `C(n, 3)` times the sum, over the graphs `K` without triangles on `n - 3` vertices, of the ordered triples of pairwise disjoint independent sets of `K` |
 
-The paper is the case `m = 1`. The values of `c` are not part of this proof.
+| `values` | For `n ≤ 14`, if `c 1` for `k ≤ n` vertices is the value `published k` of OEIS A372171, `a 1` for `n` vertices is `table n`, the table of the paper |
+
+The paper is the case `m = 1`. The theorem `values` takes the values of `c 1` published by Wiseman and Jovovic in
+A372171 as its hypothesis. The evaluation of `outside` for `n ≤ 14`, which confirms them, is a computation of the
+programs and is not part of this proof.
 
 ## [`HamiltonSquares`](../preprints/multiplication-theorem-for-squares-of-hamilton-cycles/lean/HamiltonSquares/)
 

@@ -1,10 +1,12 @@
 {
   "challenge_module": "Challenge.AttackingKings",
-  "solution_module": "AttackingKings.Rows",
+  "solution_module": "AttackingKings.Cells",
   "theorem_names": [
     "AttackingKings.first_row",
     "AttackingKings.next_row",
-    "AttackingKings.last_row"
+    "AttackingKings.last_row",
+    "AttackingKings.count_eq",
+    "AttackingKings.table_of_check"
   ],
   "permitted_axioms": [
     "propext",

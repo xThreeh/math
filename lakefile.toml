@@ -380,3 +380,8 @@ root = "PartitionLists.Main"
 name = "graphical_values"
 srcDir = "preprints/connected-graphical-partitions-and-68-corrected-values/lean"
 root = "GraphicalPartitionsFormula.Main"
+
+[[lean_exe]]
+name = "kings"
+srcDir = "preprints/kings-with-up-to-4-attacking-pairs/lean"
+root = "AttackingKings.Main"
