@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Recurrences for the integer part of the reciprocal\\ tails of $\zeta(4)$ and $\zeta(5)$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 26, 2026}
+\date{December 23, 2026; revised December 26, 2026}
+\doi{10.5281/zenodo.25511432}
 
 \begin{document}
 \begin{abstract}
@@ -226,7 +229,7 @@ definitions of $a(n)$ and $b(n)$, with the proof assistant Lean~4 and its librar
 does not take the theorem of Xu as given: it follows the direct proof above. The first version of this paper did not have the
 direct proof, its formal version or the conjecture of Ferreira.
 
-The program and the Lean files are in this deposit.
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511432}{doi:10.5281/zenodo.25511432} and \href{https://github.com/xThreeh/math/tree/main/preprints/integer-part-of-the-reciprocal-tails}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Kimberling(2014a)]{oeis} \by{Kimberling, C.}{2014a} Sequence A248230. \emph{On-Line Encyclopedia of Integer Sequences},
@@ -240,4 +243,5 @@ The program and the Lean files are in this deposit.
 \bibitem[Xu(2016)]{xu} \by{Xu, H.}{2016} Some computational formulas related the Riemann zeta-function tails.
 \href{https://doi.org/10.1186/s13660-016-1068-2}{\emph{J. Inequal. Appl.}, 2016:132}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 23, 2026}
+\doi{10.5281/zenodo.25496783}
 \providecommand{\keywords}[1]{}
 \keywords{graphical partitions, integer partitions, degree sequences, forcibly connected, asymptotic enumeration}
 
@@ -102,7 +105,7 @@ A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ 
 \end{abstract}
 \maketitle
 
-\section{Statement}
+\section{Introduction}
 Let $A(n)$ be the number of graphical partitions of $2n$ (sequence A000569) and let $F(n)$ be the number of those that are forcibly connected. Wang~\cite[][Section~4.3]{Wan18} conjectured that $F(n)/A(n)\to0$. He also conjectured that this ratio decreases for $n\ge5$, which is not treated here.
 
 \begin{theorem}\label{thm:main}
@@ -194,16 +197,19 @@ Take $J$ and $s$ as in Lemma~\ref{lem:gaps}. All but $O(N^{-1})A(n)$ of the crit
 \]
 for large $n$, and the constant can be enlarged to cover the remaining $n\ge2$.
 
-\section{Computer checks}
-The combinatorial steps were also checked by exhaustive enumeration for $2\le n\le24$: the criterion $S_i\ge0$ against the Erd\H{o}s--Gallai inequalities, the number of critical partitions, their two types, and Lemma~\ref{lem:inj}. For $n=24$ there are $54996$ graphical partitions, $15529$ of them critical, and the $31633$ triples $(\lambda,j,t)$ give no collision. Without the hypothesis that $\lambda$ is critical, the same program finds $42614$ collisions. The program accompanies this note.
+\section{Verification}
+The combinatorial steps were also checked by exhaustive enumeration for $2\le n\le24$: the criterion $S_i\ge0$ against the Erd\H{o}s--Gallai inequalities, the number of critical partitions, their two types, and Lemma~\ref{lem:inj}. For $n=24$ there are $54996$ graphical partitions, $15529$ of them critical, and the $31633$ triples $(\lambda,j,t)$ give no collision. Without the hypothesis that $\lambda$ is critical, the same program finds $42614$ collisions.
 
-Theorem~\ref{thm:main} was also verified with the proof assistant Lean~4 and its library Mathlib. No result quoted from the literature is assumed there. The Nash-Williams criterion and the inequality $A(n)\ge p(N)-p(N-1)$ are proved in the same files. The Hardy--Ramanujan formula and the estimate for $p(N)-p(N-1)$ are replaced by the weaker bound $p(N)\ge c\,N^{-30}e^{\pi\sqrt{2N/3}}$, with a constant $c>0$. It is also proved there and it is enough, because a power of $N$ changes only the constant in the theorem. In Section~4 the formal proof needs only the bound $\prod_k(1-x^k)^{-1}\le e^{\pi^2/(6\alpha)}$. The Lean files accompany this note.
+Theorem~\ref{thm:main} was also verified with the proof assistant Lean~4 and its library Mathlib. No result quoted from the literature is assumed there. The Nash-Williams criterion and the inequality $A(n)\ge p(N)-p(N-1)$ are proved in the same files. The Hardy--Ramanujan formula and the estimate for $p(N)-p(N-1)$ are replaced by the weaker bound $p(N)\ge c\,N^{-30}e^{\pi\sqrt{2N/3}}$, with a constant $c>0$. It is also proved there and it is enough, because a power of $N$ changes only the constant in the theorem. In Section~4 the formal proof needs only the bound $\prod_k(1-x^k)^{-1}\le e^{\pi^2/(6\alpha)}$.
 
 The logarithm may not be needed. With the values of $A(n)$ in A000569, $\sqrt n\,\bigl(1-A(n-1)/A(n)\bigr)$ is $1.49$, $1.58$, $1.64$, $1.69$ and $1.73$ for $n=50$, $100$, $200$, $400$ and $860$. It still grows slowly in this range, so this does not settle the question.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25496783}{doi:10.5281/zenodo.25496783} and \href{https://github.com/xThreeh/math/tree/main/preprints/almost-no-graphical-partition-is-forcibly-connected}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}
 \bibitem[Erd\H{o}s and Richmond(1993)]{ER93} \by{Erd\H{o}s, P., Richmond, L. B.}{1993} On graphical partitions. \emph{Combinatorica} 13, 57--63.\newline \href{https://doi.org/10.1007/BF01202789}{doi:10.1007/BF01202789}
 \bibitem[Rousseau and Ali(1995)]{RA95} \by{Rousseau, C. C., Ali, F.}{1995} A note on graphical partitions. \emph{J. Combin. Theory Ser. B} 64, 314--318.\newline \href{https://doi.org/10.1006/jctb.1995.1038}{doi:10.1006/jctb.1995.1038}
 \bibitem[Wang(2018)]{Wan18} \by{Wang, K.}{2018} An efficient algorithm to test forcibly-\hspace{0pt}connectedness of graphical degree sequences. \emph{Theory Appl. Graphs} 5(2), Article 2.\newline \href{https://doi.org/10.20429/tag.2018.050202}{doi:10.20429/tag.2018.050202}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

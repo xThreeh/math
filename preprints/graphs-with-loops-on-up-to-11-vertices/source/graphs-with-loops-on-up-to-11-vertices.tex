@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Hamiltonian and non-Hamiltonian labeled graphs\\ with loops on up to 11 vertices}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 23, 2026; revised December 27, 2026}
+\doi{10.5281/zenodo.25511442}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ Let $h(n)$ be the number of Hamiltonian simple graphs on $n$ labeled vertices. W
 numbers of Hamiltonian and non-Hamiltonian graphs are $2^nh(n)$ and $2^n\bigl(2^{\binom n2}-h(n)\bigr)$ for $n\ge 2$. From
 the known values of $h(n)$ we obtain both numbers for $n\le 11$, and we confirm those values by adding one vertex at a time.
 \end{abstract}
-\maketitle
+\maketitle\titlespacing*{\section}{0pt}{8pt plus 3pt minus 2pt}{4pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 \section{Introduction}
 
 We consider graphs on $n$ labeled vertices, without multiple edges, in which each vertex may carry a loop. Let $H(n)$ be the
@@ -170,7 +173,7 @@ Hamiltonian cycle through $z$. Hence the graph is Hamiltonian if and only if $S$
 For $n=3$ there are two graphs $G$. If its two vertices are joined, $E(G)$ has one edge and three independent sets. If they
 are not, $E(G)$ has no edges and four independent sets. Hence $h(3)=(4-3)+(4-4)=1$.
 
-\section{Checks}
+\section{Verification}
 
 The formulas reproduce all the values known before. We evaluated Proposition~\ref{ext} for $n\le 11$. Isomorphic graphs $G$
 contribute the same number, so each class of isomorphic graphs is kept once with its multiplicity. For $n=11$ there are
@@ -179,11 +182,13 @@ paths. Both computations agree with the published values of $h(n)$.
 
 The proof assistant Lean~4 with Mathlib verifies Propositions~\ref{main} and~\ref{ext} and, for $2\le n\le 11$, the
 values of Table~\ref{t} from the published values of $h(n)$. The row $n=1$ follows the convention of the OEIS.
-This deposit includes the programs, the data and the Lean files.
+
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511442}{doi:10.5281/zenodo.25511442} and \href{https://github.com/xThreeh/math/tree/main/preprints/graphs-with-loops-on-up-to-11-vertices}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Wiseman(2019a)]{simple} \by{Wiseman, G.}{2019a} Sequence A326208. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326208}{oeis.org/A326208}.
 \bibitem[Wiseman(2019b)]{non} \by{Wiseman, G.}{2019b} Sequence A326239. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326239}{oeis.org/A326239}.
 \bibitem[Wiseman(2019c)]{ham} \by{Wiseman, G.}{2019c} Sequence A326240. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326240}{oeis.org/A326240}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25655601}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ A partition $(A,B)$ of the vertices of a $d$-regular graph is $q$-internal if ev
 \end{abstract}
 \maketitle
 
-\section{The problem and the result}
+\section{Introduction}
 Let $G$ be a $d$-regular graph and let $1\le s\le d-1$. An \emph{$s$-partition} of $G$ is a partition of its vertices into two non-empty classes $A$ and $B$ such that every vertex of $A$ has at least $s$ neighbors in $A$ and every vertex of $B$ has at least $d-s$ neighbors in $B$. This is a $q$-internal partition with $q=s/d$. If we exchange the classes, an $s$-partition becomes a $(d-s)$-partition.
 
 \citet{BL16} conjectured that if $qd$ is an integer, then every $d$-regular graph with sufficiently many vertices has a $q$-internal partition. \citet{Sha26} proved that this is false for every $d\ge4$ if $s=1$, for every even $d\ge6$ if $s=2$, and for every $s$ up to a bound close to $2d/5$. They observe that when $s$ is an integer nearest to $d/2$ the statement follows from the conjecture of Ban and Linial on $q=1/2$, and they ask whether every sufficiently large $7$-regular graph has a $2/7$-internal partition. The answer is no.
@@ -302,7 +305,7 @@ Exchanging the classes, we can assume that $s\le(d-2)/2$. If $d$ is even or $d\e
 If $d+1$ is a multiple of $20$, $24$, $28$ or $32$, Theorem~\ref{thm:four} covers $\min(s,d-s)<\lambda(d+1)$ with $\lambda$ equal to $9/20$, $11/24$, $13/28$ or $15/32$, and all these numbers are greater than $4/9$. Otherwise write $d+1=2^ar$ with $r$ odd. Then $a\le4$, and $r\ne1$ because $d+1\ge17$. If $a\ge2$, then $r$ is not $5$ or $7$, and $r\ne3$ because $d+1$ is not $12$ or a multiple of $24$. If $a\le1$, then $r\ge(d+1)/2>8$. So $r\ge9$. Theorem~\ref{thm:main} covers $\min(s,d-s)<(d+1)(r-1)/(2r)$, and this bound is at least $4(d+1)/9$.
 \end{proof}
 
-\section{Checks}
+\section{Verification}
 Theorems~\ref{thm:main} and~\ref{thm:four} and both corollaries, with the computations of Lemmas~\ref{lem:search} and~\ref{lem:weighted}, are also proved in Lean~4, and that proof accompanies the paper.
 
 The program that accompanies the paper builds small graphs of the three families and tests every subset of the vertices with the definition of an $s$-partition. It finds none for $G_{16,1}$ and $G_{24,1}$ with $d=7$ and $s=1,2$, for $G_{24,1}$ with $d=11$ and $s=4$, for $H_{2,3,1}$ with $d=7$ and $s=2$, for $H_{3,2,1}$ with $d=11$ and $s=4$, and for nine graphs of Section~2. It finds $32$ such partitions for $G_{16,1}$ with $d=7$ and $s=3$. It also repeats the computations of Lemmas~\ref{lem:search} and~\ref{lem:weighted}.
@@ -326,8 +329,11 @@ $6$&$6$&$42$&$5,15,17,29$
 \end{tabular}
 \end{table}
 
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25655601}{doi:10.5281/zenodo.25655601} and \href{https://github.com/xThreeh/math/tree/main/preprints/failure-of-the-ban-linial-conjecture-on-q-internal-partitions}{github.com/xThreeh/math}.
+
 \begin{thebibliography}{99}\raggedright
 \bibitem[Ban and Linial(2016)]{BL16} \by{Ban, A. and Linial, N.}{2016} Internal partitions of regular graphs. \emph{Journal of Graph Theory} 83, 5--18.\newline \href{https://doi.org/10.1002/jgt.21909}{doi:10.1002/jgt.21909}
 \bibitem[Shapko et~al.(2026)]{Sha26} \by{Shapko, D., Yurov, E., Iarochkin, D., Mamleev, A. and Solganik, A.}{2026} Regular graphs without internal partitions or external bisections. arXiv:2612.27709.\newline \href{https://doi.org/10.48550/arXiv.2612.27709}{doi:10.48550/arXiv.2612.27709}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

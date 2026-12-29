@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[a4paper,hmargin=1.9cm,top=1.23cm,bottom=1.42cm,footskip=.7cm,columnsep=.75cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{lmodern}
@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 23, 2026}
+\doi{10.5281/zenodo.25511436}
 
 \begin{document}
 \begin{abstract}
@@ -101,7 +104,7 @@ systems on $n$ labeled points in which every point is covered. The values were k
 $n\le 13$ with two programs that remove the points in different orders. For $n=13$ the total number of systems differs from
 the value published in 2026.
 \end{abstract}
-\maketitle
+\maketitle\titlespacing*{\section}{0pt}{8pt plus 3pt minus 2pt}{4pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 \section{Introduction}
 
 A \emph{partial triple system} on a set of $n$ labeled points is a set of three-element subsets, called triples, such that no
@@ -163,7 +166,7 @@ $7$ & $4\,125$ &  &  \\
 \end{tabular}
 \end{table}
 
-\section{Checks}\label{chk}
+\section{Verification}\label{chk}
 
 The two programs share no code. The first removes a point of smallest degree at each step and works with integers of $128$
 bits. The second starts with the formula of Jovovic~\citep{all}, which removes the last point of $K_n$ and has
@@ -176,10 +179,11 @@ The published value is $6\,470\,080\,970\,289\,189\,352$. The formula of Jovovic
 That term contains the number of systems on $12$ points in which no triple contains any of four given disjoint pairs. This number is
 $52\,136\,986\,637\,269$, and the entry has $51\,434\,314\,871\,525$.
 
-This deposit includes the programs and the data.
+The programs and the data are at \href{https://doi.org/10.5281/zenodo.25511436}{doi:10.5281/zenodo.25511436}, with a copy at \href{https://github.com/xThreeh/math/tree/main/preprints/triple-systems-without-isolated-points-on-up-to-13-points}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Wiseman(2019a)]{span} \by{Wiseman, G.}{2019a} Sequence A323292. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A323292}{oeis.org/A323292}.
 \bibitem[Wiseman(2019b)]{all} \by{Wiseman, G.}{2019b} Sequence A323293. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A323293}{oeis.org/A323293}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

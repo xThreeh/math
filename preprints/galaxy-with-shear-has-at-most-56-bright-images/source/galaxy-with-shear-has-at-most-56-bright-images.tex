@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25657019}
 
 \begin{document}
 \begin{abstract}
@@ -306,10 +309,13 @@ By Lemma~\ref{dir} there is $\varphi$ with \eqref{small} and~\eqref{reg}. Lemmas
 $N\le54+2=56$.
 \end{proof}
 
-\section{Remarks}
+\section{Verification}
 
-Theorem~\ref{main} was verified with the proof assistant Lean~4 and its library Mathlib. The Lean files are distributed with
-the paper, together with a program that checks the polynomial $P$ and the data of Fig.~\ref{f}.
+Theorem~\ref{main} was verified with the proof assistant Lean~4 and its library Mathlib. A program checks the polynomial $P$ and the data of Fig.~\ref{f}.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25657019}{doi:10.5281/zenodo.25657019} and \href{https://github.com/xThreeh/math/tree/main/preprints/galaxy-with-shear-has-at-most-56-bright-images}{github.com/xThreeh/math}.
+
+\section{Remarks}
 
 The general theory of Khovanskii~\cite{kh} on systems of real equations with exponential and trigonometric functions also gives a uniform bound for the
 number of nondegenerate solutions, but a much larger one.
@@ -336,4 +342,5 @@ gravitational lensing by isothermal galaxies. \href{https://doi.org/10.1007/s117
 \bibitem[Khovanskii(1991)]{kh} \by{Khovanskii, A. G.}{1991} \href{https://doi.org/10.1090/mmono/088}{\emph{Fewnomials}},
 Translations of Mathematical Monographs \textbf{88}, Amer. Math. Soc.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

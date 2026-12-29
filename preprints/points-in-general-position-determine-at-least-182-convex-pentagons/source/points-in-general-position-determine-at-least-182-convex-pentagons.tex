@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 25, 2026}
+\doi{10.5281/zenodo.25624311}
 
 \begin{document}
 \begin{abstract}
@@ -217,7 +220,7 @@ $181$ it finds none.
 \item We ran the search twice. The $408\,767$ configurations were divided into $4088$ blocks, and the two versions of the program exchanged their blocks in the second run. The two runs agree in every block.
 \end{enumerate}
 
-The programs and their output are distributed with the paper.
+The programs and the data are at \href{https://doi.org/10.5281/zenodo.25624311}{doi:10.5281/zenodo.25624311}, with a copy at \href{https://github.com/xThreeh/math/tree/main/preprints/points-in-general-position-determine-at-least-182-convex-pentagons}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Aichholzer, Aurenhammer and Krasser(2002)]{aak} \by{Aichholzer, O., Aurenhammer, F. \& Krasser, H.}{2002} Enumerating order
@@ -232,4 +235,5 @@ Science \textbf{606}, Springer}.
 mathematical discovery and verification: minimizing pentagons in the plane.
 \href{https://doi.org/10.1007/978-3-031-66997-2_2}{\emph{Intelligent Computer Mathematics}, Springer, 21--41}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

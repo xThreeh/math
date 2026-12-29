@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[a4paper,hmargin=1.9cm,top=1.35cm,bottom=1.55cm,footskip=.7cm,columnsep=.75cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{lmodern}
@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Kings with up to 4 attacking pairs\\ on boards up to $16\times 16$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 23, 2026; revised December 27, 2026}
+\doi{10.5281/zenodo.25511427}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ Two kings on a chessboard attack each other when their squares share a side or a
 placing any number of kings on an $n\times n$ board with at most $K$ attacking pairs. The values of $a_2(n)$, $a_3(n)$ and
 $a_4(n)$ were known for $n\le 9$. We compute them for $n\le 16$ with two independent transfer-matrix programs.
 \end{abstract}
-\maketitle
+\maketitle\titlespacing*{\section}{0pt}{8pt plus 3pt minus 2pt}{4pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 \section{Introduction}
 
 Place any number of kings on an $n\times n$ chessboard. Two of them form an \emph{attacking pair} if their squares share a side or a
@@ -140,7 +143,7 @@ recurrence, and summing over the last row gives $e_j(n)$.
 Both programs work modulo several primes below $2^{62}$, different in each, and the counts are recovered by the Chinese remainder
 theorem, with one additional prime as a check.
 
-\section{Values and checks}
+\section{Verification}
 
 Table~\ref{new} gives the new values.
 
@@ -181,7 +184,8 @@ the new sizes.
 The proof assistant Lean~4 with Mathlib verifies Proposition~\ref{row}. It also verifies that a program written in Lean,
 which adds one square at a time, computes $e_j(n)$ for $n\ge 3$ and $j\le 4$. This program ran compiled and confirmed
 Table~\ref{new}, so the table also rests on the compiler of Lean and on the computer that ran it.
-This deposit includes the programs, the data and the Lean files.
+
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511427}{doi:10.5281/zenodo.25511427} and \href{https://github.com/xThreeh/math/tree/main/preprints/kings-with-up-to-4-attacking-pairs}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Hardin(2008)]{har} \by{Hardin, R. H.}{2008} Sequences \href{https://oeis.org/A143870}{A143870},
@@ -189,4 +193,5 @@ This deposit includes the programs, the data and the Lean files.
 \emph{The On-Line Encyclopedia of Integer Sequences}.
 \bibitem[Martin(2001)]{k0} \by{Martin, R.}{2001} Sequence A063443. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A063443}{oeis.org/A063443}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

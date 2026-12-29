@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25664654}
 
 \begin{document}
 \begin{abstract}
@@ -142,13 +145,16 @@ The constant $1/3$ alone needs no computation. If every $p_i\le1/3$, then every 
 \section{The example}
 Take the eighteen lines of $D_5$ other than those spanned by $(1,0,1,0,0)$ and $(0,1,0,-1,0)$, with the vectors $x_i$ of the form $(\pm e_a\pm e_b)/\sqrt2$, and the plane spanned by $e_1=(0,1,0,-1,0)/\sqrt2$ and $e_2=(9,0,9,0,4)/\sqrt{178}$. Inner products between different roots of $D_5$ are $0$ or $\pm1/2$ after normalization, and $e_1,e_2$ are orthonormal. For a root $r$ with integer entries the squared length of the projection of $r/\sqrt2$ is $(89\langle r,u\rangle^2+\langle r,w\rangle^2)/356$ with $u=(0,1,0,-1,0)$ and $w=(9,0,9,0,4)$, and over the eighteen roots the numerator is at most $170$. This proves Proposition~\ref{prop:example}.
 
-\section{Checks}
+\section{Verification}
 Theorem~\ref{thm:main} and Proposition~\ref{prop:example} are proved in Lean~4 with Mathlib, for vectors of $\mathbb R^5$ given by their coordinates and the standard inner product. The Lean files contain the lift to dimension $14$, the bound for Gram matrices, the two bounds for $E$ and the computation at the vertices. They use only the standard axioms.
 
 The program that accompanies the paper checks with exact rational arithmetic the identity for $f$, the values of $g_k$, the root of $800c^2+1920c-729$, the sums over the three vectors $n_k$ and the example, and evaluates the two bounds for $E$ at random vectors.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25664654}{doi:10.5281/zenodo.25664654} and \href{https://github.com/xThreeh/math/tree/main/preprints/eighteen-lines-at-angles-of-at-least-60-degrees}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Mittelmann and Vallentin(2010)]{MV10} \by{Mittelmann, H.~D. and Vallentin, F.}{2010} High-accuracy semidefinite programming bounds for kissing numbers. \emph{Experimental Mathematics} 19, 175--179.\newline \href{https://doi.org/10.1080/10586458.2010.10129070}{doi:10.1080/10586458.2010.10129070}
 \bibitem[Nishiwaki(2026)]{Nis26} \by{Nishiwaki, T.}{2026} Eighteen antipodal pairs in a 41-point kissing configuration: Lean 4 proof and cover data. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.24638988}{doi:10.5281/zenodo.24638988}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}
