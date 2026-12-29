@@ -101,7 +101,7 @@
 \begin{abstract}
 Ignatowsky showed in 1910 that the principle of relativity leads to the Lorentz transformations, with an unknown constant in place of the speed of light. I give a statement of this theorem for a space of any dimension, with seven hypotheses on a family of linear maps, and a short proof with reflections. The hypotheses imply that the constant is the same for all velocities and that it is not negative. Group closure is assumed only for velocities in the same direction. The theorem is verified in Lean~4.
 \end{abstract}
-\maketitle
+\maketitle\titlespacing*{\section}{0pt}{8pt plus 3pt minus 2pt}{4pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 
 \section{Introduction}
 Ignatowsky~\citeyearpar{Ign10} did not use any assumption about light. Gorini~\citeyearpar{Gor71} gave a form of the theorem for space-time of dimension $n+1$, and Anker and Ziegler~\citeyearpar{AZ20} gave a shorter proof of it. These papers start from a group of linear maps. Here we start from one map for each velocity, and we state all the hypotheses about signs, because a proof assistant needs them.
@@ -186,8 +186,7 @@ a rotation by the angle $\theta$. By (H5) and induction on $m$, there is a multi
 
 \section{Verification}
 The proof that accompanies the paper uses Lean~4 with Mathlib. The space $E$ is any real inner product space, with no hypothesis on its dimension or completeness. The hypotheses (H1) to (H7) are the fields of the structure \texttt{Family}, and \texttt{boost} is the map~\eqref{eq:boost}. Theorem~\ref{thm:main} is \texttt{ignatowsky\_nonneg}. The invariance of $t^2-K\|x\|^2$ is \texttt{boost\_quadratic}, and \texttt{galilei\_family} shows that the Galilean transformations satisfy the hypotheses. The corresponding fact for the boosts with $K>0$ is well known and is not part of the Lean proof.
-
-The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25649514}{doi:10.5281/zenodo.25649514} and \href{https://github.com/xThreeh/math/tree/main/preprints/dimension-n-1-with-a-proof-in-lean}{github.com/xThreeh/math}.
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25649514}{doi:10.5281/\allowbreak zenodo.25649514} and \href{https://github.com/xThreeh/math/tree/main/preprints/dimension-n-1-with-a-proof-in-lean}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Anker and Ziegler(2020)]{AZ20} \by{Anker, J.-P. and Ziegler, F.}{2020} Relativity without light: a new proof of Ignatowski's theorem. \emph{Journal of Geometry and Physics} 158, 103871.\newline \url{https://doi.org/10.1016/j.geomphys.2020.103871}

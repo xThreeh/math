@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[a4paper,hmargin=1.9cm,top=2.10cm,bottom=2.30cm,footskip=.7cm,columnsep=.75cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{lmodern}
@@ -153,10 +153,12 @@ path splits into a Hamiltonian path of $D[X]$ that ends at some $u\in I$ and one
 $w\in O$, for a nonempty proper subset $X$. This is possible if and only if $O$ meets $T_u$ for some $u\in I$.
 \end{proof}
 
+\vspace{7pt}
 For given $D$ and $I$ with $I\cap E_V=\emptyset$, the number of admissible sets $O$ is thus $2^{n-1-m}$, where $m$ is the
 size of the union in Proposition~\ref{ext}. The sets $E_X$ and $S_X$ are found by dynamic programming over subsets, and the
 sum over all $D$ and $I$ gives $a(n)$. For $n=7$ it runs over the $2^{30}$ digraphs on six vertices.
 
+\vspace{7pt}
 \section{Verification}
 
 This sum gives the values of Table~\ref{t} for $2\le n\le 7$. As a further check, without this proposition, we tested the $2^{30}$ digraphs
@@ -167,9 +169,9 @@ The proof assistant Lean~4 and its library Mathlib verify Proposition~\ref{ext},
 of Table~\ref{t} for $2\le n\le 7$. For the table the formal statement takes the published values of $h(n)$ as its
 hypothesis: if they are correct, so are the table entries. The row $n=1$ follows the convention of the OEIS and is not part
 of it. The first version of this paper did not include the formal proof.
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511440}{doi:10.5281/\allowbreak zenodo.25511440} and \href{https://github.com/xThreeh/math/tree/main/preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices}{github.com/xThreeh/math}.
 
-The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511440}{doi:10.5281/zenodo.25511440} and \href{https://github.com/xThreeh/math/tree/main/preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices}{github.com/xThreeh/math}.
-
+\vspace{7pt}
 \begin{thebibliography}{9}
 \bibitem[Wiseman(2019a)]{without} \by{Wiseman, G.}{2019a} Sequence A326216. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326216}{oeis.org/A326216}.
 \bibitem[Wiseman(2019b)]{with} \by{Wiseman, G.}{2019b} Sequence A326217. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326217}{oeis.org/A326217}.
