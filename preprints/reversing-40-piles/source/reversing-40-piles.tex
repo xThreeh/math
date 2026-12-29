@@ -182,8 +182,7 @@ The first version of this paper gave solutions for $n=24$ and $n=26$, with $376$
 A separate program follows the solutions for $24$, $26$ and $40$ piles using only the definition of a move, and the piles end in the required order. No move of the solution for $40$ piles can be left out: the other $1053$ moves never give the required order. The program also builds the solutions for $79$ and $157$ piles that~\eqref{eq:lift} gives from the one for $40$, and follows them. They have $4135$ and $16381$ moves, equal to the bound. The same program finds $a(n)$ for $n\le6$ by a complete search of the positions, and obtains $2$, $5$, $10$, $15$ and $23$, as in the OEIS.
 
 The lower bound for every $n\ge2$, Theorem~\ref{thm:main} and the values for $24$ and $26$ piles are also proved in Lean~4, and that proof accompanies the paper. It does not include~\eqref{eq:lift}, so Corollary~\ref{cor:all} depends on the proof of \citet{Vai26}.
-
-The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25652348}{doi:10.5281/zenodo.25652348} and \href{https://github.com/xThreeh/math/tree/main/preprints/reversing-40-piles}{github.com/xThreeh/math}.
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25652348}{doi:10.5281/\allowbreak zenodo.25652348} and \href{https://github.com/xThreeh/math/tree/main/preprints/reversing-40-piles}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Ito et~al.(2012)]{ITY12} \by{Ito, H., Teruyama, J. and Yoshida, Y.}{2012} An almost optimal algorithm for Winkler's sorting pairs in bins. \emph{Progress in Informatics} 9, 3--7.\newline \href{https://doi.org/10.2201/NiiPi.2012.9.2}{doi:10.2201/NiiPi.2012.9.2}

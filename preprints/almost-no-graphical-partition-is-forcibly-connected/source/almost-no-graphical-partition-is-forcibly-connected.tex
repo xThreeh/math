@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[a4paper,hmargin=1.9cm,top=1.35cm,bottom=1.55cm,footskip=.7cm,columnsep=.75cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{lmodern}
@@ -103,7 +103,7 @@
 \begin{abstract}
 A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ edges and no isolated vertices. It is forcibly connected if every graph with those degrees is connected. Wang conjectured in 2018 that the proportion of forcibly connected partitions among the graphical partitions of $2n$ tends to $0$. I prove this, with the rate $O(\log n/\sqrt n)$. The proof also shows that the numbers of graphical partitions of $2n-2$ and of $2n$ are asymptotically equal.
 \end{abstract}
-\maketitle
+\maketitle\titlespacing*{\section}{0pt}{8pt plus 3pt minus 2pt}{4pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 
 \section{Introduction}
 Let $A(n)$ be the number of graphical partitions of $2n$ (sequence A000569) and let $F(n)$ be the number of those that are forcibly connected. Wang~\cite[][Section~4.3]{Wan18} conjectured that $F(n)/A(n)\to0$. He also conjectured that this ratio decreases for $n\ge5$, which is not treated here.
@@ -203,8 +203,7 @@ The combinatorial steps were also checked by exhaustive enumeration for $2\le n\
 Theorem~\ref{thm:main} was also verified with the proof assistant Lean~4 and its library Mathlib. No result quoted from the literature is assumed there. The Nash-Williams criterion and the inequality $A(n)\ge p(N)-p(N-1)$ are proved in the same files. The Hardy--Ramanujan formula and the estimate for $p(N)-p(N-1)$ are replaced by the weaker bound $p(N)\ge c\,N^{-30}e^{\pi\sqrt{2N/3}}$, with a constant $c>0$. It is also proved there and it is enough, because a power of $N$ changes only the constant in the theorem. In Section~4 the formal proof needs only the bound $\prod_k(1-x^k)^{-1}\le e^{\pi^2/(6\alpha)}$.
 
 The logarithm may not be needed. With the values of $A(n)$ in A000569, $\sqrt n\,\bigl(1-A(n-1)/A(n)\bigr)$ is $1.49$, $1.58$, $1.64$, $1.69$ and $1.73$ for $n=50$, $100$, $200$, $400$ and $860$. It still grows slowly in this range, so this does not settle the question.
-
-The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25496783}{doi:10.5281/zenodo.25496783} and \href{https://github.com/xThreeh/math/tree/main/preprints/almost-no-graphical-partition-is-forcibly-connected}{github.com/xThreeh/math}.
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25496783}{doi:10.5281/\allowbreak zenodo.25496783} and \href{https://github.com/xThreeh/math/tree/main/preprints/almost-no-graphical-partition-is-forcibly-connected}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}
 \bibitem[Erd\H{o}s and Richmond(1993)]{ER93} \by{Erd\H{o}s, P., Richmond, L. B.}{1993} On graphical partitions. \emph{Combinatorica} 13, 57--63.\newline \href{https://doi.org/10.1007/BF01202789}{doi:10.1007/BF01202789}

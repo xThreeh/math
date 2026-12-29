@@ -117,6 +117,7 @@ $a(0)=g(0)=1$. Wang~\cite{wan} gave an algorithm to test the property and comput
 Wang conjectured that $a(n)/g(n)$ tends to $0$, which is proved in an earlier paper~\citep{lim}, and that it decreases for
 $n\ge5$, which is open. We give all the values with $n\le40$. They are sequence A403601 of the OEIS~\citep{oeisf}.
 
+\vspace{5pt}
 \section{The condition}
 
 We write $B\cup C$ for the partition whose parts are those of $B$ and those of $C$ together.
@@ -130,8 +131,10 @@ a disconnected graph with degrees $d$, let $B$ be the degrees in one component a
 nonempty and graphical.
 \end{proof}
 
+\vspace{5pt}
 Few partitions $B$ need to be tested.
 
+\vspace{5pt}
 \begin{corollary}\label{small}
 Let $d$ be graphical with $k$ parts, the largest being $m$. If $d$ is not forcibly connected, then $B$ can be chosen with at
 least $2$ and at most $k-m-1$ parts. In particular, every graphical partition with $k\le m+2$ is forcibly connected.
@@ -141,6 +144,7 @@ Take a disconnected graph with degrees $d$ and a vertex of degree $m$. Its compo
 degrees in another component. It has at most $k-m-1$ vertices, and at least $2$ because every degree is positive.
 \end{proof}
 
+\vspace{5pt}
 \section{Values}
 
 We listed the graphical partitions of $2n$ with the criterion of Erd\H{o}s and Gallai~\cite{eg} and tested each one with
@@ -177,8 +181,7 @@ With these values and those of $g(n)$, the ratio $a(n)/g(n)$ decreases at every 
 where it is about $0.158$.
 
 Theorem~\ref{split}, Corollary~\ref{small}, the criterion of Erd\H{o}s and Gallai and Table~\ref{t} were also verified in Lean~4 with Mathlib. For the table, it is proved in Lean that if a program written in Lean, which tests the graphical partitions with Theorem~\ref{split} and Corollary~\ref{small}, returns true, then Table~\ref{t} gives $a(n)$; the compiled program returned true, so these values also rest on the compiler and on the computer that ran it. The values of $g(n)$ and the ratio are not part of the formal proof, and the first version of this paper did not have it.
-
-The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25579495}{doi:10.5281/zenodo.25579495} and \href{https://github.com/xThreeh/math/tree/main/preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40}{github.com/xThreeh/math}.
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25579495}{doi:10.5281/\allowbreak zenodo.25579495} and \href{https://github.com/xThreeh/math/tree/main/preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Ceballos Rastello(2026a)]{oeisf} \by{Ceballos Rastello, F.}{2026a} Sequence A403601. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A403601}{oeis.org/A403601}.
