@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25656244}
 
 \begin{document}
 \begin{abstract}
@@ -170,13 +173,16 @@ because $8$ and $11$ are not squares modulo $13$. Modulo $f_2$ the product $(3+4
 \[ \bigl(\tfrac{3\pm4b}N\bigr)=\bigl(\tfrac{3\pm4e}{f_1}\bigr)\bigl(\tfrac{3\mp4e}{f_2}\bigr)=\bigl(\tfrac{3+4e}{f_1}\bigr)\bigl(\tfrac{3+4e}{f_2}\bigr)=-1. \]
 For the lower sign the middle step also uses $(13/f_1)=(f_1/13)=(4/13)=1$, which gives $3-4e$ and $3+4e$ the same symbol with respect to $f_1$. In both cases $4V_t+5$ is not a square, and this proves Theorem~\ref{thm:main}.
 
-\section{Checks}
+\section{Verification}
 Theorem~\ref{thm:main} is also proved in Lean~4, without Mathlib, with $M(n,4)$ defined as an iterated least common multiple. The Lean files prove quadratic reciprocity for the Jacobi symbol from Euler's criterion and the lemmas of Gauss and Eisenstein, and then each step of Sections~2 to~4. They also prove that $M(n,2)\ne M(m,2)$ for $n<m$.
 
 The program that accompanies the paper checks the formulas for $M(n,4)$ and $P(n)$, finds that $(1,2)$ is the only pair $n<m<20000$ with $M(n,4)=M(m,4)$, and checks Table~\ref{tab:mod13} and the congruences and symbols of Section~4 for the smallest values of $r$ and $q$.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25656244}{doi:10.5281/zenodo.25656244} and \href{https://github.com/xThreeh/math/tree/main/preprints/blocks-of-four-consecutive-integers}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Guy(2004)]{Guy04} \by{Guy, R.~K.}{2004} \emph{Unsolved Problems in Number Theory}, third edition. Springer, New York.\newline \href{https://doi.org/10.1007/978-0-387-26677-0}{doi:10.1007/978-0-387-26677-0}
 \bibitem[Ponnudurai(1975)]{Pon75} \by{Ponnudurai, T.}{1975} The Diophantine equation $Y(Y+1)(Y+2)(Y+3)=3X(X+1)(X+2)(X+3)$. \emph{Journal of the London Mathematical Society} (2) 10, 232--240.\newline \href{https://doi.org/10.1112/jlms/s2-10.2.232}{doi:10.1112/jlms/s2-10.2.232}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

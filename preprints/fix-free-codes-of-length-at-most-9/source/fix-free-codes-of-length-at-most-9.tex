@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25665692}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ In a fix-free code no word is a prefix or a suffix of another word. Ahlswede, Ba
 \end{abstract}
 \maketitle
 
-\section{The problem and the result}
+\section{Introduction}
 All words here are finite binary words with at least one letter. A finite set of words is a \emph{fix-free code} if no word of the set is a prefix or a suffix of another one. A message written with such a code can be decoded from left to right and from right to left, in both cases word by word.
 
 If the words of a prefix code have lengths $\ell_1,\dots,\ell_N$, then $\sum_i2^{-\ell_i}\le1$ by the inequality of Kraft, and this condition is also sufficient for prefix codes. It is not sufficient for fix-free codes. \citet{ABK96} proved that $\sum_i2^{-\ell_i}\le1/2$ is sufficient, and made the following conjecture.
@@ -165,10 +168,12 @@ Theorem~\ref{thm:main} is stated in Lean for a list of lengths, with the words a
 
 The words were produced by a separate program, but the proof does not depend on that program. If a word were wrong, the verification in Lean would fail.
 
-\section{Checks}
+\section{Verification}
 A program that shares no code with the one that produced the words for Lean repeats the search. It finds $5893790$ cases, the number of solutions of the equation counted in another way, and the same $62$ cases without a code. It compares the words of the $62$ codes one by one, and does the same with one of every $20000$ codes of the search.
 
 The conjecture remains open for greater lengths, where there are many more cases.
+
+The program, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25665692}{doi:10.5281/zenodo.25665692} and \href{https://github.com/xThreeh/math/tree/main/preprints/fix-free-codes-of-length-at-most-9}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Aghajan and Khosravifard(2013)]{AK13} \by{Aghajan, A. and Khosravifard, M.}{2013} 93\% of the 3/4-conjecture is already verified. \emph{IEEE Transactions on Information Theory} 59, 8182--8194.\newline \href{https://doi.org/10.1109/TIT.2013.2280211}{doi:10.1109/TIT.2013.2280211}
@@ -179,4 +184,5 @@ The conjecture remains open for greater lengths, where there are many more cases
 \bibitem[Yekhanin(2001)]{Yek01} \by{Yekhanin, S.}{2001} Sufficient conditions of existence of fix-free codes. \emph{Proceedings of the IEEE International Symposium on Information Theory}, Washington, DC, 284.\newline \href{https://doi.org/10.1109/ISIT.2001.936147}{doi:10.1109/ISIT.2001.936147}
 \bibitem[Yekhanin(2004)]{Yek04} \by{Yekhanin, S.}{2004} Improved upper bound for the redundancy of fix-free codes. \emph{IEEE Transactions on Information Theory} 50, 2815--2818.\newline \href{https://doi.org/10.1109/TIT.2004.836703}{doi:10.1109/TIT.2004.836703}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

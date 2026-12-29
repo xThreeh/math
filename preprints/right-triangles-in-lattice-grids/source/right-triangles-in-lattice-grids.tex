@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Recurrence for right triangles in lattice grids\\ of fixed width}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 26, 2026}
+\date{December 23, 2026; revised December 26, 2026}
+\doi{10.5281/zenodo.25511430}
 
 \begin{document}
 \begin{abstract}
@@ -240,6 +243,8 @@ $10$ & $5\,090$ & $-67\,626$ & $20$ & $56\,068$ & $-1\,915\,562$ \\
 \end{tabular}
 \end{table}
 
+\section{Verification}
+
 We checked the count behind the table in two other ways: from the definition, with all the triples of points, for $k\le6$ and
 $n\le7$, and by the vertex of the right angle for $k\le4$ and $n\le k^2+8$. The results agree.
 
@@ -248,7 +253,7 @@ Lean~4 and its library Mathlib: Lemma~\ref{ext}, Theorem~\ref{main}, Corollary~\
 $T_k(n)$ after it, the case $k=1$, the values of~$n$ for which the recurrence fails if $k=3$ and $k=4$, and Table~\ref{tab}. The first
 version of this paper did not have Proposition~\ref{div}, and its formal proof did not cover the coefficients.
 
-The program and the Lean files are in this deposit.
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511430}{doi:10.5281/zenodo.25511430} and \href{https://github.com/xThreeh/math/tree/main/preprints/right-triangles-in-lattice-grids}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Hardin(2011a)]{t} \by{Hardin, R. H.}{2011a} Sequence A189814. \emph{The On-Line Encyclopedia of Integer Sequences},
@@ -268,4 +273,5 @@ Zenodo, \href{https://doi.org/10.5281/zenodo.23439957}{doi:10.5281/zenodo.234399
 \bibitem[Wu(2016)]{wu} \by{Wu, C. W.}{2016} Counting the number of isosceles triangles in rectangular regular grids.
 \href{https://arxiv.org/abs/1605.00180}{arXiv:1605.00180}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25652348}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ There are $n$ piles of two cards, and pile $i$ has two cards with the number $i$
 \end{abstract}
 \maketitle
 
-\section{The problem and the result}
+\section{Introduction}
 There are $n\ge2$ piles in a row, with two cards each. At the start the two cards of pile $i$ have the number $i$. A \emph{move} takes a card $x$ of pile $i$ and a card $y\ne x$ of pile $i+1$ and exchanges them. Let $a(n)$ be the least number of moves after which the order of the piles is reversed, so that the two cards of pile $i$ have the number $n+1-i$. This is the problem of sorting pairs in bins of \citet{Win04}, and $a(n)$ is sequence A013927 of the OEIS \citep{OEIS}.
 
 The lower bound
@@ -175,10 +178,12 @@ The first and the last part were fixed before the search. They come from the sol
 \section{Two earlier values}
 The first version of this paper gave solutions for $n=24$ and $n=26$, with $376$ and $442$ moves, as new values. \citet{Vai26} had published both values one day before, on December 25, 2026. My solutions were found separately, with a random search that adds one wave at a time. They are included with the programs of this paper and in the Lean proof.
 
-\section{Checks}
+\section{Verification}
 A separate program follows the solutions for $24$, $26$ and $40$ piles using only the definition of a move, and the piles end in the required order. No move of the solution for $40$ piles can be left out: the other $1053$ moves never give the required order. The program also builds the solutions for $79$ and $157$ piles that~\eqref{eq:lift} gives from the one for $40$, and follows them. They have $4135$ and $16381$ moves, equal to the bound. The same program finds $a(n)$ for $n\le6$ by a complete search of the positions, and obtains $2$, $5$, $10$, $15$ and $23$, as in the OEIS.
 
 The lower bound for every $n\ge2$, Theorem~\ref{thm:main} and the values for $24$ and $26$ piles are also proved in Lean~4, and that proof accompanies the paper. It does not include~\eqref{eq:lift}, so Corollary~\ref{cor:all} depends on the proof of \citet{Vai26}.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25652348}{doi:10.5281/zenodo.25652348} and \href{https://github.com/xThreeh/math/tree/main/preprints/reversing-40-piles}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Ito et~al.(2012)]{ITY12} \by{Ito, H., Teruyama, J. and Yoshida, Y.}{2012} An almost optimal algorithm for Winkler's sorting pairs in bins. \emph{Progress in Informatics} 9, 3--7.\newline \href{https://doi.org/10.2201/NiiPi.2012.9.2}{doi:10.2201/NiiPi.2012.9.2}
@@ -188,4 +193,5 @@ The lower bound for every $n\ge2$, Theorem~\ref{thm:main} and the values for $24
 \bibitem[West(2008)]{Wes08} \by{West, D. B.}{2008} Sorting pairs in bins. Open problems, REGS, University of Illinois.\newline \url{https://dwest.web.illinois.edu/regs/sortpair.html}
 \bibitem[Winkler(2004)]{Win04} \by{Winkler, P.}{2004} \emph{Mathematical Puzzles: A Connoisseur's Collection}. A~K~Peters, Natick, MA.\newline \href{https://doi.org/10.1201/b16493}{doi:10.1201/b16493}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

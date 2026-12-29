@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25649724}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ An entanglement-assisted quantum code uses pairs of entangled qubits that the se
 \end{abstract}
 \maketitle
 
-\section{The codes}
+\section{Introduction}
 An $[[n,k,d;c]]$ code sends $k$ qubits in $n$ qubits with the help of $c$ entangled pairs, and detects every error on fewer than $d$ of the $n$ qubits. Brun, Devetak and Hsieh~\citeyearpar{BDH06} showed that any set of Pauli operators gives a code of this kind, also when some of them do not commute. The bounds for these codes are in the table of Grassl~\citeyearpar{Gra25}, which starts from the work of Luo and others~\citeyearpar{LEGL23}.
 
 We use codes that are linear over the field $\mathbb F_4=\{0,1,\omega,\omega^2\}$. Let $H$ be an $r\times n$ matrix over $\mathbb F_4$ of rank $r$, and let $H^\dagger$ be its conjugate transpose, with $\overline x=x^2$. The rows of $H$ and of $\omega H$ give $2r$ Pauli operators on $n$ qubits. They define a code with parameters $[[n,k,d;c]]$, where
@@ -130,7 +133,6 @@ H=\begin{pmatrix}
 The last column of the tables, $d_0$, is the best distance known before for the same $n$, $k$ and $c$. It takes into account the table of Grassl in its version of July 10, 2025, which is the current one, and the codes in more than 150 papers, up to December 2026. Among them, those of Li and others~\citeyearpar{LELLS26}, of Zhang, Li and Xing~\citeyearpar{ZLX26} and of a deposit of November 2026~\citep{Ano26} improve many entries. It also takes into account the codes that follow from all these by the usual rules, such as adding a qubit, lowering $k$, raising $c$, puncturing and shortening. Papers that are not freely available may contain some of the codes.
 
 There are 42 codes with $d>d_0$ and 7 with $d=d_0$. These 7 are in that deposit, with 89 codes of lengths from 19 to 47, or follow from it. The codes $[[20,5,9;9]]$ and $[[25,6,10;11]]$ are in the deposit itself. The codes $[[25,6,9;9]]$, $[[25,7,9;10]]$ and $[[25,8,9;11]]$ follow from its $[[24,9,9;9]]$, the code $[[25,7,10;12]]$ from its $[[24,7,10;11]]$, and $[[22,10,8;10]]$ from its $[[23,10,8;9]]$. The first version of this paper left that deposit out.
-
 
 \begin{table}[H]\centering\small
 \caption{The codes $[[n,k,d;c]]$ with $n\le21$. The best distance known before is $d_0$.}
@@ -171,8 +173,10 @@ There are 42 codes with $d>d_0$ and 7 with $d=d_0$. These 7 are in that deposit,
 \end{tabular}
 \end{table}
 
-\section{Search and verification}
+\section{Search}
 The codes were found by a computer search over quasi-cyclic codes and by simulated annealing. The search is random and does not show that larger distances are impossible.
+
+\section{Verification}
 
 The distances were computed by two programs. The one that accompanies the paper goes over all the vectors $x$ with $Hx^\dagger=0$. In Lean~4 there is a proof for each code that its $2r$ operators, extended to the $n+c$ qubits, commute and are independent, that $c$ pairs are needed, that every error on fewer than $d$ qubits that is not the identity is detected, and that some error on $d$ qubits is not. So all the codes are nondegenerate, since no error on fewer than $d$ qubits, other than the identity, commutes with the $2r$ operators. The passage from the operators to the code is the theorem of Brun, Devetak and Hsieh, which is not part of the Lean proof. The comparison with the known codes is not part of it either.
 
@@ -202,6 +206,8 @@ The distances were computed by two programs. The one that accompanies the paper 
 \end{tabular}
 \end{table}
 
+The program, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25649724}{doi:10.5281/zenodo.25649724} and \href{https://github.com/xThreeh/math/tree/main/preprints/entanglement-assisted-qubit-codes}{github.com/xThreeh/math}.
+
 \begin{thebibliography}{99}\raggedright
 \bibitem[Anonymous(2026)]{Ano26} \by{Anonymous}{2026} Entanglement-assisted qubit codes with certified distance gains. Zenodo.\newline \url{https://doi.org/10.5281/zenodo.24397092}
 \bibitem[Brun et~al.(2006)]{BDH06} \by{Brun, T., Devetak, I. and Hsieh, M.-H.}{2006} Correcting quantum errors with entanglement. \emph{Science} 314, 436--439.\newline \url{https://doi.org/10.1126/science.1131563}
@@ -211,4 +217,5 @@ The distances were computed by two programs. The one that accompanies the paper 
 \bibitem[Wilde and Brun(2008)]{WB08} \by{Wilde, M. M. and Brun, T. A.}{2008} Optimal entanglement formulas for entanglement-assisted quantum coding. \emph{Physical Review A} 77, 064302.\newline \url{https://doi.org/10.1103/PhysRevA.77.064302}
 \bibitem[Zhang et~al.(2026)]{ZLX26} \by{Zhang, Z.-H., Li, Z. and Xing, L.-J.}{2026} New entanglement-assistant and asymmetric quantum codes from quasi-cyclic codes of index two. \emph{Chinese Physics B}, in press.\newline \url{https://doi.org/10.1088/1674-1056/aeab5b}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

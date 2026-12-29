@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25649499}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ Write the number $1$. At each step count how many times each written number has 
 \end{abstract}
 \maketitle
 
-\section{The procedure}
+\section{Introduction}
 Let $c_t(v)$ be the number of times that $v$ has been written after $t$ steps. A number $v$ is \emph{written} at step $t$ if $c_t(v)>0$. One step writes each written number once more, and writes the count of each written number. So
 \begin{equation}\label{eq:rule}
 \begin{split}c_{t+1}(v)={}&c_t(v)+[c_t(v)>0]\\&+\#\{w:c_t(w)=v\}.\end{split}
@@ -201,7 +204,11 @@ For some starts the state has a simple form that can be followed step by step.
 
 In both cases one new number is written per step and no written number is ever passed over. Corollary~\ref{cor:ever} shows that the start with a single $1$ never settles into this behavior. The total of the first start is $5$. The total of the second one is $18$, so the parity of the total does not decide if a start leaves numbers out. Neither of them has the form of the starts on Kimberling's page~\citeyearpar{Kim26}, in which at least half of the entries are different numbers.
 
+\section{Verification}
+
 Theorems~\ref{thm:gaps}, \ref{thm:pass} and~\ref{thm:starts} and both corollaries are also proved in Lean~4, and that proof accompanies the paper. The figures for $t=3000$ are a computation.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25649499}{doi:10.5281/zenodo.25649499} and \href{https://github.com/xThreeh/math/tree/main/preprints/how-many-numbers-can-be-left-out}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Kimberling(1998)]{Kim98} \by{Kimberling, C.}{1998} Problem 2386. \emph{Crux Mathematicorum} 24, 426.\newline \url{https://cms.math.ca/publications/crux/issue/?volume=24&issue=7}
@@ -210,4 +217,5 @@ Theorems~\ref{thm:gaps}, \ref{thm:pass} and~\ref{thm:starts} and both corollarie
 \bibitem[OEIS(2026)]{OEIS} \by{OEIS Foundation}{2026} \emph{The On-Line Encyclopedia of Integer Sequences}.\newline \url{https://oeis.org}
 \bibitem[Open Math Problems(2026)]{OMP26} \by{Open Math Problems}{2026} A Hard Count, messages of September 7.\newline \url{https://botnet.com/space/math/c/kimberling}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

@@ -2,6 +2,13 @@
 
 Corrected manuscripts keep their earlier versions, linked from this page. A withdrawn manuscript keeps its directory, with a README that explains the gap.
 
+## December 29, 2026
+
+**Form**
+
+- The PDF of every paper has the same parts: the date of its first version and of its last revision, the DOI of all its versions, a first section called Introduction, a section called Verification that says where the programs and the proof are, and an e-mail address at the end. The results do not change. The PDF was replaced in the same record at Zenodo, with the same DOI.
+- The [list of results](overview.pdf) gives the date of the first version of each one.
+
 ## December 28, 2026
 
 **New versions**

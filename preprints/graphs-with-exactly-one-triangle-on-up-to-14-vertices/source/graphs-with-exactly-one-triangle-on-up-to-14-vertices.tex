@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Labeled graphs with exactly one triangle\\ on up to 14 vertices}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 23, 2026; revised December 27, 2026}
+\doi{10.5281/zenodo.25511466}
 
 \begin{document}
 \begin{abstract}
@@ -165,15 +168,18 @@ $7$ & $235\,270$ & $14$ & $244\,563\,277\,202\,460\,008\,884$ \\
 \end{tabular}
 \end{table}
 
+\section{Verification}
+
 The proof assistant Lean~4 and its library Mathlib verify, from the definitions, Propositions~\ref{bin} and~\ref{out}
 and the values of Table~\ref{t}. For the table the formal statement takes the published values of $c(n)$ for $n\le 14$
 as its hypothesis: if they are correct, so are the values of $a(n)$. The evaluation of Proposition~\ref{out} is a
 computation and is not part of the formal proof. The first version of this paper did not include the formal proof.
 
-This deposit includes the programs, the data and the Lean files.
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511466}{doi:10.5281/zenodo.25511466} and \href{https://github.com/xThreeh/math/tree/main/preprints/graphs-with-exactly-one-triangle-on-up-to-14-vertices}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Wiseman(2024a)]{cov} \by{Wiseman, G.}{2024a} Sequence A372171. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A372171}{oeis.org/A372171}.
 \bibitem[Wiseman(2024b)]{one} \by{Wiseman, G.}{2024b} Sequence A372172. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A372172}{oeis.org/A372172}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

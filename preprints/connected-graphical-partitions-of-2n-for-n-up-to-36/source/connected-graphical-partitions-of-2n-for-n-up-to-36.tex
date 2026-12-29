@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[a4paper,hmargin=1.9cm,top=1.50cm,bottom=1.70cm,footskip=.7cm,columnsep=.75cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{lmodern}
@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Connected graphical partitions of $2n$ for $n\le 36$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 27, 2026}
+\date{December 23, 2026; revised December 27, 2026}
+\doi{10.5281/zenodo.25523175}
 
 \begin{document}
 \begin{abstract}
@@ -101,7 +104,7 @@ graph can be chosen connected. We compute the number $a(n)$ of connected graphic
 Two classical theorems reduce the condition to a test on the partition alone, and a second criterion confirms the
 values.
 \end{abstract}
-\maketitle
+\maketitle\titlespacing*{\section}{0pt}{8pt plus 3pt minus 2pt}{4pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 \section{Introduction}
 
 A partition $d=(d_1\ge d_2\ge\dots\ge d_L\ge 1)$ of $2n$ is \emph{graphical} if there is a simple graph on $L$ vertices
@@ -184,7 +187,11 @@ $9$ & $106$ & $18$ & $5\,884$ & $27$ & $134\,185$ & $36$ & $1\,914\,512$ \\
 \end{tabular}
 \end{table}
 
-Theorems~\ref{eg} and~\ref{hak}, Corollary~\ref{c} and Table~\ref{t} for $n\ge1$ were also verified in Lean~4 with Mathlib. For the table, it is proved in Lean that if a program written in Lean returns true, then Table~\ref{t} gives $a(n)$; the compiled program returned true, so these values also rest on the compiler and on the computer that ran it; earlier versions did not have this proof. The programs and Lean files are in this deposit and at \href{https://github.com/xThreeh/math}{github.com/xThreeh/math}.
+\section{Verification}
+
+Theorems~\ref{eg} and~\ref{hak}, Corollary~\ref{c} and Table~\ref{t} for $n\ge1$ were also verified in Lean~4 with Mathlib. For the table, it is proved in Lean that if a program written in Lean returns true, then Table~\ref{t} gives $a(n)$; the compiled program returned true, so these values also rest on the compiler and on the computer that ran it; earlier versions did not have this proof.
+
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25523175}{doi:10.5281/zenodo.25523175} and \href{https://github.com/xThreeh/math/tree/main/preprints/connected-graphical-partitions-of-2n-for-n-up-to-36}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Erd\H{o}s and Gallai(1960)]{eg} \by{Erd\H{o}s, P. \& Gallai, T.}{1960} Graphs with prescribed degrees of vertices
@@ -200,4 +207,5 @@ a linear graph. I. \href{https://doi.org/10.1137/0110037}{\emph{J. Soc. Indust. 
 \bibitem[Wiseman(2018)]{oeisa} \by{Wiseman, G.}{2018} Sequence A320921. \emph{The On-Line Encyclopedia of Integer
 Sequences}, \href{https://oeis.org/A320921}{oeis.org/A320921}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Composite solutions of three congruences of Detlefs\\ for Franel numbers and binomial coefficients\\ up to ten million}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 27, 2026}
+\date{December 23, 2026; revised December 27, 2026}
+\doi{10.5281/zenodo.25511426}
 
 \begin{document}
 \begin{abstract}
@@ -195,14 +198,14 @@ compiled and run in $100$ parts, and it answered true for each part. Lean's kern
 does not repeat this run, so beyond Lean the proof trusts the compiler and the computer that ran it. Comparator accepted the
 statement and rejected a copy with $10^7+1$ in place of $10^7$.
 
-\section{A direct check}
+\section{Verification}
 
 We also evaluated the three functions from their definitions, without the sieve and with the primes included, for $2\le n\le 2500$
 in cases (ii) and (iii) and for $2\le n\le 1200$ in case (i). There the solutions are exactly those of Conjecture~\ref{det}.
 
 The computation covers only $n<10^7$. It does not prove the conjecture.
 
-This deposit includes the programs, the data, the Lean files and the output of the search.
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511426}{doi:10.5281/zenodo.25511426} and \href{https://github.com/xThreeh/math/tree/main/preprints/three-congruences-of-detlefs}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Left to Solve(2026a)]{ltsb} \by{Left to Solve}{2026a} OEIS A005809, status of the conjecture. \href{https://lefttosolve.com/p/oeis-a005809}{lefttosolve.com/p/oeis-a005809}.
@@ -213,4 +216,5 @@ in the last hundred and fifty years (1862--2012). \href{https://arxiv.org/abs/11
 \href{https://oeis.org/A005809}{A005809} and \href{https://oeis.org/A005810}{A005810}. \emph{The On-Line Encyclopedia of Integer
 Sequences}, \href{https://oeis.org}{oeis.org}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

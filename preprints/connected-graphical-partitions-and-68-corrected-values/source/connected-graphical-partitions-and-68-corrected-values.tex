@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{A formula for connected graphical partitions\\ and 68 corrected values of the number\\ of graphical partitions}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 27, 2026}
+\date{December 23, 2026; revised December 27, 2026}
+\doi{10.5281/zenodo.25543952}
 \begin{document}
 \begin{abstract}
 A partition of $2n$ is graphical if its parts are the vertex degrees of a simple graph, and connected graphical if the
@@ -207,7 +210,7 @@ $400$ & $1\,884\,120\,829\,550\,719\,632\,424\,496\,453$ & $5.2\cdot10^{-8}$ \\
 \end{tabular}
 \end{table}
 
-\section{Formal verification}
+\section{Verification}
 
 Theorems~\ref{main} and~\ref{hak}, Lemma~\ref{forest}, Corollary~\ref{rate} and the values of $g(n)$ for $1\le n\le860$
 were also verified with the proof assistant Lean~4 and its library Mathlib. The formal proof takes no result from the
@@ -216,7 +219,7 @@ and it is proved in Lean that if the program returns the values of $g(n)$ modulo
 The compiled program returned them. These values therefore rest on Lean and also on its compiler and on the computer that
 ran the program. The values of $a(n)$ also use those of $p(n)$, which are not computed in Lean.
 
-This deposit includes the programs, the data and the Lean files.
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25543952}{doi:10.5281/zenodo.25543952} and \href{https://github.com/xThreeh/math/tree/main/preprints/connected-graphical-partitions-and-68-corrected-values}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}
 \bibitem[Barnes and Savage(1995)]{bs} \by{Barnes, T. M. \& Savage, C. D.}{1995} A recurrence for counting graphical
@@ -245,4 +248,5 @@ Integer Sequences}, \href{https://oeis.org/A000569}{oeis.org/A000569}.\par}
 \bibitem[Wiseman(2018)]{oeisa} \by{Wiseman, G.}{2018} Sequence A320921. \emph{The On-Line Encyclopedia of Integer
 Sequences}, \href{https://oeis.org/A320921}{oeis.org/A320921}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,6 +94,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 25, 2026}
+\doi{10.5281/zenodo.25646494}
 
 \usepackage{array}
 \begin{document}
@@ -247,10 +250,12 @@ For example, for $m=9$ the certificate has $w=-2$ and the points
 The lists are $(0,4,1,8,7)$ for difference $1$, $(1)$ for $2$ and $(0,3,6,4,7)$ for $4$, and those of the pairs are $(0,6,8)$,
 $(3,1,2,7,4)$ and $(5)$. The other six certificates are in the data of this paper.
 
-\section{Single orders and verification}
+\section{Single orders}
 
 The partitions of Theorem~\ref{single} were found by computer. In most of them the cycles are invariant under a group that acts on
 the points with few orbits. The cycles are in the data.
+
+\section{Verification}
 
 The three theorems were verified with the proof assistant Lean~4 and its library Mathlib, from the definition of the partition as a set of cyclic
 orders of the points in which each pair is at distance $1$ or $2$ exactly once. A separate program builds the partitions
@@ -258,6 +263,8 @@ of $K_{169}$, $K_{221}$, $K_{377}$ and $K_{2197}$ from that of $K_{13}$, and one
 
 For other multipliers the method needs another list of points. We found none for $m=5$, and do not know if one exists. The
 conjecture remains open.
+
+The programs and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25646494}{doi:10.5281/zenodo.25646494} and \href{https://github.com/xThreeh/math/tree/main/preprints/multiplication-theorem-for-squares-of-hamilton-cycles}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Ferber, Lee and Mousset(2017)]{flm} \by{Ferber, A., Lee, C. \& Mousset, F.}{2017} Packing spanning graphs from separable families.
@@ -267,4 +274,5 @@ conjecture remains open.
 \bibitem[Parczyk, Rathke and Szab\'o(2026)]{prs} \by{Parczyk, O., Rathke, S. \& Szab\'o, T.}{2026} The maximum diameter of $2$-dimensional simplicial
 complexes. \href{https://doi.org/10.1007/s00454-026-00844-8}{\emph{Discrete Comput. Geom.} \textbf{76}, 1687--1724}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

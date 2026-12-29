@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,hmargin=1.9cm,top=1.7cm,bottom=1.9cm,footskip=.8cm,columnsep=.75cm]{geometry}
+\usepackage[a4paper,hmargin=1.9cm,top=1.10cm,bottom=1.30cm,footskip=.7cm,columnsep=.75cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{lmodern}
@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
-  \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \begin{center}\settitle{\@title}\vspace{7pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{4pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Forcibly connected partitions of $2n$ for $n\le 40$}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 27, 2026}
+\date{December 23, 2026; revised December 27, 2026}
+\doi{10.5281/zenodo.25579495}
 
 \begin{document}
 \begin{abstract}
@@ -101,7 +104,7 @@ those degrees is connected. We compute the number $a(n)$ of these partitions for
 partition in two. Wang had computed it for the multiples of $5$. The proportion among graphical partitions decreases
 from $n=5$ to $n=40$, as Wang conjectured.
 \end{abstract}
-\maketitle
+\maketitle\titlespacing*{\section}{0pt}{8pt plus 3pt minus 2pt}{4pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 \section{Introduction}
 
 A partition of $2n$ is \emph{graphical} if its parts are the vertex degrees of a simple graph, and \emph{forcibly connected} if,
@@ -162,6 +165,8 @@ $10$ & $81$ & $20$ & $3\,308$ & $30$ & $66\,843$ & $40$ & $909\,945$ \\
 \end{tabular}
 \end{table}
 
+\section{Verification}
+
 A second count does not test the partitions one by one. It forms every union $B\cup C$ of a partition $B$ of $2i$ that is the
 degree sequence of a connected graph, which is a graphical partition with at most $i+1$ parts~\citep{own}, and a graphical
 partition $C$ of $2(n-i)$, for $1\le i<n$. The number of different unions is $g(n)-a(n)$. The results agree for $n\le40$, and for
@@ -171,7 +176,9 @@ Wang~\cite{wan}.
 With these values and those of $g(n)$, the ratio $a(n)/g(n)$ decreases at every step from $n=5$, where it is $8/17$, to $n=40$,
 where it is about $0.158$.
 
-Theorem~\ref{split}, Corollary~\ref{small}, the criterion of Erd\H{o}s and Gallai and Table~\ref{t} were also verified in Lean~4 with Mathlib. For the table, it is proved in Lean that if a program written in Lean, which tests the graphical partitions with Theorem~\ref{split} and Corollary~\ref{small}, returns true, then Table~\ref{t} gives $a(n)$; the compiled program returned true, so these values also rest on the compiler and on the computer that ran it. The values of $g(n)$ and the ratio are not part of the formal proof, and the first version of this paper did not have it. This deposit includes the programs, the values and the Lean files.
+Theorem~\ref{split}, Corollary~\ref{small}, the criterion of Erd\H{o}s and Gallai and Table~\ref{t} were also verified in Lean~4 with Mathlib. For the table, it is proved in Lean that if a program written in Lean, which tests the graphical partitions with Theorem~\ref{split} and Corollary~\ref{small}, returns true, then Table~\ref{t} gives $a(n)$; the compiled program returned true, so these values also rest on the compiler and on the computer that ran it. The values of $g(n)$ and the ratio are not part of the formal proof, and the first version of this paper did not have it.
+
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25579495}{doi:10.5281/zenodo.25579495} and \href{https://github.com/xThreeh/math/tree/main/preprints/forcibly-connected-partitions-of-2n-for-n-up-to-40}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Ceballos Rastello(2026a)]{oeisf} \by{Ceballos Rastello, F.}{2026a} Sequence A403601. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A403601}{oeis.org/A403601}.
@@ -184,4 +191,5 @@ and 68 corrected values of the number of graphical partitions. \href{https://doi
 \bibitem[Wang(2018)]{wan} \by{Wang, K.}{2018} An efficient algorithm to test forcibly-connectedness of graphical degree
 sequences. \href{https://doi.org/10.20429/tag.2018.050202}{\emph{Theory Appl. Graphs} \textbf{5}(2), Article 2}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

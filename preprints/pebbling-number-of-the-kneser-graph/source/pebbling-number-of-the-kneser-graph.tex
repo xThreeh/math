@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25655984}
 
 \begin{document}
 \begin{abstract}
@@ -211,10 +214,12 @@ The bound $1040$ holds for every image of $w$, and therefore for $\overline w$. 
 
 The bounds $564$ and $1040$ are attained by the configuration with one pebble on each vertex other than $r$. The mean weights of \citet{Ada24} at distances $1$, $2$, $3$, $4$ are $16$, $8$, $8$, $7$, with total $980$, and those of \citet{Jun26} are $16$, $7$, $7$, $7$, with total $920$. In each case the bound for $|C|$ is the quotient of the total by the least mean weight. Since $980/7=140$ and $131<920/7<132$, they give $141$ and $132$. Here the total is larger, but the least mean weight is $8$, and $1040/8=130$. A smaller bound needs another inequality.
 
-\section{Checks}
+\section{Verification}
 The upper bound of Theorem~\ref{thm:main} is also proved in Lean~4, and that proof accompanies the paper. The statement there uses the definitions of Section~1 and holds for every root.
 
 The program that accompanies the paper builds the graph and the weight function, and checks the adjacencies and weights used in Section~4 and the mean $\overline w$. It also checks Lemma~\ref{lem:core} in a second way. It goes through all configurations of the core with $C(u)=0$, at most one pebble on each $b_i$ and $c_{i,x}$, and an even number of pebbles on each $a_P$, up to the symmetries of the core. Those from which two pebbles cannot be brought to $u$ are finite in number, and they have $28h+W\le476$. The value $476$ is attained with $14$ pebbles on $a_{23}$, one on each of $b_2$, $b_3$, $c_{0,6}$, $c_{0,7}$, $c_{1,6}$ and $c_{1,7}$, and one on each $c_{2,x}$ and $c_{3,x}$ with $x\le7$.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25655984}{doi:10.5281/zenodo.25655984} and \href{https://github.com/xThreeh/math/tree/main/preprints/pebbling-number-of-the-kneser-graph}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Adauto et~al.(2024)]{Ada24} \by{Adauto, M., Bardenova, V., da Cruz, M., de Figueiredo, C., Hurlbert, G. and Sasaki, D.}{2024} Pebbling in Kneser graphs. \emph{LATIN 2024: Theoretical Informatics}, Lecture Notes in Computer Science 14579, 46--60.\newline \href{https://doi.org/10.1007/978-3-031-55601-2_4}{doi:10.1007/978-3-031-55601-2\_4}
@@ -222,4 +227,5 @@ The program that accompanies the paper builds the graph and the weight function,
 \bibitem[Hurlbert(2017)]{Hur17} \by{Hurlbert, G.}{2017} The Weight Function Lemma for graph pebbling. \emph{Journal of Combinatorial Optimization} 34, 343--361.\newline \href{https://doi.org/10.1007/s10878-016-9993-z}{doi:10.1007/s10878-016-9993-z}
 \bibitem[Jung(2026)]{Jun26} \by{Jung, H.~C.}{2026} Linear pebbling upper bounds for odd Kneser graphs $K(2t+1,t)$. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25627205}{doi:10.5281/zenodo.25627205}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 25, 2026}
+\doi{10.5281/zenodo.25619910}
 
 \begin{document}
 \begin{abstract}
@@ -220,10 +223,7 @@ $0$ & $-0.8192300$ & $0.3746$ \\
 
 \section{Remarks}
 
-The graph of $R$ shows no other zeros, so this lens appears to have exactly ten bright images. Between its first three zeros $|R|$ is small, less than $7\cdot10^{-5}$. We verified the signs in Table~\ref{t1} with
-interval arithmetic. We also isolated the ten solutions with a second program, which encloses each one in a box where
-\eqref{lens} has exactly one solution. Theorem~\ref{main} was verified with the proof assistant Lean~4 and its library
-Mathlib.
+The graph of $R$ shows no other zeros, so this lens appears to have exactly ten bright images. Between its first three zeros $|R|$ is small, less than $7\cdot10^{-5}$. 
 
 All ten solutions are nondegenerate, so they persist when $c$, $\alpha$ and $\omega$ change a little. The example is not isolated,
 but the region is narrow: with the source at $0.92i$ instead of $0.927i$, the eight images off the axis disappear.
@@ -233,7 +233,14 @@ galaxy when $b/a\le0.0623$. We computed this ratio numerically and found no larg
 
 We do not know if ten is the maximum. The example says nothing about the model in which the density extends to infinity.
 
-The programs and the Lean files are distributed with the paper.
+\section{Verification}
+
+We verified the signs in Table~\ref{t1} with
+interval arithmetic. We also isolated the ten solutions with a second program, which encloses each one in a box where
+\eqref{lens} has exactly one solution. Theorem~\ref{main} was verified with the proof assistant Lean~4 and its library
+Mathlib.
+
+The programs and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25619910}{doi:10.5281/zenodo.25619910} and \href{https://github.com/xThreeh/math/tree/main/preprints/isothermal-elliptical-galaxy-with-shear-can-have-ten-bright-images}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Bergweiler and Eremenko(2010)]{be} \by{Bergweiler, W. \& Eremenko, A.}{2010} On the number of solutions of a
@@ -248,4 +255,5 @@ four images. I. Classification of caustics. \href{https://doi.org/10.1086/309087
 gravitational lensing by isothermal galaxies. \href{https://doi.org/10.1007/s11785-010-0050-0}{\emph{Complex Anal. Oper. Theory}
 \textbf{4}, 515--524}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

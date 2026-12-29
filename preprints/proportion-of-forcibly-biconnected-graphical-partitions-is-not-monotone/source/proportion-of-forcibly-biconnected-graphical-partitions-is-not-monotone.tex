@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25649457}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ 
 \end{abstract}
 \maketitle
 
-\section{The conjecture}
+\section{Introduction}
 Let $g_{1f}(2n)$ and $g_{2f}(2n)$ be the numbers of graphical partitions of $2n$ that are forcibly connected and forcibly biconnected, in the notation of Wang~\cite{Wan19}. A $2$-connected graph is a connected graph with at least three vertices and no cut vertex. Every forcibly biconnected partition is forcibly connected, so $g_{2f}(2n)\le g_{1f}(2n)$.
 
 Wang computed $g_{2f}(2n)$ and $g_{1f}(2n)$ for $2n\le170$ and listed them for $2n=10,20,\dots,170$ \citep[Table~7]{Wan19}. In the list of questions and conjectures at the end of the paper \citep[Section~4.4, question~2]{Wan19} he conjectured that $g_{2f}(2n)/g_{1f}(2n)\to0$, and also that this ratio is monotonically decreasing for $n\ge5$. The same question appears in the preprint version \citep[Section~4.3]{Wan18b}. The second statement fails.
@@ -144,9 +147,13 @@ The second method does not use Lemma~\ref{lem:split}. It starts from one labeled
 
 Each graph visited is tested for $2$-connectivity. The partition is forcibly biconnected exactly when every visited graph is $2$-connected. This walk is slow, so it was used only for small $n$. On all the graphical partitions of $2n$ with $3\le n\le8$, $206$ in total, the two methods agree on every partition.
 
+\section{Verification}
+
 For larger $n$ the counts were checked by a third program that searches no division of the target partition. It builds the set of partitions of $2n$ with a realization that is not $2$-connected directly: the unions of a partition with a connected realization and any graphical partition (disconnected realizations), and the partitions obtained from two partitions with connected realizations by removing one part $a$ from the first and one part $b$ from the second and adding the part $a+b$ (realizations with a cut vertex, as in the proof of Lemma~\ref{lem:split}). A graphical partition with at least three parts is forcibly biconnected exactly when it is not in this set. The graphical partitions of $2n$ that are not among the unions of the first kind are the forcibly connected ones. This program gives the same $g_{1f}(2n)$ and $g_{2f}(2n)$ as the first one for every $n\le32$.
 
 The first program also reproduces Wang's counts of both kinds for $2n=10,20,\dots,60$ \citep[Table~7]{Wan19}, which were obtained with a different algorithm. All the counts of forcibly connected partitions below agree with those of \citet[Table~8]{Wan18a} at the values of $n$ listed there.
+
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25649457}{doi:10.5281/zenodo.25649457} and \href{https://github.com/xThreeh/math/tree/main/preprints/proportion-of-forcibly-biconnected-graphical-partitions-is-not-monotone}{github.com/xThreeh/math}.
 
 \section{Counts up to \texorpdfstring{$n=32$}{n=32}}
 Table~\ref{tab:counts} gives both counts and their ratio $r(n)=g_{2f}(2n)/g_{1f}(2n)$ for $3\le n\le32$. For $n=1$ and $2$ there is no forcibly biconnected partition.
@@ -201,4 +208,5 @@ These data suggest a corrected form of the conjecture: ${r(n+2)<r(n)}$ for all $
 \bibitem[Wang(2018b)]{Wan18b} \by{Wang, K.}{2018b} An efficient algorithm to test forcibly-biconnectedness of graphical degree sequences. Preprint. \href{https://arxiv.org/abs/1805.01771}{arXiv:1805.01771}
 \bibitem[Wang(2019)]{Wan19} \by{Wang, K.}{2019} Forcibly-biconnected graphical degree sequences: decision algorithms and enumerative results. \emph{Theory Appl. Graphs} 6(2), Article 4. \href{https://doi.org/10.20429/tag.2019.060204}{doi:10.20429/tag.2019.060204}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

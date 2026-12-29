@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25651509}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ 
 \end{abstract}
 \maketitle
 
-\section{The formula}
+\section{Introduction}
 All the graphs are simple. A graphical partition of $2n$ is the list of the degrees of a graph with $n$ edges and no isolated vertices, and such a graph is a realization of it. The partition is forcibly connected if all its realizations are connected. Wang~\cite{Wan18} gave an algorithm that tests this property and computed the number $F(n)$ of forcibly connected partitions of $2n$ for some $n$. Let $A(n)$ be the number of graphical partitions of $2n$, which is sequence A000569 of the OEIS \citep{OEIS}. In \citet{Ceb26a} I used the inequality $F(n)\le A(n)-A(n-1)$ to prove that $F(n)/A(n)$ tends to $0$. Here I find the difference between the two sides.
 
 Let $N(n)$ be the number of graphical partitions of $2n$ that have at most one part equal to $1$ and are not forcibly connected.
@@ -148,7 +151,7 @@ So the inequality $F(n)\le A(n)-A(n-1)$ is an equality exactly for $2\le n\le5$.
 \section{Values}\label{sec:values}
 The numbers $A(n)$ come from the recurrence of \citet{Koh04}, as in \citet{Ceb26b}. For $N(n)$ a program lists the graphical partitions of $2n$ with at most one part equal to $1$ and tests if each one is the union of two graphical partitions, which holds if and only if it is not forcibly connected. For $n=90$ there are $23\,591\,534\,660$ partitions to test, while $A(90)=242\,116\,891\,036$.
 
-Table~\ref{tab:F} gives $F(n)$ for $41\le n\le90$. The values for $n\le40$ are in \citet{Ceb26c}, where they were found without the formula, and the formula gives the same ones. As a second check, the number of partitions listed by the program agrees with the value of $G(n)$ given by the recurrence for every $n\le90$, and for $n\le27$ another program obtains $N(n)$ by joining pairs of smaller graphical partitions. For $n>40$ the test of the listed partitions was made with only one program. These values are a computation and not part of the Lean proof.
+Table~\ref{tab:F} gives $F(n)$ for $41\le n\le90$. The values for $n\le40$ are in \citet{Ceb26c}, where they were found without the formula, and the formula gives the same ones. 
 
 \begin{table}[H]
 \centering\setlength{\tabcolsep}{4pt}
@@ -203,6 +206,12 @@ $90$ & $39\,934\,002\,600$ & $16\,603\,287\,765$ \\
 
 With these values the proportion $F(n)/A(n)$ decreases at every step from $n=5$ to $n=90$. Wang conjectured that it decreases for all $n\ge5$, and this is still open.
 
+\section{Verification}
+
+As a second check of the values of Table~\ref{tab:F}, the number of partitions listed by the program agrees with the value of $G(n)$ given by the recurrence for every $n\le90$, and for $n\le27$ another program obtains $N(n)$ by joining pairs of smaller graphical partitions. For $n>40$ the test of the listed partitions was made with only one program. These values are a computation and not part of the Lean proof.
+
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25651509}{doi:10.5281/zenodo.25651509} and \href{https://github.com/xThreeh/math/tree/main/preprints/exact-formula-for-the-number-of-forcibly-connected-graphical-partitions}{github.com/xThreeh/math}.
+
 \begin{thebibliography}{99}\raggedright
 \bibitem[Ceballos Rastello(2026a)]{Ceb26a} \by{Ceballos Rastello, F.}{2026a} Almost no graphical partition is forcibly connected. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25578503}{doi:10.5281/zenodo.25578503}
 \bibitem[Ceballos Rastello(2026b)]{Ceb26b} \by{Ceballos Rastello, F.}{2026b} A formula for connected graphical partitions and 68 corrected values of the number of graphical partitions. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25543953}{doi:10.5281/zenodo.25543953}
@@ -211,4 +220,5 @@ With these values the proportion $F(n)/A(n)$ decreases at every step from $n=5$ 
 \bibitem[OEIS(2026)]{OEIS} \by{OEIS Foundation Inc.}{2026} Sequence A000569. \emph{The On-Line Encyclopedia of Integer Sequences}.\newline \url{https://oeis.org/A000569}
 \bibitem[Wang(2018)]{Wan18} \by{Wang, K.}{2018} An efficient algorithm to test forcibly-\hspace{0pt}connectedness of graphical degree sequences. \emph{Theory Appl. Graphs} 5(2), Article 2.\newline \href{https://doi.org/10.20429/tag.2018.050202}{doi:10.20429/tag.2018.050202}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

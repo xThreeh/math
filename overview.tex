@@ -55,6 +55,7 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
@@ -104,21 +105,21 @@
 \begin{abstract}This collection has 35 manuscripts in twelve subjects, all of them published at Zenodo. The main theorems are proved in Lean 4, most of them with Mathlib, and Comparator checks each proof against its statement. The programs and what each proof covers are at \href{https://github.com/xThreeh/math}{\textcolor{doi}{github.com/xThreeh/math}}.\end{abstract}
 \maketitle
 \begin{subject}{Number theory}
-\result{1}{Sun's conjecture on perfect powers among derangement numbers}{The fourth, $9$, is the only one for $n\le100\,000$.}{Verification of a conjecture in a finite range}{December 27, 2026}{10.5281/zenodo.25727735}
-\result{2}{Three congruences of Detlefs up to ten million}{No composite number contradicts the converses that he conjectured.}{Verification of three conjectures in a finite range}{December 27, 2026}{10.5281/zenodo.25727877}
-\result{3}{Reciprocal tails of $\zeta(4)$ and $\zeta(5)$}{The published recurrence for $\zeta(4)$ fails for every $n\ge8$, and this is the right one.}{Correction of a published recurrence}{December 26, 2026}{10.5281/zenodo.25727689}
+\result{1}{Sun's conjecture on perfect powers among derangement numbers}{The fourth, $9$, is the only one for $n\le100\,000$.}{Verification of a conjecture in a finite range}{December 23, 2026}{10.5281/zenodo.25727735}
+\result{2}{Three congruences of Detlefs up to ten million}{No composite number contradicts the converses that he conjectured.}{Verification of three conjectures in a finite range}{December 23, 2026}{10.5281/zenodo.25727877}
+\result{3}{Reciprocal tails of $\zeta(4)$ and $\zeta(5)$}{The published recurrence for $\zeta(4)$ fails for every $n\ge8$, and this is the right one.}{Correction of a published recurrence}{December 23, 2026}{10.5281/zenodo.25727689}
 \result{4}{Least common multiples of four consecutive integers}{Two disjoint blocks never have the same least common multiple.}{Case of a problem of Erdős}{December 26, 2026}{10.5281/zenodo.25727578}
 \end{subject}
 \begin{subject}{Enumeration on lattices and matrices}
-\result{5}{Kings with up to 4 attacking pairs on boards up to $16\times 16$}{The number of placements for $10\le n\le16$.}{New terms of three sequences}{December 27, 2026}{10.5281/zenodo.25727846}
-\result{6}{Recurrence for right triangles in lattice grids of fixed width}{Two published recurrences hold, but from a later index than stated.}{Correction of two published ranges}{December 26, 2026}{10.5281/zenodo.25727706}
+\result{5}{Kings with up to 4 attacking pairs on boards up to $16\times 16$}{The number of placements for $10\le n\le16$.}{New terms of three sequences}{December 23, 2026}{10.5281/zenodo.25727846}
+\result{6}{Recurrence for right triangles in lattice grids of fixed width}{Two published recurrences hold, but from a later index than stated.}{Correction of two published ranges}{December 23, 2026}{10.5281/zenodo.25727706}
 \result{7}{The $7\times7$ binary matrices whose square has no zero}{There are $32\,246\,907\,334\,993$.}{New term of a sequence}{December 23, 2026}{10.5281/zenodo.25727407}
 \end{subject}
 \begin{subject}{Graphs and hypergraphs}
-\result{8}{Hamiltonian graphs with loops on up to 11 vertices}{The number with a Hamiltonian cycle and the number without one.}{New terms of two sequences}{December 27, 2026}{10.5281/zenodo.25727793}
+\result{8}{Hamiltonian graphs with loops on up to 11 vertices}{The number with a Hamiltonian cycle and the number without one.}{New terms of two sequences}{December 23, 2026}{10.5281/zenodo.25727793}
 \result{9}{Partial triple systems without isolated points on up to 13 points}{The number of labeled systems for $10\le n\le13$.}{New terms of a sequence}{December 23, 2026}{10.5281/zenodo.25727168}
-\result{10}{Labeled digraphs without a Hamiltonian path on up to 7 vertices}{The number of digraphs for $5\le n\le7$.}{New terms of a sequence}{December 27, 2026}{10.5281/zenodo.25727833}
-\result{11}{Labeled graphs with exactly one triangle on up to 14 vertices}{The number of graphs for $11\le n\le14$.}{New terms of a sequence}{December 27, 2026}{10.5281/zenodo.25727814}
+\result{10}{Labeled digraphs without a Hamiltonian path on up to 7 vertices}{The number of digraphs for $5\le n\le7$.}{New terms of a sequence}{December 23, 2026}{10.5281/zenodo.25727833}
+\result{11}{Labeled graphs with exactly one triangle on up to 14 vertices}{The number of graphs for $11\le n\le14$.}{New terms of a sequence}{December 23, 2026}{10.5281/zenodo.25727814}
 \result{12}{A multiplication theorem for squares of Hamilton cycles}{A partition of $K_n$ with $n\ge9$ gives one of $K_{13n}$, so infinitely many cases follow.}{Infinitely many cases of a conjecture}{December 25, 2026}{10.5281/zenodo.25727466}
 \result{13}{Failure of the Ban--Linial conjecture on internal partitions}{Large regular graphs can lack the partitions conjectured in 2016.}{Counterexample to a conjecture}{December 26, 2026}{10.5281/zenodo.25727659}
 \result{14}{The pebbling number of the Kneser graph $K(9,4)$ is at most 131}{The best bound was $132$, and the conjectured value is $126$.}{Improved bound}{December 26, 2026}{10.5281/zenodo.25727558}
@@ -128,11 +129,11 @@
 \result{16}{Eighteen lines at 60 degrees in five dimensions}{On any given plane, one of them projects above one third.}{Theorem}{December 26, 2026}{10.5281/zenodo.25727628}
 \end{subject}
 \begin{subject}{Degree sequences}
-\result{17}{Partitions that no graph with loops realizes}{Their number for $26\le n\le36$, by two methods.}{New terms of a sequence}{December 27, 2026}{10.5281/zenodo.25727764}
-\result{18}{Connected graphical partitions of $2n$ for $n\le36$}{Their number for $9\le n\le36$, published in the OEIS.}{New terms of a sequence}{December 27, 2026}{10.5281/zenodo.25727751}
-\result{19}{A formula for connected graphical partitions}{It gives the values for $n\le860$ and corrects $68$ values of a published table.}{Formula, new terms and correction of a table}{December 27, 2026}{10.5281/zenodo.25727076}
-\result{20}{Connected graphs with loops and their degree sequences}{A test for the partitions that a connected graph with loops realizes, with the count for $n\le36$.}{Theorem, formula and new sequence}{December 27, 2026}{10.5281/zenodo.25727777}
-\result{21}{Forcibly connected partitions of $2n$ for $n\le40$}{Their number, by two methods. Their proportion decreases from $n=5$ to $n=40$.}{New sequence}{December 27, 2026}{10.5281/zenodo.25727859}
+\result{17}{Partitions that no graph with loops realizes}{Their number for $26\le n\le36$, by two methods.}{New terms of a sequence}{December 23, 2026}{10.5281/zenodo.25727764}
+\result{18}{Connected graphical partitions of $2n$ for $n\le36$}{Their number for $9\le n\le36$, published in the OEIS.}{New terms of a sequence}{December 23, 2026}{10.5281/zenodo.25727751}
+\result{19}{A formula for connected graphical partitions}{It gives the values for $n\le860$ and corrects $68$ values of a published table.}{Formula, new terms and correction of a table}{December 23, 2026}{10.5281/zenodo.25727076}
+\result{20}{Connected graphs with loops and their degree sequences}{A test for the partitions that a connected graph with loops realizes, with the count for $n\le36$.}{Theorem, formula and new sequence}{December 23, 2026}{10.5281/zenodo.25727777}
+\result{21}{Forcibly connected partitions of $2n$ for $n\le40$}{Their number, by two methods. Their proportion decreases from $n=5$ to $n=40$.}{New sequence}{December 23, 2026}{10.5281/zenodo.25727859}
 \result{22}{Almost no graphical partition is forcibly connected}{Wang conjectured in 2018 that their proportion tends to $0$. It does.}{Proof of a conjecture}{December 23, 2026}{10.5281/zenodo.25727394}
 \result{23}{An exact formula for forcibly connected partitions}{The count follows from the graphical partitions and a small correction.}{Formula and new terms}{December 26, 2026}{10.5281/zenodo.25727542}
 \result{24}{Forcibly connected partitions have proportion of order $1/\sqrt n$}{The bounds from above and below have the same order.}{Theorem}{December 26, 2026}{10.5281/zenodo.25727510}

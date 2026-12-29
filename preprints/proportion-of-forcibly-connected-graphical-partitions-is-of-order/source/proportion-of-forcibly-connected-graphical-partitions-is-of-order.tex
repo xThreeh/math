@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25649510}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ A graphical partition of $2n$ is the degree sequence of a simple graph with $n$ 
 \end{abstract}
 \maketitle
 
-\section{Results}
+\section{Introduction}
 Let $A(n)$ be the number of graphical partitions of $2n$ and $F(n)$ the number of those that are forcibly connected. Wang~\cite[][Section~4.3]{Wan18} asked for the order of $F(n)$ relative to $A(n)$, and conjectured that $F(n)/A(n)$ tends to $0$ and that it decreases for $n\ge5$. The first conjecture was proved with the bound $O(\log n/\sqrt n)$ \citep{Ceb26}. The second is open.
 
 \begin{theorem}\label{thm:order}
@@ -123,8 +126,6 @@ Let $k\ge3$ and $0\le 2j\le k$. The number of forcibly connected partitions of $
 \begin{theorem}\label{thm:seven}
 Let $f(n,j)$ be the number of forcibly connected partitions of $2n$ with largest part $n-j$. If $j\ge1$ and $n\ge3j$, then $f(n+1,j)=f(n,j)$ and $f(n,j-1)<f(n,j)$. So the numbers decrease strictly along the largest parts from $\lceil 2n/3\rceil$ to $n$.
 \end{theorem}
-
-The four statements are also proved in Lean~4, and that proof accompanies the paper.
 
 \section{Partitions as walks}
 Let $\lambda$ be a partition with conjugate $\lambda'$, and let $D$ be the side of its Durfee square. For $1\le k\le D$ let $m_k$ be the number of parts equal to $k$ below the square, and let $g_k$ be the number of columns of height $k$ to its right. These numbers are free, and they determine $\lambda$ together with $D$. The size is $D^2+\sum_k k(m_k+g_k)$. Put $\xi_k=m_k-g_k$ and
@@ -293,10 +294,17 @@ The common values of $f(n,j)$ for $n\ge3j$, computed for $j$ from $0$ to $9$, ar
 \section{What remains open}
 Theorem~\ref{thm:order} does not give values for $c$ and $C$, nor the first $n$ from which the lower bound holds. It is not known if $F(n)/A(n)$ decreases at every step from $n=5$ on, nor if the rest of the two lists is as Wang conjectured.
 
+\section{Verification}
+
+Theorems~\ref{thm:order}, \ref{thm:three} and~\ref{thm:seven} and Corollary~\ref{cor:falls} are also proved in Lean~4.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25649510}{doi:10.5281/zenodo.25649510} and \href{https://github.com/xThreeh/math/tree/main/preprints/proportion-of-forcibly-connected-graphical-partitions-is-of-order}{github.com/xThreeh/math}.
+
 \begin{thebibliography}{99}\raggedright
 \bibitem[Ceballos Rastello(2026)]{Ceb26} \by{Ceballos Rastello, F.}{2026} Almost no graphical partition is forcibly connected. Zenodo.\newline \href{https://doi.org/10.5281/zenodo.25578503}{doi:10.5281/zenodo.25578503}
 \bibitem[Erd\H{o}s and Richmond(1993)]{ER93} \by{Erd\H{o}s, P., Richmond, L. B.}{1993} On graphical partitions. \emph{Combinatorica} 13, 57--63.\newline \href{https://doi.org/10.1007/BF01202789}{doi:10.1007/BF01202789}
 \bibitem[Rousseau and Ali(1995)]{RA95} \by{Rousseau, C. C., Ali, F.}{1995} A note on graphical partitions. \emph{J. Combin. Theory Ser. B} 64, 314--318.\newline \href{https://doi.org/10.1006/jctb.1995.1038}{doi:10.1006/jctb.1995.1038}
 \bibitem[Wang(2018)]{Wan18} \by{Wang, K.}{2018} An efficient algorithm to test forcibly-\hspace{0pt}connectedness of graphical degree sequences. \emph{Theory Appl. Graphs} 5(2), Article 2.\newline \href{https://doi.org/10.20429/tag.2018.050202}{doi:10.20429/tag.2018.050202}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

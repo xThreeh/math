@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 27, 2026}
+\doi{10.5281/zenodo.25699625}
 
 \begin{document}
 \begin{abstract}
@@ -153,6 +156,8 @@ the same statement with $262\,145$. In a smaller version with $N=4096$ we change
 
 The method can reach larger values of $N$, at a cost that grows as $N^2$. It gives a finite bound for each $N$ and does not exclude any period $P$ for all~$T$.
 
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25699625}{doi:10.5281/zenodo.25699625} and \href{https://github.com/xThreeh/math/tree/main/preprints/an-eventual-period-of-the-center-column-of-rule-30}{github.com/xThreeh/math}.
+
 \begin{thebibliography}{9}\raggedright
 \bibitem[Jen(1990)]{jen} \by{Jen, E.}{1990} Aperiodicity in one-dimensional cellular automata.
 \href{https://doi.org/10.1016/0167-2789(90)90169-P}{\emph{Physica D} \textbf{45}, 3--18}.
@@ -161,4 +166,5 @@ The method can reach larger values of $N$, at a cost that grows as $N^2$. It giv
 \bibitem[Wolfram(2019)]{wolfram} \by{Wolfram, S.}{2019} Announcing the Rule 30 Prizes.
 \url{https://writings.stephenwolfram.com/2019/10/announcing-the-rule-30-prizes/}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

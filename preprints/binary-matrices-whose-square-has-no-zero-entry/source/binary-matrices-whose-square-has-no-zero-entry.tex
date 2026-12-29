@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 23, 2026}
+\doi{10.5281/zenodo.25511433}
 
 \begin{document}
 \begin{abstract}
@@ -196,7 +199,7 @@ $7$ & $32\,246\,907\,334\,993$ \\
 \end{tabular}
 \end{table}
 
-\section{A test by symmetry}
+\section{Verification}
 
 \begin{proposition}\label{sym}
 Let $a_\sigma(n)$ be the number of the matrices counted by $a(n)$ that are invariant under the permutation $\sigma$ of the
@@ -213,9 +216,10 @@ $n!/2$. This count does not use Propositions~\ref{cnt} and~\ref{rows}. For $3\le
 $n=7$ it gives $a(7)\equiv 1513\pmod{2520}$, the residue of the number in Theorem~\ref{main}. This test confirms
 the residue. The value itself comes from the two methods above, which agree.
 
-This deposit includes the programs and the data.
+The programs and the data are at \href{https://doi.org/10.5281/zenodo.25511433}{doi:10.5281/zenodo.25511433}, with a copy at \href{https://github.com/xThreeh/math/tree/main/preprints/binary-matrices-whose-square-has-no-zero-entry}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Cormier(2019)]{oeis} \by{Cormier, C.}{2019} Sequence A307232. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A307232}{oeis.org/A307232}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

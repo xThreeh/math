@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -93,6 +95,7 @@
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
 \date{December 26, 2026}
+\doi{10.5281/zenodo.25649514}
 
 \begin{document}
 \begin{abstract}
@@ -100,7 +103,7 @@ Ignatowsky showed in 1910 that the principle of relativity leads to the Lorentz 
 \end{abstract}
 \maketitle
 
-\section{The statement}
+\section{Introduction}
 Ignatowsky~\citeyearpar{Ign10} did not use any assumption about light. Gorini~\citeyearpar{Gor71} gave a form of the theorem for space-time of dimension $n+1$, and Anker and Ziegler~\citeyearpar{AZ20} gave a shorter proof of it. These papers start from a group of linear maps. Here we start from one map for each velocity, and we state all the hypotheses about signs, because a proof assistant needs them.
 
 Let $E$ be a real inner product space, of any dimension. The points of $\mathbb R\times E$ are events $(t,x)$. A linear isometry $R$ of $E$ onto $E$ acts on events by $R(t,x)=(t,Rx)$. Let $D\subseteq E$ be the set of admissible velocities, and for each $v\in D$ let $\Lambda_v$ be a linear map from $\mathbb R\times E$ to itself. We assume the following.
@@ -181,12 +184,15 @@ t'=t\cos\theta+X\sin\theta,\qquad X'=X\cos\theta-t\sin\theta ,
 a rotation by the angle $\theta$. By (H5) and induction on $m$, there is a multiple of $v$ in $D$ whose map is the rotation by $m\theta$ on this plane. As $\theta<\pi/2$, some $m$ has $\pi/2\le m\theta<\pi$. The time part of the image of $(1,0)$ is then $\cos m\theta\le0$, against (H6).
 \end{proof}
 
-\section{The proof in Lean}
+\section{Verification}
 The proof that accompanies the paper uses Lean~4 with Mathlib. The space $E$ is any real inner product space, with no hypothesis on its dimension or completeness. The hypotheses (H1) to (H7) are the fields of the structure \texttt{Family}, and \texttt{boost} is the map~\eqref{eq:boost}. Theorem~\ref{thm:main} is \texttt{ignatowsky\_nonneg}. The invariance of $t^2-K\|x\|^2$ is \texttt{boost\_quadratic}, and \texttt{galilei\_family} shows that the Galilean transformations satisfy the hypotheses. The corresponding fact for the boosts with $K>0$ is well known and is not part of the Lean proof.
+
+The program and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25649514}{doi:10.5281/zenodo.25649514} and \href{https://github.com/xThreeh/math/tree/main/preprints/dimension-n-1-with-a-proof-in-lean}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{99}\raggedright
 \bibitem[Anker and Ziegler(2020)]{AZ20} \by{Anker, J.-P. and Ziegler, F.}{2020} Relativity without light: a new proof of Ignatowski's theorem. \emph{Journal of Geometry and Physics} 158, 103871.\newline \url{https://doi.org/10.1016/j.geomphys.2020.103871}
 \bibitem[Gorini(1971)]{Gor71} \by{Gorini, V.}{1971} Linear kinematical groups. \emph{Communications in Mathematical Physics} 21, 150--163.\newline \url{https://doi.org/10.1007/bf01646749}
 \bibitem[Ignatowsky(1910)]{Ign10} \by{Ignatowsky, W. von}{1910} Einige allgemeine Bemerkungen zum Relativit\"atsprinzip. \emph{Verhandlungen der Deutschen Physikalischen Gesellschaft} 12, 788--796.\newline \url{https://en.wikisource.org/wiki/Translation:Some_General_Remarks_on_the_Relativity_Principle}
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}

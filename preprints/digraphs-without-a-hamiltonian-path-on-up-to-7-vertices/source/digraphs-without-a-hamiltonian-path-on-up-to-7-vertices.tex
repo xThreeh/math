@@ -55,11 +55,13 @@
 
 \makeatletter
 \newcommand{\place}[1]{\gdef\@place{#1}}
+\newcommand{\doi}[1]{\gdef\@doi{#1}}
+\newcommand{\email}[1]{\par\vspace{8pt}{\small\noindent\textit{E-mail:} \href{mailto:#1}{#1}\par}}
 \let\abstract\relax\let\endabstract\relax
 \NewEnviron{abstract}{\global\let\@abstract\BODY}
 \renewcommand{\maketitle}{%
   \begin{center}\settitle{\@title}\vspace{13pt}
-  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par}\vspace{9pt}
+  \setauthor{\@author}\vspace{3pt}{\dateface\@place, \@date\par\href{https://doi.org/\@doi}{doi:\@doi}\par}\vspace{9pt}
   \@fitabstract\begin{minipage}{\abswidth}\small\setlength{\parindent}{1em}\@abstract\end{minipage}\end{center}\vspace{-4pt}\begin{multicols}{2}\parfillskip=0pt plus .75\columnwidth\relax}
 \newdimen\abswidth \newdimen\abslast \newcount\absstep
 \newcommand{\@tryabstract}[1]{\abswidth=.86\textwidth \advance\abswidth by #1\dimexpr.005\textwidth\relax
@@ -92,7 +94,8 @@
 \title{Labeled digraphs without a Hamiltonian path\\ on up to 7 vertices}
 \author{Franco Ceballos Rastello}
 \place{Santiago, Chile}
-\date{December 23, 2026}
+\date{December 23, 2026; revised December 27, 2026}
+\doi{10.5281/zenodo.25511440}
 
 \begin{document}
 \begin{abstract}
@@ -154,6 +157,8 @@ For given $D$ and $I$ with $I\cap E_V=\emptyset$, the number of admissible sets 
 size of the union in Proposition~\ref{ext}. The sets $E_X$ and $S_X$ are found by dynamic programming over subsets, and the
 sum over all $D$ and $I$ gives $a(n)$. For $n=7$ it runs over the $2^{30}$ digraphs on six vertices.
 
+\section{Verification}
+
 This sum gives the values of Table~\ref{t} for $2\le n\le 7$. As a further check, without this proposition, we tested the $2^{30}$ digraphs
 on six vertices one by one, and all the digraphs on at most five vertices against every order of the vertices. All these
 counts agree.
@@ -163,10 +168,11 @@ of Table~\ref{t} for $2\le n\le 7$. For the table the formal statement takes the
 hypothesis: if they are correct, so are the table entries. The row $n=1$ follows the convention of the OEIS and is not part
 of it. The first version of this paper did not include the formal proof.
 
-This deposit includes the programs, the data and the Lean files.
+The programs, the data and the proof in Lean are at \href{https://doi.org/10.5281/zenodo.25511440}{doi:10.5281/zenodo.25511440} and \href{https://github.com/xThreeh/math/tree/main/preprints/digraphs-without-a-hamiltonian-path-on-up-to-7-vertices}{github.com/xThreeh/math}.
 
 \begin{thebibliography}{9}
 \bibitem[Wiseman(2019a)]{without} \by{Wiseman, G.}{2019a} Sequence A326216. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326216}{oeis.org/A326216}.
 \bibitem[Wiseman(2019b)]{with} \by{Wiseman, G.}{2019b} Sequence A326217. \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A326217}{oeis.org/A326217}.
 \end{thebibliography}
+\email{f.ceballos.rastello@gmail.com}
 \end{document}
