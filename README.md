@@ -34,11 +34,11 @@ If you only have a few minutes, these are the twelve that I would read first:
 
 ## How the results are checked
 
-Most of these results began with a question that somebody left open and a program to look at small cases. I use AI tools along the way, for the code, the searches, the proofs and the writing, and that is one more reason to have everything checked by something that does not take my word for it. Each manuscript directory states how to reproduce its numbers.
+Most of these results began with a question that somebody left open. I start with a program that looks at small cases and, assisted by artificial intelligence in the code, the searches, the proofs and the writing, I go from there to a proof that Lean can check.
 
-The [Lean page](lean/README.md) states which theorems are checked and which published results they assume.
+I say that a whole theorem is proved only when Lean proves the main theorem of the paper from the standard definitions. Comparator then has to accept that proof and reject an altered copy of the statement. No proof uses axioms beyond the three standard ones of Lean.
 
-I say that a whole theorem is proved only when Lean proves the main theorem of the paper from the standard definitions. Comparator then has to accept that proof and reject an altered copy of the statement.
+The [Lean page](lean/README.md) states which theorems are checked and which published results they assume. Each manuscript directory states how to reproduce its numbers.
 
 ## Versions and citations
 
